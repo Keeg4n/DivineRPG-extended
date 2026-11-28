@@ -55,6 +55,12 @@
       "note/bass"
     ]
   },
+  "note.bass_low": {
+    "category": "record",
+    "sounds": [
+      "note/bass_low"
+    ]
+  },
   "note.musicbox": {
     "category": "record",
     "sounds": [

@@ -17061,7 +17061,8 @@ public class SelfTest {
             Object[][] cases = { { net.divinerpg.utils.blocks.TwilightBlocks.edenBlock, "hypersaw" }, { net.divinerpg.utils.blocks.TwilightBlocks.wildwoodBlock, "guitar" },
                 { net.divinerpg.utils.blocks.TwilightBlocks.wildwoodPlanks, "guitar_mute" },
                 { net.divinerpg.utils.blocks.TwilightBlocks.apalachiaBlock, "pluck" }, { net.divinerpg.utils.blocks.TwilightBlocks.skythernBlock, "bell" },
-                { net.divinerpg.utils.blocks.TwilightBlocks.mortumBlock, "bass" }, { net.divinerpg.utils.blocks.VetheaBlocks.dreamStone, "musicbox" },
+                { net.divinerpg.utils.blocks.TwilightBlocks.mortumBlock, "bass" }, { net.divinerpg.utils.blocks.TwilightBlocks.mortumPlanks, "bass_low" },
+                { net.divinerpg.utils.blocks.VetheaBlocks.dreamStone, "musicbox" },
                 { net.divinerpg.utils.blocks.VetheaBlocks.lunaBricks, "musicbox" }, { Blocks.stone, null } };
             int x = sx + 5, y = sy + 3, z = sz + 5;
             Block was0 = ow.getBlock(x, y - 1, z), was1 = ow.getBlock(x, y, z);
@@ -17096,7 +17097,7 @@ public class SelfTest {
             }
             java.io.InputStream js = SelfTest.class.getResourceAsStream("/assets/divinerpgextended/sounds.json");
             String json = js == null ? "" : new java.util.Scanner(js, "UTF-8").useDelimiter("\\A").next();
-            for (String n : new String[] { "hypersaw", "guitar", "guitar_mute", "pluck", "bell", "bass", "musicbox" })
+            for (String n : new String[] { "hypersaw", "guitar", "guitar_mute", "pluck", "bell", "bass", "bass_low", "musicbox" })
                 if (!json.contains("\"note." + n + "\"")) {
                     ok = false;
                     rep.append("sounds.json has no note.").append(n).append("; ");
