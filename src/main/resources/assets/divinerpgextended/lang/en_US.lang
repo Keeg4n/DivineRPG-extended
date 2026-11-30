@@ -1268,6 +1268,8 @@ item.dre.dreamItem.queen_template.name=Midnight Wings Template
 dre.tooltip.dreamItem.queen_template=Sold by the Hunger. Infusion Table: template + 12 Cermile Lumps (from the Hive Queen) = Midnight Wings
 item.dre.dreamItem.lunar_shard.name=Lunar Shard
 dre.tooltip.dreamItem.lunar_shard=From Lady Luna. Infusion Table: Arksiane weapon + 4 shards = her weapon
+item.dre.dreamItem.dust.name=Dazing Dust
+dre.tooltip.dreamItem.dust=From any Vethea plant. Dream Carrot + Dream Melon + dust = Dream Pie
 dre.tooltip.infusion=Infusion Table (lumps on top, this below):
 dre.tooltip.accessory_slot=Worn in an accessory slot
 dre.tooltip.heiva_rhythm=Rhythm: a hit with a different weapon kind +%s%% damage (up to +%s%%), resets after 3 s

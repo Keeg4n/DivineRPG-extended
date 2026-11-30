@@ -528,6 +528,7 @@ public class CommonProxy {
         // entrance to Vethea - the Nightmare Bed only with the Spirit of the Universe
         removeRecipes(net.divinerpg.utils.items.VetheaItems.nightmareBed);
         com.divinerpgextended.halite.HaliteRecipes.register();
+        com.divinerpgextended.vethea.DreamPie.register(); // Dazing Dust from Vethea plants, Dream Pie recipe, it fills 8
         com.divinerpgextended.bestiary.Bestiary.build(); // chapters - when all mobs and spawns are already recorded
 
         com.divinerpgextended.vethea.VetheaStash.disableDivineSwap();

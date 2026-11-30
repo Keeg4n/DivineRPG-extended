@@ -44,8 +44,16 @@ public final class SkyCartView {
         return Math.toDegrees(Math.atan2(dot(u, screenRight(yaw, pitch)), dot(u, screenUp(yaw, pitch))));
     }
 
-    /** Rotate vector v by the same rotation that takes unit a to unit b (the shortest one); null - there is no rotation. */
+    /**
+     * Rotate vector v by the same rotation that takes direction a to direction b (the shortest one); null - there is no rotation.
+     * a and b are normalized here: the client's smoothed normal is shorter than 1 in a turn, and with it the formula pulled the view
+     * toward the rotation axis a little on every tick - after a few floor-wall flips the rider looked sideways (bug of 1.1.18).
+     */
     public static double[] follow(double[] v, double[] a, double[] b) {
+        double la = Math.sqrt(dot(a, a)), lb = Math.sqrt(dot(b, b));
+        if (la < 1e-9 || lb < 1e-9) return null;
+        a = new double[] { a[0] / la, a[1] / la, a[2] / la };
+        b = new double[] { b[0] / lb, b[1] / lb, b[2] / lb };
         double cx = a[1] * b[2] - a[2] * b[1], cy = a[2] * b[0] - a[0] * b[2], cz = a[0] * b[1] - a[1] * b[0];
         double s = Math.sqrt(cx * cx + cy * cy + cz * cz), c = dot(a, b);
         if (s < 1e-6 || c < -0.999) return null;
@@ -54,14 +62,18 @@ public final class SkyCartView {
         return new double[] { v[0] * c + xx * s + kx * kv * (1 - c), v[1] * c + xy * s + ky * kv * (1 - c), v[2] * c + xz * s + kz * kv * (1 - c) };
     }
 
-    /** The view (a vector) to yaw and pitch, like the game's; yaw - the closest to the previous one (no jump by 360), at the vertical - the previous one. */
+    /**
+     * The view (a vector) to yaw and pitch, like the game's; yaw - the closest to the previous one (no jump by 360), exactly at the vertical -
+     * the previous one. (It used to keep the previous yaw within 2.5 degrees of the vertical: a view rotated just past the vertical bounced
+     * back to this side of it and lost up to 5 degrees of the turn.)
+     */
     public static float[] angles(double[] f, float oldYaw) {
         double l = Math.sqrt(dot(f, f));
         if (l < 1e-9) return new float[] { oldYaw, 0 };
         double y = f[1] / l;
         float pitch = (float) Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, -y))));
         float yaw = oldYaw;
-        if (Math.abs(y) < 0.999) {
+        if (Math.sqrt(f[0] * f[0] + f[2] * f[2]) / l > 1e-6) {
             double ny = Math.toDegrees(Math.atan2(-f[0] / l, f[2] / l));
             double d = ((ny - oldYaw) % 360 + 540) % 360 - 180;
             yaw = (float) (oldYaw + d);

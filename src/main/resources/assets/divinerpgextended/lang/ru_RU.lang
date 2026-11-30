@@ -1335,6 +1335,8 @@ item.dre.dreamItem.queen_template.name=Шаблон Крыльев полуно�
 dre.tooltip.dreamItem.queen_template=У Голода. Алтарь наполнения: шаблон + 12 глыб цермила (с Королевы улья) = Крылья полуночи
 item.dre.dreamItem.lunar_shard.name=Лунный осколок
 dre.tooltip.dreamItem.lunar_shard=С Леди Луны. Алтарь наполнения: оружие из арксиана + 4 осколка = её оружие
+item.dre.dreamItem.dust.name=Дурманящая пыль
+dre.tooltip.dreamItem.dust=Из любого растения Ветеи. Морковь мечты + арбуз мечты + пыль = Пирог мечты
 dre.tooltip.infusion=Алтарь наполнения (глыбы сверху, это - снизу):
 dre.tooltip.accessory_slot=Носится в слоте аксессуаров
 dre.tooltip.heiva_rhythm=Ритм: удар другим видом оружия +%s%% урона (до +%s%%), 3 с без ударов - сброс

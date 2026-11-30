@@ -78,6 +78,45 @@ public final class DreTab extends CreativeTabs {
         return t instanceof DreTab;
     }
 
+    /**
+     * The game fills a tab in the order of numeric item IDs, and on a server they come from the world's ID map - in the gear tab the
+     * Wanderer armor looked scattered. Here the armor goes first, set by set: helmet, chestplate, leggings, boots of one look (R1 by
+     * cores, R2-R7, R8 by Crown), then the next look; the rest of the tab follows in the game's order.
+     */
+    @Override
+    @SideOnly(Side.CLIENT)
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public void displayAllReleventItems(java.util.List list) {
+        super.displayAllReleventItems(list);
+        if (this == GEAR) wandererSetsFirst(list);
+    }
+
+    /** Wanderer armor in the list - set by set at the start (one look: helmet, chestplate, leggings, boots). */
+    public static void wandererSetsFirst(java.util.List<net.minecraft.item.ItemStack> list) {
+        java.util.List<java.util.List<net.minecraft.item.ItemStack>> pieces = new java.util.ArrayList<java.util.List<net.minecraft.item.ItemStack>>();
+        java.util.Set<Item> armor = new HashSet<Item>();
+        for (Item piece : ModItems.wanderer) {
+            java.util.List<net.minecraft.item.ItemStack> looks = new java.util.ArrayList<net.minecraft.item.ItemStack>();
+            for (net.minecraft.item.ItemStack s : list) if (s != null && s.getItem() == piece) looks.add(s);
+            pieces.add(looks);
+            armor.add(piece);
+        }
+        java.util.List<net.minecraft.item.ItemStack> sets = new java.util.ArrayList<net.minecraft.item.ItemStack>();
+        for (int look = 0;; look++) {
+            boolean any = false;
+            for (java.util.List<net.minecraft.item.ItemStack> looks : pieces) if (look < looks.size()) {
+                sets.add(looks.get(look));
+                any = true;
+            }
+            if (!any) break;
+        }
+        for (java.util.Iterator<net.minecraft.item.ItemStack> it = list.iterator(); it.hasNext();) {
+            net.minecraft.item.ItemStack s = it.next();
+            if (s != null && armor.contains(s.getItem())) it.remove();
+        }
+        list.addAll(0, sets);
+    }
+
     /** Distribute the registered items and blocks of the addon across the tabs (after registration; client only - tabs exist only there). */
     @SideOnly(Side.CLIENT)
     public static void sort() {

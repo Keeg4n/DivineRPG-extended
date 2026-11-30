@@ -714,6 +714,44 @@ public class SelfTest {
         return String.format("%.2f", v);
     }
 
+    /**
+     * The Apalachia Cart rider's view after laps over planes seq (normals), as on the client: the server normal per tick (3 straight
+     * blocks per plane, a corner over one block via the middle normal), the client smooths it by half per tick (EntitySkyCart.clientSmooth,
+     * the result is shorter than 1 in a turn), CameraTilt.Follow turns the view by the change of the smoothed normal.
+     */
+    private static float[] cartLaps(double[][] seq, int laps, double speed, float yaw, float pitch) {
+        double[] sm = seq[0].clone();
+        for (int lap = 0; lap < laps; lap++) {
+            java.util.List<double[]> ns = new java.util.ArrayList<double[]>();
+            for (int i = 0; i + 1 < seq.length; i++) {
+                double[] a = seq[i], b = seq[i + 1];
+                for (int k = 0; k < (int) Math.ceil(3 / speed); k++) ns.add(a);
+                double[] j = cartUnit(new double[] { a[0] + b[0], a[1] + b[1], a[2] + b[2] });
+                for (double t = 0; t < 1; t += speed) {
+                    double[] p = t < 0.5 ? a : j, q = t < 0.5 ? j : b;
+                    double u = t < 0.5 ? t * 2 : t * 2 - 1;
+                    ns.add(cartUnit(new double[] { p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u }));
+                }
+            }
+            for (int k = 0; k < 10; k++) ns.add(seq[seq.length - 1]);
+            for (double[] tn : ns) {
+                double[] prev = sm.clone();
+                for (int c = 0; c < 3; c++) sm[c] += (tn[c] - sm[c]) * 0.5;
+                double[] fl = com.divinerpgextended.entity.SkyCartView.follow(com.divinerpgextended.entity.SkyCartView.look(yaw, pitch), prev, sm);
+                if (fl == null) continue;
+                float[] yp = com.divinerpgextended.entity.SkyCartView.angles(fl, yaw);
+                yaw = yp[0];
+                pitch = yp[1];
+            }
+        }
+        return new float[] { yaw, pitch };
+    }
+
+    private static double[] cartUnit(double[] v) {
+        double l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+        return new double[] { v[0] / l, v[1] / l, v[2] / l };
+    }
+
     /** Item key for comparison: registry name and meta. */
     private static String key(ItemStack s) {
         return Item.itemRegistry.getNameForObject(s.getItem()) + "#" + s.getItemDamage();
@@ -4361,9 +4399,20 @@ public class SelfTest {
                 new double[] { -1, 0, 0 });
             float[] ys = com.divinerpgextended.entity.SkyCartView.angles(side, 0);
             boolean look = yp[1] < -89F && Math.abs(ys[0]) < 0.5F && Math.abs(ys[1]) < 0.5F;
-            check(still && goes && look, "sat down - stands " + still + " (rail " + java.util.Arrays.toString(cart.railPos()) + "), forward - moves " + goes + "; view forward on a wall - tilt "
-                + f(yp[1]) + ", sideways - " + f(ys[0]) + "/" + f(ys[1]));
-            return "someone who sat in the cart stands for 2 seconds without gas (it used to start by itself), moves on \"forward\"; from the floor to the wall the forward view becomes a view up along the wall";
+            // laps floor - wall - floor and a full loop with a view off the path (1.1.19): the view must come back the same, it used to slide
+            // sideways by up to 90 degrees over a few laps
+            double[][] wallBack = { { 0, 1, 0 }, { -1, 0, 0 }, { 0, 1, 0 } }, loop = { { 0, 1, 0 }, { -1, 0, 0 }, { 0, -1, 0 }, { 1, 0, 0 }, { 0, 1, 0 } };
+            StringBuilder drift = new StringBuilder();
+            boolean steady = true;
+            for (double[][] seq : new double[][][] { wallBack, loop }) for (double speed : new double[] { 0.35, 0.9 }) {
+                float[] end = cartLaps(seq, 5, speed, 200F, 10F);
+                float dy = ((end[0] - 200F) % 360 + 540) % 360 - 180, dp = end[1] - 10F;
+                steady &= Math.abs(dy) < 1F && Math.abs(dp) < 1F;
+                drift.append(seq.length == 3 ? "wall" : "loop").append(' ').append(speed).append(": ").append(f(dy)).append('/').append(f(dp)).append("; ");
+            }
+            check(still && goes && look && steady, "sat down - stands " + still + " (rail " + java.util.Arrays.toString(cart.railPos()) + "), forward - moves " + goes + "; view forward on a wall - tilt "
+                + f(yp[1]) + ", sideways - " + f(ys[0]) + "/" + f(ys[1]) + "; view shift after 5 laps (yaw/pitch, degrees): " + drift);
+            return "someone who sat in the cart stands for 2 seconds without gas (it used to start by itself), moves on \"forward\"; from the floor to the wall the forward view becomes a view up along the wall; after 5 laps floor - wall - floor and 5 loops the view is where it was";
         });
         t("Arcana", "Maze: no openings into walls, about half of the joints open, no cut-off rooms", () -> {
             WorldServer w = server.worldServerForDimension(ConfigurationHelper.arcana);
@@ -4574,8 +4623,29 @@ public class SelfTest {
                 { "trainingDummy", com.divinerpgextended.DreTab.TAB }, { "worldTorch_eden", com.divinerpgextended.DreTab.TAB } };
             StringBuilder bad = new StringBuilder();
             for (Object[] c : cases) if (com.divinerpgextended.DreTab.of((String) c[0]) != c[1]) bad.append(c[0]).append(' ');
-            check(bad.length() == 0, "not in its own tab: " + bad);
-            return "main, gear, accessories, fishing, arcana and potions, bosses and progress: fishing rods and angler clothes - in fishing, potions and the stand - in arcana, boss eggs and maps - in bosses";
+            // gear tab (1.1.19): the game gives the items in the order of their IDs (on a server - the world's map), pieces mixed;
+            // after sorting - Wanderer armor first, set by set: helmet, chestplate, leggings, boots of one look
+            Item[] w = com.divinerpgextended.registry.ModItems.wanderer;
+            int looks = 5;
+            java.util.List<ItemStack> tab = new java.util.ArrayList<ItemStack>();
+            tab.add(new ItemStack(com.divinerpgextended.registry.ModItems.halitePickaxe));
+            for (int p : new int[] { 1, 0, 3, 2 }) {
+                for (int v = 0; v < looks; v++) tab.add(new ItemStack(w[p], 1, v));
+                if (p == 0) tab.add(new ItemStack(com.divinerpgextended.registry.ModItems.icePick));
+            }
+            com.divinerpgextended.DreTab.wandererSetsFirst(tab);
+            boolean sets = tab.size() == looks * 4 + 2;
+            for (int v = 0; v < looks && sets; v++) for (int p = 0; p < 4; p++) {
+                ItemStack s = tab.get(v * 4 + p);
+                sets &= s.getItem() == w[p] && s.getItemDamage() == v;
+            }
+            sets &= tab.get(looks * 4).getItem() == com.divinerpgextended.registry.ModItems.halitePickaxe
+                && tab.get(looks * 4 + 1).getItem() == com.divinerpgextended.registry.ModItems.icePick;
+            StringBuilder order = new StringBuilder();
+            for (int i = 0; i < Math.min(9, tab.size()); i++) order.append(tab.get(i).getItem() == w[0] ? "H" : tab.get(i).getItem() == w[1] ? "C"
+                : tab.get(i).getItem() == w[2] ? "L" : tab.get(i).getItem() == w[3] ? "B" : "-").append(tab.get(i).getItemDamage()).append(' ');
+            check(bad.length() == 0 && sets, "not in its own tab: " + bad + "; gear tab start after sorting: " + order);
+            return "main, gear, accessories, fishing, arcana and potions, bosses and progress: fishing rods and angler clothes - in fishing, potions and the stand - in arcana, boss eggs and maps - in bosses; in gear the Wanderer armor goes set by set (helmet, chestplate, leggings, boots), then the rest";
         });
     }
 
@@ -9429,6 +9499,28 @@ public class SelfTest {
             check(planted && notEaten && lucky > plain && fruit && slices >= 3 && seedsPlant, "planted " + planted + ", not eaten " + notEaten + ", harvest without luck " + plain
                 + " / with luck III " + lucky + " (40 times), melon grew " + fruit + ", slices " + slices + ", seeds plant a stem " + seedsPlant);
             return "dream carrot is planted on farmland (not eaten by the same click), with luck the harvest is bigger (" + plain + " -> " + lucky + "); seeds - stem - dream melon block - " + slices + " slices";
+        });
+        t("Progression", "Dream Pie: Dazing Dust from Vethea plants, recipe, fills 8", () -> {
+            WorldServer w = server.worldServerForDimension(0);
+            StringBuilder bad = new StringBuilder();
+            int plants = 0;
+            for (net.minecraft.block.Block b : com.divinerpgextended.vethea.DreamPie.plants()) {
+                net.minecraft.inventory.InventoryCrafting one = grid();
+                one.setInventorySlotContents(0, new ItemStack(b));
+                ItemStack out = net.minecraft.item.crafting.CraftingManager.getInstance().findMatchingRecipe(one, w);
+                if (out != null && com.divinerpgextended.vethea.DreamItem.DUST.is(out) && out.stackSize == 1) plants++;
+                else bad.append(b.getUnlocalizedName()).append(" -> ").append(out).append("; ");
+            }
+            net.minecraft.inventory.InventoryCrafting three = grid();
+            three.setInventorySlotContents(3, new ItemStack(VetheaItems.dreamCarrot));
+            three.setInventorySlotContents(5, new ItemStack(VetheaItems.dreamMelon));
+            three.setInventorySlotContents(7, com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.DUST));
+            ItemStack pie = net.minecraft.item.crafting.CraftingManager.getInstance().findMatchingRecipe(three, w);
+            boolean recipe = pie != null && pie.getItem() == VetheaItems.dreamPie;
+            int fills = ((net.minecraft.item.ItemFood) VetheaItems.dreamPie).func_150905_g(new ItemStack(VetheaItems.dreamPie));
+            boolean dreamy = com.divinerpgextended.vethea.Nightmare.vethean(com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.DUST));
+            check(plants == 9 && recipe && fills == 8 && dreamy, "dust from " + plants + " of 9 plants " + bad + "; pie recipe " + recipe + ", fills " + fills + ", dust native to Vethea " + dreamy);
+            return "each of the 9 plants that grow in Vethea gives 1 Dazing Dust; dream carrot + dream melon + dust = Dream Pie, it fills 8 (Divine: 4)";
         });
         t("Progression", "Boss summon eggs", () -> {
             WorldServer w = server.worldServerForDimension(0);

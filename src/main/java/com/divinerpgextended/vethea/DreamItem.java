@@ -12,7 +12,9 @@ public enum DreamItem {
     /** Wings II template from the Hunger (cermile boulders for it - from the Hive Queen). */
     QUEEN_TEMPLATE,
     /** Lunar Shard - from Lady Luna: makes her weapon from an Arksiane weapon. */
-    LUNAR_SHARD;
+    LUNAR_SHARD,
+    /** Dazing Dust (1.1.19) - one from any plant that grows in Vethea; goes into the Dream Pie ({@link DreamPie}). */
+    DUST;
 
     public static String[] keys() {
         String[] k = new String[values().length];
