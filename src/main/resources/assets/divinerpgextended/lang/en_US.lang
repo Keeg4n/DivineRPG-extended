@@ -30,6 +30,7 @@ dre.entity.great_cadillion.skythern=Great Skythern Cadillion
 item.dre.deepShell.name=Shell of the Deep
 tile.dre.carcinusAltar.name=Carcinus Altar
 tile.dre.glaconAltar.name=Snow Glacon Altar
+tile.dre.lairSpawner.name=Lair Spawner
 entity.divinerpgextended.Carcinus.name=Carcinus
 entity.divinerpgextended.SnowGlacon.name=Snow Glacon
 entity.divinerpgextended.FrostCharge.name=Frost Charge

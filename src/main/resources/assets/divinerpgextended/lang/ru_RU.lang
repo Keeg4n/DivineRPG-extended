@@ -30,6 +30,7 @@ dre.entity.great_cadillion.skythern=Великий кадиллион Небес
 item.dre.deepShell.name=Панцирь глубин
 tile.dre.carcinusAltar.name=Алтарь Карцинуса
 tile.dre.glaconAltar.name=Алтарь Снежного Глакона
+tile.dre.lairSpawner.name=Спавнер логова
 entity.divinerpgextended.Carcinus.name=Карцинус
 entity.divinerpgextended.SnowGlacon.name=Снежный Глакон
 entity.divinerpgextended.FrostCharge.name=Взрывная снежинка

@@ -4156,7 +4156,11 @@ public class SelfTest {
                 com.divinerpgextended.magic.AnchorSummons.dismissAll(ap);
                 ok &= denied && one == 1 && capped == com.divinerpgextended.magic.AnchorSummons.Kind.CRAB.cap;
                 rep.append("; right click: throw canceled ").append(denied).append(", crabs ").append(one).append(", after three calls ").append(capped);
-                // the crab and shark hit the owner's target with arcane damage and eat arcana; they are not hurt themselves
+                // the crab and shark hit the owner's target with arcane damage and eat arcana; they are not hurt themselves.
+                // Frost shoots from above the owner, and the test world has a random seed: on some worlds a hill or a tree stood between it
+                // and the target and the test failed with 0 damage (30.11.2026) - an empty box around the owner and the target
+                for (int bx = (int) Math.floor(px) - 3; bx <= (int) Math.floor(px) + 6; bx++) for (int by = (int) Math.floor(sy); by <= (int) Math.floor(sy) + 4; by++)
+                    for (int bz = (int) Math.floor(pz) - 3; bz <= (int) Math.floor(pz) + 3; bz++) w.setBlockToAir(bx, by, bz);
                 z.setLocationAndAngles(px + 3, sy, pz, 0, 0);
                 w.spawnEntityInWorld(z);
                 z.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.maxHealth).setBaseValue(100000);
@@ -4168,15 +4172,27 @@ public class SelfTest {
                     s.setPosition(z.posX + 1.2, z.posY, z.posZ);
                     z.setHealth(z.getMaxHealth());
                     float bar0 = ah.getBarValue();
+                    java.util.Set<Object> shards = new java.util.HashSet<Object>();
+                    StringBuilder path = new StringBuilder();
                     for (int n = 0; n < 20; n++) {
                         s.onUpdate();
-                        for (Object sh : w.getEntitiesWithinAABB(com.divinerpgextended.magic.EntityFrostShard.class, z.boundingBox.expand(16, 16, 16))) ((net.minecraft.entity.Entity) sh).onUpdate(); // Frost's shards
+                        for (Object sh : w.getEntitiesWithinAABB(com.divinerpgextended.magic.EntityFrostShard.class, z.boundingBox.expand(16, 16, 16))) {
+                            shards.add(sh);
+                            ((net.minecraft.entity.Entity) sh).onUpdate(); // Frost's shards
+                        }
+                    }
+                    if (kd == com.divinerpgextended.magic.AnchorSummons.Kind.FROST) { // ranged: where it hangs, whether it sees the target, what is around
+                        path.append(" [shards ").append(shards.size()).append(", sees ").append(s.canEntityBeSeen(z)).append(", frost at ")
+                            .append(f((float) (s.posX - z.posX))).append('/').append(f((float) (s.posY - z.posY))).append('/').append(f((float) (s.posZ - z.posZ)))
+                            .append(" from the target, block there ").append(w.getBlock((int) Math.floor(s.posX), (int) Math.floor(s.posY), (int) Math.floor(s.posZ)).getUnlocalizedName())
+                            .append(", above the owner ").append(w.getBlock((int) Math.floor(ap.posX), (int) Math.floor(ap.posY) + 2, (int) Math.floor(ap.posZ)).getUnlocalizedName())
+                            .append(", target in ").append(w.getBlock((int) Math.floor(z.posX), (int) Math.floor(z.posY), (int) Math.floor(z.posZ)).getUnlocalizedName()).append(']');
                     }
                     float dealt = z.getMaxHealth() - z.getHealth(), paid = bar0 - ah.getBarValue(), hit = kd.damage * com.divinerpgextended.magic.ArcanaRules.stage(ap);
                     boolean hurtable = s.attackEntityFrom(DamageSource.causePlayerDamage(ap), 100);
                     boolean good = !s.isDead && dealt >= hit - 0.01F && Math.abs(paid - kd.upkeep) < 0.01F && !hurtable;
                     ok &= good;
-                    rep.append("; ").append(kd).append(": damage ").append(f(dealt)).append(" (hit ").append(f(hit)).append("), cost per second ").append(f(paid)).append(", is wounded ").append(hurtable);
+                    rep.append("; ").append(kd).append(": damage ").append(f(dealt)).append(" (hit ").append(f(hit)).append("), cost per second ").append(f(paid)).append(", is wounded ").append(hurtable).append(path);
                     com.divinerpgextended.magic.AnchorSummons.dismissAll(ap);
                 }
             } finally {
@@ -9522,6 +9538,30 @@ public class SelfTest {
             check(plants == 9 && recipe && fills == 8 && dreamy, "dust from " + plants + " of 9 plants " + bad + "; pie recipe " + recipe + ", fills " + fills + ", dust native to Vethea " + dreamy);
             return "each of the 9 plants that grow in Vethea gives 1 Dazing Dust; dream carrot + dream melon + dust = Dream Pie, it fills 8 (Divine: 4)";
         });
+        t("Progression", "NEI order: every addon item has its place, the boss altars stand together", () -> {
+            StringBuilder unlisted = new StringBuilder();
+            int n = 0;
+            for (Object regKey : Item.itemRegistry.getKeys()) {
+                String key = (String) regKey;
+                if (!key.startsWith("divinerpgextended:")) continue;
+                n++;
+                String name = key.substring("divinerpgextended:".length());
+                if (com.divinerpgextended.nei.NeiOrder.rank(name) == com.divinerpgextended.nei.NeiOrder.UNLISTED) unlisted.append(' ').append(name);
+            }
+            String[] altars = { "carcinusAltar", "glaconAltar", "throneAltar", "tombAltar", "ayeracoAltar", "nestAltar", "arenaAltar", "jungleAltar" };
+            boolean together = true;
+            for (int i = 1; i < altars.length; i++)
+                together &= com.divinerpgextended.nei.NeiOrder.rank(altars[i]) == com.divinerpgextended.nei.NeiOrder.rank(altars[i - 1]) + 1;
+            String lang = "";
+            try (java.io.InputStream in = SelfTest.class.getResourceAsStream("/assets/divinerpgextended/lang/ru_RU.lang")) {
+                lang = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A").next();
+            } catch (Exception ignored) {}
+            boolean spawnerName = lang.contains("tile.dre.lairSpawner.name=");
+            check(unlisted.length() == 0 && together && spawnerName, "without a place in NEI:" + unlisted + "; altars one after another " + together
+                + "; lair spawner has a name " + spawnerName);
+            return n + " registered items and blocks of the addon all have a place in the NEI order (by meaning, not alphabetically); the 8 boss altars "
+                + "stand one after another in the order of the path; the lair spawner has a name (in NEI it is hidden)";
+        });
         t("Progression", "Boss summon eggs", () -> {
             WorldServer w = server.worldServerForDimension(0);
             StringBuilder bad = new StringBuilder();
@@ -9534,8 +9574,16 @@ public class SelfTest {
                 if (be != null) be.setDead();
             }
             String nm = new ItemStack(com.divinerpgextended.registry.ModItems.bossEgg, 1, 0).getDisplayName();
-            check(bad.length() == 0, "not summoned:" + bad);
-            return "all " + ok14 + " eggs summon their own bosses (\"" + nm + "\" etc.)";
+            // egg names (1.1.21): the entity's registered name has a line in the lang file (the Liopleurodon is LioBoss, not LiopleurodonBoss)
+            String lang = "";
+            try (java.io.InputStream in = SelfTest.class.getResourceAsStream("/assets/divinerpgextended/lang/en_US.lang")) {
+                lang = new java.util.Scanner(in, "UTF-8").useDelimiter("\\A").next();
+            } catch (Exception ignored) {}
+            StringBuilder noName = new StringBuilder();
+            for (com.divinerpgextended.item.ItemBossEgg.Boss b : com.divinerpgextended.item.ItemBossEgg.Boss.values())
+                if (!lang.contains("entity.divinerpgextended." + b.entityName() + ".name=")) noName.append(' ').append(b).append('=').append(b.entityName());
+            check(bad.length() == 0 && noName.length() == 0, "not summoned:" + bad + "; egg without a name:" + noName);
+            return "all " + ok14 + " eggs summon their own bosses (\"" + nm + "\" etc.), the Liopleurodon too; every egg has a translated name";
         });
         t("Progression", "Carcinus: crab limit, pause, crabs die with the boss, melee", () -> {
             WorldServer w = server.worldServerForDimension(0);

@@ -38,7 +38,9 @@ public class ItemBossEgg extends Item {
         ANCIENT_GOLEM(EntityAncientGolem.class, -1, 0x5B7F3A, 0x8A8A80),
         WARRIOR_KING(EntityWarriorKing.class, -1, 0x8E3CAA, 0xE0C060),
         WIND_LORD(EntityWindLord.class, -1, 0xEFEFEF, 0x8FB8E0),
-        ANCIENT_DRAMCRYX(EntityAncientDramcryx.class, -1, 0x3E5E2A, 0xB8962E);
+        ANCIENT_DRAMCRYX(EntityAncientDramcryx.class, -1, 0x3E5E2A, 0xB8962E),
+        /** 1.1.21 (the tester's proposal). New ones - only at the end: the egg meta is the order here. */
+        LIOPLEURODON(EntityLiopleurodonBoss.class, -1, 0x243B7A, 0x9CC8E8);
 
         final Class<? extends EntityLiving> cls;
         final int variant, shell, spots;
@@ -50,7 +52,13 @@ public class ItemBossEgg extends Item {
             this.spots = spots;
         }
 
+        /**
+         * The entity's registered name (its lang key entity.divinerpgextended.NAME.name): the class name is not always the same - the
+         * Liopleurodon boss is registered as LioBoss.
+         */
         public String entityName() {
+            Object n = net.minecraft.entity.EntityList.classToStringMapping.get(cls);
+            if (n instanceof String && ((String) n).indexOf('.') >= 0) return ((String) n).substring(((String) n).indexOf('.') + 1);
             return cls.getSimpleName().substring("Entity".length());
         }
     }

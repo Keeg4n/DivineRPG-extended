@@ -14,7 +14,7 @@ import com.divinerpgextended.DreTab;
  * Order of addon items in the NEI list. NEI itself sorts inside a mod by item id, and ids are handed out in the order
  * items were added to the addon, so new items ended up mixed together. Here is our own sort tier right after "by mod":
  * addon items go by creative tabs (main, gear, accessories, fishing, arcana, bosses), within a
- * tab - by name, so related items stand next to each other. Item ids do not change, so this works in already
+ * tab - by meaning ({@link NeiOrder}), so related items stand next to each other. Item ids do not change, so this works in already
  * created worlds too. The tier is visible in the NEI sort settings.
  * <p>
  * NEI (both classic and GTNH) puts a new tier at the very end - after sorting by id and damage, where it no longer
@@ -37,8 +37,9 @@ final class NeiSort {
         DreTab tab = DreTab.of(name);
         int i = 0;
         while (i < ORDER.length && ORDER[i] != tab) i++;
+        int rank = NeiOrder.rank(name); // inside a tab - by meaning (1.1.21, NeiOrder), not alphabetically
         if (s.getItem() instanceof net.minecraft.item.ItemArmor) name = armor(s, name);
-        return i + ":" + name;
+        return i + ":" + String.format("%03d", rank) + ":" + name;
     }
 
     /**

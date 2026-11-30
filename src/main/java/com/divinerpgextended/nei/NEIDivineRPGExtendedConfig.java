@@ -40,6 +40,7 @@ public class NEIDivineRPGExtendedConfig implements IConfigureNEI {
             com.divinerpgextended.registry.ModBlocks.letheFlowing, com.divinerpgextended.registry.ModBlocks.dreamCarrots,
             com.divinerpgextended.registry.ModBlocks.lureTorchLit,
             com.divinerpgextended.registry.ModBlocks.dreamMelonStem,
+            com.divinerpgextended.registry.ModBlocks.lairSpawner, // the spawner inside lairs (the snow cave): built by the lair, not obtainable
             net.divinerpg.utils.blocks.TwilightBlocks.apalachiaRails, net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails })
             if (b != null) API.hideItem(new net.minecraft.item.ItemStack(b));
         try {
