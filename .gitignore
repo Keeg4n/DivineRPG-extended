@@ -36,3 +36,6 @@ __pycache__/
 releases/
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+# logs written by unit tests
+logs/
