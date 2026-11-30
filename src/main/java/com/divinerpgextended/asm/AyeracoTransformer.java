@@ -68,6 +68,7 @@ public class AyeracoTransformer implements IClassTransformer, Opcodes {
                 return bytes;
             }
         }
+        if (DivineFixes.present()) return bytes; // the sibling save is fixed in DivineRPG itself
         try {
             ClassNode node = new ClassNode();
             new ClassReader(bytes).accept(node, 0);

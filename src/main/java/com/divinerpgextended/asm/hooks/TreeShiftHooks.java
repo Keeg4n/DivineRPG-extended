@@ -26,14 +26,19 @@ public class TreeShiftHooks {
         if (populating > 0) populating--;
     }
 
+    /** The shift: 0 when DivineRPG already places its trees shifted ({@link com.divinerpgextended.asm.DivineFixes}). */
+    static int shift() {
+        return com.divinerpgextended.asm.DivineFixes.present() ? 0 : 8;
+    }
+
     public static boolean tree(WorldGenerator g, World w, Random r, int x, int y, int z) {
-        int nx = x + 8, nz = z + 8;
+        int nx = x + shift(), nz = z + shift();
         if (com.divinerpgextended.world.twilight.WorldGenNests.templeIsland(w, nx, nz)) return false; // not on the Skythern temple
         return g.generate(w, r, nx, y - w.getHeightValue(x, z) + w.getHeightValue(nx, nz), nz);
     }
 
     public static boolean cone(WorldGenConeUp g, World w, Random r, int x, int y, int z, int size) {
-        int nx = x + 8, nz = z + 8;
+        int nx = x + shift(), nz = z + shift();
         return g.generate(w, r, nx, y - w.getHeightValue(x, z) + w.getHeightValue(nx, nz), nz, size);
     }
 }

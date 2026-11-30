@@ -14261,7 +14261,9 @@ public class SelfTest {
             }
             long skipped = com.divinerpgextended.asm.hooks.VetheaGenHooks.skipped - skip0;
             double ratio = (double) took[0] / Math.max(1, took[1]);
-            check(skipped > 0 && ratio < 3.0 && worstStep[0] < 4000000000L, String.format("Vethea %d ms (worst step %d ms), normal world %d ms, %.1f times; skipped accesses to uncreated chunks %d",
+            // with the fixes DivineRPG skips those accesses itself (VetheaGen), our counter stays at 0 - the timing is what counts
+            boolean fixed = com.divinerpgextended.asm.DivineFixes.present();
+            check((skipped > 0 || fixed) && ratio < 3.0 && worstStep[0] < 4000000000L, String.format("Vethea %d ms (worst step %d ms), normal world %d ms, %.1f times; skipped accesses to uncreated chunks %d",
                 took[0] / 1000000, worstStep[0] / 1000000, took[1] / 1000000, ratio, skipped));
             return String.format("40 chunk steps: Vethea %d ms (worst %d ms), normal world %d ms - %.1f times (was 2-10); decoration accesses to uncreated chunks skipped: %d",
                 took[0] / 1000000, worstStep[0] / 1000000, took[1] / 1000000, ratio, skipped);
@@ -15846,6 +15848,10 @@ public class SelfTest {
             long fast = System.nanoTime() - t0;
             check(java.util.Arrays.equals(a, b), "Divine placed at " + java.util.Arrays.toString(a) + ", fast one at "
                 + java.util.Arrays.toString(b));
+            if (com.divinerpgextended.asm.DivineFixes.present()) { // DivineRPG with the fixes searches fast itself
+                check(divine < 1000000000L, "Divine (with the fixes) searched " + divine / 1000000 + " ms");
+                return "same point at the portal; DivineRPG with the fixes searches fast itself: " + divine / 1000000 + " ms, ours " + fast / 1000000 + " ms";
+            }
             check(fast * 3 < divine, "fast " + fast / 1000000 + " ms, Divine " + divine / 1000000 + " ms");
             return "same point at the portal; search " + divine / 1000000 + " > " + fast / 1000000 + " ms";
         });

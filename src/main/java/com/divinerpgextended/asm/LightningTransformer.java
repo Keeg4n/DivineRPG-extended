@@ -29,6 +29,8 @@ public class LightningTransformer implements IClassTransformer, Opcodes {
     private static final Set<String> TARGETS = new HashSet<String>(Arrays.asList("net.divinerpg.items.vanilla.ItemSerenadeStriker",
         "net.divinerpg.items.arcana.ItemStormSword"));
     private static final String BOLT = "net/minecraft/entity/effect/EntityLightningBolt", SAFE = "com/divinerpgextended/entity/EntitySafeLightning";
+    /** The weapon lightning of a fixed DivineRPG ({@link DivineFixes}); its constructor (World, x, y, z, caster) exists in ours too. */
+    private static final String FIXED = "net/divinerpg/entities/base/EntityWeaponLightning";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override
@@ -41,11 +43,12 @@ public class LightningTransformer implements IClassTransformer, Opcodes {
             for (MethodNode m : node.methods) {
                 boolean has = false;
                 for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
-                    if (i.getOpcode() == NEW && BOLT.equals(((TypeInsnNode) i).desc)) {
+                    if (i.getOpcode() == NEW && (BOLT.equals(((TypeInsnNode) i).desc) || FIXED.equals(((TypeInsnNode) i).desc))) {
                         ((TypeInsnNode) i).desc = SAFE;
                         has = true;
                         n++;
-                    } else if (i.getOpcode() == INVOKESPECIAL && BOLT.equals(((MethodInsnNode) i).owner) && "<init>".equals(((MethodInsnNode) i).name)) {
+                    } else if (i.getOpcode() == INVOKESPECIAL && (BOLT.equals(((MethodInsnNode) i).owner) || FIXED.equals(((MethodInsnNode) i).owner))
+                        && "<init>".equals(((MethodInsnNode) i).name)) {
                         ((MethodInsnNode) i).owner = SAFE;
                     }
                 }

@@ -26,7 +26,7 @@ public class NearChatTransformer implements IClassTransformer, Opcodes {
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
-        if (bytes == null || !TARGET.equals(transformedName)) return bytes;
+        if (bytes == null || !TARGET.equals(transformedName) || DivineFixes.present()) return bytes;
         try {
             ClassNode node = new ClassNode();
             new ClassReader(bytes).accept(node, 0);

@@ -38,6 +38,10 @@ public final class BiomeIdGuard {
     /** Called from the coremod; errors go only to the log - starting the game is more important. */
     public static void run(File gameDir) {
         try {
+            if (fixedDivine(new File(gameDir, "mods"))) {
+                LOG.info("DivineRPG with the fixes checks its biome IDs itself - the config is not touched");
+                return;
+            }
             Map<String, Integer> moved = resolve(new File(gameDir, "config"), new File(gameDir, "mods"));
             if (!moved.isEmpty()) LOG.warn("Divine biome IDs collided with biomes of other mods - reassigned: " + moved
                 + ". Already generated chunks of Divine worlds may show foreign biomes.");
@@ -82,6 +86,30 @@ public final class BiomeIdGuard {
         }
         write(cfg, lines, ids);
         return moved;
+    }
+
+    /**
+     * A DivineRPG jar with the fixes (net.divinerpg.libs.Fixes) in the mods folder: it moves a taken biome ID to a free one itself,
+     * when it registers its biomes. The mod jars are not on the class path yet at this point, so the jar is opened directly.
+     */
+    static boolean fixedDivine(File mods) {
+        File[] fs = mods.listFiles();
+        if (fs == null) return false;
+        for (File f : fs) {
+            String n = f.getName().toLowerCase();
+            if (!n.endsWith(".jar") || !n.contains("divinerpg") || n.contains("extended")) continue;
+            try {
+                java.util.zip.ZipFile z = new java.util.zip.ZipFile(f);
+                try {
+                    if (z.getEntry("net/divinerpg/libs/Fixes.class") != null) return true;
+                } finally {
+                    z.close();
+                }
+            } catch (Exception ignored) {
+                // not a readable jar - not ours to judge
+            }
+        }
+        return false;
     }
 
     /** Vanilla biomes: 0-39 and their M variants (+128). */
