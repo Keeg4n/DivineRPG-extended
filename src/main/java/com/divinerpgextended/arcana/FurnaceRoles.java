@@ -163,17 +163,19 @@ public class FurnaceRoles {
         p.addChatMessage(c);
     }
 
-    /** Sneak + right click a Divine furnace with a module - install the module. */
+    /**
+     * Sneak + right click a Divine furnace with a module - install the module. Only on the server: the client sends the click to the
+     * server only if its own event is not cancelled (Minecraft.func_147121_ag), so a cancel on the client means nothing is installed.
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onUse(PlayerInteractEvent e) {
-        if (e.isCanceled() || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || !e.entityPlayer.isSneaking()) return;
+        if (e.world.isRemote || e.isCanceled() || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || !e.entityPlayer.isSneaking()) return;
         ItemStack held = e.entityPlayer.getCurrentEquippedItem();
         if (held == null || held.getItem() != ModItems.furnaceModule) return;
         TileEntity te = e.world.getTileEntity(e.x, e.y, e.z);
         if (te == null || !isFurnace(te)) return;
         if (!e.entityPlayer.canPlayerEdit(e.x, e.y, e.z, e.face, held)) return; // another player's furnace in a protected region
         e.setCanceled(true);
-        if (e.world.isRemote) return;
         Role role = Role.of(te);
         Modules m = Modules.get(e.world);
         int[] a = m.at(e.x, e.y, e.z);

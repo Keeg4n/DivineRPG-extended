@@ -215,15 +215,17 @@ public class ItemPetWhistle extends Item {
             }
         }
 
-        /** An egg with a pet inside: that same pet hatches, not a new one (instead of Divine's summon). */
+        /**
+         * An egg with a pet inside: that same pet hatches, not a new one (instead of Divine's summon). Only on the server: a click cancelled
+         * on the client is not sent to the server at all (Minecraft.func_147121_ag); Divine's eggs spawn nothing on the client themselves.
+         */
         @SubscribeEvent(priority = EventPriority.HIGH)
         public void onUseEgg(PlayerInteractEvent e) {
-            if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) return;
+            if (e.world.isRemote || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) return;
             ItemStack held = e.entityPlayer.getHeldItem();
             if (held == null || !held.hasTagCompound() || !held.getTagCompound().hasKey(PET)) return;
             e.useItem = cpw.mods.fml.common.eventhandler.Event.Result.DENY;
             e.setCanceled(true);
-            if (e.world.isRemote) return;
             Entity pet = EntityList.createEntityFromNBT(held.getTagCompound().getCompoundTag(PET), e.world);
             if (pet == null) return;
             pet.setLocationAndAngles(e.x + 0.5, e.y + 1, e.z + 0.5, e.entityPlayer.rotationYaw + 180F, 0F);
