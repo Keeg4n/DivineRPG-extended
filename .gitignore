@@ -31,3 +31,8 @@ bin/
 libs/*.jar
 
 __pycache__/
+
+# built jars live on the GitHub Releases page, not in git
+releases/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar

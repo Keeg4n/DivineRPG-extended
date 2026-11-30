@@ -31,7 +31,7 @@ Requires JDK 8.
 
 ## Versions
 
-Built jars of all versions are in `releases/`: every version is added in its own commit. The sources in the repository match the latest version.
+Built jars are attached to the [GitHub Releases](https://github.com/Keeg4n/DivineRPG-extended/releases) page; every release is tagged `vX.Y.Z`.
 
 ## Commands
 
