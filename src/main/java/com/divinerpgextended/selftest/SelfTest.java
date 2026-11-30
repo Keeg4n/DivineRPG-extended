@@ -15855,6 +15855,92 @@ public class SelfTest {
             check(fast * 3 < divine, "fast " + fast / 1000000 + " ms, Divine " + divine / 1000000 + " ms");
             return "same point at the portal; search " + divine / 1000000 + " > " + fast / 1000000 + " ms";
         });
+        t("Server", "Event handler cost on hot events (2000 zombies, every listener timed alone)", () -> {
+            WorldServer w = server.worldServerForDimension(0);
+            int n = 2000, reps = 20;
+            int x0 = net.minecraft.util.MathHelper.floor_double(e.posX) + 24, y0 = net.minecraft.util.MathHelper.floor_double(e.posY),
+                z0 = net.minecraft.util.MathHelper.floor_double(e.posZ) + 24;
+            java.util.List<net.minecraft.entity.monster.EntityZombie> zs = new java.util.ArrayList<net.minecraft.entity.monster.EntityZombie>();
+            for (int i = 0; i < n; i++) {
+                net.minecraft.entity.monster.EntityZombie z = new net.minecraft.entity.monster.EntityZombie(w);
+                z.setPosition(x0 + i % 50 + 0.5, y0, z0 + i / 50 + 0.5);
+                w.spawnEntityInWorld(z);
+                zs.add(z);
+            }
+            try {
+                // the living update: every listener of the Forge bus, each over all zombies
+                int bus = ReflectionHelper.getPrivateValue(cpw.mods.fml.common.eventhandler.EventBus.class, net.minecraftforge.common.MinecraftForge.EVENT_BUS, "busID");
+                net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent[] ev = new net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent[n];
+                for (int i = 0; i < n; i++) ev[i] = new net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent(zs.get(i));
+                cpw.mods.fml.common.eventhandler.IEventListener[] ls = ev[0].getListenerList().getListeners(bus);
+                long[] cost = new long[ls.length];
+                for (int round = 0; round < 3; round++) { // two warm-up rounds, the third is measured
+                    for (int li = 0; li < ls.length; li++) {
+                        if (ls[li] instanceof cpw.mods.fml.common.eventhandler.EventPriority) continue;
+                        long t0 = System.nanoTime();
+                        for (int r = 0; r < reps; r++) for (int i = 0; i < n; i++) {
+                            ev[i].setCanceled(false);
+                            ls[li].invoke(ev[i]);
+                        }
+                        if (round == 2) cost[li] = System.nanoTime() - t0;
+                    }
+                }
+                // the whole zombie update, with all listeners inside (Forge posts the event from onUpdate)
+                long full = 0;
+                for (int round = 0; round < 3; round++) {
+                    long t0 = System.nanoTime();
+                    for (int r = 0; r < reps; r++) for (net.minecraft.entity.monster.EntityZombie z : zs) z.onUpdate();
+                    if (round == 2) full = System.nanoTime() - t0;
+                }
+                double per = (double) n * reps;
+                double ours = 0, others = 0;
+                java.util.List<String> top = new java.util.ArrayList<String>();
+                Integer[] idx = new Integer[ls.length];
+                for (int li = 0; li < ls.length; li++) idx[li] = li;
+                java.util.Arrays.sort(idx, (a, b) -> Long.compare(cost[b], cost[a]));
+                int oursCount = 0;
+                for (int li : idx) {
+                    if (ls[li] instanceof cpw.mods.fml.common.eventhandler.EventPriority) continue;
+                    String name = String.valueOf(ls[li]);
+                    double ns = cost[li] / per;
+                    if (name.contains("com.divinerpgextended")) {
+                        ours += ns;
+                        oursCount++;
+                        if (top.size() < 5) top.add(name.replace("ASM: ", "").replace("com.divinerpgextended.", "").replaceAll("@\\w+", "").replaceAll("\\(.*", "") + String.format(" %.0f ns", ns));
+                    } else others += ns;
+                }
+                double fullNs = full / per;
+                // the player tick: FML bus, one player, both phases
+                int fbus = ReflectionHelper.getPrivateValue(cpw.mods.fml.common.eventhandler.EventBus.class, cpw.mods.fml.common.FMLCommonHandler.instance().bus(), "busID");
+                cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent pe = new cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent(cpw.mods.fml.common.gameevent.TickEvent.Phase.END, e);
+                cpw.mods.fml.common.eventhandler.IEventListener[] pl = pe.getListenerList().getListeners(fbus);
+                long pOurs = 0;
+                int pCount = 0, preps = 20000;
+                for (int round = 0; round < 3; round++) {
+                    long sum = 0;
+                    for (cpw.mods.fml.common.eventhandler.IEventListener l : pl) {
+                        if (l instanceof cpw.mods.fml.common.eventhandler.EventPriority || !String.valueOf(l).contains("com.divinerpgextended")) continue;
+                        if (round == 2) pCount++;
+                        long t0 = System.nanoTime();
+                        for (int r = 0; r < preps; r++) l.invoke(pe);
+                        sum += System.nanoTime() - t0;
+                    }
+                    if (round == 2) pOurs = sum;
+                }
+                double pNs = (double) pOurs / preps;
+                // a busy server: 2000 living entities, 50 players; one tick has 50 ms
+                double msEntities = ours * 2000 / 1e6, msPlayers = pNs * 2 * 50 / 1e6;
+                check(msEntities + msPlayers < 5.0, String.format("add-on listeners take %.2f ms of a 50 ms tick", msEntities + msPlayers));
+                return String.format("living update: add-on %d listeners %.0f ns per entity, other mods %.0f ns, the whole zombie update %.0f ns "
+                    + "(add-on %.1f%%); player tick: add-on %d listeners %.0f ns per phase. For 2000 entities and 50 players: %.2f + %.2f ms of a 50 ms tick. "
+                    + "Costliest: %s", oursCount, ours, others, fullNs, 100 * ours / fullNs, pCount, pNs, msEntities, msPlayers, top);
+            } finally {
+                for (net.minecraft.entity.monster.EntityZombie z : zs) {
+                    z.setDead();
+                    w.removeEntity(z);
+                }
+            }
+        });
         t("Server", "Carpet at the kick threshold", () -> {
             e.onGround = true;
             tick(e, 1);
