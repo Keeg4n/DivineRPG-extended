@@ -160,7 +160,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityLiopleurodonBoss.class,
             new RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelLiopleurodon(), 1.5F,
                 new net.minecraft.util.ResourceLocation("divinerpg", "textures/mobs/liopleurodon.png"), 0.85F, 0.95F, 1.0F)
-                    .crown(new com.divinerpgextended.client.BossCrown("head", 6F, 0F, 6.5F, 6F, 0x40C8FF)));
+                    // the model draws its parts turned by 180 (the head is at +z): the crown too, the gem toward the snout
+                    .crown(new com.divinerpgextended.client.BossCrown("head", 6F, 0F, 6.5F, 6F, 0x40C8FF).modelYaw(180F).turn(180F)));
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWaterJet.class, new net.minecraft.client.renderer.entity.Render() {
 
             @Override

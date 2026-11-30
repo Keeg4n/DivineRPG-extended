@@ -27,6 +27,10 @@ public final class BossCrown {
     private final String part;
     private final float cx, top, cz, size;
     private final int gem;
+    /** Rotation of the whole model around the vertical, degrees: some Divine models draw all parts inside glRotatef(yaw, 0, 1, 0). */
+    private float modelYaw;
+    /** Turn of the crown on the part around the vertical, degrees: the front gem looks at -z of the part, 180 - at +z. */
+    private float turn;
 
     /** part - a Divine model field; (cx, top, cz) - the middle of the part's top in its coordinates; size - crown width. */
     public BossCrown(String part, float cx, float top, float cz, float size, int gem) {
@@ -36,6 +40,21 @@ public final class BossCrown {
         this.cz = cz;
         this.size = size;
         this.gem = gem;
+    }
+
+    /**
+     * The model turns all its parts by yaw degrees itself before drawing them (ModelLiopleurodon: 180): without the same turn the crown
+     * went to the mirrored place - on the Liopleurodon over the tail instead of the head.
+     */
+    public BossCrown modelYaw(float yaw) {
+        modelYaw = yaw;
+        return this;
+    }
+
+    /** Turn the crown on the part around the vertical (degrees), so the front gem looks where the part's front is. */
+    public BossCrown turn(float degrees) {
+        turn = degrees;
+        return this;
     }
 
     private ModelRenderer find(ModelBase m) {
@@ -54,8 +73,10 @@ public final class BossCrown {
         ModelRenderer p = find(model);
         if (p == null || p.isHidden || !p.showModel) return;
         GL11.glPushMatrix();
+        if (modelYaw != 0) GL11.glRotatef(modelYaw, 0F, 1F, 0F);
         p.postRender(scale);
         GL11.glTranslatef(cx * scale, top * scale, cz * scale);
+        if (turn != 0) GL11.glRotatef(turn, 0F, 1F, 0F);
         GL11.glScalef(scale, scale, scale);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         Tessellator t = Tessellator.instance;
