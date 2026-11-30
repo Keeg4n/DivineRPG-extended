@@ -8,10 +8,21 @@ obfuscated). If the target is not found or does not look as expected, the class 
 off: the game does not crash, but the patch does not work either. A rebuilt or renamed copy of a target mod therefore needs
 the patch checked again.
 
+To see what the coremod did to a class, start the game with `-Ddre.asm.dump=true`: every class the add-on's transformers
+changed is written to `asm-dump/` of the game directory as `<class>.orig.class` (as it came) and `<class>.class` (after the
+patches); `javap -c` or any decompiler shows the difference. `-Ddre.asm.dump=<directory>` writes elsewhere.
+
 The table says where each patch belongs if the target mod is maintained as a fork (rebuilt from sources). In that case
 the change is better made directly in the fork's source and the transformer removed.
 
 ## DivineRPG bug fixes - belong in a DivineRPG fork
+
+These fixes are made in the source of DivineRPG in the `fixes` branch of https://github.com/Keeg4n/DivineRPG (based on the
+upstream `1.7.10` branch, one commit per fix, see FIXES.md there). A build of that branch carries the class
+`net.divinerpg.libs.Fixes` (`asm/DivineFixes`); with it the add-on does not apply FurnaceTransformer, BossStatusTransformer,
+the sibling save part of AyeracoTransformer and NearChatTransformer, and TreeShiftHooks does not shift trees a second time.
+LightningTransformer also replaces the fork's `EntityWeaponLightning` with the add-on's lightning. The other transformers of this
+table do nothing on the fork (the code they look for is gone) or only add the add-on's own rules on top.
 
 | Transformer | Target | What it fixes |
 |---|---|---|

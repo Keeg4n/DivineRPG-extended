@@ -29,6 +29,16 @@ Requires JDK 8.
    - `CodeChickenCore-1.4.22.jar`
 2. Run `./gradlew build`. The jar appears in `build/libs/`.
 
+DivineRPG with the bug fixes made in its own source (instead of the add-on's load-time patches) is in the `fixes` branch of
+[Keeg4n/DivineRPG](https://github.com/Keeg4n/DivineRPG/tree/fixes); with it the add-on does not patch those bugs again. See
+`docs/asm-patches.md`.
+
+## Tests
+
+- Unit tests (`src/test`, JUnit 4) cover logic that runs without the game; `./gradlew test`, also part of `./gradlew build`.
+- In-game scenarios (`selftest`) need a running server with DivineRPG: start it with `-Ddre.selftest=true`
+  (`-Ddre.selftest.only=part of a name,...` to pick tests); the report goes to `logs/dre-selftest.txt`.
+
 ## Versions
 
 Built jars are attached to the [GitHub Releases](https://github.com/Keeg4n/DivineRPG-extended/releases) page; every release is tagged `vX.Y.Z`.
