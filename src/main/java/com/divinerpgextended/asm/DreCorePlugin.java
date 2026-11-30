@@ -22,7 +22,8 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { FurnaceTransformer.class.getName(), ArcanaTransformer.class.getName(),
+        // Dump.Before / Dump.After stand around the add-on's transformers (-Ddre.asm.dump: dumps of the changed classes)
+        return new String[] { Dump.Before.class.getName(), FurnaceTransformer.class.getName(), ArcanaTransformer.class.getName(),
             ArmorSetTransformer.class.getName(), VetheaSwapTransformer.class.getName(),
             PortalTransformer.class.getName(), TreeShiftTransformer.class.getName(), CameraTransformer.class.getName(),
             AyeracoTransformer.class.getName(), IceikaThroneTransformer.class.getName(), BossStatusTransformer.class.getName(),
@@ -31,7 +32,8 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
             MorphModelTransformer.class.getName(), TeleportTransformer.class.getName(), BiomeMutationTransformer.class.getName(), EasterArmorTransformer.class.getName(), WatcherTransformer.class.getName(),
             SpawnTransformer.class.getName(), AmmoTransformer.class.getName(), MiningGuardTransformer.class.getName(), GogglesTransformer.class.getName(), MoverTransformer.class.getName(),
             AmmoCountTransformer.class.getName(), ThrowableTransformer.class.getName(), LightningTransformer.class.getName(), AttractorTransformer.class.getName(), DiskTransformer.class.getName(),
-            AreaBreakTransformer.class.getName(), BaublesTransformer.class.getName(), ArmorTickTransformer.class.getName() };
+            AreaBreakTransformer.class.getName(), BaublesTransformer.class.getName(), ArmorTickTransformer.class.getName(),
+            Dump.After.class.getName() };
     }
 
     @Override
