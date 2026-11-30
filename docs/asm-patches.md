@@ -1,0 +1,68 @@
+# Bytecode patches (coremod)
+
+The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 34 class transformers. Transformers live in
+`com.divinerpgextended.asm`, the static methods the patched code calls live in `com.divinerpgextended.asm.hooks`.
+
+Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
+obfuscated). If the target is not found or does not look as expected, the class is left untouched and the fix is silently
+off: the game does not crash, but the patch does not work either. A rebuilt or renamed copy of a target mod therefore needs
+the patch checked again.
+
+The table says where each patch belongs if the target mod is maintained as a fork (rebuilt from sources). In that case
+the change is better made directly in the fork's source and the transformer removed.
+
+## DivineRPG bug fixes - belong in a DivineRPG fork
+
+| Transformer | Target | What it fixes |
+|---|---|---|
+| ArmorSetTransformer | `EventArmorFullSet` | set bonuses kept in shared static fields: client and server overwrite each other in singleplayer, in PvP the attacker's bonus is computed from the victim's armor |
+| AyeracoTransformer | `EntityAyeraco` | saving an Ayeraco without linked siblings crashes the chunk save (chunk loss); with Morph the kill crashes too |
+| BossStatusTransformer | `EntityDivineRPGBoss` | bosses lack `IBossDisplayData`, so other mods treat them as plain mobs (Blood Magic sacrificial dagger kills them in one hit) |
+| FurnaceTransformer | `TileEntityInfiniteFurnace` | side logic copied from the vanilla furnace: hoppers and pipes cannot insert or extract |
+| NearChatTransformer | `TileEntityAyeracoSpawn` | the summon messages go to the whole server instead of players nearby |
+| PortalTransformer | `BlockModPortal` | every portal entry searches the paired portal by slow brute force |
+| TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | trees placed from the chunk corner without the +8 shift spill into loaded neighbors; light recalculation stutters |
+| VetheaGenTransformer | `net.divinerpg.dimensions.vethea.*` | decoration reads and notifies neighbor chunks, generating them in a chain (steps up to 9 s) |
+| VetheaSwapTransformer | `BlockNightmareBed`, `BlockVetheaPortal` | 1.4.1.5 always swaps the inventory into NBT on entering Vethea (no setting as in 1.4.2.3) |
+| LightningTransformer | `ItemStormSword`, `ItemSerenadeStriker` | plain lightning bolts; replaced with the add-on's safe lightning |
+| TeleportTransformer | `ItemEnderScepter`, `ItemTeleportationCrystal` | teleports ignore protected regions |
+| (resources) | Divine `sounds.json` | mob and boss sounds in the master category; see `client/DivineSoundCategories` |
+| (config) BiomeIdGuard | Divine config | default biome IDs 100-107 collide with Biomes O' Plenty |
+
+## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes
+
+| Transformer | Target | What it does |
+|---|---|---|
+| AmmoTransformer | Divine bows and shooters, `ItemBow` | loaded ammo inside the weapon is used before the inventory |
+| ArcanaTransformer | `ArcanaHelper`, `ClientTicker`, `ArcanaRenderer`, `ItemArcanaPotion` | per-player arcana maximum instead of hardcoded 200; potion drinkable at a full bar |
+| ArcanaUseTransformer | all `net.divinerpg.*` callers of `ArcanaHelper.useBar/forceRegen` | arcana prices and cooldowns by the add-on rules |
+| AttractorTransformer | `EntityAttractor` | the pull respects the PvP flag of protected regions |
+| DiskTransformer | `ItemVetheanDisk` | the add-on's disk throw |
+| GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
+| IceikaThroneTransformer | `ChunkProviderIceika` | population skips the Frozen Throne arena |
+| ThrowableTransformer | `ItemThrowable`, `ItemVileStorm` | assembled stacks of throwing weapons |
+| VetheaTransformer | infusion table, `EntityLheiva`, `EventArmorTick` | infusion recipes, L'Heiva without the belt, Vethea armor rules |
+| WatcherTransformer | `EntityTheWatcher` | the lair fight |
+
+## Fixes in other mods of the modpack - belong in those mods' forks
+
+| Transformer | Target | What it fixes |
+|---|---|---|
+| AreaBreakTransformer | Blood Magic bound tools, Botania `ToolCommons`, Thaumcraft `BlockUtils` | area breaking without a break event ignores protected regions |
+| BiomeRitualTransformer | Blood Magic `RitualEffectBiomeChanger` | writes the array index instead of the biome ID after the first gap |
+| MorphModelTransformer | Morph `ModelHelper` | display list deleted twice for models sharing a part, the player is kicked |
+| MoverTransformer | Blood Magic Teleposer, Thaumic Tinkerer dislocation focus | Arcana spawners may be moved but not mined |
+| BaublesTransformer | Baubles | other mods' accessories are silent in the Vethea dream |
+| BiomeMutationTransformer | vanilla `GenLayerHills`, BoP `GenLayerMutationBOP` | Twilight Forest biomes registered at ID+128 grow in the Overworld as "mutations" |
+
+## Minecraft and Forge hooks - no fork possible, no Forge event exists
+
+| Transformer | Target | Why |
+|---|---|---|
+| AmmoCountTransformer | `RenderItem` | ammo count on the item icon |
+| ArmorTickTransformer | `InventoryPlayer` | armor tick suppressed in the Vethea dream |
+| CameraTransformer | `EntityRenderer` | camera roll in the Apalachia cart |
+| EasterArmorTransformer | `Item`, `ForgeHooksClient` | armor model for stands and mobs |
+| MiningGuardTransformer | `ForgeHooks` | real hardness of guarded blocks for players |
+| SpawnTransformer | `WorldServer`, `SpawnerAnimals` | spawn by progression rank |
+| WaterTransformer | `BlockLiquid` | Eden water texture and flow |
