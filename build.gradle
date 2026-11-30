@@ -37,6 +37,22 @@ dependencies {
     compileOnly files("libs/DivineRPG-1.4.2.3.jar")
     // NEI (GTNH) and CodeChickenCore: only to compile the integration, in game NEI is installed separately
     compileOnly files("libs/NotEnoughItems-2.8.160-GTNH.jar", "libs/CodeChickenCore-1.4.22.jar")
+
+    // unit tests (src/test): logic that runs without the game; in-game scenarios stay in selftest
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation files("libs/DivineRPG-1.4.2.3.jar")
+}
+
+repositories {
+    mavenCentral()
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events "failed"
+        exceptionFormat "full"
+    }
 }
 
 processResources {
