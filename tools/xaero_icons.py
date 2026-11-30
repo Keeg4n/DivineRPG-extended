@@ -62,7 +62,7 @@ def dummy_sprite():
 
 
 def divine_ids():
-    ids = set()
+    ids, registered = set(), set()
     for jar in JARS:
         z = zipfile.ZipFile(jar)
         for name in z.namelist():
@@ -71,6 +71,18 @@ def divine_ids():
                     m = re.match(r'entity\.([A-Za-z0-9_.]+)\.name=', line)
                     if m and m.group(1) not in VANILLA:
                         ids.add(m.group(1))
+            if re.search(r'net/divinerpg/utils/entities/\w+EntityRegistry\.class$', name):
+                registered |= {m.decode() for m in re.findall(rb'[A-Za-z][A-Za-z0-9_]{2,40}', z.read(name))}
+    # some translations spell a name in another case (DreamWrecker, lheiva); only the registered spelling is kept: files
+    # differing only by case break checkouts on Windows and macOS
+    by_case = {}
+    for i in ids:
+        by_case.setdefault(i.lower(), []).append(i)
+    for spellings in by_case.values():
+        if len(spellings) > 1:
+            keep = [s for s in spellings if s.split('.')[-1] in registered]
+            assert len(keep) == 1, 'cannot tell the registered spelling: %s' % spellings
+            ids -= set(spellings) - set(keep)
     return ids
 
 
