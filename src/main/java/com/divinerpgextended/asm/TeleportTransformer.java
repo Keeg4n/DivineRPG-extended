@@ -41,7 +41,7 @@ public class TeleportTransformer implements IClassTransformer, Opcodes {
                 LabelNode go = new LabelNode();
                 in.add(new VarInsnNode(ALOAD, 3));
                 in.add(new VarInsnNode(ALOAD, 0));
-                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/TeleportHooks", "deny",
+                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/TeleportHooks", "deny",
                     "(Lnet/minecraft/entity/player/EntityPlayer;Ljava/lang/Object;)Z", false));
                 in.add(new JumpInsnNode(IFEQ, go));
                 in.add(new VarInsnNode(ALOAD, 1));

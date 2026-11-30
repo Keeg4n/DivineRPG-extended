@@ -2,7 +2,7 @@ package com.divinerpgextended.client;
 
 import net.minecraftforge.client.event.TextureStitchEvent;
 
-import com.divinerpgextended.asm.WaterHooks;
+import com.divinerpgextended.asm.hooks.WaterHooks;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;

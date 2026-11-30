@@ -24,7 +24,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class FurnaceTransformer implements IClassTransformer, Opcodes {
 
     private static final String TARGET = "net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace";
-    private static final String HOOKS = "com/divinerpgextended/asm/FurnaceHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/FurnaceHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

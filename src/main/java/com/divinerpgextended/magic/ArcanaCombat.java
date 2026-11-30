@@ -24,7 +24,7 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;

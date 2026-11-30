@@ -39,7 +39,7 @@ public class CameraTransformer implements IClassTransformer, Opcodes {
                 if ("h".equals(m.name) || "func_78467_g".equals(m.name) || "orientCamera".equals(m.name)) {
                     InsnList call = new InsnList();
                     call.add(new VarInsnNode(FLOAD, 1));
-                    call.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/CameraHooks", "orient", "(F)V", false));
+                    call.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/CameraHooks", "orient", "(F)V", false));
                     m.instructions.insert(call);
                     orient++;
                 } else if ("b".equals(m.name) || "func_78480_b".equals(m.name) || "updateCameraAndRender".equals(m.name)) {
@@ -48,7 +48,7 @@ public class CameraTransformer implements IClassTransformer, Opcodes {
                         MethodInsnNode c = (MethodInsnNode) i;
                         if (!"(FF)V".equals(c.desc) || !("c".equals(c.name) || "func_70082_c".equals(c.name) || "setAngles".equals(c.name))) continue;
                         c.setOpcode(INVOKESTATIC);
-                        c.owner = "com/divinerpgextended/asm/CameraHooks";
+                        c.owner = "com/divinerpgextended/asm/hooks/CameraHooks";
                         c.name = "angles";
                         c.desc = "(Ljava/lang/Object;FF)V";
                         c.itf = false;

@@ -32,7 +32,7 @@ public class AmmoTransformer implements IClassTransformer, Opcodes {
     private static final Set<String> DESCS = new HashSet<String>(Arrays.asList("(Ladb;)Z", "(Lnet/minecraft/item/Item;)Z"));
     private static final Set<String> HAS = new HashSet<String>(Arrays.asList("b", "func_146028_b", "hasItem"));
     private static final Set<String> CONSUME = new HashSet<String>(Arrays.asList("a", "func_146026_a", "consumeInventoryItem"));
-    private static final String HOOKS = "com/divinerpgextended/asm/AmmoHooks",
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/AmmoHooks",
         DESC = "(Lnet/minecraft/entity/player/InventoryPlayer;Lnet/minecraft/item/Item;)Z";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 

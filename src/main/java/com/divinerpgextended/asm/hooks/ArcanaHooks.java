@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;

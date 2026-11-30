@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 /** Calls from EntityRenderer ({@link CameraTransformer}): the work itself is in the mod's client class. */
 public class CameraHooks {

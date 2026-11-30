@@ -46,7 +46,7 @@ public final class MerchantMessages {
 
         @Override
         public IMessage onMessage(ArcanaMax msg, MessageContext ctx) {
-            com.divinerpgextended.asm.ArcanaHooks.clientMax = msg.max;
+            com.divinerpgextended.asm.hooks.ArcanaHooks.clientMax = msg.max;
             return null;
         }
     }

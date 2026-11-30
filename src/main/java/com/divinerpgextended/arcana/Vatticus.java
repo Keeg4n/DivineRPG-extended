@@ -19,7 +19,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.cold.ColdHandler;

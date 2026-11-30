@@ -68,7 +68,7 @@ import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.accessory.Sockets;
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
@@ -4774,16 +4774,16 @@ public class SelfTest {
             // blocked swap: the inventory is not saved into the copy, not cleared and not replaced
             TestPlayer w = player(0, "TestSwap", 40, 70, 40);
             w.inventory.setInventorySlotContents(3, new ItemStack(Items.diamond, 5));
-            NBTTagList copy = com.divinerpgextended.asm.VetheaSwapHooks.write(w.inventory, new NBTTagList());
-            int cleared = com.divinerpgextended.asm.VetheaSwapHooks.clear(w.inventory, null, -1);
+            NBTTagList copy = com.divinerpgextended.asm.hooks.VetheaSwapHooks.write(w.inventory, new NBTTagList());
+            int cleared = com.divinerpgextended.asm.hooks.VetheaSwapHooks.clear(w.inventory, null, -1);
             NBTTagList other = new NBTTagList();
             NBTTagCompound dirt = new NBTTagCompound();
             new ItemStack(Blocks.dirt).writeToNBT(dirt);
             dirt.setByte("Slot", (byte) 3);
             other.appendTag(dirt);
-            com.divinerpgextended.asm.VetheaSwapHooks.read(w.inventory, other);
+            com.divinerpgextended.asm.hooks.VetheaSwapHooks.read(w.inventory, other);
             ItemStack left = w.inventory.getStackInSlot(3);
-            check(com.divinerpgextended.asm.VetheaSwapHooks.blocked && copy.tagCount() == 0 && cleared == 0 && left != null
+            check(com.divinerpgextended.asm.hooks.VetheaSwapHooks.blocked && copy.tagCount() == 0 && cleared == 0 && left != null
                 && left.getItem() == Items.diamond && left.stackSize == 5, "copy " + copy.tagCount() + ", cleared " + cleared
                     + ", in slot " + left);
             return "the patch found the inventory swap in the bed and the portal, a blocked swap touches nothing";
@@ -5156,9 +5156,9 @@ public class SelfTest {
                 && Sockets.fit(bare(0), new ItemStack(VetheaItems.minersAmulet), zp, null) == Sockets.Fit.OK
                 && Sockets.fit(bare(1), new ItemStack(VetheaItems.minersAmulet), zp, null) == Sockets.Fit.PART;
             wearT(zp, new ItemStack(VetheaItems.heivaBelt));
-            boolean amuletBefore = com.divinerpgextended.asm.VetheaHooks.has(zp.inventory, VetheaItems.minersAmulet);
+            boolean amuletBefore = com.divinerpgextended.asm.hooks.VetheaHooks.has(zp.inventory, VetheaItems.minersAmulet);
             wearT(zp, new ItemStack(VetheaItems.minersAmulet));
-            boolean amulet = com.divinerpgextended.asm.VetheaHooks.has(zp.inventory, VetheaItems.minersAmulet);
+            boolean amulet = com.divinerpgextended.asm.hooks.VetheaHooks.has(zp.inventory, VetheaItems.minersAmulet);
             net.divinerpg.entities.vethea.EntityBohemite zb = new net.divinerpg.entities.vethea.EntityBohemite(vw);
             zb.setPosition(322, 40, 300);
             vw.spawnEntityInWorld(zb);
@@ -5995,10 +5995,10 @@ public class SelfTest {
                 int afterPlayer = com.divinerpgextended.world.PopulationResend.resends;
                 eden.getPlayerManager().updatePlayerInstances();
                 // edits during population - the whole chunk
-                com.divinerpgextended.asm.TreeShiftHooks.begin();
+                com.divinerpgextended.asm.hooks.TreeShiftHooks.begin();
                 eden.setBlock(7001, 125, 7000, Blocks.glass);
                 eden.setBlock(7002, 125, 7000, Blocks.glass);
-                com.divinerpgextended.asm.TreeShiftHooks.end();
+                com.divinerpgextended.asm.hooks.TreeShiftHooks.end();
                 int afterGen = com.divinerpgextended.world.PopulationResend.resends;
                 eden.getPlayerManager().updatePlayerInstances();
                 for (int x = 7000; x <= 7002; x++) eden.setBlockToAir(x, 125, 7000);
@@ -6326,8 +6326,8 @@ public class SelfTest {
                 boolean vanilla = b instanceof net.minecraft.world.biome.BiomeGenMutated || b.getClass().getName().startsWith("net.minecraft.");
                 if (!vanilla) {
                     foreign.add(id + " " + b.biomeName);
-                    hookOk &= com.divinerpgextended.asm.BiomeHooks.mutation(id) == null;
-                } else hookOk &= com.divinerpgextended.asm.BiomeHooks.mutation(id) == b;
+                    hookOk &= com.divinerpgextended.asm.hooks.BiomeHooks.mutation(id) == null;
+                } else hookOk &= com.divinerpgextended.asm.hooks.BiomeHooks.mutation(id) == b;
             }
             // generation: 6000 x 6000 blocks with step 24 - not a single foreign biome with id 128+
             net.minecraft.world.biome.WorldChunkManager wcm = w.getWorldChunkManager();
@@ -9979,8 +9979,8 @@ public class SelfTest {
             if (raw == null) return "Morph is not installed - nothing to fix";
             byte[] out = new com.divinerpgextended.asm.MorphModelTransformer().transform("morph.client.model.ModelHelper", "morph.client.model.ModelHelper", raw);
             String s = new String(out, "ISO-8859-1");
-            check(out != raw && s.contains("com/divinerpgextended/asm/MorphHooks") && !s.contains("func_74523_b"),
-                "Morph class not fixed: changed " + (out != raw) + ", hook call " + s.contains("com/divinerpgextended/asm/MorphHooks"));
+            check(out != raw && s.contains("com/divinerpgextended/asm/hooks/MorphHooks") && !s.contains("func_74523_b"),
+                "Morph class not fixed: changed " + (out != raw) + ", hook call " + s.contains("com/divinerpgextended/asm/hooks/MorphHooks"));
             return "Morph ModelHelper removes model lists through the addon hook: repeated removal (Skythern Golem) no longer crashes the client";
         });
         t("Load", "Addon liquids at rest (lake, sea) do not load the server", () -> {
@@ -10270,7 +10270,7 @@ public class SelfTest {
             try {
                 MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(v, DamageSource.causePlayerDamage(a), 2));
                 pinned = com.divinerpgextended.perk.EnderGear.pinned(v);
-                blocked = com.divinerpgextended.asm.TeleportHooks.deny(v, new ItemStack(net.divinerpg.utils.items.VanillaItemsWeapons.enderSword).getItem());
+                blocked = com.divinerpgextended.asm.hooks.TeleportHooks.deny(v, new ItemStack(net.divinerpg.utils.items.VanillaItemsWeapons.enderSword).getItem());
                 v.getEntityData().removeTag(com.divinerpgextended.perk.EnderGear.PIN);
                 com.divinerpgextended.perk.Protection.testNoPvp = true;
                 try {
@@ -12703,7 +12703,7 @@ public class SelfTest {
             int ki = 0;
             for (int x = px - 20; x <= px + 20; x++) for (int z = pz - 20; z <= pz + 20; z++) for (int y = 5; y < 61; y++)
                 snap[ki++] = net.minecraft.block.Block.getIdFromBlock(w.getBlock(x, y, z));
-            int skipped0 = com.divinerpgextended.asm.IceikaThroneHooks.skipped;
+            int skipped0 = com.divinerpgextended.asm.hooks.IceikaThroneHooks.skipped;
             for (int cx = (px >> 4) - 2; cx <= (px >> 4) + 1; cx++) for (int cz = (pz >> 4) - 2; cz <= (pz >> 4) + 1; cz++)
                 w.theChunkProviderServer.currentChunkProvider.populate(w.theChunkProviderServer, cx, cz);
             int changed = 0;
@@ -12716,7 +12716,7 @@ public class SelfTest {
                     .append(net.minecraft.block.Block.blockRegistry.getNameForObject(net.minecraft.block.Block.getBlockById(was))).append(" -> ")
                     .append(net.minecraft.block.Block.blockRegistry.getNameForObject(net.minecraft.block.Block.getBlockById(now))).append("; ");
             }
-            int skipped = com.divinerpgextended.asm.IceikaThroneHooks.skipped - skipped0;
+            int skipped = com.divinerpgextended.asm.hooks.IceikaThroneHooks.skipped - skipped0;
             boolean inside = com.divinerpgextended.world.WorldGenThrone.shields(w, px, 30, pz)
                 && !com.divinerpgextended.world.WorldGenThrone.shields(w, c[0] + 400, 30, c[2] + 400)
                 && !com.divinerpgextended.world.WorldGenThrone.shields(w, px, 120, pz);
@@ -14241,7 +14241,7 @@ public class SelfTest {
         });
         t("Vethea - Floors", "Fast flight over Vethea: generation without a chunk chain", () -> {
             long[] took = new long[2], worstStep = new long[2];
-            long skip0 = com.divinerpgextended.asm.VetheaGenHooks.skipped;
+            long skip0 = com.divinerpgextended.asm.hooks.VetheaGenHooks.skipped;
             int[] dims = { ConfigurationHelper.vethea, 0 };
             for (int di = 0; di < 2; di++) {
                 WorldServer v = server.worldServerForDimension(dims[di]);
@@ -14259,7 +14259,7 @@ public class SelfTest {
                 server.getConfigurationManager().playerEntityList.remove(run);
                 v.removeEntity(run);
             }
-            long skipped = com.divinerpgextended.asm.VetheaGenHooks.skipped - skip0;
+            long skipped = com.divinerpgextended.asm.hooks.VetheaGenHooks.skipped - skip0;
             double ratio = (double) took[0] / Math.max(1, took[1]);
             check(skipped > 0 && ratio < 3.0 && worstStep[0] < 4000000000L, String.format("Vethea %d ms (worst step %d ms), normal world %d ms, %.1f times; skipped accesses to uncreated chunks %d",
                 took[0] / 1000000, worstStep[0] / 1000000, took[1] / 1000000, ratio, skipped));
@@ -15124,7 +15124,7 @@ public class SelfTest {
                     for (int i = 0; i < ps.size(); i++) rankTo(ps.get(i), c == 0 ? 3 : psRank.get(i));
                     ProgressSpawns.filterCandidates = c != 1;
                     w.rand.setSeed(20261101L);
-                    long h0 = com.divinerpgextended.asm.SpawnHooks.calls;
+                    long h0 = com.divinerpgextended.asm.hooks.SpawnHooks.calls;
                     for (int kk = 0; kk < (c < 0 ? 1 : cycles); kk++) {
                         int n0 = w.loadedEntityList.size();
                         long t0 = System.nanoTime();
@@ -15154,7 +15154,7 @@ public class SelfTest {
                         }
                         purge(w, spawned);
                     }
-                    if (c == 2) hook = com.divinerpgextended.asm.SpawnHooks.calls - h0;
+                    if (c == 2) hook = com.divinerpgextended.asm.hooks.SpawnHooks.calls - h0;
                 }
             } finally {
                 ProgressSpawns.filterCandidates = true;
@@ -15584,11 +15584,11 @@ public class SelfTest {
             w.spawnEntityInWorld(red);
             w.spawnEntityInWorld(blue);
             boolean member = com.divinerpgextended.boss.AyeracoHorde.member(red) && com.divinerpgextended.boss.AyeracoHorde.member(blue);
-            boolean steers = com.divinerpgextended.asm.AyeracoHooks.steer(red);
+            boolean steers = com.divinerpgextended.asm.hooks.AyeracoHooks.steer(red);
             double speed = Math.sqrt(red.motionX * red.motionX + red.motionZ * red.motionZ);
             // the purple teleport - only above the island
             red.setPosition(c[0] + 300, f - 40, c[2]);
-            com.divinerpgextended.asm.AyeracoHooks.blink(red);
+            com.divinerpgextended.asm.hooks.AyeracoHooks.blink(red);
             double rx = red.posX - c[0], rz = red.posZ - c[2];
             boolean blinkIn = rx * rx + rz * rz <= (com.divinerpgextended.boss.AyeracoHorde.ORBIT_R + 1) * (com.divinerpgextended.boss.AyeracoHorde.ORBIT_R + 1) && red.posY > f;
             // red fury: a hit on a player x1.5, red End armor removes it
@@ -15694,7 +15694,7 @@ public class SelfTest {
                     w.spawnEntityInWorld(horde.get(i));
                 }
                 // one swoops in, the rest circle; with three or fewer - two at a time
-                for (net.divinerpg.entities.vanilla.EntityAyeraco a : horde) com.divinerpgextended.asm.AyeracoHooks.steer(a);
+                for (net.divinerpg.entities.vanilla.EntityAyeraco a : horde) com.divinerpgextended.asm.hooks.AyeracoHooks.steer(a);
                 int engaged = 0;
                 for (net.divinerpg.entities.vanilla.EntityAyeraco a : horde) if (com.divinerpgextended.boss.AyeracoHorde.phase(a) != com.divinerpgextended.boss.AyeracoHorde.ORBIT) engaged++;
                 boolean turns = engaged == 1 && com.divinerpgextended.boss.AyeracoHorde.maxEngaged(5) == 1 && com.divinerpgextended.boss.AyeracoHorde.maxEngaged(3) == 2;
@@ -16690,7 +16690,7 @@ public class SelfTest {
                 // with Infinity there is always ammo and it is not spent; on the icon - infinity
                 hold(tp, a3.output);
                 Item ammo = com.divinerpgextended.perk.Ammo.of(a3.output);
-                boolean has = com.divinerpgextended.asm.AmmoHooks.has(tp.inventory, ammo) && com.divinerpgextended.asm.AmmoHooks.consume(tp.inventory, ammo);
+                boolean has = com.divinerpgextended.asm.hooks.AmmoHooks.has(tp.inventory, ammo) && com.divinerpgextended.asm.hooks.AmmoHooks.consume(tp.inventory, ammo);
                 String label = com.divinerpgextended.perk.Ammo.label(tp, a3.output);
                 // the cyclops wand is no longer a shooter (a summon), ranged enchants are not needed for it
                 boolean staff = com.divinerpgextended.perk.Ammo.of(new ItemStack(VanillaItemsWeapons.cyclopsianStaff)) == null

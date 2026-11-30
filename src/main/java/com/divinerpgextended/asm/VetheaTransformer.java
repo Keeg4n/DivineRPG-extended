@@ -28,7 +28,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class VetheaTransformer implements IClassTransformer, Opcodes {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    private static final String HOOKS = "com/divinerpgextended/asm/VetheaHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/VetheaHooks";
     private static final String TABLE = "net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable";
     private static final String SLOT = "net.divinerpg.blocks.vethea.container.SlotInfusion";
     private static final String LHEIVA = "net.divinerpg.entities.vethea.EntityLheiva";

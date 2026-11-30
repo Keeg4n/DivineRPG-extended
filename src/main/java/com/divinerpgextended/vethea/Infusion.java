@@ -164,7 +164,7 @@ public final class Infusion {
 
     /**
      * What lies in the result slot: computed from the inputs on every altar tick and right after every change of the inputs
-     * ({@link com.divinerpgextended.asm.VetheaHooks}) - so the result never lags behind the inputs even within one tick.
+     * ({@link com.divinerpgextended.asm.hooks.VetheaHooks}) - so the result never lags behind the inputs even within one tick.
      */
     public static void update(ItemStack[] inv) {
         if (inv == null || inv.length < 3) return;

@@ -28,7 +28,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class WaterTransformer implements IClassTransformer, Opcodes {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    private static final String HOOKS = "com/divinerpgextended/asm/WaterHooks", ICON = "Lnet/minecraft/util/IIcon;";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/WaterHooks", ICON = "Lnet/minecraft/util/IIcon;";
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -55,7 +55,7 @@ public class WaterTransformer implements IClassTransformer, Opcodes {
                     l.add(new VarInsnNode(ILOAD, 2));
                     l.add(new VarInsnNode(ILOAD, 3));
                     l.add(new VarInsnNode(ILOAD, 4));
-                    l.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/FluidHooks", "foreign", "(Lnet/minecraft/world/IBlockAccess;III)Z", false));
+                    l.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/FluidHooks", "foreign", "(Lnet/minecraft/world/IBlockAccess;III)Z", false));
                     l.add(new JumpInsnNode(IFEQ, own));
                     l.add(new InsnNode(ICONST_M1));
                     l.add(new InsnNode(IRETURN));

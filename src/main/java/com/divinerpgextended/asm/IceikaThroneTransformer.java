@@ -23,7 +23,7 @@ public class IceikaThroneTransformer implements IClassTransformer, Opcodes {
     private static final String TARGET = "net.divinerpg.dimensions.iceika.ChunkProviderIceika";
     private static final String GEN_DESC = "(Lnet/minecraft/world/World;Ljava/util/Random;III)Z";
     private static final String SET_DESC = "(IIILnet/minecraft/block/Block;II)Z";
-    private static final String HOOKS = "com/divinerpgextended/asm/IceikaThroneHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/IceikaThroneHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

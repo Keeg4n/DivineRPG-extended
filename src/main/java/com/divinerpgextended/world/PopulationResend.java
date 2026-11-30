@@ -11,7 +11,7 @@ import net.minecraft.world.IWorldAccess;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.asm.TreeShiftHooks;
+import com.divinerpgextended.asm.hooks.TreeShiftHooks;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;

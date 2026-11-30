@@ -68,7 +68,7 @@ public final class EasterClient {
         return type == 0 ? (Easter.goggles(s) ? "goggles" : "helmet") : type == 1 ? "chest" : type == 2 ? "legs" : "boots";
     }
 
-    /** The suit armor model for stands and mobs ({@link com.divinerpgextended.asm.EasterHooks}); null if not a suit. */
+    /** The suit armor model for stands and mobs ({@link com.divinerpgextended.asm.hooks.EasterHooks}); null if not a suit. */
     public static net.minecraft.client.model.ModelBiped armorModel(ItemStack s) {
         if (!Easter.hev(s) || !(s.getItem() instanceof net.minecraft.item.ItemArmor)) return null;
         HEV_MODEL.piece = piece(s);

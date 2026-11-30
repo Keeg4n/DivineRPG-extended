@@ -8,7 +8,7 @@ import net.minecraft.client.gui.ScaledResolution;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

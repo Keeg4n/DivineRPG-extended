@@ -27,7 +27,7 @@ public class TreeShiftTransformer implements IClassTransformer, Opcodes {
     private static final String GEN_DESC = "(Lnet/minecraft/world/World;Ljava/util/Random;III)Z";
     private static final String CONE = "net/divinerpg/dimensions/vethea/all/WorldGenConeUp";
     private static final String CONE_DESC = "(Lnet/minecraft/world/World;Ljava/util/Random;IIII)Z";
-    private static final String HOOKS = "com/divinerpgextended/asm/TreeShiftHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/TreeShiftHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

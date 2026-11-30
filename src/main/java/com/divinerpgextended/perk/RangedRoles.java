@@ -334,7 +334,7 @@ public class RangedRoles {
 
     /**
      * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). Other shooters and bows
-     * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link com.divinerpgextended.asm.AmmoHooks}).
+     * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link com.divinerpgextended.asm.hooks.AmmoHooks}).
      */
     @SubscribeEvent
     public void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {

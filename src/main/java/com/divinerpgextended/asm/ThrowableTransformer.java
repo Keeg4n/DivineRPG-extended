@@ -30,7 +30,7 @@ public class ThrowableTransformer implements IClassTransformer, Opcodes {
         "net.divinerpg.items.vanilla.ItemVileStorm"));
     private static final Set<String> USE = new HashSet<String>(Arrays.asList("func_77659_a", "onItemRightClick"));
     private static final Set<String> SIZE = new HashSet<String>(Arrays.asList("field_77994_a", "stackSize"));
-    private static final String STACK = "net/minecraft/item/ItemStack", HOOKS = "com/divinerpgextended/asm/ThrowHooks";
+    private static final String STACK = "net/minecraft/item/ItemStack", HOOKS = "com/divinerpgextended/asm/hooks/ThrowHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

@@ -23,7 +23,7 @@ public class VetheaGenTransformer implements IClassTransformer, Opcodes {
 
     private static final String PKG = "net.divinerpg.dimensions.vethea.";
     private static final String WORLD = "net/minecraft/world/World";
-    private static final String HOOKS = "com/divinerpgextended/asm/VetheaGenHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/VetheaGenHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
     private static int classes, calls;
 

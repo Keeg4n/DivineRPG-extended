@@ -40,7 +40,7 @@ public class AmmoCountTransformer implements IClassTransformer, Opcodes {
                 InsnList call = new InsnList();
                 call.add(new VarInsnNode(ALOAD, 6));
                 call.add(new VarInsnNode(ALOAD, 3));
-                call.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/AmmoCountHooks", "text", "(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;", false));
+                call.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/AmmoCountHooks", "text", "(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;", false));
                 call.add(new VarInsnNode(ASTORE, 6));
                 m.instructions.insert(call);
                 found++;

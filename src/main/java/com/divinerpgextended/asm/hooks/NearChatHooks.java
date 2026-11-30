@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 /** Divine messages that went to the whole server ({@link NearChatTransformer}): only to players near the source. */
 public class NearChatHooks {

@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 /**
  * Correct side logic for Divine "infinite" furnaces (slot 0 - input, slot 1 - result): from the top and sides

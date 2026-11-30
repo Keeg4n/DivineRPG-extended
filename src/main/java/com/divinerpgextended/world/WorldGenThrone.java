@@ -320,7 +320,7 @@ public class WorldGenThrone implements IWorldGenerator {
 
     /**
      * A point inside the Throne or right next to it: the arena dome with the vault (with a margin for the size of a lake or dungeon) and the citadel
-     * with spires. Iceika population generators do not place anything here ({@link com.divinerpgextended.asm.IceikaThroneHooks}).
+     * with spires. Iceika population generators do not place anything here ({@link com.divinerpgextended.asm.hooks.IceikaThroneHooks}).
      */
     /** How many blocks from their own point Iceika population generators reach. */
     static final int REACH = 32;

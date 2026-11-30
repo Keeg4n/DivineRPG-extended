@@ -38,7 +38,7 @@ public class MorphModelTransformer implements IClassTransformer, Opcodes {
                     if (i.getOpcode() != INVOKESTATIC) continue;
                     MethodInsnNode c = (MethodInsnNode) i;
                     if (!GL.equals(c.owner) || !"(I)V".equals(c.desc) || !("func_74523_b".equals(c.name) || "deleteDisplayLists".equals(c.name))) continue;
-                    c.owner = "com/divinerpgextended/asm/MorphHooks";
+                    c.owner = "com/divinerpgextended/asm/hooks/MorphHooks";
                     c.name = "deleteList";
                     n++;
                 }

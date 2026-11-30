@@ -23,7 +23,7 @@ public class VetheaSwapTransformer implements IClassTransformer, Opcodes {
     private static final String BED = "net.divinerpg.blocks.vethea.BlockNightmareBed";
     private static final String PORTAL = "net.divinerpg.blocks.vethea.BlockVetheaPortal";
     private static final String INV = "net/minecraft/entity/player/InventoryPlayer";
-    private static final String HOOKS = "com/divinerpgextended/asm/VetheaSwapHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/VetheaSwapHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

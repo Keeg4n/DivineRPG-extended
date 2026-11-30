@@ -46,7 +46,7 @@ public class VetheaStash {
 
     /** Whether Divine will swap the inventory on entering and leaving Vethea. */
     public static boolean divineSwap() {
-        if (com.divinerpgextended.asm.VetheaSwapHooks.blocked) return false;
+        if (com.divinerpgextended.asm.hooks.VetheaSwapHooks.blocked) return false;
         try {
             return SWAP_OPTION == null || SWAP_OPTION.getBoolean(null);
         } catch (Throwable t) {
@@ -56,7 +56,7 @@ public class VetheaStash {
 
     public static void disableDivineSwap() {
         if (!Config.vetheaNightmare) return;
-        com.divinerpgextended.asm.VetheaSwapHooks.blocked = true;
+        com.divinerpgextended.asm.hooks.VetheaSwapHooks.blocked = true;
         try {
             if (SWAP_OPTION != null) SWAP_OPTION.setBoolean(null, false);
         } catch (Throwable t) {

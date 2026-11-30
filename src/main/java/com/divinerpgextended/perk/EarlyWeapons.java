@@ -455,7 +455,7 @@ public class EarlyWeapons {
     /** Serenade of Infusion: +{@link #INFUSION_ARCANA} arcana and Clarity for {@link #INFUSION_CLARITY} ticks. */
     public static void infuse(EntityPlayer p) {
         net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
-        if (h != null) h.setBarValue(Math.min(com.divinerpgextended.asm.ArcanaHooks.max(p), h.getBarValue() + INFUSION_ARCANA));
+        if (h != null) h.setBarValue(Math.min(com.divinerpgextended.asm.hooks.ArcanaHooks.max(p), h.getBarValue() + INFUSION_ARCANA));
         com.divinerpgextended.magic.ArcaneEffects.apply(p, com.divinerpgextended.magic.ArcaneEffect.CLARITY, 1, INFUSION_CLARITY);
     }
 

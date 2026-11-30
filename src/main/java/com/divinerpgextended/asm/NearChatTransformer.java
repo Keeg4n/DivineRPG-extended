@@ -38,7 +38,7 @@ public class NearChatTransformer implements IClassTransformer, Opcodes {
                     MethodInsnNode c = (MethodInsnNode) i;
                     if (!UTIL.equals(c.owner) || !"sendMessageToAll".equals(c.name) || !("(" + MSG + ")V").equals(c.desc)) continue;
                     m.instructions.insertBefore(c, new VarInsnNode(ALOAD, 0)); // the tile - from where to count "near"
-                    c.owner = "com/divinerpgextended/asm/NearChatHooks";
+                    c.owner = "com/divinerpgextended/asm/hooks/NearChatHooks";
                     c.name = "near";
                     c.desc = "(" + MSG + "Ljava/lang/Object;)V";
                     calls++;

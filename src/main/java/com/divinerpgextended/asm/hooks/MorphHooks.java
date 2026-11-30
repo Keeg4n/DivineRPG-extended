@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 /** Calls from Morph ({@link MorphModelTransformer}); client only. */
 public final class MorphHooks {

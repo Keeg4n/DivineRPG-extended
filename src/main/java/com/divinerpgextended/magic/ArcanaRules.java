@@ -9,7 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.trinket.Trinket;
 

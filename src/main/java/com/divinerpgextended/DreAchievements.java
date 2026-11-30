@@ -23,7 +23,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.ArcanaMerchant;
 import com.divinerpgextended.arcana.WarGeneral;
-import com.divinerpgextended.asm.ArcanaHooks;
+import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.entity.EntityLairCrab;

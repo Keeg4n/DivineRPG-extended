@@ -28,7 +28,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class SpawnTransformer implements IClassTransformer, Opcodes {
 
     private static final String SERVER = "net.minecraft.world.WorldServer", SPAWNER = "net.minecraft.world.SpawnerAnimals",
-        FORGE = "net/minecraftforge/event/ForgeEventFactory", HOOKS = "com/divinerpgextended/asm/SpawnHooks";
+        FORGE = "net/minecraftforge/event/ForgeEventFactory", HOOKS = "com/divinerpgextended/asm/hooks/SpawnHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

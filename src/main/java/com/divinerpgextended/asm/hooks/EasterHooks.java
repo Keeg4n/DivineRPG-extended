@@ -1,4 +1,4 @@
-package com.divinerpgextended.asm;
+package com.divinerpgextended.asm.hooks;
 
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.entity.Entity;

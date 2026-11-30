@@ -54,10 +54,10 @@ public class EasterArmorTransformer implements IClassTransformer, Opcodes {
                 LabelNode keep = new LabelNode();
                 String hook = item ? "armorModel" : "armorTexture";
                 loadArgs(in, args, stat);
-                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/EasterHooks", hook, m.desc, false));
+                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/EasterHooks", hook, m.desc, false));
                 in.add(new JumpInsnNode(IFNULL, keep));
                 loadArgs(in, args, stat);
-                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/EasterHooks", hook, m.desc, false));
+                in.add(new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/asm/hooks/EasterHooks", hook, m.desc, false));
                 in.add(new InsnNode(ARETURN));
                 in.add(keep);
                 if ((node.version & 0xFFFF) >= 50) in.add(new org.objectweb.asm.tree.FrameNode(F_SAME, 0, null, 0, null));

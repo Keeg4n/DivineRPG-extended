@@ -36,7 +36,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 public class AreaBreakTransformer implements IClassTransformer, Opcodes {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    private static final String HOOKS = "com/divinerpgextended/asm/AreaBreakHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/AreaBreakHooks";
     private static final Set<String> BOUND = new HashSet<String>(Arrays.asList("WayofTime.alchemicalWizardry.common.items.BoundPickaxe",
         "WayofTime.alchemicalWizardry.common.items.BoundAxe", "WayofTime.alchemicalWizardry.common.items.BoundShovel"));
     private static final String BOTANIA = "vazkii.botania.common.item.equipment.tool.ToolCommons", THAUM = "thaumcraft.common.lib.utils.BlockUtils",

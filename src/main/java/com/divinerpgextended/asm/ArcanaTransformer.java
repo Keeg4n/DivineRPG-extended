@@ -37,7 +37,7 @@ public class ArcanaTransformer implements IClassTransformer, Opcodes {
     private static final String TICKER = "net.divinerpg.utils.events.ClientTicker";
     private static final String RENDERER = "net.divinerpg.client.ArcanaRenderer";
     private static final String POTION = "net.divinerpg.items.arcana.ItemArcanaPotion";
-    private static final String HOOKS = "com/divinerpgextended/asm/ArcanaHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/ArcanaHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     @Override

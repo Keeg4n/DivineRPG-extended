@@ -174,7 +174,7 @@ public class GenBench {
 
             public void markBlockForUpdate(int x, int y, int z) {
                 if (Math.abs((x >> 4) - fb) > R || Math.abs((z >> 4) - fb) > R) return;
-                pairs.add(((long) com.divinerpgextended.asm.TreeShiftHooks.begins << 32) ^ net.minecraft.world.ChunkCoordIntPair.chunkXZ2Int(x >> 4, z >> 4));
+                pairs.add(((long) com.divinerpgextended.asm.hooks.TreeShiftHooks.begins << 32) ^ net.minecraft.world.ChunkCoordIntPair.chunkXZ2Int(x >> 4, z >> 4));
                 String k = net.minecraft.block.Block.blockRegistry.getNameForObject(w.getBlock(x, y, z));
                 changed.put(k, changed.containsKey(k) ? changed.get(k) + 1 : 1);
             }

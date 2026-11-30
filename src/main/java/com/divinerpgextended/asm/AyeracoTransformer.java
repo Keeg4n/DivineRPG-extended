@@ -22,7 +22,7 @@ public class AyeracoTransformer implements IClassTransformer, Opcodes {
 
     private static final String PREFIX = "net.divinerpg.entities.vanilla.EntityAyeraco";
     private static final String OWNER = "net/divinerpg/entities/vanilla/EntityAyeraco";
-    private static final String HOOKS = "com/divinerpgextended/asm/AyeracoHooks";
+    private static final String HOOKS = "com/divinerpgextended/asm/hooks/AyeracoHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 
     /**

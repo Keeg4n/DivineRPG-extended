@@ -40,7 +40,7 @@ public class BiomeMutationTransformer implements IClassTransformer, Opcodes {
                     boolean deobf = "net/minecraft/world/biome/BiomeGenBase".equals(c.owner) && ("func_150568_d".equals(c.name) || "getBiome".equals(c.name))
                         && "(I)Lnet/minecraft/world/biome/BiomeGenBase;".equals(c.desc);
                     if (!obf && !deobf) continue;
-                    c.owner = "com/divinerpgextended/asm/BiomeHooks";
+                    c.owner = "com/divinerpgextended/asm/hooks/BiomeHooks";
                     c.name = "mutation";
                     c.itf = false; // we leave the descriptor as it was: the game will translate its names itself
                     patched++;
