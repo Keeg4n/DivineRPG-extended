@@ -12,6 +12,7 @@ Dyeing (dyes at the crafting table): mask r<N>_dye.png - gray where the texel is
 it is drawn over the same mesh, multiplied by the color. Trim, stones, leather and glow keep their own colors.
 
 Detailed textures (1.1.13, tools/wdetail.py): a pass over the painting of every box - pixel shading, plate seams, rivets, folds, grain.
+Edges (1.1.17, tools/woutline.py, EDGES): no dark outline around the details, as on worn vanilla armor.
 
 Run: python3 tools/wanderer_armor.py  (from the repo root). Writes to src/main/resources/assets/divinerpgextended.
 python3 tools/wanderer_armor.py --hd <dir>: the same in double resolution (K 4) with its own meshes into <dir>/assets/divinerpgextended -
@@ -48,6 +49,8 @@ def _labeled(P):
             shp = p.shape[:-1]
             lab = np.full(shp, code(base), np.int64)
             for d in decals:
+                if getattr(d, 'shade_of_base', False):  # the vanilla-style edge (woutline) is dyed with the base
+                    continue
                 dc, da, _ = d(p, face, box)
                 da = np.broadcast_to(np.asarray(da, float), shp)
                 lab = np.where(da > 0.5, np.broadcast_to(code(dc), shp), lab)
@@ -59,6 +62,8 @@ def _labeled(P):
 
 w.P = _labeled(w.P)  # before importing the concepts: they take P from wconcepts at load time
 import wdetail  # noqa: E402 (detailed textures: shading, seams, rivets, folds - over the labeled painting, the labels stay)
+import woutline  # noqa: E402 (edge style per look, EDGES: the dark outline of the concepts -> vanilla-like edge or none)
+woutline.install(w, wdetail.kind)  # between the labels and the detail pass: labels see the new edges, details are drawn over them
 wdetail.install(w)
 import wslim5  # noqa: E402,F401 (registers the fifth-round concepts and R2 from the fourth)
 import wr1  # noqa: E402,F401 (first-tier looks by core)
@@ -70,6 +75,10 @@ RES = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'divinerpge
 LOOKS = {'r1': 'r1v', 'r2': 'r2s', 'r3': 'r3v', 'r4': 'r4v', 'r5': 'r5v', 'r6': 'r6v', 'r7': 'r7k',
          'r1_shadow': 'r1t', 'r1_bedrock': 'r1k', 'r1_ender': 'r1o', 'r1_corrupted': 'r1r',
          'r8_flight': 'r8m', 'r8_regen': 'r8b', 'r8_arcana': 'r8c'}
+# Edge style (1.1.17, tools/woutline.py): like worn vanilla armor - no dark outline, the edge of a detail is a slightly darker shade of
+# its color; End, Bedrock and Arcana R8 have no edge at all.
+EDGES = {'r1_bedrock': 'none', 'r1_ender': 'none', 'r8_arcana': 'none'}
+EDGE_DEFAULT = 'vanilla'
 # Translucent looks: opacity of the base (glow and boxes with the solid attribute are fully opaque). In the game
 # ModelWandererArmor draws them with transparency.
 TRANSLUCENT = {'r8_flight': 0.6}
@@ -147,6 +156,7 @@ def bottom(b):
 
 def build_model(name, k=K, atlas_w=ATLAS_W):
     wdetail.LOOK = LOOKS[name]  # per-look material fixes of the detail pass
+    woutline.MODE = EDGES.get(name, EDGE_DEFAULT)  # read while the concept builds its paints
     boxes = w.CONCEPTS[LOOKS[name]][3]()
     for b in boxes:
         b.piece = slot(b)
