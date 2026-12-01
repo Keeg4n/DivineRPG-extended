@@ -11,7 +11,6 @@ import net.minecraft.world.IWorldAccess;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.asm.hooks.TreeShiftHooks;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
@@ -40,6 +39,17 @@ public class PopulationResend implements IWorldAccess {
         return dim == ConfigurationHelper.eden || dim == ConfigurationHelper.wildwood;
     }
 
+    /** Populations of Eden and Wildwood chunks in progress (their chunk providers mark them): only their blocks are resent whole. */
+    private static int populating;
+
+    public static void begin() {
+        populating++;
+    }
+
+    public static void end() {
+        if (populating > 0) populating--;
+    }
+
     public static class Installer {
 
         @SubscribeEvent
@@ -51,7 +61,7 @@ public class PopulationResend implements IWorldAccess {
 
     @Override
     public void markBlockForUpdate(int x, int y, int z) {
-        if (TreeShiftHooks.populating == 0) return;
+        if (populating == 0) return;
         try {
             if (watcher == null) {
                 watcher = ReflectionHelper.findMethod(PlayerManager.class, null, new String[] { "getOrCreateChunkWatcher", "func_72690_a" },
