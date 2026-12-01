@@ -6,7 +6,6 @@ import static org.junit.Assert.fail;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
@@ -20,8 +19,6 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 import net.minecraft.launchwrapper.IClassTransformer;
-import net.minecraft.launchwrapper.Launch;
-import net.minecraft.launchwrapper.LaunchClassLoader;
 
 import org.apache.commons.io.IOUtils;
 import org.junit.BeforeClass;
@@ -55,7 +52,6 @@ public class TransformerTargetsTest {
 
     static {
         // DivineRPG
-        need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
@@ -87,10 +83,6 @@ public class TransformerTargetsTest {
     @BeforeClass
     public static void runChain() throws Exception {
         for (String p : System.getProperty("dre.testJars", "libs").split(File.pathSeparator)) collect(new File(p));
-        List<URL> urls = new ArrayList<URL>();
-        for (File j : JARS) urls.add(j.toURI().toURL());
-        // the Goggles patch asks the launch class loader whether Thaumcraft is installed
-        Launch.classLoader = new LaunchClassLoader(urls.toArray(new URL[0]));
         for (String name : new DreCorePlugin().getASMTransformerClass()) {
             if (name.startsWith(Dump.class.getName())) continue;
             CHAIN.add((IClassTransformer) Class.forName(name).newInstance());
@@ -107,19 +99,6 @@ public class TransformerTargetsTest {
             if (present.isEmpty()) continue;
             CHANGED.put(jar, changed);
             PRESENT.put(jar, present);
-        }
-        // the add-on's own classes patched for other mods (Goggles on the Wanderer armor)
-        for (String cls : wanted) {
-            if (!cls.startsWith("com.divinerpgextended.")) continue;
-            InputStream in = TransformerTargetsTest.class.getResourceAsStream("/" + cls.replace('.', '/') + ".class");
-            if (in == null) continue;
-            byte[] bytes = IOUtils.toByteArray(in);
-            in.close();
-            for (File jar : CHANGED.keySet()) {
-                if (!has(jar, "thaumcraft.common.lib.utils.BlockUtils")) continue;
-                run(jar, cls, bytes, CHANGED.get(jar));
-                PRESENT.get(jar).add(cls);
-            }
         }
     }
 
@@ -255,13 +234,10 @@ public class TransformerTargetsTest {
         List<String> missed = new ArrayList<String>();
         StringBuilder report = new StringBuilder();
         Set<String> seen = new TreeSet<String>();
-        // built-in goggles are patched in only when Thaumcraft is installed
-        boolean thaumcraft = Launch.classLoader.getResource("thaumcraft/api/IGoggles.class") != null;
         for (File jar : PRESENT.keySet()) {
             Map<String, Set<String>> changed = CHANGED.get(jar);
             int n = 0;
             for (Map.Entry<String, List<String>> t : TARGETS.entrySet()) {
-                if ("GogglesTransformer".equals(t.getKey()) && !thaumcraft) continue;
                 for (String cls : t.getValue()) {
                     if (!has(jar, cls)) continue;
                     seen.add(t.getKey() + " " + cls);

@@ -1,5 +1,11 @@
 package com.divinerpgextended.item;
 
+import com.divinerpgextended.accessory.Goggles;
+import cpw.mods.fml.common.Optional;
+import thaumcraft.api.IGoggles;
+import thaumcraft.api.IVisDiscountGear;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.nodes.IRevealer;
 import java.util.List;
 
 import net.minecraft.client.model.ModelBiped;
@@ -34,7 +40,10 @@ import net.divinerpg.utils.items.VanillaItemsArmor;
  * Binds to whoever puts it on first ({@link ArmorData#owner}): on someone else it does not protect and gives no effects. Dyed
  * with dyes in the crafting table ({@link RecipeWandererDye}), this is look only: the piece's main material matches the color.
  */
-public class ItemWandererArmor extends ItemArmor implements ISpecialArmor {
+@Optional.InterfaceList({ @Optional.Interface(iface = "thaumcraft.api.nodes.IRevealer", modid = "Thaumcraft"),
+    @Optional.Interface(iface = "thaumcraft.api.IGoggles", modid = "Thaumcraft"),
+    @Optional.Interface(iface = "thaumcraft.api.IVisDiscountGear", modid = "Thaumcraft") })
+public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IRevealer, IGoggles, IVisDiscountGear {
 
     public static final ArmorMaterial MATERIAL = EnumHelper
         .addArmorMaterial("DRE_WANDERER", 0, new int[] { 3, 8, 6, 3 }, 15);
@@ -252,5 +261,25 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor {
             list.add(EnumChatFormatting.GREEN + " - " + StatCollector.translateToLocal(p.langKey()));
         }
         list.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.tooltip.full_set"));
+    }
+
+    // ---------------------------------------------------------------- Goggles of Revealing built in (Thaumcraft; stripped without it)
+
+    @Optional.Method(modid = "Thaumcraft")
+    @Override
+    public boolean showNodes(ItemStack stack, EntityLivingBase wearer) {
+        return Goggles.reveal(stack);
+    }
+
+    @Optional.Method(modid = "Thaumcraft")
+    @Override
+    public boolean showIngamePopups(ItemStack stack, EntityLivingBase wearer) {
+        return Goggles.reveal(stack);
+    }
+
+    @Optional.Method(modid = "Thaumcraft")
+    @Override
+    public int getVisDiscount(ItemStack stack, EntityPlayer player, Aspect aspect) {
+        return Goggles.discount(stack);
     }
 }
