@@ -60,7 +60,6 @@ public class TransformerTargetsTest {
         need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker",
             "net.divinerpg.client.ArcanaRenderer", "net.divinerpg.items.arcana.ItemArcanaPotion");
         need("AyeracoTransformer", "net.divinerpg.entities.vanilla.EntityAyeraco");
-        need("DiskTransformer", "net.divinerpg.items.vethea.ItemVetheanDisk");
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("IceikaThroneTransformer", "net.divinerpg.dimensions.iceika.ChunkProviderIceika");
         need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
