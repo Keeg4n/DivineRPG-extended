@@ -52,7 +52,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | ArcanaUseTransformer | all `net.divinerpg.*` callers of `ArcanaHelper.useBar/forceRegen` | arcana prices and cooldowns by the add-on rules |
 | AyeracoTransformer | `EntityAyeraco` | flight and upward teleport of the aerie horde |
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
-| IceikaThroneTransformer | `ChunkProviderIceika` | population skips the Frozen Throne arena |
 | VetheaTransformer | infusion table, `EntityLheiva`, `EventArmorTick` | infusion recipes, L'Heiva without the belt, Vethea armor rules |
 | WatcherTransformer | `EntityTheWatcher` | the lair fight |
 

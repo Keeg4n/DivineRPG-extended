@@ -314,7 +314,7 @@ public class WorldGenThrone implements IWorldGenerator {
 
     /**
      * A point inside the Throne or right next to it: the arena dome with the vault (with a margin for the size of a lake or dungeon) and the citadel
-     * with spires. Iceika population generators do not place anything here ({@link com.divinerpgextended.asm.hooks.IceikaThroneHooks}).
+     * with spires. Iceika population generators do not place anything here ({@link #generateOutside}).
      */
     /** How many blocks from their own point Iceika population generators reach. */
     static final int REACH = 32;
@@ -667,5 +667,22 @@ public class WorldGenThrone implements IWorldGenerator {
                 v.put(px, py, pz, tip != 0 && f > 0.8 ? tip : shell);
             }
         }
+    }
+
+    /** Run a generator of another world's population unless it would build inside the Throne (Iceika population calls this). */
+    public static boolean generateOutside(net.minecraft.world.gen.feature.WorldGenerator g, World w, java.util.Random r, int x, int y, int z) {
+        if (shields(w, x, y, z) || g instanceof net.minecraft.world.gen.feature.WorldGenLakes && lakeShielded(w, x, y, z)) return false;
+        return g.generate(w, r, x, y, z);
+    }
+
+    /**
+     * WorldGenLakes does not dig where it is called: it shifts to the corner (x - 8, z - 8), drops through air to the first solid block
+     * and digs 4 blocks below it. A lake called high in the air passed the check at its own point, then landed on the ground right above
+     * the outer part of the dome and dug down to the vault. Check the point where it really digs.
+     */
+    private static boolean lakeShielded(World w, int x, int y, int z) {
+        int ly = y;
+        while (ly > 5 && w.isAirBlock(x - 8, ly, z - 8)) ly--;
+        return shields(w, x, ly - 4, z);
     }
 }
