@@ -26,9 +26,9 @@ public class TreeShiftHooks {
         if (populating > 0) populating--;
     }
 
-    /** The shift: 0 when DivineRPG already places its trees shifted ({@link com.divinerpgextended.asm.DivineFixes}). */
+    /** The shift: 0, DivineRPG places its trees with the +8 shift itself. */
     static int shift() {
-        return com.divinerpgextended.asm.DivineFixes.present() ? 0 : 8;
+        return 0;
     }
 
     public static boolean tree(WorldGenerator g, World w, Random r, int x, int y, int z) {

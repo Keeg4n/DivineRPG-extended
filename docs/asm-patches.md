@@ -1,12 +1,12 @@
 # Bytecode patches (coremod)
 
-The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 33 class transformers. Transformers live in
+The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 29 class transformers. Transformers live in
 `com.divinerpgextended.asm`, the static methods the patched code calls live in `com.divinerpgextended.asm.hooks`.
 
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
 obfuscated). If the target is not found or does not look as expected, the class is left untouched and the fix is silently
 off: the game does not crash, but the patch does not work either. A rebuilt or renamed copy of a target mod therefore needs
-the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the jars given with
+the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the DivineRPG classes of this build and the jars given with
 `-PtestJars` and fails on a target that is not patched, on patched bytecode that does not verify and on a call to a
 missing hook.
 
@@ -17,35 +17,33 @@ patches); `javap -c` or any decompiler shows the difference. `-Ddre.asm.dump=<di
 The table says where each patch belongs if the target mod is maintained as a fork (rebuilt from sources). In that case
 the change is better made directly in the fork's source and the transformer removed.
 
-## DivineRPG bug fixes - belong in a DivineRPG fork
+## DivineRPG bug fixes
 
-These fixes are made in the source of DivineRPG in the `fixes` branch of https://github.com/Keeg4n/DivineRPG (based on the
-upstream `1.7.10` branch, one commit per fix, see FIXES.md there). A build of that branch carries the class
-`net.divinerpg.libs.Fixes` (`asm/DivineFixes`); with it the add-on does not apply FurnaceTransformer and BossStatusTransformer, and TreeShiftHooks does not shift trees a second time.
-LightningTransformer also replaces the fork's `EntityWeaponLightning` with the add-on's lightning. The other transformers of this
-table do nothing on the fork (the code they look for is gone) or only add the add-on's own rules on top.
+In this tree (branch `extended-for-rs` of https://github.com/Keeg4n/DivineRPG) DivineRPG 1.4.1.5 and the add-on are built into
+one jar, and the DivineRPG bugs are fixed in the DivineRPG source itself (`java/net/divinerpg`), one commit per fix. The add-on
+no longer patches them at load time.
 
-| Transformer | Target | What it fixes |
-|---|---|---|
-| ArmorSetTransformer | `EventArmorFullSet` | set bonuses kept in shared static fields: client and server overwrite each other in singleplayer, in PvP the attacker's bonus is computed from the victim's armor |
-| BossStatusTransformer | `EntityDivineRPGBoss` | bosses lack `IBossDisplayData`, so other mods treat them as plain mobs (Blood Magic sacrificial dagger kills them in one hit) |
-| FurnaceTransformer | `TileEntityInfiniteFurnace` | side logic copied from the vanilla furnace: hoppers and pipes cannot insert or extract |
-| PortalTransformer | `BlockModPortal` | every portal entry searches the paired portal by slow brute force |
-| TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | trees placed from the chunk corner without the +8 shift spill into loaded neighbors; light recalculation stutters |
-| VetheaGenTransformer | `net.divinerpg.dimensions.vethea.*` | decoration reads and notifies neighbor chunks, generating them in a chain (steps up to 9 s) |
-| VetheaSwapTransformer | `BlockNightmareBed`, `BlockVetheaPortal` | 1.4.1.5 always swaps the inventory into NBT on entering Vethea (no setting as in 1.4.2.3) |
-| LightningTransformer | `ItemStormSword`, `ItemSerenadeStriker` | plain lightning bolts; replaced with the add-on's safe lightning |
-| TeleportTransformer | `ItemEnderScepter`, `ItemTeleportationCrystal` | teleports ignore protected regions |
-| (resources) | Divine `sounds.json` | mob and boss sounds in the master category; see `client/DivineSoundCategories` |
-
-No longer in the add-on: the DivineRPG of the RedServer Magic pack already fixes them, and so does the fixes branch
-(see `docs/redserver-magic-divine.md`). On a plain DivineRPG 1.4.1.5 these bugs are back.
-
-| Removed | What it fixed |
+| Fixed in the DivineRPG source | Was the add-on patch |
 |---|---|
-| AyeracoTransformer, sibling save part | saving an Ayeraco without linked siblings crashes the chunk save (chunk loss); with Morph the kill crashes too |
-| NearChatTransformer | the Ayeraco summon messages go to the whole server instead of players nearby |
-| BiomeIdGuard (config) | default biome IDs 100-107 collide with Biomes O' Plenty |
+| Ayeraco without pack siblings crashes the chunk save | AyeracoTransformer, sibling save part |
+| Ayeraco summon messages go to the whole server (now within 64 blocks) | NearChatTransformer |
+| Biome IDs 100-107 collide with Biomes O' Plenty (defaults 170-177, a taken ID moves to a free one) | BiomeIdGuard |
+| Set bonuses in shared fields; the hurt and attack set handlers are removed, the add-on computes them (`perk/ArmorSets`) | ArmorSetTransformer |
+| Bosses lack `IBossDisplayData` | BossStatusTransformer |
+| Infinite furnaces do not work with hoppers and pipes | FurnaceTransformer |
+| Vethea decoration generates neighbor chunks in a chain | VetheaGenTransformer |
+| Trees of the twilight worlds placed without the +8 shift | the shift of TreeShiftHooks (now 0) |
+| Mob and boss sounds in the master category | (resources) |
+
+Patches on DivineRPG classes that remain (to be moved into the source the same way):
+
+| Transformer | Target | What it does |
+|---|---|---|
+| PortalTransformer | `BlockModPortal` | swaps in `portal/FastTeleporter` (islands under new portals, frame marks) |
+| TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | marks the time of population (chunks are resent whole) |
+| VetheaSwapTransformer | `BlockNightmareBed`, `BlockVetheaPortal` | 1.4.1.5 always swaps the inventory into NBT on entering Vethea |
+| LightningTransformer | `ItemStormSword`, `ItemSerenadeStriker` | the add-on's safe lightning |
+| TeleportTransformer | `ItemEnderScepter`, `ItemTeleportationCrystal` | teleports ask protected regions |
 
 ## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes
 

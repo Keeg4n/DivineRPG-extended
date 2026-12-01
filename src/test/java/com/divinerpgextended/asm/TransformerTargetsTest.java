@@ -59,12 +59,9 @@ public class TransformerTargetsTest {
             "net.divinerpg.items.arcana.ItemLaVekor", "net.divinerpg.items.vanilla.ItemCorruptedCannon");
         need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker",
             "net.divinerpg.client.ArcanaRenderer", "net.divinerpg.items.arcana.ItemArcanaPotion");
-        need("ArmorSetTransformer", "net.divinerpg.utils.events.EventArmorFullSet");
         need("AttractorTransformer", "net.divinerpg.entities.arcana.projectile.EntityAttractor");
         need("AyeracoTransformer", "net.divinerpg.entities.vanilla.EntityAyeraco");
-        need("BossStatusTransformer", "net.divinerpg.entities.base.EntityDivineRPGBoss");
         need("DiskTransformer", "net.divinerpg.items.vethea.ItemVetheanDisk");
-        need("FurnaceTransformer", "net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace");
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("IceikaThroneTransformer", "net.divinerpg.dimensions.iceika.ChunkProviderIceika");
         need("LightningTransformer", "net.divinerpg.items.vanilla.ItemSerenadeStriker", "net.divinerpg.items.arcana.ItemStormSword");
@@ -74,7 +71,6 @@ public class TransformerTargetsTest {
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
             "net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern", "net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
-        need("VetheaGenTransformer", "net.divinerpg.dimensions.vethea.ChunkProviderVethea");
         need("VetheaSwapTransformer", "net.divinerpg.blocks.vethea.BlockNightmareBed", "net.divinerpg.blocks.vethea.BlockVetheaPortal");
         need("VetheaTransformer", "net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable",
             "net.divinerpg.blocks.vethea.container.SlotInfusion", "net.divinerpg.entities.vethea.EntityLheiva",
@@ -330,9 +326,8 @@ public class TransformerTargetsTest {
         // arcana prices go through the add-on rules in every caller of ArcanaHelper, Vethea generation in its decoration classes
         for (File jar : PRESENT.keySet()) {
             if (!isDivine(jar)) continue;
-            Set<String> arcana = CHANGED.get(jar).get("ArcanaUseTransformer"), vethea = CHANGED.get(jar).get("VetheaGenTransformer");
+            Set<String> arcana = CHANGED.get(jar).get("ArcanaUseTransformer");
             assertTrue(jar.getName() + ": arcana spending patched in " + arcana, arcana != null && arcana.size() >= 10);
-            assertTrue(jar.getName() + ": Vethea generation patched in " + vethea, vethea != null && vethea.size() >= 10);
         }
     }
 

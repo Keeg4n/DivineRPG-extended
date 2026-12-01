@@ -29,7 +29,7 @@ public class LightningTransformer implements IClassTransformer, Opcodes {
     private static final Set<String> TARGETS = new HashSet<String>(Arrays.asList("net.divinerpg.items.vanilla.ItemSerenadeStriker",
         "net.divinerpg.items.arcana.ItemStormSword"));
     private static final String BOLT = "net/minecraft/entity/effect/EntityLightningBolt", SAFE = "com/divinerpgextended/entity/EntitySafeLightning";
-    /** The weapon lightning of a fixed DivineRPG ({@link DivineFixes}); its constructor (World, x, y, z, caster) exists in ours too. */
+    /** The weapon lightning of DivineRPG (net.divinerpg.entities.base); its constructor (World, x, y, z, caster) exists in ours too. */
     private static final String FIXED = "net/divinerpg/entities/base/EntityWeaponLightning";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 

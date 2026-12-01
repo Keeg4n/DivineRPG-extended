@@ -20,29 +20,15 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Properties of Divine full sets - the same numbers as in EventArmorFullSet, but armor is read from the right player right in
- * the handler and only on the server (Divine has shared fields that get overwritten; see ArmorSetTransformer). Works
- * only if the patch of the Divine class succeeded, otherwise Divine would also apply the properties - twice over.
+ * the handler and only on the server (DivineRPG's own hurt and attack set handlers are removed from EventArmorFullSet).
  * <p>
  * In Vethea, sets not from Vethea give nothing (nightmare in reverse). Explosion protection (Bedrock, Ender) - only for those who defeated
  * the Watcher: his fight is about explosions, and the reward for it must not cancel them in advance.
  */
 public class ArmorSets {
 
-    private static Boolean active;
-
     private static void note(Entity e, String s) {
         com.divinerpgextended.debug.Debug.note(e, s);
-    }
-
-    private static boolean active() {
-        if (active == null) {
-            try {
-                active = Class.forName("net.divinerpg.utils.events.EventArmorFullSet").getField("dre_patched").getBoolean(null);
-            } catch (Throwable t) {
-                active = false;
-            }
-        }
-        return active;
     }
 
     /** Player's armor: [boots, leggings, chestplate, helmet]. */
@@ -79,7 +65,7 @@ public class ArmorSets {
 
     @SubscribeEvent
     public void onAttack(LivingAttackEvent e) {
-        if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || !active()) return;
+        if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (Nightmare.active(p)) return; // there are no Vethea sets among these
         Item[] a = armor(p);
@@ -115,7 +101,7 @@ public class ArmorSets {
 
     @SubscribeEvent
     public void onHurt(LivingHurtEvent e) {
-        if (e.entityLiving.worldObj.isRemote || !active()) return;
+        if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) defend(e, (EntityPlayer) e.entityLiving);
         if (e.isCanceled()) return;
         Entity src = e.source.getEntity();
