@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.vanilla.EntityJackOMan;
 import net.divinerpg.utils.items.VanillaItemsArmor;
@@ -26,7 +27,6 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
@@ -99,32 +99,28 @@ public class JackOMan {
         return 0;
     }
 
-    @SubscribeEvent
-    public void onInteract(EntityInteractEvent e) {
-        if (!(e.target instanceof EntityJackOMan)) return;
-        EntityPlayer p = e.entityPlayer;
+    /** Sneak + right click on Jack (from EntityJackOMan.talk, server): an order at night; by day he does not talk. */
+    public static void talk(EntityPlayer p) {
+        if (p.worldObj.isDaytime()) say(p, EnumChatFormatting.GRAY, "dre.jack.day");
+        else order(p);
+    }
+
+    /** From EntityDivineRPGVillager.interact before trading, on both sides: false - Jack does not trade now. */
+    public static boolean beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
+        if (!(v instanceof EntityJackOMan)) return true;
         // Jack trades only at night (the check is the same on the client and the server - world time is shared)
         if (p.worldObj.isDaytime()) {
-            e.setCanceled(true);
             if (!p.worldObj.isRemote) say(p, EnumChatFormatting.GRAY, "dre.jack.day");
-            return;
-        }
-        if (p.isSneaking()) {
-            e.setCanceled(true);
-            if (!p.worldObj.isRemote) order(p);
-            return;
+            return false;
         }
         // The Divine trade window builds the list on the client: we rebuild it on both sides identically, by the player's stage
         // (the client knows the stage from ProgressSync). We take Jack's original list and keep what is already unlocked.
-        EntityJackOMan jack = (EntityJackOMan) e.target;
+        EntityJackOMan jack = (EntityJackOMan) v;
         // the list belongs to Jack: rebuilt for a second player while the first trades, it changed under the first one's window - he could
         // then pick trades of a stage he has not reached. Like a villager: one customer at a time
-        if (jack.getCustomer() != null && jack.getCustomer() != p) {
-            e.setCanceled(true);
-            return;
-        }
+        if (jack.getCustomer() != null && jack.getCustomer() != p) return false;
         MerchantRecipeList list = jack.getRecipes(p);
-        if (list == null) return;
+        if (list == null) return true;
         MerchantRecipeList orig = new MerchantRecipeList();
         jack.addRecipies(orig);
         int tier = tier(p);
@@ -139,6 +135,7 @@ public class JackOMan {
             list.add(new InfiniteTrade(new ItemStack(Items.bone, 40), new ItemStack(Blocks.pumpkin, 16),
                 new ItemStack(ModItems.rods[com.divinerpgextended.fishing.Rod.JACK.ordinal()])));
         }
+        return true;
     }
 
     // ---------------- Junk buying ----------------

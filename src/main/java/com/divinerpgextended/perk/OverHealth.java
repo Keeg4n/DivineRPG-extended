@@ -1,13 +1,10 @@
 package com.divinerpgextended.perk;
 
-import net.divinerpg.entities.twilight.EntityBunny;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.TwilightItemsArmor;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.debug.Debug;
 
@@ -44,20 +41,4 @@ public class OverHealth {
         }
     }
 
-    /** A pet bunny eats while health is below 20 - one trained by Zelus with a large maximum was not healed further. */
-    @SubscribeEvent
-    public void onFeed(EntityInteractEvent e) {
-        if (!(e.target instanceof EntityBunny)) return;
-        EntityBunny b = (EntityBunny) e.target;
-        ItemStack held = e.entityPlayer.getHeldItem();
-        if (!b.isTamed() || held == null || !(held.getItem() instanceof ItemFood) || !((ItemFood) held.getItem()).isWolfsFavoriteMeat()) return;
-        if (b.getHealth() < 20.0F || b.getHealth() >= b.getMaxHealth()) return; // below 20 Divine feeds it itself
-        e.setCanceled(true);
-        if (b.worldObj.isRemote) return;
-        if (!e.entityPlayer.capabilities.isCreativeMode && --held.stackSize <= 0) {
-            e.entityPlayer.inventory.setInventorySlotContents(e.entityPlayer.inventory.currentItem, null);
-        }
-        b.heal(((ItemFood) held.getItem()).func_150905_g(held));
-        Debug.note(e.entityPlayer, "Bunny fed above 20: " + b.getHealth() + "/" + b.getMaxHealth());
-    }
 }

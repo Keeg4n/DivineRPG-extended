@@ -26,7 +26,6 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.cold.ColdHandler;
@@ -276,26 +275,26 @@ public final class Bestiary {
 
     // ---------------------------------------------------------------- Livestock Merchant
 
-    /** Livestock Merchant: sells the book; with the book in hand - gives marks for closed chapters. */
-    @SubscribeEvent
-    public void onInteract(EntityInteractEvent e) {
-        if (!(e.target instanceof EntityLivestockMerchant)) return;
-        EntityPlayer p = e.entityPlayer;
+    /**
+     * From EntityDivineRPGVillager.interact before trading, on both sides (the Divine trading window builds the list on the client): the
+     * Livestock Merchant sells the book; with the book in hand - marks for closed chapters instead of trading (false).
+     */
+    public static boolean beforeTrade(net.divinerpg.entities.base.EntityDivineRPGVillager v, EntityPlayer p) {
+        if (!(v instanceof EntityLivestockMerchant)) return true;
         ItemStack held = p.getCurrentEquippedItem();
         if (held != null && held.getItem() == ModItems.bestiary) {
-            e.setCanceled(true); // with the book - a conversation about chapters, not trading
-            if (!p.worldObj.isRemote) claim(p);
-            return;
+            if (!p.worldObj.isRemote) claim(p); // with the book - a conversation about chapters, not trading
+            return false;
         }
-        if (p.isSneaking()) return;
-        // the Divine trading window builds the list on the client - we append on both sides
-        MerchantRecipeList list = ((EntityLivestockMerchant) e.target).getRecipes(p);
-        if (list == null) return;
+        if (p.isSneaking()) return true;
+        MerchantRecipeList list = v.getRecipes(p);
+        if (list == null) return true;
         for (java.util.Iterator<?> it = list.iterator(); it.hasNext();) {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.bestiary) it.remove();
         }
         list.add(new InfiniteTrade(new ItemStack(Items.book), new ItemStack(VanillaItemsOther.shadowCoins, PRICE_COINS), new ItemStack(ModItems.bestiary)));
+        return true;
     }
 
     /** Give marks for closed chapters that have not been rewarded yet. @return how many were given */

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.divinerpg.entities.arcana.EntityCaptianMerik;
+import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.iceika.EntityWorkshopMerchant;
 import net.divinerpg.entities.iceika.EntityWorkshopTinkerer;
@@ -23,12 +24,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -139,20 +138,14 @@ public class AccessorySources {
         list.add(offer);
     }
 
-    @SubscribeEvent(priority = EventPriority.NORMAL)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        if (e.target instanceof EntityWorkshopTinkerer && p.isSneaking()) {
-            e.setCanceled(true);
-            if (!p.worldObj.isRemote) combine(p);
-            return;
-        }
+    /** From EntityDivineRPGVillager.interact before trading, on both sides: the scabbard at Merik, the scarf at the workshop merchant. */
+    public static void beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         if (p.isSneaking()) return; // sneaking means Jack's orders and merchant services, not trading
-        if (e.target instanceof EntityCaptianMerik) {
-            trade(((EntityCaptianMerik) e.target).getRecipes(p), new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 30),
+        if (v instanceof EntityCaptianMerik) {
+            trade(v.getRecipes(p), new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 30),
                 new ItemStack(ArcanaItems.dungeonTokens, 10), stack(Trinket.MASTER_SCABBARD)));
-        } else if (e.target instanceof EntityWorkshopMerchant) {
-            trade(((EntityWorkshopMerchant) e.target).getRecipes(p), new InfiniteTrade(new ItemStack(IceikaItems.snowflake, 6),
+        } else if (v instanceof EntityWorkshopMerchant) {
+            trade(v.getRecipes(p), new InfiniteTrade(new ItemStack(IceikaItems.snowflake, 6),
                 new ItemStack(IceikaItems.iceShards, 16), stack(Trinket.WARM_SCARF)));
         }
     }
@@ -173,7 +166,8 @@ public class AccessorySources {
         return n;
     }
 
-    private static void combine(EntityPlayer p) {
+    /** Sneak + right click on the workshop tinkerer (from EntityWorkshopTinkerer.talk, server): merging accessories. */
+    public static void combine(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
         int hand = p.inventory.currentItem;
         Trinket a = held != null && held.getItem() == ModItems.trinket ? ItemTrinket.of(held) : null;

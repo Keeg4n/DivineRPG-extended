@@ -25,12 +25,10 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */
@@ -56,18 +54,14 @@ public class FishingEvents {
         if (StatCollector.canTranslate(special)) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(special));
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        if (!(e.target instanceof EntityDivineRPGVillager)) return;
-        EntityDivineRPGVillager v = (EntityDivineRPGVillager) e.target;
+    /** From EntityDivineRPGVillager.interact before trading, on both sides: rods and other trades at the end of lists; false - Leorna's task, not a trade. */
+    public static boolean beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         // Divine's trade window builds the list on the client itself (it does not get it from the server), so the rods
         // are appended on both sides identically: at the end of the list, trade numbers match.
         if (p.worldObj.isRemote) {
-            if (v instanceof EntityLeorna && (p.isSneaking() || holdsFish(p))) return; // this is a task, not a trade
+            if (v instanceof EntityLeorna && (p.isSneaking() || holdsFish(p))) return true; // this is a task, not a trade
         } else if (v instanceof EntityLeorna && quest(p)) {
-            e.setCanceled(true);
-            return;
+            return false;
         }
         if (v instanceof EntityLeorna) {
             trade(v, p, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 12), rod(Rod.RUPEE), rod(Rod.ARCANA)));
@@ -81,6 +75,7 @@ public class FishingEvents {
             hunger(v, p);
             trade(v, p, new InfiniteTrade(new ItemStack(VetheaItems.polishedPearls, 16), rod(Rod.MORTUM), rod(Rod.HUNGER)));
         }
+        return true;
     }
 
     /**
