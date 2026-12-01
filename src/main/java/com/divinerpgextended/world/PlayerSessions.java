@@ -9,6 +9,7 @@ import com.divinerpgextended.block.DreamWaterWorlds;
 import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.easter.Easter;
+import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcanaCombat;
 import com.divinerpgextended.perk.DreEnchants;
 import com.divinerpgextended.perk.MeleeRoles;
@@ -63,6 +64,7 @@ public class PlayerSessions {
         NightmareHands.onLogout(e);
         NightmareBaubles.onLogout(e);
         VetheaFloors.onLogout(e);
+        AnchorSummons.onLogout(e);
     }
 
     @SubscribeEvent

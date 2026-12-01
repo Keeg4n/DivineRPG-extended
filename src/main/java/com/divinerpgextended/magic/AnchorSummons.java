@@ -132,8 +132,25 @@ public class AnchorSummons {
     static List<EntityLiving> of(EntityPlayer p) {
         List<EntityLiving> l = LIVE.get(p.getUniqueID());
         if (l == null) LIVE.put(p.getUniqueID(), l = new ArrayList<EntityLiving>());
-        for (java.util.Iterator<EntityLiving> it = l.iterator(); it.hasNext();) if (it.next().isDead) it.remove();
+        for (java.util.Iterator<EntityLiving> it = l.iterator(); it.hasNext();) if (!present(it.next())) it.remove();
         return l;
+    }
+
+    /**
+     * The summon is still in a loaded world. Summons are not saved: when their chunk unloads they leave the world without dying, and such
+     * an entry must not stay on the list - it would hold the world in memory and, being first, would "pay" the upkeep for the live ones.
+     */
+    static boolean present(Entity e) {
+        return !e.isDead && e.worldObj.getEntityByID(e.getEntityId()) == e
+            && net.minecraftforge.common.DimensionManager.getWorld(e.worldObj.provider.dimensionId) == e.worldObj;
+    }
+
+    /** The owner left the game: his summons and ghosts leave with him (they would vanish anyway), the lists forget him. A step of PlayerSessions. */
+    public static void onLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent e) {
+        dismissAll(e.player);
+        ArcaneSummons.dismissAll(e.player);
+        TARGET.remove(e.player.getUniqueID());
+        ArcaneSummons.TARGET.remove(e.player.getUniqueID());
     }
 
     public static int count(EntityPlayer p, Kind k) {

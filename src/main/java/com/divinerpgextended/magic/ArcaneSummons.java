@@ -33,7 +33,7 @@ public class ArcaneSummons {
     static List<EntityArcaneWraith> of(EntityPlayer p) {
         List<EntityArcaneWraith> l = LIVE.get(p.getUniqueID());
         if (l == null) LIVE.put(p.getUniqueID(), l = new ArrayList<EntityArcaneWraith>());
-        for (java.util.Iterator<EntityArcaneWraith> it = l.iterator(); it.hasNext();) if (it.next().isDead) it.remove();
+        for (java.util.Iterator<EntityArcaneWraith> it = l.iterator(); it.hasNext();) if (!AnchorSummons.present(it.next())) it.remove();
         return l;
     }
 
