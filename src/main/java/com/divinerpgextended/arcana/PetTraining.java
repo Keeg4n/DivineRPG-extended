@@ -90,23 +90,14 @@ public class PetTraining {
     }
 
     private static String kind(Entity pet) {
-        if (pet instanceof EntityParatiku) return "paratiku";
-        if (pet instanceof EntityGolemOfRejuv) return "golem";
-        if (pet instanceof EntityFyracryx) return "fyracryx";
-        if (pet instanceof EntitySeimer) return "seimer";
-        if (pet instanceof EntitySmelter) return "smelter";
-        if (pet instanceof EntityStoneGolem) return "stonegolem";
-        if (pet instanceof EntityGrizzle) return "grizzle";
-        if (pet instanceof EntitySnapper) return "snapper";
-        if (pet instanceof EntityEhu) return "ehu";
-        if (pet instanceof EntityHusk) return "husk";
-        return "other";
+        DivinePet k = DivinePet.of(pet);
+        return k == null ? "other" : k.key;
     }
 
     /** Pets of the Livestock Merchant - he trains them (for shadow coins), the rest - Zelus. */
     static boolean livestock(Entity pet) {
-        return pet instanceof EntitySmelter || pet instanceof EntityStoneGolem || pet instanceof EntityGrizzle
-            || pet instanceof EntitySnapper || pet instanceof EntityEhu || pet instanceof EntityHusk;
+        DivinePet k = DivinePet.of(pet);
+        return k != null && k.livestock;
     }
 
     /** Sneak + right click on Zelus (Arcana pets) or the Livestock Merchant (overworld pets), from their talk (server): train the nearest own pet. */

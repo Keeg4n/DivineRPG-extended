@@ -14,7 +14,7 @@ import net.minecraft.world.World;
  * (or whoever attacked the owner), takes no damage and is not saved in the world. Stays while the owner has arcana:
  * {@link #UPKEEP} per second for each. Look and sounds - Divine's ghost.
  */
-public class EntityArcaneWraith extends EntityWraith {
+public class EntityArcaneWraith extends EntityWraith implements ArcaneMinion {
 
     public static final float BASE_DAMAGE = 10F, UPKEEP = AnchorSummons.UPKEEP; // like all summons
     public static final int HIT_EVERY = 15, LEASH = 48;

@@ -73,11 +73,12 @@ public class AnchorSummons {
     }
 
     /** An owner's arcana summon: what kind it is. */
-    public interface Summon {
+    public interface Summon extends ArcaneMinion {
 
         Kind kind();
 
         /** The owner or null (on the client - always null). */
+        @Override
         EntityPlayer owner();
     }
 
@@ -232,7 +233,7 @@ public class AnchorSummons {
 
     /** A summon or ghost of this owner. */
     public static boolean own(EntityPlayer p, Entity t) {
-        return t instanceof Summon && ((Summon) t).owner() == p || t instanceof EntityArcaneWraith && ((EntityArcaneWraith) t).owner() == p;
+        return t instanceof ArcaneMinion && ((ArcaneMinion) t).owner() == p;
     }
 
     /**
@@ -274,7 +275,7 @@ public class AnchorSummons {
         double bd = r * r;
         for (Object x : o.worldObj.getEntitiesWithinAABB(EntityLiving.class, o.boundingBox.expand(r, r / 2 + 2, r))) {
             EntityLiving m = (EntityLiving) x;
-            if (!m.isEntityAlive() || !(m instanceof net.minecraft.entity.monster.IMob) || m instanceof Summon || m instanceof EntityArcaneWraith
+            if (!m.isEntityAlive() || !(m instanceof net.minecraft.entity.monster.IMob) || m instanceof ArcaneMinion
                 || m instanceof com.divinerpgextended.dummy.EntityTrainingDummy) continue;
             if (m instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable) m).isTamed()) continue;
             if (m instanceof net.minecraft.entity.monster.EntityPigZombie && ((net.minecraft.entity.monster.EntityPigZombie) m).getEntityToAttack() == null) continue;

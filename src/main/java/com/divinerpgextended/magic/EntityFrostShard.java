@@ -49,7 +49,7 @@ public class EntityFrostShard extends EntityThrowable {
 
     /** Whether the shard flies through: everything except its target and hostile mobs, and anything a claim protects from the owner. */
     public boolean passes(Entity e) {
-        if (owner == null || e == owner || e instanceof AnchorSummons.Summon || e instanceof EntityArcaneWraith) return true;
+        if (owner == null || e == owner || e instanceof ArcaneMinion) return true;
         if (e != target && !(e instanceof net.minecraft.entity.monster.IMob)) return true;
         return com.divinerpgextended.perk.Protection.spare(owner, e);
     }

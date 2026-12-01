@@ -98,7 +98,7 @@ public class ItemPetWhistle extends Item {
 
     /** A Divine or addon pet (tamed), a ghost from the ghost bone or an arcana summon. */
     public static boolean pet(Entity e) {
-        if (e instanceof com.divinerpgextended.magic.EntityArcaneWraith || e instanceof com.divinerpgextended.magic.AnchorSummons.Summon) return true;
+        if (e instanceof com.divinerpgextended.magic.ArcaneMinion) return true;
         if (!(e instanceof EntityTameable) || !((EntityTameable) e).isTamed()) return false;
         String cls = e.getClass().getName();
         return cls.startsWith("net.divinerpg.") || cls.startsWith("com.divinerpgextended.");
@@ -108,8 +108,7 @@ public class ItemPetWhistle extends Item {
      * The pet's owner or null. Divine records the player's name as the owner, vanilla ones - a UUID; a ghost knows its owner itself.
      */
     public static EntityPlayer owner(Entity e) {
-        if (e instanceof com.divinerpgextended.magic.EntityArcaneWraith) return ((com.divinerpgextended.magic.EntityArcaneWraith) e).owner();
-        if (e instanceof com.divinerpgextended.magic.AnchorSummons.Summon) return ((com.divinerpgextended.magic.AnchorSummons.Summon) e).owner();
+        if (e instanceof com.divinerpgextended.magic.ArcaneMinion) return ((com.divinerpgextended.magic.ArcaneMinion) e).owner();
         if (!(e instanceof EntityTameable)) return null;
         String s = ((EntityTameable) e).func_152113_b();
         if (s == null || s.isEmpty()) return null;
