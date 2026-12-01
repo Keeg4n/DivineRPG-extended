@@ -59,7 +59,6 @@ public class TransformerTargetsTest {
             "net.divinerpg.items.arcana.ItemLaVekor", "net.divinerpg.items.vanilla.ItemCorruptedCannon");
         need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker",
             "net.divinerpg.client.ArcanaRenderer", "net.divinerpg.items.arcana.ItemArcanaPotion");
-        need("AttractorTransformer", "net.divinerpg.entities.arcana.projectile.EntityAttractor");
         need("AyeracoTransformer", "net.divinerpg.entities.vanilla.EntityAyeraco");
         need("DiskTransformer", "net.divinerpg.items.vethea.ItemVetheanDisk");
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");

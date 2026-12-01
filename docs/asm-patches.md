@@ -50,7 +50,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | AmmoTransformer | Divine bows and shooters, `ItemBow` | loaded ammo inside the weapon is used before the inventory |
 | ArcanaTransformer | `ArcanaHelper`, `ClientTicker`, `ArcanaRenderer`, `ItemArcanaPotion` | per-player arcana maximum instead of hardcoded 200; potion drinkable at a full bar |
 | ArcanaUseTransformer | all `net.divinerpg.*` callers of `ArcanaHelper.useBar/forceRegen` | arcana prices and cooldowns by the add-on rules |
-| AttractorTransformer | `EntityAttractor` | the pull respects the PvP flag of protected regions |
 | AyeracoTransformer | `EntityAyeraco` | flight and upward teleport of the aerie horde |
 | DiskTransformer | `ItemVetheanDisk` | the add-on's disk throw |
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
