@@ -147,18 +147,21 @@ public class WorldGates {
             return;
         }
         if (p.ticksExisted % 4 != 0) return;
-        // the block scan around the player (about 150 blocks) only when he moved to another block, and once a second anyway (a portal lit
-        // next to a standing player); otherwise the last answer is applied again - the pause before a locked portal must keep being renewed
+        // the block scan around the player (about 150 blocks) only when he moved to another block or defeated a boss (the passes depend only
+        // on them), and once a second anyway (a portal lit next to a standing player); otherwise the last answer is applied again - the
+        // pause before a locked portal must keep being renewed
         long at = ((long) MathHelper.floor_double(p.posX) & 0x3FFFFFF) << 38 | ((long) MathHelper.floor_double(p.posZ) & 0x3FFFFFF) << 12
             | MathHelper.floor_double(p.posY) & 0xFFF;
+        int bosses = BossProgress.mask(p);
         Scan last = SCANS.get(p.getUniqueID());
         if (last == null) SCANS.put(p.getUniqueID(), last = new Scan());
         Chapter locked;
-        if (last.at == at && last.dim == p.dimension && p.ticksExisted % 20 != 0) locked = last.locked;
+        if (last.at == at && last.dim == p.dimension && last.bosses == bosses && p.ticksExisted % 20 != 0) locked = last.locked;
         else {
             locked = lockedPortalNear(p);
             last.at = at;
             last.dim = p.dimension;
+            last.bosses = bosses;
             last.locked = locked;
         }
         if (locked != null) {
@@ -176,11 +179,11 @@ public class WorldGates {
         SCANS.remove(e.player.getUniqueID());
     }
 
-    /** The last portal scan around a player: the block he stood on, the world and the answer. */
+    /** The last portal scan around a player: the block he stood on, the world, the defeated bosses and the answer. */
     private static final class Scan {
 
         long at = Long.MIN_VALUE;
-        int dim;
+        int dim, bosses;
         Chapter locked;
     }
 
