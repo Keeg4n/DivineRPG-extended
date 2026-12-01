@@ -14,7 +14,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.perk.Ammo;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -66,8 +65,7 @@ public class SocketTooltip {
     }
 
     /** To the right of the hotbar: loaded / capacity for the weapon in hand. */
-    @SubscribeEvent
-    public void onOverlay(RenderGameOverlayEvent.Post e) {
+    public static void onOverlay(RenderGameOverlayEvent.Post e) {
         if (e.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.thePlayer == null || mc.playerController == null || !mc.playerController.shouldDrawHUD()) return;

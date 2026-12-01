@@ -13,8 +13,6 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.block.BlockDreamWater;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -83,10 +81,10 @@ public class DreamWaterView {
     /** The eyes were moved by this class. */
     private static boolean moved;
 
-    private final Set<EntityLivingBase> flipped = new HashSet<EntityLivingBase>();
+    private static final Set<EntityLivingBase> flipped = new HashSet<EntityLivingBase>();
 
     /** The real head rotations for the duration of drawing: {yawHead, prevYawHead, pitch, prevPitch}. */
-    private final java.util.Map<EntityLivingBase, float[]> head = new java.util.HashMap<EntityLivingBase, float[]>();
+    private static final java.util.Map<EntityLivingBase, float[]> head = new java.util.HashMap<EntityLivingBase, float[]>();
 
     /**
      * An inverted one (a player and any creature) is drawn upside down: a 180 degree rotation around the look axis through
@@ -96,13 +94,12 @@ public class DreamWaterView {
     /** Fraction of the tick of the current frame: the body rotation between ticks is smoothed, as in the model itself (otherwise the flip axis moved in jerks). */
     private static float frame;
 
-    @SubscribeEvent
-    public void onRenderTick(TickEvent.RenderTickEvent e) {
+    public static void onRenderTick(TickEvent.RenderTickEvent e) {
         if (e.phase == TickEvent.Phase.START) frame = e.renderTickTime;
     }
 
     /** The creature's flip axis for this frame: {x, middle of the height, z, body rotation in radians}. */
-    private final java.util.Map<EntityLivingBase, double[]> axis = new java.util.HashMap<EntityLivingBase, double[]>();
+    private static final java.util.Map<EntityLivingBase, double[]> axis = new java.util.HashMap<EntityLivingBase, double[]>();
 
     private static void flip(double[] a) {
         GL11.glPushMatrix();
@@ -111,8 +108,7 @@ public class DreamWaterView {
         GL11.glTranslated(-a[0], -a[1], -a[2]);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onPre(RenderLivingEvent.Pre e) {
+    public static void onPre(RenderLivingEvent.Pre e) {
         EntityLivingBase m = e.entity;
         if (!BlockDreamWater.inverted(m)) return;
         double[] a = { e.x, e.y + m.height / 2, e.z, Math.toRadians(m.prevRenderYawOffset + (m.renderYawOffset - m.prevRenderYawOffset) * frame) };
@@ -127,22 +123,19 @@ public class DreamWaterView {
     }
 
     /** The nickname over the head is drawn without the flip: otherwise it hung mirrored and did not turn toward the camera. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onNamePre(RenderLivingEvent.Specials.Pre e) {
+    public static void onNamePre(RenderLivingEvent.Specials.Pre e) {
         if (flipped.contains(e.entity) && axis.containsKey(e.entity) && unflipped.add(e.entity)) GL11.glPopMatrix();
     }
 
     /** The nickname is being drawn: the flip is removed and not yet restored. */
-    private final Set<EntityLivingBase> unflipped = new HashSet<EntityLivingBase>();
+    private static final Set<EntityLivingBase> unflipped = new HashSet<EntityLivingBase>();
 
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-    public void onNamePost(RenderLivingEvent.Specials.Post e) {
+    public static void onNamePost(RenderLivingEvent.Specials.Post e) {
         double[] a = unflipped.remove(e.entity) ? axis.get(e.entity) : null;
         if (a != null) flip(a); // again, so that onPost removes exactly one level
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-    public void onPost(RenderLivingEvent.Post e) {
+    public static void onPost(RenderLivingEvent.Post e) {
         if (!flipped.remove(e.entity)) return;
         axis.remove(e.entity);
         if (!unflipped.remove(e.entity)) GL11.glPopMatrix(); // the nickname was cancelled after the flip was removed - nothing left to remove

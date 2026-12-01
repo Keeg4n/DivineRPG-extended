@@ -31,7 +31,6 @@ import com.divinerpgextended.easter.Easter;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** Look of the Easter eggs ({@link Easter}): icons and models of renamed items, the H.E.V. suit (helmet or goggles), the crowbar, the PG-7 grenade, the sofa with an RPG. */
 public final class EasterClient {
@@ -80,8 +79,6 @@ public final class EasterClient {
     }
 
     public static void init() {
-        Events ev = new Events();
-        com.divinerpgextended.core.EventHub.forge(ev);
         ClientRegistry.bindTileEntitySpecialRenderer(BlockSofa.TileSofa.class, new SofaRenderer());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.easter.EntitySeat.class, new Render() {
 
@@ -115,8 +112,7 @@ public final class EasterClient {
 
     public static class Events {
 
-        @SubscribeEvent
-        public void onStitch(TextureStitchEvent.Pre e) {
+        public static void onStitch(TextureStitchEvent.Pre e) {
             if (e.map.getTextureType() != 1) return;
             crowbar = e.map.registerIcon(D + "easter/crowbar");
             musou = e.map.registerIcon(D + "easter/musou");
@@ -132,8 +128,7 @@ public final class EasterClient {
          * The H.E.V. suit on the player - its own model instead of Realmite armor. The part is by the armor item type (the pass number in this
          * event goes backwards: 3 - helmet, 0 - boots).
          */
-        @SubscribeEvent
-        public void onArmor(RenderPlayerEvent.SetArmorModel e) {
+        public static void onArmor(RenderPlayerEvent.SetArmorModel e) {
             if (!Easter.hev(e.stack) || !(e.stack.getItem() instanceof net.minecraft.item.ItemArmor)) return;
             EasterModels.HevArmor m = HEV_MODEL;
             m.piece = piece(e.stack);

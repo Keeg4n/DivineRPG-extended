@@ -14,7 +14,6 @@ import com.divinerpgextended.cold.Blizzard;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.cold.ColdMessage;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -28,9 +27,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ColdHud extends Gui {
 
     private static final int FLAKES = 60;
-    private final float[][] flakes = new float[FLAKES][];
+    private static final float[][] flakes = new float[FLAKES][];
 
-    public ColdHud() {
+    static {
         Random r = new Random(1234);
         for (int i = 0; i < FLAKES; i++) {
             // dots near the screen edges: x, y as fractions of the screen, size, cold threshold of appearance
@@ -43,8 +42,7 @@ public class ColdHud extends Gui {
         }
     }
 
-    @SubscribeEvent
-    public void onOverlay(RenderGameOverlayEvent.Post event) {
+    public static void onOverlay(RenderGameOverlayEvent.Post event) {
         if (event.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.thePlayer == null || !ColdHandler.inIceika(mc.thePlayer) && ColdMessage.clientCold <= 0) return;
@@ -65,16 +63,14 @@ public class ColdHud extends Gui {
             && Blizzard.exposed(mc.thePlayer);
     }
 
-    @SubscribeEvent
-    public void onFog(EntityViewRenderEvent.FogDensity event) {
+    public static void onFog(EntityViewRenderEvent.FogDensity event) {
         if (!storm(Minecraft.getMinecraft())) return;
         GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_EXP);
         event.density = 0.06F;
         event.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public void onFogColor(EntityViewRenderEvent.FogColors event) {
+    public static void onFogColor(EntityViewRenderEvent.FogColors event) {
         if (!storm(Minecraft.getMinecraft())) return;
         event.red = 0.86F;
         event.green = 0.9F;
@@ -109,7 +105,7 @@ public class ColdHud extends Gui {
     }
 
     /** Frost: light blue stripes along the edges, fading out toward the center, and snowflakes. */
-    private void frost(int w, int h, float k) {
+    private static void frost(int w, int h, float k) {
         int steps = 10, bandX = w / 5, bandY = h / 5;
         for (int s = 0; s < steps; s++) {
             float a = k * 0.6F * (1 - s / (float) steps);
@@ -137,7 +133,7 @@ public class ColdHud extends Gui {
     }
 
     /** Thermometer on the right above the food bar (higher than the air bubbles underwater). */
-    private void thermometer(Minecraft mc, int w, int h, float cold, boolean warm) {
+    private static void thermometer(Minecraft mc, int w, int h, float cold, boolean warm) {
         int x = w / 2 + 10, y = h - (mc.thePlayer.isInWater() ? 59 : 49), len = 81;
         drawRect(x - 1, y - 1, x + len + 1, y + 4, warm ? 0xFFFF9020 : 0xFF202830);
         drawRect(x, y, x + len, y + 3, 0xFF3A4450);

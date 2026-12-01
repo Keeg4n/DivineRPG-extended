@@ -10,8 +10,6 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.magic.ArcanaReserve;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -32,15 +30,14 @@ public class ArcanaText {
         last[at = (at + 1) % last.length] = Math.min(ArcanaRenderer.value, ArcanaReserve.clientMax());
     }
 
-    private float shown() {
+    private static float shown() {
         float v = Math.min(ArcanaRenderer.value, ArcanaReserve.clientMax());
         // real spending (more than 2) is visible at once; jitter of one is suppressed
         for (float x : last) if (x > v && x - v <= 2) v = x;
         return v;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onRender(TickEvent.RenderTickEvent e) {
+    public static void onRender(TickEvent.RenderTickEvent e) {
         Minecraft mc = Minecraft.getMinecraft();
         if (e.phase != TickEvent.Phase.END || mc.currentScreen != null || mc.thePlayer == null || mc.gameSettings.hideGUI) return;
         ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);

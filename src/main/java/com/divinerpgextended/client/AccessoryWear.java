@@ -21,8 +21,6 @@ import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Accessories are visible on the body: items from the sockets of worn armor are drawn over the player model (and other
  * players - armor with sockets reaches the client together with its NBT). The fit is {@link WearData}: for each bone the profile of the
@@ -31,10 +29,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class AccessoryWear {
 
-    private final Map<String, Integer> lists = new HashMap<String, Integer>();
+    private static final Map<String, Integer> lists = new HashMap<String, Integer>();
 
-    @SubscribeEvent
-    public void onRender(RenderPlayerEvent.Specials.Post e) {
+    public static void onRender(RenderPlayerEvent.Specials.Post e) {
         if (!com.divinerpgextended.Config.accessoriesOnBody) return;
         EntityPlayer p = e.entityPlayer;
         if (p.isInvisible()) return;
@@ -89,7 +86,7 @@ public class AccessoryWear {
         return "divine";
     }
 
-    private int list(String key, String profile, int bone) {
+    private static int list(String key, String profile, int bone) {
         String id = key + '/' + profile + '/' + bone;
         Integer l = lists.get(id);
         if (l != null) return l;

@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 
-import com.divinerpgextended.client.ColdHud;
 import com.divinerpgextended.client.CommandFlySpeed;
 import com.divinerpgextended.client.RenderFrostColossus;
 import com.divinerpgextended.client.RenderGreatCadillion;
@@ -62,37 +61,14 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.fml(maulSwing); // keyboard
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.tsunami, new com.divinerpgextended.client.BowRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.stormBow, new com.divinerpgextended.client.BowRender());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ModelWandererArmor.Events()); // Wanderer armor looks
         com.divinerpgextended.DreTab.sort(); // creative tabs - client only
         ClientCommandHandler.instance.registerCommand(new CommandFlySpeed());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.DreBossBar());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.RenderSkyCart.Rider());
-        com.divinerpgextended.client.DreamWaterView dreamView = new com.divinerpgextended.client.DreamWaterView();
-        com.divinerpgextended.core.EventHub.forge(dreamView);
-        com.divinerpgextended.core.EventHub.fml(dreamView);
+        com.divinerpgextended.client.ClientRender render = new com.divinerpgextended.client.ClientRender(); // everything hooked into drawing, in order
+        com.divinerpgextended.core.EventHub.forge(render);
+        com.divinerpgextended.core.EventHub.fml(render); // the frame tick
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryWear()); // accessories from armor sockets on the body
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.SocketTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EdenWater());
-        com.divinerpgextended.client.WeatherHud weatherHud = new com.divinerpgextended.client.WeatherHud();
-        com.divinerpgextended.core.EventHub.forge(weatherHud);
-        com.divinerpgextended.core.EventHub.fml(weatherHud);
-        ColdHud coldHud = new ColdHud();
-        com.divinerpgextended.trinket.DoubleJump.Client airMoves = new com.divinerpgextended.trinket.DoubleJump.Client();
-        com.divinerpgextended.core.EventHub.forge(coldHud);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(coldHud);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(airMoves);
-        com.divinerpgextended.core.EventHub.forge(airMoves);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.client.ArcanaText());
         com.divinerpgextended.debug.DebugClient debugClient = new com.divinerpgextended.debug.DebugClient();
         com.divinerpgextended.core.EventHub.forge(debugClient);
         FMLCommonHandler.instance()

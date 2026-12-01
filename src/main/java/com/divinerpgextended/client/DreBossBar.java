@@ -14,7 +14,6 @@ import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntityLichKing;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -24,11 +23,13 @@ import cpw.mods.fml.relauncher.SideOnly;
  * show the vanilla bar.
  */
 @SideOnly(Side.CLIENT)
-public class DreBossBar extends Gui {
+public class DreBossBar {
 
     private static float health;
     private static long shownAt = -1000;
     private static String theme;
+    /** Draws the strips: drawTexturedModalRect is not static. */
+    private static final Gui GUI = new Gui();
 
     /** Called by the boss renderer every frame while the boss is visible. */
     public static void show(EntityLiving e) {
@@ -55,8 +56,7 @@ public class DreBossBar extends Gui {
         return null;
     }
 
-    @SubscribeEvent
-    public void onOverlay(RenderGameOverlayEvent.Post event) {
+    public static void onOverlay(RenderGameOverlayEvent.Post event) {
         if (event.type != RenderGameOverlayEvent.ElementType.ALL) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.theWorld == null || theme == null || mc.theWorld.getTotalWorldTime() - shownAt > 20) return;
@@ -65,9 +65,9 @@ public class DreBossBar extends Gui {
         GL11.glEnable(GL11.GL_BLEND);
         mc.getTextureManager()
             .bindTexture(new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
-        drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
+        GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
         int fill = (int) (Math.max(0, Math.min(1, health)) * len);
-        if (fill > 0) drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
+        if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
         GL11.glColor4f(1, 1, 1, 1);
     }
 }

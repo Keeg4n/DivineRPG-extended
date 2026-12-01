@@ -11,7 +11,6 @@ import org.lwjgl.opengl.GL11;
 import com.divinerpgextended.world.twilight.WorldStateMessage;
 import com.divinerpgextended.world.twilight.WorldWeather;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -23,8 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class WeatherHud extends Gui {
 
-    @SubscribeEvent
-    public void onOverlay(RenderGameOverlayEvent.Post event) {
+    public static void onOverlay(RenderGameOverlayEvent.Post event) {
         if (event.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
         Minecraft mc = Minecraft.getMinecraft();
         float heat = WorldStateMessage.clientHeat;
@@ -43,7 +41,7 @@ public class WeatherHud extends Gui {
     }
 
     /** Haze: warm stripes along the edges, fading out toward the center. */
-    private void haze(int w, int h, float k) {
+    private static void haze(int w, int h, float k) {
         int steps = 8, bandX = w / 6, bandY = h / 6;
         for (int s = 0; s < steps; s++) {
             int c = ((int) (k * 0.45F * (1 - s / (float) steps) * 255) << 24) | 0xFF8020;

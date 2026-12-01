@@ -14,7 +14,6 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.perk.FrostBite;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -25,8 +24,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class FrostRender {
 
-    @SubscribeEvent
-    public void onPost(RenderLivingEvent.Post e) {
+    public static void onPost(RenderLivingEvent.Post e) {
         Long end = FrostBite.CLIENT.get(e.entity.getEntityId());
         if (end == null) return;
         long left = end - System.currentTimeMillis();

@@ -22,7 +22,6 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.cold.ColdHandler;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -348,11 +347,10 @@ public class DoubleJump {
         /** In this flight the player already stood on the carpet (for Wind Master: after that the carpet can also rise). */
         private static boolean carpetOn;
         /** Who is currently standing on the carpet (by the last frame) - they do not move their legs. */
-        private final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<Integer>();
+        private static final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<Integer>();
 
         /** They stand on the carpet, not run: damp the leg swing before rendering the player. */
-        @SubscribeEvent
-        public void onRenderPlayer(net.minecraftforge.client.event.RenderPlayerEvent.Pre e) {
+        public static void onRenderPlayer(net.minecraftforge.client.event.RenderPlayerEvent.Pre e) {
             if (!CARPET_NOW.contains(e.entityPlayer.getEntityId())) return;
             e.entityPlayer.limbSwingAmount = 0;
             e.entityPlayer.prevLimbSwingAmount = 0;
@@ -365,8 +363,7 @@ public class DoubleJump {
          * The carpet underfoot: red wool with a golden border, rotated with the player's body and gently waving. Own - by
          * own hovering, others - by server messages.
          */
-        @SubscribeEvent
-        public void onRenderWorld(net.minecraftforge.client.event.RenderWorldLastEvent e) {
+        public static void onRenderWorld(net.minecraftforge.client.event.RenderWorldLastEvent e) {
             Minecraft mc = Minecraft.getMinecraft();
             if (mc.theWorld == null || mc.thePlayer == null) return;
             long now = System.currentTimeMillis();
@@ -529,8 +526,7 @@ public class DoubleJump {
         }
 
         /** Carpet or wing reserve bar under the crosshair while it is being spent. */
-        @SubscribeEvent
-        public void onOverlay(RenderGameOverlayEvent.Post e) {
+        public static void onOverlay(RenderGameOverlayEvent.Post e) {
             // after the whole interface, not after the crosshair: in third person a single gray backdrop was drawn after the crosshair
             if (e.type != RenderGameOverlayEvent.ElementType.ALL || !airborne) return;
             boolean wings = clientWing > 0;

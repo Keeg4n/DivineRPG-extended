@@ -15,8 +15,6 @@ import org.lwjgl.opengl.GL11;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.item.ItemWandererArmor;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Wanderer armor look by tier R1-R7, the first tier core and the Crown R8: mesh and atlas from tools/wanderer_armor.py. The pose is like the player's armor (ModelBiped
  * bones), on each bone are the details of the worn part (helmet, chest, legs, boots), like the H.E.V. suit. Glowing details
@@ -204,8 +202,8 @@ public class ModelWandererArmor extends ModelBiped {
 
         /** An empty skin: the body is not drawn, while everything held on its bones (the item in hand, accessories) stays in place. */
         private static final ResourceLocation CLEAR = new ResourceLocation(D, "textures/entity/clear_skin.png");
-        private net.minecraft.client.entity.AbstractClientPlayer hidden;
-        private ResourceLocation saved;
+        private static net.minecraft.client.entity.AbstractClientPlayer hidden;
+        private static ResourceLocation saved;
 
         /** Full Wraith set (Crown of Flight R8). */
         static boolean ghost(net.minecraft.entity.player.EntityPlayer p) {
@@ -220,16 +218,14 @@ public class ModelWandererArmor extends ModelBiped {
          * The Wraith is translucent: the world must be visible through the plate, not the player's skin. While drawing a player in the full set his
          * skin is an empty texture (the body is nothing, instead of hiding the model parts: the item in hand and accessories are held on their bones).
          */
-        @SubscribeEvent
-        public void onPre(RenderPlayerEvent.Pre e) {
+        public static void onPre(RenderPlayerEvent.Pre e) {
             if (!(e.entityPlayer instanceof net.minecraft.client.entity.AbstractClientPlayer) || !ghost(e.entityPlayer)) return;
             hidden = (net.minecraft.client.entity.AbstractClientPlayer) e.entityPlayer;
             saved = hidden.locationSkin;
             hidden.locationSkin = CLEAR;
         }
 
-        @SubscribeEvent(receiveCanceled = true)
-        public void onPost(RenderPlayerEvent.Post e) {
+        public static void onPost(RenderPlayerEvent.Post e) {
             if (hidden == null || e.entityPlayer != hidden) return;
             hidden.locationSkin = saved;
             hidden = null;
@@ -250,8 +246,7 @@ public class ModelWandererArmor extends ModelBiped {
             net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, b % 65536, b / 65536);
         }
 
-        @SubscribeEvent
-        public void onArmor(RenderPlayerEvent.SetArmorModel e) {
+        public static void onArmor(RenderPlayerEvent.SetArmorModel e) {
             if (e.stack == null || !(e.stack.getItem() instanceof ItemWandererArmor)) return;
             if (!ItemWandererArmor.hasLook(ArmorData.tier(e.stack))) return;
             int look = ItemWandererArmor.look(e.stack);

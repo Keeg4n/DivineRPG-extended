@@ -4,7 +4,6 @@ import net.minecraftforge.client.event.TextureStitchEvent;
 
 import com.divinerpgextended.asm.hooks.WaterHooks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -12,8 +11,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class EdenWater {
 
-    @SubscribeEvent
-    public void onStitch(TextureStitchEvent.Pre e) {
+    public static void onStitch(TextureStitchEvent.Pre e) {
         if (e.map.getTextureType() != 0) return;
         WaterHooks.still = e.map.registerIcon("divinerpgextended:eden_water_still");
         WaterHooks.flow = e.map.registerIcon("divinerpgextended:eden_water_flow");

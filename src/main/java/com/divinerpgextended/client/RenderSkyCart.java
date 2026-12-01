@@ -18,8 +18,6 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.entity.EntitySkyCart;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -107,10 +105,9 @@ public class RenderSkyCart extends Render {
      */
     public static class Rider {
 
-        private final Set<EntityPlayer> pushed = new HashSet<EntityPlayer>();
+        private static final Set<EntityPlayer> pushed = new HashSet<EntityPlayer>();
 
-        @SubscribeEvent(priority = EventPriority.LOWEST)
-        public void onPre(RenderPlayerEvent.Pre e) {
+        public static void onPre(RenderPlayerEvent.Pre e) {
             EntityPlayer p = e.entityPlayer;
             if (!(p.ridingEntity instanceof EntitySkyCart)) return;
             EntitySkyCart c = (EntitySkyCart) p.ridingEntity;
@@ -133,12 +130,11 @@ public class RenderSkyCart extends Render {
             pushed.add(p);
         }
 
-        @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-        public void onPost(RenderPlayerEvent.Post e) {
+        public static void onPost(RenderPlayerEvent.Post e) {
             if (pushed.remove(e.entityPlayer)) GL11.glPopMatrix();
         }
 
-        private final Set<net.minecraft.entity.EntityLivingBase> mobs = new HashSet<net.minecraft.entity.EntityLivingBase>();
+        private static final Set<net.minecraft.entity.EntityLivingBase> mobs = new HashSet<net.minecraft.entity.EntityLivingBase>();
 
         /** Fraction of the frame tick (the mob event does not have it, so it is read from the game timer). */
         private static float partialTicks() {
@@ -146,8 +142,7 @@ public class RenderSkyCart extends Render {
         }
 
         /** A mob in the cart is rotated together with it in the same way (drawn from e.x, e.y, e.z - the point of its feet). */
-        @SubscribeEvent(priority = EventPriority.LOWEST)
-        public void onMobPre(net.minecraftforge.client.event.RenderLivingEvent.Pre e) {
+        public static void onMobPre(net.minecraftforge.client.event.RenderLivingEvent.Pre e) {
             net.minecraft.entity.EntityLivingBase m = e.entity;
             if (m instanceof EntityPlayer || !(m.ridingEntity instanceof EntitySkyCart)) return;
             EntitySkyCart c = (EntitySkyCart) m.ridingEntity;
@@ -168,8 +163,7 @@ public class RenderSkyCart extends Render {
             mobs.add(m);
         }
 
-        @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
-        public void onMobPost(net.minecraftforge.client.event.RenderLivingEvent.Post e) {
+        public static void onMobPost(net.minecraftforge.client.event.RenderLivingEvent.Post e) {
             if (mobs.remove(e.entity)) GL11.glPopMatrix();
         }
     }
