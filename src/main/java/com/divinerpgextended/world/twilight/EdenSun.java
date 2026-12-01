@@ -72,13 +72,25 @@ public class EdenSun {
         if (h >= 100) p.setFire(2);
     }
 
+    /** Even without a change, the state goes to the client once in this many ticks (while it is sent at all). */
+    static final int KEEP_ALIVE = 600;
+    /** What was last sent to each player entity: {heat bits, phase, dimension, ticksExisted}. Weak keys by identity (a respawned player is new). */
+    private static final java.util.concurrent.ConcurrentMap<EntityPlayer, int[]> SENT = new com.google.common.collect.MapMaker().weakKeys().makeMap();
+
+    /** Once a second: the heat step; the heat and the weather phase go to the client when they differ from what it was last sent. */
     public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         float was = heat(p);
         step(p);
         boolean weather = p.dimension == ConfigurationHelper.wildwood || p.dimension == ConfigurationHelper.apalachia;
-        if (p instanceof EntityPlayerMP && !(p instanceof net.minecraftforge.common.util.FakePlayer) && (weather || p.dimension == ConfigurationHelper.eden || was > 0))
-            ColdHandler.NET.sendTo(new WorldStateMessage(heat(p), weather ? WorldWeather.get(p.worldObj).phase : WorldWeather.CALM), (EntityPlayerMP) p);
+        if (!(p instanceof EntityPlayerMP) || p instanceof net.minecraftforge.common.util.FakePlayer || !(weather || p.dimension == ConfigurationHelper.eden || was > 0))
+            return;
+        float heat = heat(p);
+        int phase = weather ? WorldWeather.get(p.worldObj).phase : WorldWeather.CALM;
+        int[] last = SENT.get(p);
+        if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < KEEP_ALIVE) return;
+        SENT.put(p, new int[] { Float.floatToIntBits(heat), phase, p.dimension, p.ticksExisted });
+        ColdHandler.NET.sendTo(new WorldStateMessage(heat, phase), (EntityPlayerMP) p);
     }
 }

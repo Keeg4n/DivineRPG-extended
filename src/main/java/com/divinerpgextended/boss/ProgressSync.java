@@ -16,12 +16,17 @@ import cpw.mods.fml.relauncher.Side;
 
 /**
  * To the client - which bosses are killed. Needed by Divine merchants: their window builds the trade list on the client, and for the list by
- * progress to match the server's, the client must know the progress. Sent on login, right after a boss is counted, and
- * once a second (in case of desync).
+ * progress to match the server's, the client must know the progress. Sent on login, right after a boss is counted, and when the
+ * once-a-second check sees a change since the last send (a new entity after respawn, another world, or every {@link #KEEP_ALIVE} ticks in
+ * case of desync - sent anyway).
  */
 public class ProgressSync {
 
     private static int clientMask, clientDream;
+    /** Even without a change, once in this many ticks. */
+    static final int KEEP_ALIVE = 600;
+    /** What was last sent to each player entity: {mask, dream, dimension, ticksExisted}. Weak keys by identity (a respawned player is new). */
+    private static final java.util.concurrent.ConcurrentMap<EntityPlayer, int[]> SENT = new com.google.common.collect.MapMaker().weakKeys().makeMap();
 
     /**
      * The player's Dream gifts (Vethea bosses) - on the client from what was sent; for other players the client does not know and treats the dream as
@@ -42,7 +47,12 @@ public class ProgressSync {
     }
 
     public static void send(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Mask(BossProgress.mask(p), com.divinerpgextended.vethea.VetheaFloors.dreamMask(p)), (EntityPlayerMP) p);
+        if (p instanceof EntityPlayerMP) send((EntityPlayerMP) p, BossProgress.mask(p), com.divinerpgextended.vethea.VetheaFloors.dreamMask(p));
+    }
+
+    private static void send(EntityPlayerMP p, int mask, int dream) {
+        SENT.put(p, new int[] { mask, dream, p.dimension, p.ticksExisted });
+        ColdHandler.NET.sendTo(new Mask(mask, dream), p);
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
@@ -50,7 +60,12 @@ public class ProgressSync {
     }
 
     public static void onTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 20 == 0) send(e.player);
+        if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 20 != 0 || !(e.player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP p = (EntityPlayerMP) e.player;
+        int mask = BossProgress.mask(p), dream = com.divinerpgextended.vethea.VetheaFloors.dreamMask(p);
+        int[] last = SENT.get(p);
+        if (last != null && last[0] == mask && last[1] == dream && last[2] == p.dimension && p.ticksExisted - last[3] < KEEP_ALIVE) return;
+        send(p, mask, dream);
     }
 
     public static class Mask implements IMessage {

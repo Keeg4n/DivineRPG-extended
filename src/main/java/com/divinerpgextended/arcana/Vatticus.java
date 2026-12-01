@@ -144,13 +144,29 @@ public class Vatticus {
         return l.get(p.worldObj.rand.nextInt(l.size()));
     }
 
+    /** Even without a change, the maximum goes to the client once in this many ticks. */
+    static final int KEEP_ALIVE = 600;
+    /** What was last sent to each player entity: {maximum bits, dimension, ticksExisted}. Weak keys by identity (a respawned player is new). */
+    private static final java.util.concurrent.ConcurrentMap<EntityPlayer, int[]> SENT = new com.google.common.collect.MapMaker().weakKeys().makeMap();
+
     /** To the client - its arcana maximum (for the Divine bar). */
     public static void sync(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(ArcanaReserve.max(p)), (EntityPlayerMP) p);
+        if (p instanceof EntityPlayerMP) sync((EntityPlayerMP) p, ArcanaReserve.max(p));
     }
 
+    private static void sync(EntityPlayerMP p, float max) {
+        SENT.put(p, new int[] { Float.floatToIntBits(max), p.dimension, p.ticksExisted });
+        ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(max), p);
+    }
+
+    /** Every 2 seconds: sent if the maximum changed since the last send (or the entity or world is new, or {@link #KEEP_ALIVE} passed). */
     public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 40 == 0) sync(e.player);
+        if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 40 != 0 || !(e.player instanceof EntityPlayerMP)) return;
+        EntityPlayerMP p = (EntityPlayerMP) e.player;
+        float max = ArcanaReserve.max(p);
+        int[] last = SENT.get(p);
+        if (last != null && last[0] == Float.floatToIntBits(max) && last[1] == p.dimension && p.ticksExisted - last[2] < KEEP_ALIVE) return;
+        sync(p, max);
     }
 
     /** On world change and respawn Divine sets arcana to exactly 200 (hardcoded) - we fill it up to the real maximum. */
