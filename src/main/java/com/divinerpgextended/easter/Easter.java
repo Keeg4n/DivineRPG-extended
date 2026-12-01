@@ -77,10 +77,6 @@ public final class Easter {
         }
     }
 
-    public static void registerMessages() {
-        com.divinerpgextended.cold.ColdHandler.NET.registerMessage(ToggleHandler.class, Toggle.class, 20, cpw.mods.fml.relauncher.Side.CLIENT);
-    }
-
     static boolean named(ItemStack s, String... names) {
         if (s == null || !s.hasDisplayName()) return false;
         String n = s.getDisplayName().trim();
@@ -208,7 +204,7 @@ public final class Easter {
 
         public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
             if (e.player instanceof net.minecraft.entity.player.EntityPlayerMP)
-                com.divinerpgextended.cold.ColdHandler.NET.sendTo(new Toggle(com.divinerpgextended.Config.easterEggs), (net.minecraft.entity.player.EntityPlayerMP) e.player);
+                com.divinerpgextended.core.Net.CH.sendTo(new Toggle(com.divinerpgextended.Config.easterEggs), (net.minecraft.entity.player.EntityPlayerMP) e.player);
         }
 
         public static void onTick(TickEvent.PlayerTickEvent e) {

@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.perk.AmmoLoad;
 
@@ -34,7 +34,7 @@ public class AmmoLoadKey {
         if (t == sent) return;
         sent = t;
         note(p, "asking the server to load");
-        ColdHandler.NET.sendToServer(new AmmoLoad.Load());
+        Net.CH.sendToServer(new AmmoLoad.Load());
     }
 
     private static long noted = -1;

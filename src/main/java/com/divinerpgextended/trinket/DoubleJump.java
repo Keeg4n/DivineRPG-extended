@@ -20,7 +20,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -84,12 +84,6 @@ public class DoubleJump {
     static int clientAllowed, clientCarpet, clientWing;
     /** Dream wing takeoff reserve by tier (ticks; climb speed up to 0.6 block per tick - enough for a 48-block floor). */
     private static final int[] WING_TICKS = { 0, 85, 100, 120 };
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(SyncHandler.class, Sync.class, 6, Side.CLIENT);
-        ColdHandler.NET.registerMessage(JumpHandler.class, Jump.class, 7, Side.SERVER);
-        ColdHandler.NET.registerMessage(CarpetStateHandler.class, CarpetState.class, 9, Side.CLIENT);
-    }
 
     public static boolean twilight(int d) {
         return d == ConfigurationHelper.eden || d == ConfigurationHelper.wildwood || d == ConfigurationHelper.apalachia
@@ -208,7 +202,7 @@ public class DoubleJump {
         boolean onCarpet = hovering && s.hoverRun >= 1 || gliding;
         if (onCarpet != s.carpetShown || onCarpet && p.ticksExisted % 20 == 0) {
             s.carpetShown = onCarpet;
-            ColdHandler.NET.sendToAllAround(new CarpetState(p.getEntityId(), onCarpet),
+            Net.CH.sendToAllAround(new CarpetState(p.getEntityId(), onCarpet),
                 new cpw.mods.fml.common.network.NetworkRegistry.TargetPoint(p.dimension, p.posX, p.posY, p.posZ, 96));
         }
         // debug: start of hovering (5 ticks in a row, so as not to confuse with the top of a jump) and takeoff
@@ -223,7 +217,7 @@ public class DoubleJump {
             s.sentJumps = a;
             s.sentCarpet = carpet;
             s.sentWing = wing;
-            ColdHandler.NET.sendTo(new Sync(a, carpet, wing), p);
+            Net.CH.sendTo(new Sync(a, carpet, wing), p);
         }
     }
 
@@ -522,7 +516,7 @@ public class DoubleJump {
                 p.worldObj.spawnParticle("cloud", p.posX + Math.cos(a) * 0.5, p.boundingBox.minY, p.posZ + Math.sin(a) * 0.5,
                     Math.cos(a) * 0.08, -0.05, Math.sin(a) * 0.08);
             }
-            ColdHandler.NET.sendToServer(new Jump());
+            Net.CH.sendToServer(new Jump());
         }
 
         /** Carpet or wing reserve bar under the crosshair while it is being spent. */

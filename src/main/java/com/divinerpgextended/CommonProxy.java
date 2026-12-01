@@ -41,21 +41,7 @@ public class CommonProxy {
         ModItems.register();
         ModBlocks.register();
         ColdHandler.init();
-        com.divinerpgextended.arcana.MerchantMessages.register();
-        com.divinerpgextended.accessory.AccessoryMessages.register();
-        com.divinerpgextended.boss.ProgressSync.register();
-        com.divinerpgextended.trinket.DoubleJump.register();
-        com.divinerpgextended.boss.EnderGear.register();
-        com.divinerpgextended.perk.RangedRoles.registerMessages();
-        com.divinerpgextended.perk.MeleeRoles.registerMessages();
-        com.divinerpgextended.ServerBalance.registerMessages(); // balance values the client shows
-        com.divinerpgextended.perk.DreEnchants.registerMessages();
-        com.divinerpgextended.perk.PerkEffects.registerMessages(); // the Shadow core speed - to the clients
-        com.divinerpgextended.world.NoteInstruments.registerMessages();
-        com.divinerpgextended.perk.AmmoLoad.register();
-        com.divinerpgextended.debug.Debug.register();
-        com.divinerpgextended.perk.FrostBite.register(); // ice block of a frozen mob - to the clients
-        com.divinerpgextended.block.DreamWaterWorlds.register(); // worlds with Dream Water - to the clients
+        com.divinerpgextended.core.Net.register(); // all network messages
     }
 
     public void init(FMLInitializationEvent event) {
@@ -88,7 +74,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.fml(skythernWinds);
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
-        com.divinerpgextended.easter.Easter.registerMessages();
         com.divinerpgextended.boss.BossArena arena = new com.divinerpgextended.boss.BossArena();
         com.divinerpgextended.core.EventHub.forge(arena);
         com.divinerpgextended.core.EventHub.fml(arena);
@@ -115,7 +100,6 @@ public class CommonProxy {
             RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         GameRegistry.addRecipe(new com.divinerpgextended.boss.NetherArsenal.Reload());
 
-        com.divinerpgextended.bestiary.Bestiary.registerMessages();
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
         // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)

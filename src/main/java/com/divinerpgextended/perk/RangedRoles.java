@@ -342,7 +342,7 @@ public class RangedRoles {
             String sig = q + "/" + left + "/" + pouch;
             if (!sig.equals(QUIVER_SENT.get(p))) {
                 QUIVER_SENT.put(p, sig);
-                com.divinerpgextended.cold.ColdHandler.NET.sendTo(new QuiverSync(q, left, pouch), (net.minecraft.entity.player.EntityPlayerMP) p);
+                com.divinerpgextended.core.Net.CH.sendTo(new QuiverSync(q, left, pouch), (net.minecraft.entity.player.EntityPlayerMP) p);
             }
         }
     }
@@ -383,10 +383,6 @@ public class RangedRoles {
             com.divinerpgextended.accessory.Accessories.clientLeftovers = msg.leftovers;
             return null;
         }
-    }
-
-    public static void registerMessages() {
-        com.divinerpgextended.cold.ColdHandler.NET.registerMessage(QuiverSyncHandler.class, QuiverSync.class, 10, cpw.mods.fml.relauncher.Side.CLIENT);
     }
 
     public static final String TMP_INF = "dreTmpInfinity";

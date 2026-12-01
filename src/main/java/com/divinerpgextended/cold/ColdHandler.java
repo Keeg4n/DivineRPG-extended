@@ -25,15 +25,13 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.block.BlockBrazier;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.common.network.NetworkRegistry;
-import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Iceika cold. The 0-100 scale grows from zero to full freezing in about 4 minutes (twice as fast in water, twice as slow in the
@@ -44,8 +42,6 @@ import cpw.mods.fml.relauncher.Side;
  */
 public class ColdHandler {
 
-    public static final SimpleNetworkWrapper NET = NetworkRegistry.INSTANCE.newSimpleChannel("dre_cold");
-
     private static final String KEY = "dreCold", WARM = "dreWarm", HEAT = "dreHeat", SENT = "dreColdSent";
     public static final float RATE = 100F / 240F; // per second
     private static final int WARM_SECONDS = 60, HEAT_SECONDS = 5;
@@ -54,8 +50,6 @@ public class ColdHandler {
     private static final Map<Item, Integer> FOOD = new HashMap<Item, Integer>();
 
     public static void init() {
-        NET.registerMessage(ColdMessage.Handler.class, ColdMessage.class, 0, Side.CLIENT);
-        NET.registerMessage(com.divinerpgextended.world.twilight.WorldStateMessage.Handler.class, com.divinerpgextended.world.twilight.WorldStateMessage.class, 40, Side.CLIENT);
         FOOD.put(ItemsFood.tomato, 25);
         FOOD.put(ItemsFood.hotPie, 50);
         FOOD.put(ItemsFood.advMushroomStew, 40);
@@ -156,7 +150,7 @@ public class ColdHandler {
         if (!inIceika(p) && Math.abs(sent - cold) < 0.01F && p.ticksExisted % 100 != 0) return;
         d.setFloat(SENT, cold);
         Blizzard b = inIceika(p) ? Blizzard.get(p.worldObj) : null;
-        NET.sendTo(new ColdMessage(cold, warm, b == null ? Blizzard.CALM : b.phase, b == null ? 0 : b.windX,
+        Net.CH.sendTo(new ColdMessage(cold, warm, b == null ? Blizzard.CALM : b.phase, b == null ? 0 : b.windX,
             b == null ? 0 : b.windZ), (EntityPlayerMP) p);
     }
 

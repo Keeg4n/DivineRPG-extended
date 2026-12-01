@@ -9,13 +9,12 @@ import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.minecraft.block.Block;
 import net.minecraftforge.event.world.NoteBlockEvent;
 
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 import io.netty.buffer.ByteBuf;
 
 /**
@@ -72,11 +71,7 @@ public final class NoteInstruments {
         e.setCanceled(true);
         int note = e.getVanillaNoteId();
         e.world.playSoundEffect(e.x + 0.5, e.y + 0.5, e.z + 0.5, "divinerpgextended:note." + s, 3.0F, pitch(note));
-        ColdHandler.NET.sendToAllAround(new Fx(e.x, e.y, e.z, note), new TargetPoint(e.world.provider.dimensionId, e.x + 0.5, e.y + 0.5, e.z + 0.5, 64));
-    }
-
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(FxHandler.class, Fx.class, 24, Side.CLIENT);
+        Net.CH.sendToAllAround(new Fx(e.x, e.y, e.z, note), new TargetPoint(e.world.provider.dimensionId, e.x + 0.5, e.y + 0.5, e.z + 0.5, 64));
     }
 
     /** Note particles to spawn on the client: {x, y, z, note}. Filled on the network thread, emptied on the client tick. */

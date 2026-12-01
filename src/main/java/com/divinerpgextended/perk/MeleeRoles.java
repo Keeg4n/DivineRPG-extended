@@ -14,7 +14,7 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.arcana.WeaponOrigin;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -22,7 +22,6 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.Side;
 
 import io.netty.buffer.ByteBuf;
 
@@ -161,12 +160,8 @@ public class MeleeRoles {
     /** On the client - what the server sent at login (null - nothing yet). The client's own config would lie in the tooltip. */
     public static Sync shown;
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(SyncHandler.class, Sync.class, 21, Side.CLIENT);
-    }
-
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(Config.meleeRoles, Config.meleeRolesPvp), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new Sync(Config.meleeRoles, Config.meleeRolesPvp), (EntityPlayerMP) e.player);
     }
 
     public static class Sync implements IMessage {

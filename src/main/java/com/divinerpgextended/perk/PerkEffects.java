@@ -28,7 +28,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.item.ArmorCore;
@@ -38,7 +38,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /** Effects of perks and the core of the full Wanderer armor set, and bonuses of Divine's water sets (Kraken, Aquastrive). */
 public class PerkEffects {
@@ -374,13 +373,9 @@ public class PerkEffects {
         return Double.isNaN(shadowFromServer) ? 1.0 : shadowFromServer;
     }
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(ShadowSpeedHandler.class, ShadowSpeed.class, 30, Side.CLIENT);
-    }
-
     /** Login step: the server's Shadow core speed goes to the client. */
     public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new ShadowSpeed(Config.coreShadowSpeed), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new ShadowSpeed(Config.coreShadowSpeed), (EntityPlayerMP) e.player);
     }
 
     public static class ShadowSpeed implements IMessage {

@@ -33,11 +33,6 @@ public class EnderGear {
     public static final float COST = 25F, RESCUE_HURT = 6F;
     static final String SAFE_X = "dreSafeX", SAFE_Y = "dreSafeY", SAFE_Z = "dreSafeZ", RESCUE_AT = "dreRescueAt";
 
-    public static void register() {
-        com.divinerpgextended.cold.ColdHandler.NET.registerMessage(BlinkHandler.class, Blink.class, 13, cpw.mods.fml.relauncher.Side.SERVER);
-        com.divinerpgextended.cold.ColdHandler.NET.registerMessage(FailHandler.class, Fail.class, 14, cpw.mods.fml.relauncher.Side.CLIENT);
-    }
-
     /** Server -> client: why the step failed (translation key) - as a line above the hotbar (in 1.7.10 the chat has no such place). */
     public static class Fail implements cpw.mods.fml.common.network.simpleimpl.IMessage {
 
@@ -86,7 +81,7 @@ public class EnderGear {
             EntityPlayerMP p = ctx.getServerHandler().playerEntity;
             if (!EnderColors.fullSet(p) || !EnderColors.sword(p.getHeldItem())) return null;
             String why = tryBlink(p);
-            if (why != null && !why.isEmpty()) com.divinerpgextended.cold.ColdHandler.NET.sendTo(new Fail(why), p); // cooldown - silently: while running, double W is pressed often
+            if (why != null && !why.isEmpty()) com.divinerpgextended.core.Net.CH.sendTo(new Fail(why), p); // cooldown - silently: while running, double W is pressed often
             if (why != null) p.worldObj.playSoundAtEntity(p, "random.fizz", 0.25F, 1.8F);
             return null;
         }
@@ -248,7 +243,7 @@ public class EnderGear {
             sinceTap++;
             if (down && !wasDown) {
                 if (sinceTap <= DOUBLE_TAP && EnderColors.fullSet(p) && EnderColors.sword(p.getHeldItem())) {
-                    com.divinerpgextended.cold.ColdHandler.NET.sendToServer(new Blink());
+                    com.divinerpgextended.core.Net.CH.sendToServer(new Blink());
                     sinceTap = 100; // third press - a pair again
                 } else sinceTap = 0;
             }

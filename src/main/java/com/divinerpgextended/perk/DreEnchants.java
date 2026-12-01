@@ -25,7 +25,7 @@ import net.minecraftforge.common.config.Property;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.DivineRPGExtended;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.station.AltarEnchant;
 import com.divinerpgextended.vethea.WeaponKind;
@@ -34,7 +34,6 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 import io.netty.buffer.ByteBuf;
 
@@ -305,7 +304,7 @@ public final class DreEnchants {
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(true), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new Sync(true), (EntityPlayerMP) e.player);
     }
 
     // ---------------- the enchantment ----------------
@@ -376,10 +375,6 @@ public final class DreEnchants {
 
     /** On the client - what the server sent at login (null - nothing yet: the client's own numbers). */
     public static Sync shown;
-
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(SyncHandler.class, Sync.class, 23, Side.CLIENT);
-    }
 
     /** The numbers for the tooltip: from the server if it sent them, otherwise the client's own. */
     public static Sync numbers() {

@@ -5,14 +5,13 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * To the client - which bosses are killed. Needed by Divine merchants: their window builds the trade list on the client, and for the list by
@@ -36,10 +35,6 @@ public class ProgressSync {
         return p == com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer() ? clientDream : -1;
     }
 
-    public static void register() {
-        ColdHandler.NET.registerMessage(Handler.class, Mask.class, 5, Side.CLIENT);
-    }
-
     /** Whether the boss is killed - on the server from the player's data, on the client from the sent mask. */
     public static boolean has(EntityPlayer p, Boss b) {
         if (p.worldObj.isRemote) return (clientMask & b.bit()) != 0;
@@ -52,7 +47,7 @@ public class ProgressSync {
 
     private static void send(EntityPlayerMP p, int mask, int dream) {
         SENT.put(p, new int[] { mask, dream, p.dimension, p.ticksExisted });
-        ColdHandler.NET.sendTo(new Mask(mask, dream), p);
+        Net.CH.sendTo(new Mask(mask, dream), p);
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {

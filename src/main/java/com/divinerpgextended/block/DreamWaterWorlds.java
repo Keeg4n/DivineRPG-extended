@@ -6,13 +6,12 @@ import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Worlds that may hold Dream Water ({@link BlockDreamWater}): Vethea always, any other world once Dream Water is seen in it - placed or
@@ -50,16 +49,12 @@ public final class DreamWaterWorlds {
         if (w.isRemote || w.provider.dimensionId == ConfigurationHelper.vethea || !add(w.provider.dimensionId)) return;
         net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
         if (s != null && s.getConfigurationManager() != null && !s.getConfigurationManager().playerEntityList.isEmpty())
-            ColdHandler.NET.sendToAll(new Sync(new int[] { w.provider.dimensionId }));
+            Net.CH.sendToAll(new Sync(new int[] { w.provider.dimensionId }));
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         int[] d = dims;
-        if (d.length > 0 && e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(d), (EntityPlayerMP) e.player);
-    }
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(Handler.class, Sync.class, 25, Side.CLIENT);
+        if (d.length > 0 && e.player instanceof EntityPlayerMP) Net.CH.sendTo(new Sync(d), (EntityPlayerMP) e.player);
     }
 
     public static class Sync implements IMessage {

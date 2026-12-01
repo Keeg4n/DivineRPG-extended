@@ -15,13 +15,12 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
-import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.core.EventHub;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Debugging for the modpack: /dredebug. For the player who turned it on, details of damage, healing, effects and addon mechanics go to
@@ -43,10 +42,6 @@ public final class Debug {
     /** Client: the server turned debugging on for this player - record keys and windows. */
     static volatile boolean clientOn;
     private static DebugLog log;
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(StateHandler.class, State.class, 8, Side.CLIENT);
-    }
 
     public static boolean any() {
         return !ON.isEmpty();
@@ -174,6 +169,6 @@ public final class Debug {
     }
 
     static void sendState(EntityPlayerMP p, boolean on) {
-        ColdHandler.NET.sendTo(new State(on), p);
+        Net.CH.sendTo(new State(on), p);
     }
 }

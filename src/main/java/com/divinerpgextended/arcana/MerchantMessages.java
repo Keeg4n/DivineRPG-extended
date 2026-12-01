@@ -2,23 +2,14 @@ package com.divinerpgextended.arcana;
 
 import io.netty.buffer.ByteBuf;
 
-import com.divinerpgextended.cold.ColdHandler;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /** Memory Crystal network: the server opens a window with portraits, the client asks to summon a merchant. */
 public final class MerchantMessages {
 
     private MerchantMessages() {}
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(OpenHandler.class, Open.class, 1, Side.CLIENT);
-        ColdHandler.NET.registerMessage(SummonHandler.class, Summon.class, 2, Side.SERVER);
-        ColdHandler.NET.registerMessage(ArcanaMaxHandler.class, ArcanaMax.class, 3, Side.CLIENT);
-    }
 
     /** Server -> client: the player's maximum arcana (Vatticus quests raise it above 200). */
     public static class ArcanaMax implements IMessage {

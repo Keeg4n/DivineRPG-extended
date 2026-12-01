@@ -7,12 +7,9 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.cold.ColdHandler;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Loading a weapon: sneak and right-click ({@link com.divinerpgextended.client.AmmoLoadKey}). The client only asks, the server
@@ -25,10 +22,6 @@ public final class AmmoLoad {
     public static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager.getLogger("DRE-Ammo");
 
     private AmmoLoad() {}
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(Handler.class, Load.class, 15, Side.SERVER);
-    }
 
     /** Load the weapon in hand (throwable - gather into one stack). @return how much went in */
     public static int load(EntityPlayer p) {

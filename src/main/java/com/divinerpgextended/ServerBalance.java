@@ -2,13 +2,12 @@ package com.divinerpgextended;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 import io.netty.buffer.ByteBuf;
 
@@ -26,13 +25,9 @@ public final class ServerBalance {
 
     private ServerBalance() {}
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(Handler.class, Values.class, 31, Side.CLIENT);
-    }
-
     /** A step of PlayerSessions.login. */
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Values(true), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new Values(true), (EntityPlayerMP) e.player);
     }
 
     public static class Values implements IMessage {
