@@ -151,11 +151,14 @@ public enum Perk {
         return null;
     }
 
+    private static final java.util.Map<String, Perk> BY_NAME = new java.util.HashMap<String, Perk>();
+
+    static {
+        for (Perk p : values()) BY_NAME.put(p.name(), p);
+    }
+
+    /** The perk by its name or null (a lookup, not valueOf with an exception for unknown names). */
     public static Perk byName(String name) {
-        try {
-            return valueOf(name);
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
+        return BY_NAME.get(name);
     }
 }

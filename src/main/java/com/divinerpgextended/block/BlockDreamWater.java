@@ -55,6 +55,15 @@ public class BlockDreamWater extends BlockFluidClassic {
         if (sources >= 2 && (w.getBlock(x, y + 1, z).getMaterial().isSolid() || isSource(w, x, y + 1, z))) w.setBlock(x, y, z, this, 0, 3);
     }
 
+    /** Dream Water appears here (placed, flowing, generated): its world may hold it from now on, and its chunk is scanned on every load. */
+    @Override
+    public void onBlockAdded(World w, int x, int y, int z) {
+        super.onBlockAdded(w, x, y, z);
+        if (w.isRemote || w.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.vethea) return;
+        DreamWaterWorlds.mark(w);
+        com.divinerpgextended.world.ChunkScan.unsettle(w.getChunkFromBlockCoords(x, z));
+    }
+
     public static boolean isSource(World w, int x, int y, int z) {
         return w.getBlock(x, y, z) instanceof BlockDreamWater && w.getBlockMetadata(x, y, z) == 0;
     }
@@ -92,10 +101,13 @@ public class BlockDreamWater extends BlockFluidClassic {
      * every tick on the server and on the client (both sides compute item movement).
      */
     public static void sinkLoose(World w) {
-        if (w == null) return;
-        // over a copy and only in loaded chunks: reading a block at the edge loaded the chunk further, its entities got into the list
-        // in the middle of iteration - the server crashed (ConcurrentModificationException, flight to the End island)
-        for (Object o : w.loadedEntityList.toArray()) {
+        if (w == null || !DreamWaterWorlds.mayHold(w)) return;
+        // only in loaded chunks: reading a block at the edge loaded the chunk further, its entities got into the list in the middle of
+        // iteration - the server crashed (ConcurrentModificationException, flight to the End island). By index over the entities that were
+        // there at the start (as the copy did): nothing here loads a chunk, so the list does not change under the loop.
+        java.util.List<?> list = w.loadedEntityList;
+        for (int i = 0, n = list.size(); i < n && i < list.size(); i++) {
+            Object o = list.get(i);
             if (!(o instanceof net.minecraft.entity.item.EntityItem) && !(o instanceof net.minecraft.entity.item.EntityXPOrb)) continue;
             Entity e = (Entity) o;
             int ex = MathHelper.floor_double(e.posX), ez = MathHelper.floor_double(e.posZ);
@@ -139,9 +151,10 @@ public class BlockDreamWater extends BlockFluidClassic {
         @com.divinerpgextended.core.OnLivingUpdate(client = true)
         public void onUpdate(LivingEvent.LivingUpdateEvent ev) {
             EntityLivingBase e = ev.entityLiving;
-            double d = depth(e);
+            // a world without Dream Water: the depth is 0 without reading blocks
+            double d = DreamWaterWorlds.mayHold(e.worldObj) ? depth(e) : 0;
             if (d <= 0) {
-                ARMED.remove(e);
+                if (!ARMED.isEmpty()) ARMED.remove(e);
                 return;
             }
             if (e instanceof EntityPlayer && ((EntityPlayer) e).capabilities.isFlying) return;

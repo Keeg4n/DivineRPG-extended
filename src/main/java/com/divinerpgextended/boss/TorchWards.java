@@ -16,8 +16,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ChunkEvent;
@@ -35,7 +33,8 @@ import cpw.mods.fml.common.eventhandler.Event;
  * <li>Eden torch (Divine and addon), Wildwood, Apalachia, Skythern, Mortum - in their own Twilight world;</li>
  * <li>Arcanium torch - in Arcana; the addon's Nether torch (from an ifrit rod) - in the Nether.</li>
  * </ul>
- * Torches are tracked per chunk - on chunk load, placement and breaking - rather than by iterating blocks on every spawn attempt.
+ * Torches are tracked per chunk - on chunk load ({@link com.divinerpgextended.world.ChunkScan}), placement and breaking - rather than by
+ * iterating blocks on every spawn attempt.
  */
 public class TorchWards {
 
@@ -114,21 +113,33 @@ public class TorchWards {
         return false;
     }
 
-    public static void onChunkLoad(ChunkEvent.Load e) {
-        if (e.world.isRemote) return;
-        Chunk c = e.getChunk();
-        Set<Long> found = null;
-        for (ExtendedBlockStorage s : c.getBlockStorageArray()) {
-            if (s == null || s.isEmpty()) continue;
-            for (int ly = 0; ly < 16; ly++) for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
-                if (!isTorch(s.getBlockByExtId(lx, ly, lz))) continue;
-                if (found == null) found = new HashSet<Long>();
-                found.add(pos((c.xPosition << 4) + lx, s.getYLocation() + ly, (c.zPosition << 4) + lz));
-            }
+    /** Dimensions where some torch repels monsters (from the registered torches, once). */
+    private static volatile Set<Integer> homes;
+
+    /**
+     * Whether some torch repels monsters in this world. Elsewhere no torch wards anything ({@link #wards} is false for each), so
+     * the chunk scan does not collect them there.
+     */
+    public static boolean works(World w) {
+        Set<Integer> h = homes;
+        if (h == null) {
+            h = new HashSet<Integer>();
+            for (Object o : Block.blockRegistry) if (o instanceof Block && isTorch((Block) o)) h.add(home((Block) o));
+            homes = h;
         }
-        long k = chunk(c.xPosition, c.zPosition);
-        if (found == null) dim(e.world).remove(k);
-        else dim(e.world).put(k, found);
+        return h.contains(w.provider.dimensionId);
+    }
+
+    /** Key of a torch position in the per-chunk sets (for the chunk scan). */
+    public static long key(int x, int y, int z) {
+        return pos(x, y, z);
+    }
+
+    /** Torches of a chunk that has just loaded, found by {@link com.divinerpgextended.world.ChunkScan} (null - none). */
+    public static void loaded(World w, int cx, int cz, Set<Long> found) {
+        long k = chunk(cx, cz);
+        if (found == null) dim(w).remove(k);
+        else dim(w).put(k, found);
     }
 
     public static void onChunkUnload(ChunkEvent.Unload e) {

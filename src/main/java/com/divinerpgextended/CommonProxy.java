@@ -53,6 +53,7 @@ public class CommonProxy {
         com.divinerpgextended.perk.AmmoLoad.register();
         com.divinerpgextended.debug.Debug.register();
         com.divinerpgextended.perk.FrostBite.register(); // ice block of a frozen mob - to the clients
+        com.divinerpgextended.block.DreamWaterWorlds.register(); // worlds with Dream Water - to the clients
     }
 
     public void init(FMLInitializationEvent event) {

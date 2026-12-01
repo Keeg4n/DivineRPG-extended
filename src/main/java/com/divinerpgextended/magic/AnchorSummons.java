@@ -110,6 +110,7 @@ public class AnchorSummons {
 
     public static final int MEMORY = 200, LEASH = 48;
     static final Map<UUID, List<EntityLiving>> LIVE = new HashMap<UUID, List<EntityLiving>>();
+    /** Owner -> {weak reference to the target, when it was marked}: a target in a world that unloads does not keep the world in memory. */
     static final Map<UUID, Object[]> TARGET = new HashMap<UUID, Object[]>();
 
     public static Kind kind(Item i) {
@@ -202,8 +203,8 @@ public class AnchorSummons {
     static Entity target(EntityPlayer p) {
         Object[] t = TARGET.get(p.getUniqueID());
         if (t == null) return null;
-        Entity e = (Entity) t[0];
-        if (e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
+        Entity e = (Entity) ((java.lang.ref.Reference<?>) t[0]).get(); // null only when nothing holds it: not in a loaded world
+        if (e == null || e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
             || p.worldObj.getTotalWorldTime() - (Long) t[1] > MEMORY || e.getDistanceSqToEntity(p) > 24 * 24
             || com.divinerpgextended.perk.Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim // the player went into a no-PvP claim
             TARGET.remove(p.getUniqueID());
@@ -272,7 +273,7 @@ public class AnchorSummons {
 
     public static void mark(EntityPlayer p, Entity t) {
         if (t == p || own(p, t) || com.divinerpgextended.perk.Protection.spare(p, t)) return; // other people's summons - allowed (PvP); claims protect players and peaceful creatures
-        TARGET.put(p.getUniqueID(), new Object[] { t, p.worldObj.getTotalWorldTime() });
+        TARGET.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
     }
 
     /**

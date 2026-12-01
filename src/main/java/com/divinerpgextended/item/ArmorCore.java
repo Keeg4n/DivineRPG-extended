@@ -85,15 +85,7 @@ public enum ArmorCore {
 
     /** The core of the worn full Wanderer set (null - not a full set, someone else's, or pieces with different cores). */
     public static ArmorCore worn(EntityPlayer p) {
-        ArmorCore core = null;
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.getCurrentArmor(i);
-            if (s == null || !(s.getItem() instanceof ItemWandererArmor) || !ArmorData.owns(s, p)) return null;
-            ArmorCore c = ArmorData.core(s);
-            if (core != null && core != c) return null;
-            core = c;
-        }
-        return core;
+        return ArmorData.wornCore(p);
     }
 
     /** The final Divine set worn in full (null - not it): for bosses it equals the first tier. */

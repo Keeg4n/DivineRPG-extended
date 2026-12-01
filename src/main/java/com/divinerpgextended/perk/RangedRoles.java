@@ -320,11 +320,21 @@ public class RangedRoles {
     public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote) return;
         EntityPlayer p = e.player;
-        for (int i = 0; i < p.inventory.mainInventory.length; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(QUIVER_TAG)) p.inventory.mainInventory[i] = null;
+        // one pass: old quiver arrows go, and what Ammo.settle would fix is noted - its own passes run only if there is something
+        // (all of it is marked in NBT: items without NBT are skipped at once)
+        boolean storm = false, borrowed = false;
+        ItemStack[] inv = p.inventory.mainInventory;
+        for (int i = 0; i < inv.length; i++) {
+            ItemStack s = inv[i];
+            if (s == null || !s.hasTagCompound()) continue;
+            if (s.getTagCompound().getBoolean(QUIVER_TAG)) {
+                inv[i] = null;
+                continue;
+            }
+            storm |= Ammo.oldStorm(s);
+            borrowed |= Ammo.borrowed(s);
         }
-        Ammo.settle(p);
+        Ammo.settle(p, storm, borrowed);
         if (p.ticksExisted % 10 == 0 && p instanceof net.minecraft.entity.player.EntityPlayerMP) {
             boolean q = wears(p, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER);
             boolean pouch = wears(p, com.divinerpgextended.trinket.Trinket.DUST_POUCH);
@@ -421,9 +431,13 @@ public class RangedRoles {
     public static void onBowTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = e.player;
-        for (int i = 0; i < p.inventory.mainInventory.length; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s != null && !(p.isUsingItem() && s == p.getHeldItem())) returnInfinity(s); // we do not touch a bow being drawn
+        // on a client only its own player lends Infinity (the server returns it within the same tick, others never get it)
+        if (p.worldObj.isRemote && p != com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer()) return;
+        ItemStack[] inv = p.inventory.mainInventory;
+        for (int i = 0; i < inv.length; i++) {
+            ItemStack s = inv[i];
+            if (s == null || !s.hasTagCompound() || !s.getTagCompound().getBoolean(TMP_INF)) continue; // returnInfinity would do nothing
+            if (!(p.isUsingItem() && s == p.getHeldItem())) returnInfinity(s); // we do not touch a bow being drawn
         }
     }
 

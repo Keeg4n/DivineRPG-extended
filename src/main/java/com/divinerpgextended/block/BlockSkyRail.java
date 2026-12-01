@@ -310,20 +310,35 @@ public class BlockSkyRail extends Block {
 
     /**
      * Rails placed before 0.99.13 (without a saved shape) remember their current shape on chunk load - on the
-     * next tick, when the neighboring chunks are already in place.
+     * next tick, when the neighboring chunks are already in place. The rails of a loading chunk come from
+     * {@link com.divinerpgextended.world.ChunkScan}; a rail whose tile entity already holds a shape is not queued ({@link #adopt} would
+     * leave it as it is).
      */
     public static class Adopt {
 
         private static final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<Object[]>();
 
-        public static void onLoad(net.minecraftforge.event.world.ChunkEvent.Load e) {
-            if (e.world.isRemote) return;
-            net.minecraft.world.chunk.Chunk c = e.getChunk();
-            for (net.minecraft.world.chunk.storage.ExtendedBlockStorage s : c.getBlockStorageArray()) {
-                if (s == null || s.isEmpty()) continue;
-                for (int ly = 0; ly < 16; ly++) for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++)
-                    if (s.getBlockByExtId(lx, ly, lz) instanceof BlockSkyRail)
-                        queue.add(new Object[] { e.world, (c.xPosition << 4) + lx, s.getYLocation() + ly, (c.zPosition << 4) + lz });
+        private static void queue(World w, int x, int y, int z) {
+            queue.add(new Object[] { w, x, y, z });
+        }
+
+        /**
+         * A rail met by the chunk scan at (lx, y, lz) of the chunk: queued unless it already has a shape. true - it has no tile entity at
+         * all (a rail from before 0.99.13 whose chunk was not saved since): the chunk is scanned again on its next load.
+         */
+        public static boolean found(World w, net.minecraft.world.chunk.Chunk c, int lx, int y, int lz) {
+            Object t = c.chunkTileEntityMap.get(new net.minecraft.world.ChunkPosition(lx, y, lz));
+            if (t instanceof TileSkyRail && ((TileSkyRail) t).hasShape()) return false;
+            queue(w, (c.xPosition << 4) + lx, y, (c.zPosition << 4) + lz);
+            return !(t instanceof TileSkyRail);
+        }
+
+        /** A loading chunk that is not scanned (nothing old in it): only rails whose tile entity has no shape yet (set by a command). */
+        public static void shapeless(World w, net.minecraft.world.chunk.Chunk c) {
+            for (Object o : c.chunkTileEntityMap.values()) {
+                if (!(o instanceof TileSkyRail) || ((TileSkyRail) o).hasShape()) continue;
+                TileSkyRail t = (TileSkyRail) o;
+                queue(w, t.xCoord, t.yCoord, t.zCoord);
             }
         }
 
