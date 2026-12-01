@@ -42,7 +42,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | PortalTransformer | `BlockModPortal` | swaps in `portal/FastTeleporter` (islands under new portals, frame marks) |
 | TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | marks the time of population (chunks are resent whole) |
 | VetheaSwapTransformer | `BlockNightmareBed`, `BlockVetheaPortal` | 1.4.1.5 always swaps the inventory into NBT on entering Vethea |
-| TeleportTransformer | `ItemEnderScepter`, `ItemTeleportationCrystal` | teleports ask protected regions |
 
 ## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes
 

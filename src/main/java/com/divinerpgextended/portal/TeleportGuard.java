@@ -75,4 +75,17 @@ public final class TeleportGuard {
         p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_denied"));
         return false;
     }
+
+    /**
+     * A teleport by an item (the Ender Scepter, the Teleportation Crystal) to (x, y, z): false, with a message to the player, when an
+     * ender weapon pinned the player or a protected region forbids it. Always true on the client.
+     */
+    public static boolean itemTeleport(EntityPlayer p, double x, double y, double z) {
+        if (p.worldObj.isRemote) return true;
+        if (com.divinerpgextended.perk.EnderGear.pinned(p)) {
+            p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
+            return false;
+        }
+        return check(p, x, y, z);
+    }
 }
