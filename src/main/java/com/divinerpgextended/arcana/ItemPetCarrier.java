@@ -8,9 +8,12 @@ import net.divinerpg.entities.vanilla.EntityLivestockMerchant;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.passive.EntityOcelot;
 import net.minecraft.entity.passive.EntityTameable;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -23,12 +26,14 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
+import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.registry.ModItems;
 
 
 /**
  * Pet Carrier (sold by the Livestock Merchant). Right click your own pet - it folds into the carrier with everything
- * (name, health, training level); right click a block - release. This way a pet can be carried to another world.
+ * (name, health, training level); right click a block - release. This way a pet can be carried to another world. Only the pets of
+ * {@link #carriable} and only without items ({@link ItemPetWhistle#holdsItems}).
  */
 public class ItemPetCarrier extends Item {
 
@@ -39,6 +44,18 @@ public class ItemPetCarrier extends Item {
         setUnlocalizedName("dre.petCarrier");
         setTextureName("divinerpgextended:petCarrier");
         setCreativeTab(com.divinerpgextended.DreTab.TAB);
+    }
+
+    /**
+     * Who travels in the carrier: tamed pets of Divine and of the add-on, the vanilla wolf and ocelot - creatures without an inventory of their
+     * own. Checked on capture and again on release, by the class saved in the item: an edited item lets out nothing else (TNT, a minecart,
+     * an item, a boss).
+     */
+    public static boolean carriable(Class<?> c) {
+        if (c == null || !EntityTameable.class.isAssignableFrom(c) || IInventory.class.isAssignableFrom(c)) return false;
+        if (c == EntityWolf.class || c == EntityOcelot.class) return true;
+        String n = c.getName();
+        return n.startsWith("net.divinerpg.") || n.startsWith("com.divinerpgextended.");
     }
 
     private static NBTTagCompound pet(ItemStack s) {
@@ -56,8 +73,13 @@ public class ItemPetCarrier extends Item {
         if (tag == null) return false;
         if (!p.canPlayerEdit(x, y, z, side, s)) return false; // someone else's protected region
         if (w.isRemote) return true;
-        Entity e = EntityList.createEntityFromNBT(tag, w);
-        if (e == null) return false;
+        // only what the carrier could have taken: the item's tag can be edited (creative, NBT editors) to hold any entity
+        Entity e = carriable(ItemPetWhistle.savedClass(tag)) && !ItemPetWhistle.holdsItems(tag) ? EntityList.createEntityFromNBT(tag, w) : null;
+        if (!(e instanceof EntityTameable) || !((EntityTameable) e).isTamed()) {
+            p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_refused"));
+            com.divinerpgextended.audit.Audit.log(p, "Pet release refused", tag.getString("id"));
+            return true; // the carrier keeps it
+        }
         e.setLocationAndAngles(x + 0.5 + Facing.offsetsXForSide[side], y + Facing.offsetsYForSide[side], z + 0.5 + Facing.offsetsZForSide[side],
             p.rotationYaw, 0);
         if (!w.spawnEntityInWorld(e)) return false; // release is forbidden (protected region etc.) - the pet stays in the carrier
@@ -95,8 +117,16 @@ public class ItemPetCarrier extends Item {
                     p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_not_yours"));
                     return;
                 }
+                if (!carriable(t.getClass())) {
+                    p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_kind"));
+                    return;
+                }
                 NBTTagCompound tag = new NBTTagCompound();
                 if (!t.writeToNBTOptional(tag)) return;
+                if (ItemPetWhistle.holdsItems(tag)) { // the items would hide in the carrier, out of moderation's sight
+                    p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_items"));
+                    return;
+                }
                 if (!held.hasTagCompound()) held.setTagCompound(new NBTTagCompound());
                 held.getTagCompound().setTag(PET, tag);
                 t.setDead();
