@@ -94,8 +94,6 @@ public class EarlyWeapons {
 
     private static final List<EntityThrowable> STORMS = new ArrayList<EntityThrowable>();
     private static final List<Cloud> CLOUDS = new ArrayList<Cloud>();
-    private static Enchantment tcRepair;
-    private static boolean tcLooked;
 
     static final class Cloud {
 
@@ -517,12 +515,7 @@ public class EarlyWeapons {
 
     /** Thaumcraft Repair (null - no Thaumcraft). */
     public static Enchantment tcRepair() {
-        if (!tcLooked) {
-            tcLooked = true;
-            for (Enchantment en : Enchantment.enchantmentsList)
-                if (en != null && en.getClass().getName().equals("thaumcraft.common.lib.enchantment.EnchantmentRepair")) tcRepair = en;
-        }
-        return tcRepair;
+        return com.divinerpgextended.compat.Thaumcraft.repairEnchantment();
     }
 
     /** Whether this enchantment book can go on a Divine ranged weapon: Infinity - if it has ammo, Durability and Repair - if it breaks. */
@@ -574,15 +567,7 @@ public class EarlyWeapons {
         for (int i = 0; i < 9; i++) {
             ItemStack s = p.inventory.mainInventory[i];
             if (s == null || !s.isItemDamaged() || !divineRanged(s) || EnchantmentHelper.getEnchantmentLevel(r.effectId, s) <= 0) continue;
-            try {
-                if (doRepair == null) doRepair = Class.forName("thaumcraft.common.lib.events.EventHandlerEntity").getMethod("doRepair", ItemStack.class, EntityPlayer.class);
-                doRepair.invoke(null, s, p);
-            } catch (Throwable t) {
-                tcRepair = null; // a different Thaumcraft - no repair
-                return;
-            }
+            if (!com.divinerpgextended.compat.Thaumcraft.repair(s, p)) return; // a different Thaumcraft - no repair
         }
     }
-
-    private static java.lang.reflect.Method doRepair;
 }
