@@ -3,6 +3,7 @@ package com.divinerpgextended.world;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.Vatticus;
 import com.divinerpgextended.arcana.WarGeneral;
 import com.divinerpgextended.block.DreamWaterWorlds;
@@ -65,6 +66,7 @@ public class PlayerSessions {
         NightmareBaubles.onLogout(e);
         VetheaFloors.onLogout(e);
         AnchorSummons.onLogout(e);
+        Accessories.onLogout(e);
     }
 
     @SubscribeEvent
