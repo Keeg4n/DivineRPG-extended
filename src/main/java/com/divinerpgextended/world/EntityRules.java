@@ -19,6 +19,7 @@ import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.ProgressSpawns;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WatcherHunt;
+import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.GoldenHearts;
@@ -51,42 +52,41 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 /**
  * The add-on's rules for entities in the world, in the order they apply: an entity joins the world, a mob may spawn, picks a target,
  * falls, heals, is struck by lightning, an explosion goes off. Forge calls each event by priority; within one priority the steps go top
- * to bottom, and once a step cancels the event the rest is skipped (as the event bus does). Combat is in Combat, timed rules in Ticks.
+ * to bottom, and once a step cancels the event the rest is skipped (as the event bus does, {@link Steps#run}). Combat is in Combat,
+ * timed rules in Ticks.
  */
 public class EntityRules {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void joinHighest(EntityJoinWorldEvent e) {
-        ArcaneSummons.onJoin(e);
+        Steps.run(e, ArcaneSummons::onJoin);
     }
 
     @SubscribeEvent
     public void join(EntityJoinWorldEvent e) {
-        ArcanaCombat.onJoin(e);
-        if (e.isCanceled()) return;
-        ArrowCleanup.onJoin(e);
-        EarlyWeapons.onJoin(e);
-        AyeracoHorde.onJoin(e);
-        AltarGuard.onJoin(e);
-        if (e.isCanceled()) return;
-        ArcaneEffects.onArrow(e);
-        Scythe.onJoin(e);
-        LairSummons.onJoin(e);
-        SmeltNoFortune.onJoin(e);
-        WorldWeather.Events.onJoin(e);
-        SeaWeapons.onJoin(e);
-        RangedRoles.onArrow(e);
-        RangedRoles.onFrostArcher(e);
-        RangedRoles.onJoin(e);
-        EnderGear.onJoin(e);
-        BossMinions.onJoin(e);
-        HomingArrows.onJoin(e);
-        FishingEvents.onJoin(e);
-        if (e.isCanceled()) return;
-        PetTraining.onItemJoin(e);
-        PetTraining.onJoin(e);
-        TrinketEffects.onArrow(e);
-        GoldenHearts.onJoin(e);
+        Steps.run(e,
+            ArcanaCombat::onJoin,
+            ArrowCleanup::onJoin,
+            EarlyWeapons::onJoin,
+            AyeracoHorde::onJoin,
+            AltarGuard::onJoin,
+            ArcaneEffects::onArrow,
+            Scythe::onJoin,
+            LairSummons::onJoin,
+            SmeltNoFortune::onJoin,
+            WorldWeather.Events::onJoin,
+            SeaWeapons::onJoin,
+            RangedRoles::onArrow,
+            RangedRoles::onFrostArcher,
+            RangedRoles::onJoin,
+            EnderGear::onJoin,
+            BossMinions::onJoin,
+            HomingArrows::onJoin,
+            FishingEvents::onJoin,
+            PetTraining::onItemJoin,
+            PetTraining::onJoin,
+            TrinketEffects::onArrow,
+            GoldenHearts::onJoin);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -119,23 +119,23 @@ public class EntityRules {
 
     @SubscribeEvent
     public void fall(LivingFallEvent e) {
-        PerkEffects.onFall(e);
-        HomeArmor.onFall(e);
-        VetheaFloors.onFall(e);
+        Steps.run(e,
+            PerkEffects::onFall,
+            HomeArmor::onFall,
+            VetheaFloors::onFall);
     }
 
     @SubscribeEvent
     public void heal(LivingHealEvent e) {
-        EarlyWeapons.onHeal(e);
+        Steps.run(e, EarlyWeapons::onHeal);
     }
 
     @SubscribeEvent
     public void lightning(EntityStruckByLightningEvent e) {
-        ArcanaCombat.onLightning(e);
-        if (e.isCanceled()) return;
-        Easter.Events.onLightning(e);
-        if (e.isCanceled()) return;
-        EarlyWeapons.onStruck(e); // was LOW: nothing else in the pack listens to lightning
+        Steps.run(e,
+            ArcanaCombat::onLightning,
+            Easter.Events::onLightning,
+            EarlyWeapons::onStruck); // was LOW: nothing else in the pack listens to lightning
     }
 
     @SubscribeEvent
@@ -149,6 +149,6 @@ public class EntityRules {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void teleport(EnderTeleportEvent e) {
-        EnderGear.onTeleport(e);
+        Steps.run(e, EnderGear::onTeleport);
     }
 }

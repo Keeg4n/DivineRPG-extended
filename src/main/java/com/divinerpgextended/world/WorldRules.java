@@ -8,6 +8,7 @@ import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.core.Steps;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -45,7 +46,7 @@ public class WorldRules {
 
     @SubscribeEvent
     public void noteBlock(NoteBlockEvent.Play e) {
-        NoteInstruments.onPlay(e);
+        Steps.run(e, NoteInstruments::onPlay);
     }
 
     /** On MinecraftForge.TERRAIN_GEN_BUS. */

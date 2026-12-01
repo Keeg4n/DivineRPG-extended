@@ -27,6 +27,7 @@ import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.fishing.ItemWormShovel;
 import com.divinerpgextended.halite.HaliteDrops;
@@ -63,113 +64,105 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  * The add-on's rules for what a player does, in the order they apply: clicks on blocks and air, hits and clicks on entities, mining
  * speed, breaking and placing blocks with their drops, picking up and tossing items, using items, bows, buckets. Forge calls each
  * event by priority; within one priority the steps go top to bottom, and once a step cancels the event the rest is skipped (as the event
- * bus does, steps that also see cancelled events excepted).
+ * bus does, {@link Steps#run}; steps that also see cancelled events are called before it).
  */
 public class PlayerActions {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactHigh(PlayerInteractEvent e) {
-        ItemPetWhistle.Events.onUseEgg(e);
-        if (e.isCanceled()) return;
-        BossArena.onInteract(e);
-        if (e.isCanceled()) return;
-        NightmareHands.onInteract(e);
+        Steps.run(e,
+            ItemPetWhistle.Events::onUseEgg,
+            BossArena::onInteract,
+            NightmareHands::onInteract);
     }
 
     @SubscribeEvent
     public void interact(PlayerInteractEvent e) {
-        AnchorSummons.onInteract(e);
-        LairSummons.onInteract(e);
-        RangedRoles.onUse(e);
-        RecipeWandererDye.Wash.onUse(e);
-        if (e.isCanceled()) return;
-        DreamCrops.Planting.onInteract(e);
-        if (e.isCanceled()) return;
-        Campfire.onInteract(e);
-        if (e.isCanceled()) return;
-        WorldGates.onInteract(e);
-        if (e.isCanceled()) return;
-        IceikaCombat.onClick(e);
-        AltarLogic.Open.onInteract(e);
-        if (e.isCanceled()) return;
-        ClockGuard.onInteract(e);
-        if (e.isCanceled()) return;
-        DivineRPGExtended.proxy.interactClient(e); // client-only clicks (ClientProxy)
+        Steps.run(e,
+            AnchorSummons::onInteract,
+            LairSummons::onInteract,
+            RangedRoles::onUse,
+            RecipeWandererDye.Wash::onUse,
+            DreamCrops.Planting::onInteract,
+            Campfire::onInteract,
+            WorldGates::onInteract,
+            IceikaCombat::onClick,
+            AltarLogic.Open::onInteract,
+            ClockGuard::onInteract,
+            DivineRPGExtended.proxy::interactClient); // client-only clicks (ClientProxy)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void interactLowest(PlayerInteractEvent e) {
-        EarlyWeapons.onUse(e);
-        FurnaceRoles.onUse(e);
+        Steps.run(e,
+            EarlyWeapons::onUse,
+            FurnaceRoles::onUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public void attackEntityHighest(AttackEntityEvent e) {
         EarlyWeapons.onSwing(e); // also sees cancelled hits
-        if (e.isCanceled()) return;
-        // the next steps were HIGH: nothing else in the pack listens to AttackEntityEvent at HIGHEST or HIGH
-        AquatoothEffects.onAttack(e);
-        if (e.isCanceled()) return;
-        ItemPetWhistle.Events.onAttack(e);
-        if (e.isCanceled()) return;
-        NightmareHands.onMelee(e);
-        if (e.isCanceled()) return;
-        EntityTrainingDummy.Pickup.onAttack(e); // was NORMAL, the only step there; no other mod's listener sits between
+        Steps.run(e,
+            // the next steps were HIGH: nothing else in the pack listens to AttackEntityEvent at HIGHEST or HIGH
+            AquatoothEffects::onAttack,
+            ItemPetWhistle.Events::onAttack,
+            NightmareHands::onMelee,
+            EntityTrainingDummy.Pickup::onAttack); // was NORMAL, the only step there; no other mod's listener sits between
     }
 
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void attackEntityLowest(AttackEntityEvent e) {
-        MeleeRoles.onSwing(e);
+        Steps.run(e, MeleeRoles::onSwing);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void interactEntityHighest(EntityInteractEvent e) {
-        ItemPetCarrier.Handler.onInteract(e);
+        Steps.run(e, ItemPetCarrier.Handler::onInteract);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactEntityHigh(EntityInteractEvent e) {
-        NightmareHands.onEntityInteract(e);
+        Steps.run(e, NightmareHands::onEntityInteract);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void breakSpeedHigh(PlayerEvent.BreakSpeed e) {
-        ItemArcanePick.Handler.onSpeed(e);
+        Steps.run(e, ItemArcanePick.Handler::onSpeed);
     }
 
     @SubscribeEvent
     public void breakSpeed(PlayerEvent.BreakSpeed e) {
-        PerkEffects.onBreakSpeed(e);
-        MiningTiers.onSpeed(e);
-        CorruptedGear.onSpeed(e);
-        ItemIcePick.Handler.onBreakSpeed(e);
-        PetTraining.onBreakSpeed(e);
-        Nightmare.onBreakSpeed(e);
+        Steps.run(e,
+            PerkEffects::onBreakSpeed,
+            MiningTiers::onSpeed,
+            CorruptedGear::onSpeed,
+            ItemIcePick.Handler::onBreakSpeed,
+            PetTraining::onBreakSpeed,
+            Nightmare::onBreakSpeed);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void breakBlockHigh(BlockEvent.BreakEvent e) {
-        NightmareHands.onBreak(e);
-        if (e.isCanceled()) return;
-        VetheaFloors.onBreak(e);
-        if (e.isCanceled()) return;
-        ItemArcanePick.Handler.onBreak(e);
+        Steps.run(e,
+            NightmareHands::onBreak,
+            VetheaFloors::onBreak,
+            ItemArcanePick.Handler::onBreak);
     }
 
     @SubscribeEvent
     public void breakBlock(BlockEvent.BreakEvent e) {
-        MiningTiers.onBreak(e);
-        if (e.isCanceled()) return;
-        SmeltNoFortune.onBreak(e);
-        CorruptedGear.onBreak(e);
-        MortumArenaBosses.onBreak(e);
-        TorchWards.onBreak(e);
+        Steps.run(e,
+            MiningTiers::onBreak,
+            SmeltNoFortune::onBreak,
+            CorruptedGear::onBreak,
+            MortumArenaBosses::onBreak,
+            TorchWards::onBreak);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void breakBlockLowest(BlockEvent.BreakEvent e) {
-        FurnaceRoles.onBreak(e);
+        Steps.run(e, FurnaceRoles::onBreak);
     }
 
     @SubscribeEvent
@@ -187,30 +180,31 @@ public class PlayerActions {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void placeBlockHigh(BlockEvent.PlaceEvent e) {
-        VetheaFloors.onPlace(e);
+        Steps.run(e, VetheaFloors::onPlace);
     }
 
     @SubscribeEvent
     public void placeBlock(BlockEvent.PlaceEvent e) {
-        TorchWards.onPlace(e);
-        IceikaDecor.Events.onPlace(e);
+        Steps.run(e,
+            TorchWards::onPlace,
+            IceikaDecor.Events::onPlace);
     }
 
     @SubscribeEvent
     public void pickup(EntityItemPickupEvent e) {
-        HaliteDrops.onPickup(e);
-        if (e.isCanceled()) return;
-        PetTraining.onPickup(e);
+        Steps.run(e,
+            HaliteDrops::onPickup,
+            PetTraining::onPickup);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void pickupLow(EntityItemPickupEvent e) {
-        EarlyWeapons.onPickup(e);
+        Steps.run(e, EarlyWeapons::onPickup);
     }
 
     @SubscribeEvent
     public void useStart(PlayerUseItemEvent.Start e) {
-        DreamCrops.Planting.onEat(e);
+        Steps.run(e, DreamCrops.Planting::onEat);
     }
 
     @SubscribeEvent
@@ -221,24 +215,24 @@ public class PlayerActions {
 
     @SubscribeEvent
     public void arrowNock(ArrowNockEvent e) {
-        RangedRoles.onNock(e);
+        Steps.run(e, RangedRoles::onNock);
     }
 
     @SubscribeEvent
     public void arrowLoose(ArrowLooseEvent e) {
-        MortumBosses.onLoose(e);
-        if (e.isCanceled()) return;
-        RangedRoles.onLoose(e);
+        Steps.run(e,
+            MortumBosses::onLoose,
+            RangedRoles::onLoose);
     }
 
     @SubscribeEvent
     public void fillBucket(FillBucketEvent e) {
-        ItemLetheBucket.Fill.onFill(e);
+        Steps.run(e, ItemLetheBucket.Fill::onFill);
     }
 
     @SubscribeEvent
     public void useTick(PlayerUseItemEvent.Tick e) {
-        EarlyWeapons.onBowTick(e);
+        Steps.run(e, EarlyWeapons::onBowTick);
     }
 
     @SubscribeEvent
@@ -249,7 +243,7 @@ public class PlayerActions {
 
     @SubscribeEvent
     public void anvilUpdate(AnvilUpdateEvent e) {
-        EarlyWeapons.onAnvil(e);
+        Steps.run(e, EarlyWeapons::onAnvil);
     }
 
     @SubscribeEvent

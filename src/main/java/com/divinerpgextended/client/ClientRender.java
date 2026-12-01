@@ -7,6 +7,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
+import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.trinket.DoubleJump;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -18,31 +19,34 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Everything the add-on hooks into drawing, in one place and in the order the steps run: the HUD, players and mobs (before and after
  * their model), armor models, the last pass of the world, fog, the frame and the texture atlas. Forge calls each event by priority;
- * within one priority the steps go top to bottom. A step that turns the GL matrix before a model (the Apalachia Cart rider, someone
- * upside down in Dream Water) turns it back in its pair after the model, which also comes for cancelled ones. The drawing itself lives
- * with its subjects (HUDs, renderers, models). On both buses: the frame tick comes from FML, the rest from Forge.
+ * within one priority the steps go top to bottom, and once a step cancels the event the rest is skipped ({@link Steps#run}). A step
+ * that turns the GL matrix before a model (the Apalachia Cart rider, someone upside down in Dream Water) turns it back in its pair
+ * after the model, which also comes for cancelled ones. The drawing itself lives with its subjects (HUDs, renderers, models). On both
+ * buses: the frame tick comes from FML, the rest from Forge.
  */
 @SideOnly(Side.CLIENT)
 public class ClientRender {
 
     @SubscribeEvent
     public void overlay(RenderGameOverlayEvent.Post e) {
-        DreBossBar.onOverlay(e);
-        SocketTooltip.onOverlay(e);
-        WeatherHud.onOverlay(e);
-        ColdHud.onOverlay(e);
-        DoubleJump.Client.onOverlay(e);
+        Steps.run(e,
+            DreBossBar::onOverlay,
+            SocketTooltip::onOverlay,
+            WeatherHud::onOverlay,
+            ColdHud::onOverlay,
+            DoubleJump.Client::onOverlay);
     }
 
     @SubscribeEvent
     public void playerPre(RenderPlayerEvent.Pre e) {
-        ModelWandererArmor.Events.onPre(e);
-        DoubleJump.Client.onRenderPlayer(e);
+        Steps.run(e,
+            ModelWandererArmor.Events::onPre,
+            DoubleJump.Client::onRenderPlayer);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void playerPreLowest(RenderPlayerEvent.Pre e) {
-        RenderSkyCart.Rider.onPre(e);
+        Steps.run(e, RenderSkyCart.Rider::onPre);
     }
 
     @SubscribeEvent(receiveCanceled = true)
@@ -68,8 +72,9 @@ public class ClientRender {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void livingPreLowest(RenderLivingEvent.Pre e) {
-        RenderSkyCart.Rider.onMobPre(e);
-        DreamWaterView.onPre(e);
+        Steps.run(e,
+            RenderSkyCart.Rider::onMobPre,
+            DreamWaterView::onPre);
     }
 
     @SubscribeEvent
@@ -85,7 +90,7 @@ public class ClientRender {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void nameTagPreLowest(RenderLivingEvent.Specials.Pre e) {
-        DreamWaterView.onNamePre(e);
+        Steps.run(e, DreamWaterView::onNamePre);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
@@ -100,7 +105,7 @@ public class ClientRender {
 
     @SubscribeEvent
     public void fogDensity(EntityViewRenderEvent.FogDensity e) {
-        ColdHud.onFog(e);
+        Steps.run(e, ColdHud::onFog);
     }
 
     @SubscribeEvent
