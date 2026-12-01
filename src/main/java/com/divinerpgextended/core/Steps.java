@@ -21,4 +21,9 @@ public final class Steps {
             s.accept(e);
         }
     }
+
+    /** For a pipeline whose steps have their own entity filters (LivingTicks): the event is not cancelled, the next step may run. */
+    public static boolean live(Event e) {
+        return !e.isCanceled();
+    }
 }

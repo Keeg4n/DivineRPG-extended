@@ -172,8 +172,7 @@ public class FrostBite {
         puff(t, 16);
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate(net.minecraft.entity.EntityLiving.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!e.entityLiving.worldObj.isRemote && e.entityLiving instanceof EntityLiving) tick(e.entityLiving, e.entityLiving.worldObj.getTotalWorldTime());
     }
 

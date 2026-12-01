@@ -62,8 +62,7 @@ public class HomeArmor {
      * A tempered set protects against the cadillion move of its own world: Eden - against blinding, Wildwood - against slowing by
      * vines, Skythern - against lightning (see onHurt), Mortum - against wither; Apalachia - against fall damage.
      */
-    @com.divinerpgextended.core.OnLivingUpdate(EntityPlayer.class)
-    public void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.entityLiving.ticksExisted % 5 != 0) return;
         TwilightWorld w = temperedSet((EntityPlayer) e.entityLiving);
         if (w == null) return;

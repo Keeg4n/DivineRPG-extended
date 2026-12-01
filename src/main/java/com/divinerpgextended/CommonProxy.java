@@ -62,24 +62,10 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldRules()); // worlds and chunks
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.WorldRules.Generation()); // map generators, population
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons: bleeding (living update)
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.tick.LivingTicks()); // the living update of every entity, in order
 
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.LairSummons()); // lair leash and arena calm (living update)
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SetPerks());
-        com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
-        com.divinerpgextended.core.EventHub.forge(skythernWinds);
-        com.divinerpgextended.core.EventHub.fml(skythernWinds);
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
-        com.divinerpgextended.boss.BossArena arena = new com.divinerpgextended.boss.BossArena();
-        com.divinerpgextended.core.EventHub.forge(arena);
-        com.divinerpgextended.core.EventHub.fml(arena);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.ColorGear());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.BossMinions());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',
             VanillaBlocks.realmiteBlock, 'A', Blocks.anvil, 'I', Items.iron_ingot);

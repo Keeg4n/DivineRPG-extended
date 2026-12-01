@@ -44,8 +44,7 @@ public class SetPerks {
         return e.worldObj.getBlockLightValue(x, y, z) < 8;
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate(net.minecraft.entity.player.EntityPlayer.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (p.ticksExisted % 10 != 0) return;

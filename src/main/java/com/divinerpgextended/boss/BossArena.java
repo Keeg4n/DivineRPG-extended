@@ -137,8 +137,7 @@ public class BossArena {
         return n;
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate({ net.minecraft.entity.boss.IBossDisplayData.class, net.divinerpg.entities.base.EntityDivineRPGBoss.class })
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLiving boss = e.entityLiving instanceof EntityLiving ? (EntityLiving) e.entityLiving : null;
         if (boss == null || boss.worldObj.isRemote || boss.ticksExisted % 10 != 0 || !boss.isEntityAlive() || !applies(boss)) return;
         tick(boss);

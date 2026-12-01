@@ -10,7 +10,6 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 
 /**
  * Minions that a boss summons in battle: no loot and no experience, they die together with the boss. The owner is recorded in the minion
@@ -55,8 +54,7 @@ public class BossMinions {
     /** The Divine boss whose turn is in progress now (null - not a boss turn). */
     private static EntityLivingBase turn;
 
-    @com.divinerpgextended.core.OnLivingUpdate(priority = EventPriority.HIGHEST)
-    public void onTurn(LivingEvent.LivingUpdateEvent e) {
+    public static void onTurn(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase b = e.entityLiving;
         turn = !b.worldObj.isRemote && b instanceof net.minecraft.entity.boss.IBossDisplayData && b.getHealth() > 0
             && b.getClass().getName().startsWith("net.divinerpg.") ? b : null;
@@ -113,8 +111,7 @@ public class BossMinions {
     }
 
     /** Every 5 seconds a minion looks for its owner: if there is no living one nearby, it dies. */
-    @com.divinerpgextended.core.OnLivingUpdate
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase m = e.entityLiving;
         if (m.worldObj.isRemote || m.ticksExisted % 100 != 50 || !isMinion(m) || !m.isEntityAlive()) return;
         String id = m.getEntityData().getString(OWNER);

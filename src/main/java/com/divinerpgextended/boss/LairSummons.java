@@ -109,8 +109,7 @@ public class LairSummons {
         }
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate
-    public void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
         net.minecraft.entity.EntityLivingBase m = e.entityLiving;
         if (m.worldObj.isRemote || m.ticksExisted % 2 != 0) return;
         int[] h = m.getEntityData().getIntArray(HOME);
