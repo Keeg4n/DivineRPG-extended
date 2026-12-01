@@ -51,7 +51,7 @@ public class WorldGenThrone implements IWorldGenerator {
     public static int[] center(long seed, int rx, int rz) {
         int g = Config.throneSpacing;
         if (g <= 0) return null;
-        Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ 0x7E3A11L);
+        Random r = new Random(GenMath.seedSum(seed, rx, rz, 0x7E3A11L));
         int margin = Math.min(g / 3, R + 60);
         return new int[] { rx * g + margin + r.nextInt(Math.max(1, g - 2 * margin)), TOP,
             rz * g + margin + r.nextInt(Math.max(1, g - 2 * margin)) };
@@ -345,15 +345,6 @@ public class WorldGenThrone implements IWorldGenerator {
         return FLOOR + 12 + (int) (48 * Math.sqrt(1 - (r / R) * (r / R)));
     }
 
-    /** The nearest center of a column of the ring (radius ring, count pieces) and the distance to it. */
-    private static double ringDist(double dx, double dz, double ring, int count, double phase) {
-        double a = Math.atan2(dz, dx) - phase, step = Math.PI * 2 / count;
-        double k = Math.round(a / step);
-        double ca = k * step + phase;
-        double px = Math.cos(ca) * ring, pz = Math.sin(ca) * ring;
-        return Math.sqrt((dx - px) * (dx - px) + (dz - pz) * (dz - pz));
-    }
-
     /** An "hourglass" column: thicker at the floor and at the vault. */
     private static double hourglass(int y, int lo, int hi, double rMid, double rEnd) {
         double t = (y - lo) / (double) Math.max(1, hi - lo);
@@ -383,7 +374,7 @@ public class WorldGenThrone implements IWorldGenerator {
                 for (int y = ce - len; y < ce; y++) put(col, y, PACKED, 0);
             }
             // rings of columns
-            double pa = ringDist(dx, dz, 115, 32, 0), pb = ringDist(dx, dz, 70, 16, Math.PI / 16);
+            double pa = GenMath.ringDist(dx, dz, 115, 32, 0), pb = GenMath.ringDist(dx, dz, 70, 16, Math.PI / 16);
             for (int y = FLOOR; y < ce; y++) {
                 if (pa <= hourglass(y, FLOOR, ce, 2.5, 4.5)) put(col, y, y < FLOOR + 3 ? ICY : PACKED, 0);
             }
@@ -394,7 +385,7 @@ public class WorldGenThrone implements IWorldGenerator {
             Voxels v = deco();
             if (v.has(dx, dz)) v.apply(dx, dz, col);
             // braziers around the center (the one on the throne dais stands on its step)
-            if (ringDist(dx, dz, 30, 12, 0) < 0.5) {
+            if (GenMath.ringDist(dx, dz, 30, 12, 0) < 0.5) {
                 int b = FLOOR;
                 while (b < FLOOR + 4 && col[b * 2] != AIR) b++;
                 if (b == FLOOR) put(col, b++, ICY, 0);
@@ -463,7 +454,7 @@ public class WorldGenThrone implements IWorldGenerator {
                 for (int i = 0; i < len; i++) put(col, TOP + top - i, PACKED, 0);
             }
         }
-        if (ringDist(dx, dz, 12, 4, Math.PI / 4) < 0.5) {
+        if (GenMath.ringDist(dx, dz, 12, 4, Math.PI / 4) < 0.5) {
             put(col, TOP + 1, ICY, 0);
             put(col, TOP + 2, BRAZIER, 1);
         }

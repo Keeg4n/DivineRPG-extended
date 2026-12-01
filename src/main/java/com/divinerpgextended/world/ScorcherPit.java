@@ -72,7 +72,7 @@ public class ScorcherPit extends WatcherVault {
 
     /** Distance to the nearest fire pillar. */
     static double postDist(double dx, double dz) {
-        return com.divinerpgextended.world.LairDomes.ringDist(dx, dz, POSTS, POST_COUNT, Math.PI / POST_COUNT); // not on the axes: the king cuts through them
+        return GenMath.ringDist(dx, dz, POSTS, POST_COUNT, Math.PI / POST_COUNT); // not on the axes: the king cuts through them
     }
 
     /** Above the gate is a checkered flag in a Nether brick frame. */

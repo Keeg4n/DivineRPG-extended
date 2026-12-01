@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -37,7 +38,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
         if (tw == null) return;
         int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8;
         // own seed per chunk: structures do not depend on the generation order
-        Random r = new Random(world.getSeed() ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x7A1L);
+        Random r = new Random(GenMath.seed(world.getSeed(), chunkX, chunkZ, 0x7A1L));
         boolean mortum = tw == TwilightWorld.MORTUM;
         if (mortum) { // the river also flows past the arenas (there is none on the arenas themselves)
             int river = MortumWorld.lethe(world, tw, x0, z0);

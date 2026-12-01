@@ -14,10 +14,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
@@ -54,30 +54,6 @@ public class Vatticus {
 
     public static final int TASK_COUNT = 8;
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
-    private static int count(EntityPlayer p, Item item) {
-        int n = 0;
-        for (ItemStack s : p.inventory.mainInventory) if (s != null && s.getItem() == item) n += s.stackSize;
-        return n;
-    }
-
-    private static void take(EntityPlayer p, Item item, int n) {
-        for (int i = 0; i < p.inventory.mainInventory.length && n > 0; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s == null || s.getItem() != item) continue;
-            int t = Math.min(n, s.stackSize);
-            s.stackSize -= t;
-            n -= t;
-            if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
-        }
-    }
-
     private static IChatComponent needs(Object[][] t) {
         StringBuilder sb = new StringBuilder();
         for (Object[] r : t) {
@@ -92,39 +68,39 @@ public class Vatticus {
         // with an accessory in hand - he tells about it (the tooltip on the item itself is short, the player learns the rest from him)
         net.minecraft.item.ItemStack held = p.getHeldItem();
         if (held != null && held.getItem() == com.divinerpgextended.registry.ModItems.trinket) {
-            say(p, EnumChatFormatting.GOLD, "dre.trinket." + com.divinerpgextended.trinket.ItemTrinket.of(held).key() + ".lore");
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.trinket." + com.divinerpgextended.trinket.ItemTrinket.of(held).key() + ".lore");
             return;
         }
         int done = ArcanaReserve.tasks(p);
         Object[][] t = task(done);
         if (t != null && has(p, t)) {
-            if (!p.capabilities.isCreativeMode) for (Object[] r : t) take(p, (Item) r[0], (Integer) r[1]);
+            if (!p.capabilities.isCreativeMode) for (Object[] r : t) DreUtil.take(p, (Item) r[0], -1, (Integer) r[1]);
             NBTTagCompound ps = p.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
             ps.setInteger(ArcanaReserve.TASKS, done + 1);
             p.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, ps);
             sync(p);
             p.inventoryContainer.detectAndSendChanges();
             p.worldObj.playSoundAtEntity(p, "random.levelup", 0.7F, 1.4F);
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task_done", String.valueOf(done + 1),
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task_done", String.valueOf(done + 1),
                 String.valueOf((int) ArcanaReserve.max(p)));
             Object[][] next = task(done + 1);
-            if (next != null) say(p, EnumChatFormatting.GRAY, "dre.vatticus.task_next", needs(next));
+            if (next != null) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.vatticus.task_next", needs(next));
             return;
         }
         // handbook: next step, side tip, current research
-        say(p, EnumChatFormatting.GOLD, "dre.vatticus.step." + nextStep(p));
+        DreUtil.say(p, EnumChatFormatting.GOLD, "dre.vatticus.step." + nextStep(p));
         String tip = tip(p);
-        if (tip != null) say(p, EnumChatFormatting.YELLOW, "dre.vatticus.tip." + tip);
+        if (tip != null) DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.vatticus.tip." + tip);
         if (t != null) {
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task", String.valueOf(done + 1), String.valueOf(TASK_COUNT), needs(t),
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task", String.valueOf(done + 1), String.valueOf(TASK_COUNT), needs(t),
                 String.valueOf((int) ArcanaReserve.PER_TASK));
         } else {
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.tasks_all", String.valueOf((int) ArcanaReserve.max(p)));
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.tasks_all", String.valueOf((int) ArcanaReserve.max(p)));
         }
     }
 
     private static boolean has(EntityPlayer p, Object[][] t) {
-        for (Object[] r : t) if (count(p, (Item) r[0]) < (Integer) r[1]) return false;
+        for (Object[] r : t) if (DreUtil.count(p, (Item) r[0], -1) < (Integer) r[1]) return false;
         return true;
     }
 

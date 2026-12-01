@@ -14,6 +14,7 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.ArcanaChests;
+import com.divinerpgextended.world.GenMath;
 import com.divinerpgextended.world.RegionTally;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -37,7 +38,7 @@ public final class Reliquaries {
     private Reliquaries() {}
 
     private static long hash(World w, int x, int y, int z) {
-        long h = w.getSeed() ^ x * 341873128712L ^ z * 132897987541L ^ y * 42317861L ^ 0x5E1C7L;
+        long h = GenMath.seed(w.getSeed(), x, z, y * 42317861L ^ 0x5E1C7L);
         h ^= h >>> 33;
         h *= 0xff51afd7ed558ccdL;
         h ^= h >>> 33;
@@ -115,7 +116,7 @@ public final class Reliquaries {
         @Override
         public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
             if (Config.skythernShipRarity <= 0 || TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.SKYTHERN) return;
-            Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0x5B1FL);
+            Random r = new Random(GenMath.seed(w.getSeed(), cx, cz, 0x5B1FL));
             if (r.nextInt(Config.skythernShipRarity) != 0) return;
             int x0 = cx * 16 + 8 + 1, z0 = cz * 16 + 8 + 4;
             for (int tries = 0; tries < 4; tries++) {

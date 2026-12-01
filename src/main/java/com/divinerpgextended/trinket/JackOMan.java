@@ -21,13 +21,13 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
@@ -44,13 +44,6 @@ import com.divinerpgextended.registry.ModItems;
 public class JackOMan {
 
     private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>();
-
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
 
     // ---------------- Heads ----------------
 
@@ -99,7 +92,7 @@ public class JackOMan {
 
     /** Sneak + right click on Jack (from EntityJackOMan.talk, server): an order at night; by day he does not talk. */
     public static void talk(EntityPlayer p) {
-        if (p.worldObj.isDaytime()) say(p, EnumChatFormatting.GRAY, "dre.jack.day");
+        if (p.worldObj.isDaytime()) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.day");
         else order(p);
     }
 
@@ -108,7 +101,7 @@ public class JackOMan {
         if (!(v instanceof EntityJackOMan)) return true;
         // Jack trades only at night (the check is the same on the client and the server - world time is shared)
         if (p.worldObj.isDaytime()) {
-            if (!p.worldObj.isRemote) say(p, EnumChatFormatting.GRAY, "dre.jack.day");
+            if (!p.worldObj.isRemote) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.day");
             return false;
         }
         // The Divine trade window builds the list on the client: we rebuild it on both sides identically, by the player's stage
@@ -160,12 +153,12 @@ public class JackOMan {
         int sold = d.getLong("dreJackNight") == night ? d.getInteger("dreJackSold") : 0;
         int left = NIGHT_CAP - sold;
         if (left <= 0) {
-            say(p, EnumChatFormatting.GRAY, "dre.jack.junk_cap");
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.junk_cap");
             return;
         }
         int coins = Math.min(left, held.stackSize / rate);
         if (coins <= 0) {
-            say(p, EnumChatFormatting.YELLOW, "dre.jack.junk_rate", String.valueOf(rate), held.getDisplayName());
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.jack.junk_rate", String.valueOf(rate), held.getDisplayName());
             return;
         }
         held.stackSize -= coins * rate;
@@ -173,29 +166,10 @@ public class JackOMan {
         d.setLong("dreJackNight", night);
         d.setInteger("dreJackSold", sold + coins);
         ItemStack pay = new ItemStack(VanillaItemsOther.shadowCoins, coins);
-        if (!p.inventory.addItemStackToInventory(pay)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, pay));
+        DreUtil.give(p, pay);
         p.inventoryContainer.detectAndSendChanges();
         com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.jackTrade);
-        say(p, EnumChatFormatting.GREEN, "dre.jack.junk_done", String.valueOf(coins), String.valueOf(left - coins));
-    }
-
-    private static int count(EntityPlayer p, Item item, int meta) {
-        int n = 0;
-        for (ItemStack s : p.inventory.mainInventory) {
-            if (s != null && s.getItem() == item && (meta < 0 || s.getItemDamage() == meta)) n += s.stackSize;
-        }
-        return n;
-    }
-
-    private static void take(EntityPlayer p, Item item, int meta, int n) {
-        for (int i = 0; i < p.inventory.mainInventory.length && n > 0; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s == null || s.getItem() != item || meta >= 0 && s.getItemDamage() != meta) continue;
-            int t = Math.min(n, s.stackSize);
-            s.stackSize -= t;
-            n -= t;
-            if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
-        }
+        DreUtil.say(p, EnumChatFormatting.GREEN, "dre.jack.junk_done", String.valueOf(coins), String.valueOf(left - coins));
     }
 
     private static IChatComponent price(Trinket t) {
@@ -211,8 +185,8 @@ public class JackOMan {
     }
 
     private static boolean has(EntityPlayer p, Trinket t) {
-        for (int i = 0; i < t.heads.length; i++) if (count(p, Items.skull, Trinket.HEAD_META[i]) < t.heads[i]) return false;
-        return count(p, t.material(), -1) >= t.materialCount && count(p, VanillaItemsOther.shadowCoins, -1) >= t.coins;
+        for (int i = 0; i < t.heads.length; i++) if (DreUtil.count(p, Items.skull, Trinket.HEAD_META[i]) < t.heads[i]) return false;
+        return DreUtil.count(p, t.material(), -1) >= t.materialCount && DreUtil.count(p, VanillaItemsOther.shadowCoins, -1) >= t.coins;
     }
 
     /** Order: holding a head (or a pumpkin) - price, repeat within 5 seconds - make it. Without them - the list of orders. */
@@ -220,26 +194,26 @@ public class JackOMan {
         int tier = tier(p);
         ItemStack held = p.getCurrentEquippedItem();
         if (held != null && junkRate(held.getItem()) > 0) {
-            if (tier < 1) say(p, EnumChatFormatting.GRAY, "dre.jack.locked", held.getDisplayName(),
+            if (tier < 1) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.locked", held.getDisplayName(),
                 new ChatComponentTranslation(TIER_BOSS[1].langKey()));
             else sellJunk(p, held);
             return;
         }
         Trinket t = Trinket.forHeld(held);
         if (t == null) {
-            say(p, EnumChatFormatting.GOLD, "dre.jack.menu");
-            if (tier >= 1) say(p, EnumChatFormatting.YELLOW, "dre.jack.junk_menu", String.valueOf(NIGHT_CAP));
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.jack.menu");
+            if (tier >= 1) DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.jack.junk_menu", String.valueOf(NIGHT_CAP));
             for (Trinket x : Trinket.values()) {
                 if (!x.jack()) continue;
                 ChatComponentTranslation name = new ChatComponentTranslation("item.dre.trinket." + x.key() + ".name");
-                if (trinketTier(x) <= tier) say(p, EnumChatFormatting.YELLOW, "dre.jack.menu_line", name, price(x));
-                else say(p, EnumChatFormatting.DARK_GRAY, "dre.jack.locked", name,
+                if (trinketTier(x) <= tier) DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.jack.menu_line", name, price(x));
+                else DreUtil.say(p, EnumChatFormatting.DARK_GRAY, "dre.jack.locked", name,
                     new ChatComponentTranslation(TIER_BOSS[trinketTier(x)].langKey()));
             }
             return;
         }
         if (trinketTier(t) > tier) {
-            say(p, EnumChatFormatting.GRAY, "dre.jack.locked", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"),
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.locked", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"),
                 new ChatComponentTranslation(TIER_BOSS[trinketTier(t)].langKey()));
             return;
         }
@@ -247,25 +221,25 @@ public class JackOMan {
         long[] pend = PENDING.get(p.getUniqueID());
         if (pend == null || now - pend[0] > 100 || pend[1] != t.ordinal()) {
             PENDING.put(p.getUniqueID(), new long[] { now, t.ordinal() });
-            say(p, EnumChatFormatting.YELLOW, "dre.jack.offer", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"),
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.jack.offer", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"),
                 price(t));
             return;
         }
         PENDING.remove(p.getUniqueID());
         if (!p.capabilities.isCreativeMode) {
             if (!has(p, t)) {
-                say(p, EnumChatFormatting.RED, "dre.jack.not_enough", price(t));
+                DreUtil.say(p, EnumChatFormatting.RED, "dre.jack.not_enough", price(t));
                 return;
             }
-            for (int i = 0; i < t.heads.length; i++) take(p, Items.skull, Trinket.HEAD_META[i], t.heads[i]);
-            take(p, t.material(), -1, t.materialCount);
-            take(p, VanillaItemsOther.shadowCoins, -1, t.coins);
+            for (int i = 0; i < t.heads.length; i++) DreUtil.take(p, Items.skull, Trinket.HEAD_META[i], t.heads[i]);
+            DreUtil.take(p, t.material(), -1, t.materialCount);
+            DreUtil.take(p, VanillaItemsOther.shadowCoins, -1, t.coins);
         }
         ItemStack made = new ItemStack(ModItems.trinket, 1, t.ordinal());
-        if (!p.inventory.addItemStackToInventory(made)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, made));
+        DreUtil.give(p, made);
         p.inventoryContainer.detectAndSendChanges();
         p.worldObj.playSoundAtEntity(p, "mob.wither.idle", 0.4F, 1.6F);
         com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.headHunter);
-        say(p, EnumChatFormatting.GOLD, "dre.jack.done", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"));
+        DreUtil.say(p, EnumChatFormatting.GOLD, "dre.jack.done", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"));
     }
 }

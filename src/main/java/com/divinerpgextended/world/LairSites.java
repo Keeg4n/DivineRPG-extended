@@ -145,7 +145,7 @@ public final class LairSites {
     private static int[] scan(World w, int type, int rx, int rz, int size, long key, long deadline) {
         WorldChunkManager wcm = w.getWorldChunkManager();
         int step = 32, n = Math.max(1, size / step), total = n * n;
-        Random r = new Random(w.getSeed() + rx * 341873128712L + rz * 132897987541L + (type == CARCINUS ? 52801 : 77213));
+        Random r = new Random(GenMath.seedAdd(w.getSeed(), rx, rz, type == CARCINUS ? 52801 : 77213));
         int start = r.nextInt(total), stride = 7919 % total == 0 ? 1 : 7919;
         while (gcd(stride, total) != 1) stride++;
         int[] from;
@@ -220,7 +220,7 @@ public final class LairSites {
      * if there is desert at that spot (with {@link ScatterGen} - any hot sand, BoP too). @return the pyramid's chunk center
      */
     static int[] pyramid(World w, int rx, int rz) {
-        Random r = new Random(rx * 341873128712L + rz * 132897987541L + w.getWorldInfo().getSeed() + 14357617L);
+        Random r = new Random(GenMath.seedAdd(w.getWorldInfo().getSeed(), rx, rz, 14357617L));
         int cx = rx * 32 + r.nextInt(24), cz = rz * 32 + r.nextInt(24);
         BiomeGenBase b = w.getWorldChunkManager().getBiomeGenAt(cx * 16 + 8, cz * 16 + 8);
         boolean desert = com.divinerpgextended.Config.scatterInModBiomes ? ScatterGen.desert(b) && !Biomes.jungle(b)

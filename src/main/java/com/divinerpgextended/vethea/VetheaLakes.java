@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -41,7 +42,7 @@ public class VetheaLakes implements IWorldGenerator {
     }
 
     private void lakes(int chunkX, int chunkZ, World w) {
-        Random r = new Random(w.getSeed() ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x1A4EL);
+        Random r = new Random(GenMath.seed(w.getSeed(), chunkX, chunkZ, 0x1A4EL));
         for (int f : FLOORS) {
             if (r.nextInt(Config.vetheaLakeRarity) != 0) continue;
             lake(w, r, chunkX * 16 + 8 + r.nextInt(4), chunkZ * 16 + 8 + r.nextInt(4), f);

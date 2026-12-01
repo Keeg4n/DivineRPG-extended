@@ -52,7 +52,7 @@ public class WorldGenJungleLair implements IWorldGenerator {
             if (!templeReady(world, t, chunkX, chunkZ) || isBuilt(world, t)) continue;
             // a vanilla temple (without our own temple generator) next to another - no lair: lairs of one kind no closer than lairGap
             if (!ScatterGen.allowed(world, Math.floorDiv(t.minX >> 4, ScatterGen.MAX), Math.floorDiv(t.minZ >> 4, ScatterGen.MAX))) continue;
-            int[] a = build(world, new Random(world.getSeed() ^ t.minX * 341873128712L ^ t.minZ * 132897987541L), t);
+            int[] a = build(world, new Random(GenMath.seed(world.getSeed(), t.minX, t.minZ, 0)), t);
             if (a != null) DivineRPGExtended.LOG.info("Jungle lair under temple " + t.minX + " " + t.minZ + ": altar " + a[0] + " " + a[1] + " " + a[2]);
         }
     }

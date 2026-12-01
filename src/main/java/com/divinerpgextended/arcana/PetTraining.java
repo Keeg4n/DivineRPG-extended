@@ -25,12 +25,12 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+
+import com.divinerpgextended.DreUtil;
 
 
 /**
@@ -61,32 +61,8 @@ public class PetTraining {
         }
     }
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     private static boolean owns(EntityDivineRPGTameable pet, EntityPlayer p) {
         return pet.isTamed() && pet.getOwner() == p;
-    }
-
-    private static int count(EntityPlayer p, net.minecraft.item.Item item) {
-        int n = 0;
-        for (ItemStack s : p.inventory.mainInventory) if (s != null && s.getItem() == item) n += s.stackSize;
-        return n;
-    }
-
-    private static void take(EntityPlayer p, net.minecraft.item.Item item, int n) {
-        for (int i = 0; i < p.inventory.mainInventory.length && n > 0; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s == null || s.getItem() != item) continue;
-            int t = Math.min(n, s.stackSize);
-            s.stackSize -= t;
-            n -= t;
-            if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
-        }
     }
 
     private static String kind(Entity pet) {
@@ -126,26 +102,26 @@ public class PetTraining {
             }
         }
         if (pet == null) {
-            say(p, EnumChatFormatting.GRAY, "dre." + who + ".no_pet");
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre." + who + ".no_pet");
             return;
         }
         int lvl = level(pet);
         String name = pet.getCommandSenderName();
         if (lvl >= MAX_LEVEL) {
-            say(p, EnumChatFormatting.GRAY, "dre." + who + ".max", name);
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre." + who + ".max", name);
             return;
         }
         int[] c = cost(lvl + 1);
         if (farmer) c = new int[] { 8 << lvl, 0 }; // 8, 16, 32 shadow coins
         net.minecraft.item.Item money = zelus ? ArcanaItems.arcanium : net.divinerpg.utils.items.VanillaItemsOther.shadowCoins;
         if (!p.capabilities.isCreativeMode) {
-            if (count(p, money) < c[0] || count(p, ArcanaItems.dungeonTokens) < c[1]) {
-                say(p, EnumChatFormatting.YELLOW, "dre." + who + ".price", name, String.valueOf(lvl + 1), String.valueOf(c[0]),
+            if (DreUtil.count(p, money, -1) < c[0] || DreUtil.count(p, ArcanaItems.dungeonTokens, -1) < c[1]) {
+                DreUtil.say(p, EnumChatFormatting.YELLOW, "dre." + who + ".price", name, String.valueOf(lvl + 1), String.valueOf(c[0]),
                     String.valueOf(c[1]));
                 return;
             }
-            take(p, money, c[0]);
-            take(p, ArcanaItems.dungeonTokens, c[1]);
+            DreUtil.take(p, money, -1, c[0]);
+            DreUtil.take(p, ArcanaItems.dungeonTokens, -1, c[1]);
         }
         pet.getEntityData().setInteger(LEVEL, lvl + 1);
         applyStats(pet);
@@ -155,9 +131,9 @@ public class PetTraining {
         if (p.worldObj instanceof WorldServer) {
             ((WorldServer) p.worldObj).func_147487_a("happyVillager", pet.posX, pet.posY + pet.height, pet.posZ, 20, 0.4, 0.4, 0.4, 0.1);
         }
-        say(p, EnumChatFormatting.GREEN, "dre." + who + ".trained", name, String.valueOf(lvl + 1));
+        DreUtil.say(p, EnumChatFormatting.GREEN, "dre." + who + ".trained", name, String.valueOf(lvl + 1));
         com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.petTrainer);
-        say(p, EnumChatFormatting.AQUA, "dre.zelus.skill." + kind(pet) + "." + (lvl + 1));
+        DreUtil.say(p, EnumChatFormatting.AQUA, "dre.zelus.skill." + kind(pet) + "." + (lvl + 1));
     }
 
     /** Own trained pet of this kind next to the owner (level, otherwise 0). */

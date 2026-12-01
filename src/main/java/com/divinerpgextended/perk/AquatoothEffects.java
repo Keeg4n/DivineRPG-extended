@@ -1,6 +1,5 @@
 package com.divinerpgextended.perk;
 
-import java.util.Iterator;
 import java.util.List;
 
 import net.divinerpg.utils.items.VanillaItemsWeapons;
@@ -10,8 +9,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
-import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -47,8 +44,8 @@ public class AquatoothEffects {
     public static void postInit() {
         setDamage(VanillaItemsWeapons.aquatoothSword, SWORD_DAMAGE);
         setDamage(VanillaItemsWeapons.aquatoothMaul, MAUL_DAMAGE);
-        removeRecipes(VanillaItemsWeapons.crabAnchor);
-        removeRecipes(VanillaItemsWeapons.liopleurodonAnchor);
+        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.crabAnchor);
+        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.liopleurodonAnchor);
     }
 
     static void setDamage(Item i, float d) {
@@ -58,15 +55,6 @@ public class AquatoothEffects {
     /** Damage of the base sword. */
     public static float damage(Item i) {
         return i instanceof ItemSword ? ((ItemSword) i).field_150934_a : -1F;
-    }
-
-    @SuppressWarnings("unchecked")
-    static void removeRecipes(Item item) {
-        if (item == null) return;
-        for (Iterator<IRecipe> it = CraftingManager.getInstance().getRecipeList().iterator(); it.hasNext();) {
-            ItemStack out = it.next().getRecipeOutput();
-            if (out != null && out.getItem() == item) it.remove();
-        }
     }
 
     public static boolean maul(ItemStack s) {

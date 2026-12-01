@@ -12,13 +12,13 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -59,13 +59,6 @@ public class ArcanaMerchants {
         return w.provider.dimensionId == ConfigurationHelper.arcana;
     }
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     private static ChatComponentTranslation name(ArcanaMerchant m) {
         return new ChatComponentTranslation("dre.merchant." + m.key());
     }
@@ -93,11 +86,11 @@ public class ArcanaMerchants {
         ArcanaMerchant m = ArcanaMerchant.of(v);
         if (m == null || p.worldObj.isRemote) return true;
         if (!m.unlocked(p)) {
-            say(p, EnumChatFormatting.GRAY, "dre.chat.merchant_notready", name(m));
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.chat.merchant_notready", name(m));
             return false;
         }
         NBTTagCompound tag = v.getEntityData();
-        if (m.meet(p)) say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_met", name(m));
+        if (m.meet(p)) DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_met", name(m));
         if (tag.hasKey(BEACON)) {
             // the meeting took place: from now on he behaves as summoned by this player and leaves by the same rules
             tag.removeTag(BEACON);
@@ -123,11 +116,11 @@ public class ArcanaMerchants {
         if (inArcana && count == 0) {
             // in creative addItemStackToInventory with a full inventory "puts" the item nowhere and answers "yes": free slot first
             if (p.inventory.getFirstEmptyStack() >= 0 && p.inventory.addItemStackToInventory(new ItemStack(ModItems.memoryCrystal))) {
-                say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.crystal_given");
+                DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.crystal_given");
                 FULL.remove(p.getUniqueID());
             } else if (FULL.add(p.getUniqueID())) {
                 // inventory is full: the crystal waits for a free slot and will appear by itself, we say so once
-                say(p, EnumChatFormatting.GRAY, "dre.chat.crystal_full");
+                DreUtil.say(p, EnumChatFormatting.GRAY, "dre.chat.crystal_full");
             }
         }
         // whoever already took quests from Leorna is acquainted with her
@@ -155,7 +148,7 @@ public class ArcanaMerchants {
             v.getEntityData().setLong(BEACON, now);
             w.spawnEntityInWorld(v);
             LAST_BEACON.put(key, now);
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_voice", name(m),
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_voice", name(m),
                 new ChatComponentTranslation("dre.dir." + direction(spot[0] - p.posX, spot[2] - p.posZ)));
             return; // one at a time
         }
@@ -210,7 +203,7 @@ public class ArcanaMerchants {
         long now = w.getTotalWorldTime();
         Long last = LAST_SUMMON.get(p.getUniqueID());
         if (last != null && now - last < SUMMON_COOLDOWN) {
-            say(p, EnumChatFormatting.GRAY, "dre.chat.summon_cooldown");
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.chat.summon_cooldown");
             return;
         }
         Entity old = active(p.getUniqueID());

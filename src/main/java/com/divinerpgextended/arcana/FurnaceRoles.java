@@ -25,7 +25,6 @@ import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
@@ -35,6 +34,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
@@ -185,13 +185,6 @@ public class FurnaceRoles {
         return te instanceof TileEntityModFurnace ? 2 : 1;
     }
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     /**
      * Sneak + right click a Divine furnace with a module - install the module. Only on the server: the client sends the click to the
      * server only if its own event is not cancelled (Minecraft.func_147121_ag), so a cancel on the client means nothing is installed.
@@ -209,7 +202,7 @@ public class FurnaceRoles {
         int[] a = m.at(e.x, e.y, e.z);
         int type = held.getItemDamage() == 1 ? 1 : 0;
         if (a[type] >= MAX_MODULES) {
-            say(e.entityPlayer, EnumChatFormatting.GRAY, "dre.furnace.full");
+            DreUtil.say(e.entityPlayer, EnumChatFormatting.GRAY, "dre.furnace.full");
             return;
         }
         a[type]++;
@@ -218,7 +211,7 @@ public class FurnaceRoles {
         e.world.playSoundEffect(e.x + 0.5, e.y + 0.5, e.z + 0.5, "random.anvil_use", 0.5F, 1.6F);
         int chance = Math.round(((role == null ? 0 : role.chance) + a[0] * MODULE_CHANCE) * 100);
         com.divinerpgextended.DreAchievements.give(e.entityPlayer, com.divinerpgextended.DreAchievements.furnaceModule);
-        say(e.entityPlayer, EnumChatFormatting.GREEN, "dre.furnace.installed", String.valueOf(a[0]), String.valueOf(a[1]),
+        DreUtil.say(e.entityPlayer, EnumChatFormatting.GREEN, "dre.furnace.installed", String.valueOf(a[0]), String.valueOf(a[1]),
             String.valueOf(chance), String.valueOf(1 + a[1]));
     }
 
@@ -363,12 +356,12 @@ public class FurnaceRoles {
 
     /** Sneak + right click on Datticon (from EntityDatticon.talk, server): furnace help. */
     public static void datticonHelp(EntityPlayer p) {
-        say(p, EnumChatFormatting.GOLD, "dre.furnace.datticon");
+        DreUtil.say(p, EnumChatFormatting.GOLD, "dre.furnace.datticon");
         for (Role r : Role.values()) {
-            say(p, EnumChatFormatting.YELLOW, "dre.furnace.role", new ChatComponentTranslation("dre.furnace." + r.key()),
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.furnace.role", new ChatComponentTranslation("dre.furnace." + r.key()),
                 String.valueOf(Math.round(r.chance * 100)), new ChatComponentTranslation("dre.furnace.sig." + r.key()));
         }
-        say(p, EnumChatFormatting.GRAY, "dre.furnace.modules_hint");
+        DreUtil.say(p, EnumChatFormatting.GRAY, "dre.furnace.modules_hint");
     }
 
     /** Datticon's list ends with the two furnace modules and the pocket magnet (infinite trades). */

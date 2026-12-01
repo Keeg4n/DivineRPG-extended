@@ -214,12 +214,6 @@ public class LairDomes implements IWorldGenerator {
         return -1;
     }
 
-    static double ringDist(double dx, double dz, double ring, int count, double phase) {
-        double a = Math.atan2(dz, dx) - phase, step = Math.PI * 2 / count;
-        double ca = Math.round(a / step) * step + phase;
-        return Math.sqrt((dx - Math.cos(ca) * ring) * (dx - Math.cos(ca) * ring) + (dz - Math.sin(ca) * ring) * (dz - Math.sin(ca) * ring));
-    }
-
     // ---------------------------------------------------------------- Glacon ice dome
 
     static final class Glacon extends ColumnStructure {
@@ -304,7 +298,7 @@ public class LairDomes implements IWorldGenerator {
                     if (h % 2 == 0) put(col, G_FL + 2, SNOW, 0);
                 }
                 // lanterns at the wall: an ice pillar with a lamp
-                if (r > G_R - 3 && ringDist(dx, dz, G_R - 2, 14, 0.2) < 0.6) {
+                if (r > G_R - 3 && GenMath.ringDist(dx, dz, G_R - 2, 14, 0.2) < 0.6) {
                     put(col, G_FL + 1, PACKED, 0);
                     put(col, G_FL + 2, LAMP, 0);
                 }
@@ -322,7 +316,7 @@ public class LairDomes implements IWorldGenerator {
                 return;
             }
             // fires in the nest bowl
-            if (ringDist(dx, dz, 6, 4, Math.PI / 4) < 0.5) put(col, G_FL + 1, LAMP, 0);
+            if (GenMath.ringDist(dx, dz, 6, 4, Math.PI / 4) < 0.5) put(col, G_FL + 1, LAMP, 0);
             if (r < 10.5) {
                 if (h % 7 == 0) put(col, G_FL + 2, LAYER, h % 2);
                 return;
@@ -332,7 +326,7 @@ public class LairDomes implements IWorldGenerator {
             int top = 2 + h % 3;
             for (int y = G_FL + 2; y <= G_FL + top; y++) put(col, y, (y + h) % 3 == 0 ? PACKED : (y + h) % 3 == 1 ? SNOW : SHELL, 0);
             // ice feathers along the rim
-            if (ringDist(dx, dz, 12, 8, Math.PI / 8) < 0.8) {
+            if (GenMath.ringDist(dx, dz, 12, 8, Math.PI / 8) < 0.8) {
                 int k = (int) Math.round((Math.atan2(dz, dx) + Math.PI) / (Math.PI / 4));
                 for (int y = G_FL + 2; y <= G_FL + 5 + k % 3; y++) put(col, y, PACKED, 0);
             }

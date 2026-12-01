@@ -9,6 +9,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.world.GenMath;
+
 /**
  * Mortum boss arenas: each crystal has its own, the boss can be summoned only on it. In each Mortum square
  * ({@link WorldGenNests#spacing}) there is one arena, the type is from the seed and the square coordinates so that neighboring squares are always different.
@@ -712,7 +714,7 @@ public final class MortumArenas {
             if (light) set(col, TOP, ring == 0 ? BONE_CHISEL : hash(dx, dz) % 9 == 0 ? CRACKED : BONE); // light - only on the columns
             else set(col, TOP, ring == 0 ? WorldGenNests.GEM : hash(dx, dz) % 3 == 0 ? OBSIDIAN : WorldGenNests.STONE);
             // ring of columns
-            double cd = WorldGenNests.ringDist(dx, dz, 18, 10, Math.PI / 10);
+            double cd = GenMath.ringDist(dx, dz, 18, 10, Math.PI / 10);
             if (cd < 0.8) {
                 for (int y = TOP + 1; y <= TOP + 7; y++) set(col, y, light ? PILLAR : OBSIDIAN);
                 set(col, TOP + 8, light ? WorldGenNests.GLOW : WorldGenNests.GEM);
@@ -1216,7 +1218,7 @@ public final class MortumArenas {
         }
 
         static boolean pillar(int dx, int dz) {
-            return WorldGenNests.ringDist(dx + 0.5, dz + 0.5, RING, PILLARS, Math.PI / PILLARS) < 1.1;
+            return GenMath.ringDist(dx + 0.5, dz + 0.5, RING, PILLARS, Math.PI / PILLARS) < 1.1;
         }
 
         @Override
@@ -1345,7 +1347,7 @@ public final class MortumArenas {
             // courtyard
             if (r > COURT) {
                 set(col, TOP, ((dx + dz) & 1) == 0 ? NETHER : OBSIDIAN);
-                if (WorldGenNests.ringDist(dx, dz, 21, 12, 0) < 0.5) {
+                if (GenMath.ringDist(dx, dz, 21, 12, 0) < 0.5) {
                     set(col, TOP + 1, FENCE);
                     set(col, TOP + 2, WorldGenNests.GLOW); // braziers
                 }
@@ -1354,11 +1356,11 @@ public final class MortumArenas {
             int ri = (int) r;
             set(col, TOP, r < 2.5 ? WorldGenNests.GEM : ri % 4 == 0 ? OBSIDIAN : ri % 4 == 2 ? WorldGenNests.GEM : WorldGenNests.STONE);
             if (r < 0.7) set(col, TOP, WorldGenNests.GLOW);
-            if (WorldGenNests.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
+            if (GenMath.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
             // rim of the circle with passages
             if (r > COURT - 0.6 && !(ax <= 1 || az <= 1)) set(col, TOP + 1, CHISEL);
             // obelisks
-            double ob = WorldGenNests.ringDist(dx, dz, 15, 6, 0);
+            double ob = GenMath.ringDist(dx, dz, 15, 6, 0);
             if (ob < 1.6) {
                 int oh = ob < 0.9 ? 9 : 6;
                 for (int y = TOP + 1; y <= TOP + oh; y++) set(col, y, ob < 0.9 ? OBSIDIAN : WorldGenNests.GEM);
@@ -1600,8 +1602,8 @@ public final class MortumArenas {
                 for (int y = TOP - LIFT - 4; y < TOP; y++) set(col, y, rock(dx, y, dz));
                 int ri = (int) r;
                 set(col, TOP, r < 2.5 ? WorldGenNests.GEM : ri % 4 == 0 ? OBSIDIAN : ri % 4 == 2 ? NETHER : worn(dx, dz));
-                if (r < 0.7 || WorldGenNests.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
-                double ob = WorldGenNests.ringDist(dx, dz, 11, 6, Math.PI / 6);
+                if (r < 0.7 || GenMath.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
+                double ob = GenMath.ringDist(dx, dz, 11, 6, Math.PI / 6);
                 if (ob < 1.2 && td > TR + 2) {
                     for (int y = TOP + 1; y <= TOP + (ob < 0.7 ? 6 : 4); y++) set(col, y, OBSIDIAN);
                     if (ob < 0.7) set(col, TOP + 7, WorldGenNests.GLOW);

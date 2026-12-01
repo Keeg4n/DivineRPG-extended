@@ -114,7 +114,7 @@ public class EarlyWeapons {
 
     /** After items are registered: recipe and durability of the Serenade of Death, the cyclops wand without ammo (it summons now). */
     public static void postInit() {
-        AquatoothEffects.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
+        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new ItemStack(VanillaItemsWeapons.serenadeOfDeath), " M ", "MSM", " M ", 'M', TwilightItemsOther.mortumGem, 'S',
             new ItemStack(VanillaItemsWeapons.serenadeOfHealth, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         VanillaItemsWeapons.serenadeOfDeath.setMaxDamage(DEATH_USES);

@@ -19,12 +19,12 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.registry.ModItems;
 
@@ -47,19 +47,8 @@ public class AccessorySources {
     private static final int COMBINE_SNOWFLAKES = 16;
     private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>();
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     private static ItemStack stack(Trinket t) {
         return new ItemStack(ModItems.trinket, 1, t.ordinal());
-    }
-
-    private static void give(EntityPlayer p, ItemStack s) {
-        if (!p.inventory.addItemStackToInventory(s)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, s));
     }
 
     // ---------------- Bosses ----------------
@@ -111,7 +100,7 @@ public class AccessorySources {
         tag.setBoolean("Invulnerable", true); // as in {@link com.divinerpgextended.boss.BossLoot}
         it.readFromNBT(tag);
         p.worldObj.spawnEntityInWorld(it);
-        say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.accessory_drop", s.getDisplayName());
+        DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.accessory_drop", s.getDisplayName());
         return it;
     }
 
@@ -181,29 +170,29 @@ public class AccessorySources {
             }
         }
         if (result == null) {
-            say(p, EnumChatFormatting.GOLD, "dre.tinker.menu");
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.tinker.menu");
             for (Trinket t : Trinket.values()) {
                 Trinket[] parts = t.parts();
                 if (parts == null) continue;
-                say(p, EnumChatFormatting.YELLOW, "dre.tinker.line", name(t), name(parts[0]), name(parts[1]));
+                DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.tinker.line", name(t), name(parts[0]), name(parts[1]));
             }
             return;
         }
         int other = find(p, b, hand);
         if (other < 0) {
-            say(p, EnumChatFormatting.GRAY, "dre.tinker.need", name(b), name(result));
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.tinker.need", name(b), name(result));
             return;
         }
         long now = p.worldObj.getTotalWorldTime();
         long[] pend = PENDING.get(p.getUniqueID());
         if (pend == null || now - pend[0] > 100 || pend[1] != result.ordinal()) {
             PENDING.put(p.getUniqueID(), new long[] { now, result.ordinal() });
-            say(p, EnumChatFormatting.YELLOW, "dre.tinker.offer", name(a), name(b), name(result), String.valueOf(COMBINE_SNOWFLAKES));
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.tinker.offer", name(a), name(b), name(result), String.valueOf(COMBINE_SNOWFLAKES));
             return;
         }
         PENDING.remove(p.getUniqueID());
         if (!p.capabilities.isCreativeMode && snowflakes(p) < COMBINE_SNOWFLAKES) {
-            say(p, EnumChatFormatting.RED, "dre.tinker.no_money", String.valueOf(COMBINE_SNOWFLAKES));
+            DreUtil.say(p, EnumChatFormatting.RED, "dre.tinker.no_money", String.valueOf(COMBINE_SNOWFLAKES));
             return;
         }
         // both items are taken from specific slots (their presence was just checked), then the result is handed out
@@ -220,10 +209,10 @@ public class AccessorySources {
                 if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
             }
         }
-        give(p, stack(result));
+        DreUtil.give(p, stack(result));
         p.inventoryContainer.detectAndSendChanges();
         p.worldObj.playSoundAtEntity(p, "random.anvil_use", 0.6F, 1.3F);
-        say(p, EnumChatFormatting.GREEN, "dre.tinker.done", name(result));
+        DreUtil.say(p, EnumChatFormatting.GREEN, "dre.tinker.done", name(result));
     }
 
     private static ChatComponentTranslation name(Trinket t) {

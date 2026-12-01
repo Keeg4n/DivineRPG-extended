@@ -14,6 +14,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -174,7 +175,7 @@ public class MortumWorld {
     }
 
     private static double rnd(long seed, int x, int z) {
-        long h = seed ^ x * 341873128712L ^ z * 132897987541L ^ 0x1E7EL;
+        long h = GenMath.seed(seed, x, z, 0x1E7EL);
         h ^= h >>> 33;
         h *= 0xff51afd7ed558ccdL;
         h ^= h >>> 33;
@@ -551,7 +552,7 @@ public class MortumWorld {
 
     public static boolean dockChunk(long seed, int cx, int cz) {
         int qx = Math.floorDiv(cx, DOCK_CELL), qz = Math.floorDiv(cz, DOCK_CELL);
-        Random q = new Random(seed ^ qx * 341873128712L ^ qz * 132897987541L ^ 0xC4A0L);
+        Random q = new Random(GenMath.seed(seed, qx, qz, 0xC4A0L));
         return Math.floorMod(cx, DOCK_CELL) == q.nextInt(DOCK_CELL) && Math.floorMod(cz, DOCK_CELL) == q.nextInt(DOCK_CELL);
     }
 
