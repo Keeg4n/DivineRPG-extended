@@ -14,7 +14,7 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.arcana.WeaponOrigin;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -22,7 +22,6 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.Side;
 
 import io.netty.buffer.ByteBuf;
 
@@ -65,6 +64,28 @@ public class MeleeRoles {
 
         public String key() {
             return name().toLowerCase();
+        }
+    }
+
+    /** The subtypes' own sections of the config (melee.knife, melee.rapier...): read in preInit, after {@link Config}. */
+    public static void config(net.minecraftforge.common.config.Configuration cfg) {
+        for (Kind k : Kind.values()) {
+            String c = "melee." + k.key();
+            k.window = cfg.getInt("windowTicks", c, k.window, 0, 200,
+                "How many ticks the target is invulnerable after a hit, against mobs (20 ticks = 1 second; 10 in vanilla Minecraft). A hit stronger than the previous one goes through even inside the window - by the difference");
+            k.damage = cfg.getFloat("damage", c, k.damage, 0F, 100F, "Damage multiplier against mobs");
+            k.windowPvp = cfg.getInt("windowTicksPvp", c, k.windowPvp, 0, 200, "The same window in player-versus-player combat (if melee.pvp is enabled)");
+            k.damagePvp = cfg.getFloat("damagePvp", c, k.damagePvp, 0F, 100F, "Damage multiplier in player-versus-player combat (if melee.pvp is enabled)");
+            if (k == Kind.MAUL) { // before 0.99.122 the defaults were x2 and x1.5: old values - to the new ones
+                if (Math.abs(k.damage - 2F) < 1e-4F) {
+                    k.damage = 1.2F;
+                    cfg.getCategory(c).get("damage").set("1.2");
+                }
+                if (Math.abs(k.damagePvp - 1.5F) < 1e-4F) {
+                    k.damagePvp = 1.2F;
+                    cfg.getCategory(c).get("damagePvp").set("1.2");
+                }
+            }
         }
     }
 
@@ -119,6 +140,14 @@ public class MeleeRoles {
             && !com.divinerpgextended.vethea.Nightmare.active(p);
     }
 
+    /** A world unloads: a swing mark left in it (a swing that dealt no damage) is dropped. A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        if (striker != null && striker.worldObj == e.world || struck != null && struck.worldObj == e.world) {
+            striker = null;
+            struck = null;
+        }
+    }
+
     /** A hit cancelled by others does not arrive here. */
     public static void onSwing(AttackEntityEvent e) {
         if (e.entityPlayer.worldObj.isRemote) return;
@@ -160,12 +189,8 @@ public class MeleeRoles {
     /** On the client - what the server sent at login (null - nothing yet). The client's own config would lie in the tooltip. */
     public static Sync shown;
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(SyncHandler.class, Sync.class, 21, Side.CLIENT);
-    }
-
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(Config.meleeRoles, Config.meleeRolesPvp), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new Sync(Config.meleeRoles, Config.meleeRolesPvp), (EntityPlayerMP) e.player);
     }
 
     public static class Sync implements IMessage {

@@ -150,8 +150,7 @@ public class BlockDreamWater extends BlockFluidClassic {
         /** Released space at the surface: the next press throws him out of the lake. */
         private static final java.util.Map<EntityLivingBase, Boolean> ARMED = new java.util.WeakHashMap<EntityLivingBase, Boolean>();
 
-        @com.divinerpgextended.core.OnLivingUpdate(client = true)
-        public void onUpdate(LivingEvent.LivingUpdateEvent ev) {
+        public static void onUpdate(LivingEvent.LivingUpdateEvent ev) {
             EntityLivingBase e = ev.entityLiving;
             // a world without Dream Water: the depth is 0 without reading blocks
             double d = DreamWaterWorlds.mayHold(e.worldObj) ? depth(e) : 0;

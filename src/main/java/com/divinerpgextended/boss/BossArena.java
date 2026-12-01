@@ -23,6 +23,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -133,8 +134,7 @@ public class BossArena {
         return n;
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate({ net.minecraft.entity.boss.IBossDisplayData.class, net.divinerpg.entities.base.EntityDivineRPGBoss.class })
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLiving boss = e.entityLiving instanceof EntityLiving ? (EntityLiving) e.entityLiving : null;
         if (boss == null || boss.worldObj.isRemote || boss.ticksExisted % 10 != 0 || !boss.isEntityAlive() || !applies(boss)) return;
         tick(boss);
@@ -189,7 +189,7 @@ public class BossArena {
         }
         boss.worldObj.playSoundEffect(boss.posX, boss.posY, boss.posZ, "mob.endermen.portal", 2.0F, 0.5F);
         if (a != null) tell(a, boss, new ChatComponentTranslation("dre.chat.arena_gone", a.name));
-        com.divinerpgextended.debug.Debug.note(boss, "No fighters left on the arena - the boss left");
+        Trace.note(boss, "No fighters left on the arena - the boss left");
         boss.setDead();
         ACTIVE.remove(boss.getEntityId());
     }

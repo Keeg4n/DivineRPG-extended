@@ -168,6 +168,15 @@ public class AnchorSummons {
         return ROSTER.index(e, o);
     }
 
+    /**
+     * A world unloads: its summons and ghosts leave their owners' lists (owners stay on the lists, as with {@link SummonRoster#present}). A step of
+     * WorldRules.
+     */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        ROSTER.worldUnload(e.world);
+        ArcaneSummons.ROSTER.worldUnload(e.world);
+    }
+
     public static void dismissAll(EntityPlayer p) {
         ROSTER.dismissAll(p);
     }

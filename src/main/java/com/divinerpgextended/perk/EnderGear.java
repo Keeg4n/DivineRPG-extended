@@ -115,6 +115,11 @@ public class EnderGear {
         }
     }
 
+    /** A world unloads: its ender bow arrows leave the list. A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        ARROWS.removeIf(a -> a.worldObj == e.world);
+    }
+
     /** An ender bow arrow that flies into the target this tick (null - none). */
     static EntityArrow incoming(EntityLivingBase v) {
         EntityArrow best = null;

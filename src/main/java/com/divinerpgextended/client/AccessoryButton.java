@@ -13,7 +13,7 @@ import net.minecraftforge.client.event.GuiScreenEvent;
 import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.accessory.AccessoryMessages;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -98,7 +98,7 @@ public class AccessoryButton {
     @SubscribeEvent
     public void onAction(GuiScreenEvent.ActionPerformedEvent.Pre e) {
         if (e.button.id != ID || !(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
-        ColdHandler.NET.sendToServer(new AccessoryMessages.Open());
+        Net.CH.sendToServer(new AccessoryMessages.Open());
         e.setCanceled(true);
     }
 

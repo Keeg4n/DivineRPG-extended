@@ -33,13 +33,12 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Frostbite from ice weapons (Iceika swords and maul, Frossivence, Frost Sword; ice bows, cannons and the snow shuriken):
@@ -132,7 +131,7 @@ public class FrostBite {
         hold(t);
         t.worldObj.playSoundAtEntity(t, "dig.glass", 1.0F, 1.3F);
         puff(t, 24);
-        if (!t.worldObj.isRemote) ColdHandler.NET.sendToAllAround(new Fx(t.getEntityId(), FREEZE), new TargetPoint(t.dimension, t.posX, t.posY, t.posZ, 80));
+        if (!t.worldObj.isRemote) Net.CH.sendToAllAround(new Fx(t.getEntityId(), FREEZE), new TargetPoint(t.dimension, t.posX, t.posY, t.posZ, 80));
     }
 
     /** Frozen: in place, with no target. */
@@ -173,8 +172,7 @@ public class FrostBite {
         puff(t, 16);
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate(net.minecraft.entity.EntityLiving.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!e.entityLiving.worldObj.isRemote && e.entityLiving instanceof EntityLiving) tick(e.entityLiving, e.entityLiving.worldObj.getTotalWorldTime());
     }
 
@@ -188,10 +186,6 @@ public class FrostBite {
 
     /** Frozen on the client: entity id -> when it thaws (ms). Drawn by client.FrostRender. */
     public static final Map<Integer, Long> CLIENT = new ConcurrentHashMap<Integer, Long>();
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(FxHandler.class, Fx.class, 22, Side.CLIENT);
-    }
 
     public static class Fx implements IMessage {
 

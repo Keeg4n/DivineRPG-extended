@@ -10,6 +10,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.vethea.Nightmare;
 
 
@@ -23,7 +24,7 @@ import com.divinerpgextended.vethea.Nightmare;
 public class ArmorSets {
 
     private static void note(Entity e, String s) {
-        com.divinerpgextended.debug.Debug.note(e, s);
+        Trace.note(e, s);
     }
 
     /** Protection of a Vethea set (chestplate, leggings, boots worn): helmet - against melee, mask - against arrows, hood - against magic. */
@@ -143,7 +144,7 @@ public class ArmorSets {
             if (melee && Gear.wears(p, DivineSet.DIVINE)) {
             float bonus = PerkEffects.divineMelee(e.entityLiving);
             e.ammount += bonus;
-            note(p, "Divine set: +" + bonus);
+            if (Trace.on(p)) note(p, "Divine set: +" + bonus);
         }
             if (s.isProjectile() && Gear.wears(p, DivineSet.CORRUPTED)) {
             e.ammount *= 1.2F;

@@ -63,6 +63,11 @@ final class SummonRoster<T extends EntityLiving> {
         target.remove(p.getUniqueID());
     }
 
+    /** A world unloads: its summons leave their owners' lists (the owners stay, as with {@link #present}). */
+    void worldUnload(net.minecraft.world.World w) {
+        for (List<T> l : live.values()) l.removeIf(m -> m.worldObj == w);
+    }
+
     /**
      * A summon's tick on the server, before it moves: it vanishes when the owner is gone, in another dimension or farther than
      * {@link AnchorSummons#LEASH}; once a second (payTick) the owner's first summon pays for all of them, and when arcana runs out they all leave.

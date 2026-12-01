@@ -21,7 +21,7 @@ import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.fishing.FishingEvents;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -130,7 +130,7 @@ public class Vatticus {
 
     private static void sync(EntityPlayerMP p, float max) {
         SENT.put(p, new int[] { Float.floatToIntBits(max), p.dimension, p.ticksExisted });
-        ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(max), p);
+        Net.CH.sendTo(new MerchantMessages.ArcanaMax(max), p);
     }
 
     /** Every 2 seconds: sent if the maximum changed since the last send (or the entity or world is new, or {@link DreUtil#SYNC_KEEP_ALIVE} passed). */

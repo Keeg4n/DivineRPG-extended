@@ -25,6 +25,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
 
@@ -65,10 +66,10 @@ public class AccessorySources {
         long got = ps.getLong(GOT), bit = 1L << t.ordinal();
         boolean first = (got & bit) == 0;
         if (!first && p.worldObj.rand.nextFloat() >= 0.1F) {
-            com.divinerpgextended.debug.Debug.note(p, "Accessory " + t.name().toLowerCase() + ": did not drop (repeat win, chance 10%)");
+            if (Trace.on(p)) Trace.note(p, "Accessory " + t.name().toLowerCase() + ": did not drop (repeat win, chance 10%)");
             return null;
         }
-        com.divinerpgextended.debug.Debug.note(p, "Accessory " + t.name().toLowerCase() + ": dropped" + (first ? " (first win)" : " (repeat, 10%)"));
+        if (Trace.on(p)) Trace.note(p, "Accessory " + t.name().toLowerCase() + ": dropped" + (first ? " (first win)" : " (repeat, 10%)"));
         ps.setLong(GOT, got | bit);
         ItemStack s = com.divinerpgextended.halite.Halite.own(stack(t), p);
         net.minecraft.entity.Entity src = at != null && at.worldObj == p.worldObj ? at : p;

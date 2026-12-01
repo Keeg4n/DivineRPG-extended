@@ -15,20 +15,21 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
-import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.core.EventHub;
+import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Debugging for the modpack: /dredebug. For the player who turned it on, details of damage, healing, effects and addon mechanics go to
  * chat, and everything (plus actions, keys and state snapshots) goes to a CSV in logs/dre-debug.
  * <p>
- * Addon mechanics report themselves through {@link #note}: this is cheap while nobody has turned debugging on. The debug listeners
- * ({@link DebugEvents}, {@link DebugWatch}, on the client {@link DebugClient}) are on the event buses only while debugging is on.
+ * Addon mechanics report themselves through {@link Trace#note}: while nobody has debugging on no sink is installed and a note costs a
+ * field read. The sink ({@link DebugEvents#note}) and the debug listeners ({@link DebugEvents}, {@link DebugWatch}, on the client
+ * {@link DebugClient}) are in place only while debugging is on.
  */
 public final class Debug {
 
@@ -43,10 +44,6 @@ public final class Debug {
     /** Client: the server turned debugging on for this player - record keys and windows. */
     static volatile boolean clientOn;
     private static DebugLog log;
-
-    public static void register() {
-        ColdHandler.NET.registerMessage(StateHandler.class, State.class, 8, Side.CLIENT);
-    }
 
     public static boolean any() {
         return !ON.isEmpty();
@@ -72,9 +69,9 @@ public final class Debug {
     private static boolean listening;
 
     /**
-     * Puts the server's debug listeners on the buses or takes them off. They go on in the same order as they did at init, after the
-     * add-on's rules: DebugEvents catches a hit first (HIGHEST) and reports it last (LOWEST, cancelled hits too), around the combat
-     * pipeline.
+     * Puts the server's debug listeners on the buses and the trace sink in, or takes them away. They go on in the same order as they did
+     * at init, after the add-on's rules: DebugEvents catches a hit first (HIGHEST) and reports it last (LOWEST, cancelled hits too), around
+     * the combat pipeline.
      */
     private static void listen() {
         boolean on = any();
@@ -89,7 +86,9 @@ public final class Debug {
             EventHub.forge(watch);
             EventHub.fml(watch);
             EventHub.fml(events);
+            Trace.sink(DebugEvents::note);
         } else {
+            Trace.sink(null);
             EventHub.off(events);
             EventHub.off(watch);
         }
@@ -107,19 +106,6 @@ public final class Debug {
     static void closeLog() {
         if (log != null) log.close();
         log = null;
-    }
-
-    /** An addon mechanic fired: it attaches to the current hit or goes to the debugger as a separate line. */
-    /** A note about a mob (boss) - into the log for players nearby. */
-    public static void noteNear(Entity mob, double r, String text) {
-        if (ON.isEmpty() || mob == null || mob.worldObj.isRemote) return;
-        for (Object o : mob.worldObj.getEntitiesWithinAABB(net.minecraft.entity.player.EntityPlayer.class, mob.boundingBox.expand(r, r, r)))
-            DebugEvents.note((Entity) o, text);
-    }
-
-    public static void note(Entity who, String text) {
-        if (ON.isEmpty() || who == null || who.worldObj.isRemote) return;
-        DebugEvents.note(who, text);
     }
 
     /** A debug line in chat: the outgoing chat interception does not write it to the file a second time. */
@@ -174,6 +160,6 @@ public final class Debug {
     }
 
     static void sendState(EntityPlayerMP p, boolean on) {
-        ColdHandler.NET.sendTo(new State(on), p);
+        Net.CH.sendTo(new State(on), p);
     }
 }

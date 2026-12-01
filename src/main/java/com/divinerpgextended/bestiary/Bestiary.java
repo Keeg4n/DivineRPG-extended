@@ -28,7 +28,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
@@ -36,7 +36,6 @@ import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Bestiary: chapters by world, each with the Divine mobs of that world (from the real biome spawn lists; for Arcana - the mobs of
@@ -316,14 +315,10 @@ public final class Bestiary {
 
     // ---------------------------------------------------------------- network: open the book
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(OpenHandler.class, Open.class, 11, Side.CLIENT);
-    }
-
     /** Open the book for a player: fresh progress from the server. */
     public static void open(EntityPlayer p) {
         if (p instanceof EntityPlayerMP && !(p instanceof net.minecraftforge.common.util.FakePlayer))
-            ColdHandler.NET.sendTo(new Open(kills(p), claimed(p)), (EntityPlayerMP) p);
+            Net.CH.sendTo(new Open(kills(p), claimed(p)), (EntityPlayerMP) p);
     }
 
     /** Server -> client: kills per mob and rewarded chapters. */

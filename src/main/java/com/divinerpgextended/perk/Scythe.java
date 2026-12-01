@@ -220,8 +220,7 @@ public class Scythe {
 
     // ---------------- mob step ----------------
 
-    @com.divinerpgextended.core.OnLivingUpdate(net.minecraft.entity.EntityLiving.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
         EntityLiving m = (EntityLiving) e.entityLiving;
         NBTTagCompound d = m.getEntityData();

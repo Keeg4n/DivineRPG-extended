@@ -25,6 +25,7 @@ import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.BossDamage;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -241,7 +242,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
             for (Object o : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(30, 16, 30))) {
                 ((EntityPlayer) o).addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.cadillion_adds"));
             }
-            com.divinerpgextended.debug.Debug.note(this, "Cadillion summoned minions: " + made);
+            if (Trace.on(this)) Trace.note(this, "Cadillion summoned minions: " + made);
         }
         return made;
     }
@@ -255,7 +256,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
                 posX, posY + height, posZ, 40, 0.6, 0.4, 0.6, 0.2);
             entityDropItem(new ItemStack(ModItems.twilightMaterial, 2,
                 com.divinerpgextended.world.twilight.TwilightMaterial.HORN_SHARD.ordinal()), height);
-            com.divinerpgextended.debug.Debug.note(this, "Cadillion horn broken off");
+            Trace.note(this, "Cadillion horn broken off");
             amount += getMaxHealth() * HORN_DAMAGE / 2; // below, it is doubled by the stun
         }
         return super.hit(src, chargeState == STUNNED ? amount * 2 : amount);

@@ -210,8 +210,7 @@ public class ColorGear {
         if (a instanceof EntityLivingBase && s.getSourceOfDamage() == a && a != p && pieces(p, Hue.RED) == 4 && !Protection.spare(p, a)) a.setFire(3);
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate(net.minecraft.entity.player.EntityPlayer.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.entityLiving.ticksExisted % 10 != 0) return;
         update((EntityPlayer) e.entityLiving);
     }

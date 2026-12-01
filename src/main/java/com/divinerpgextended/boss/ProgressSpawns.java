@@ -23,6 +23,7 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -170,7 +171,7 @@ public class ProgressSpawns {
         Entity src = event.source.getEntity();
         if (src != null && !(src instanceof EntityPlayer) && !ready((EntityPlayer) event.entityLiving, src)) {
             event.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Mob above your rank: damage cancelled");
+            Trace.note(event.entityLiving, "Mob above your rank: damage cancelled");
         }
     }
 
@@ -312,7 +313,7 @@ public class ProgressSpawns {
         if (event.entityLiving.getEntityData()
             .getBoolean(NO_DROPS)) {
             event.drops.clear();
-            com.divinerpgextended.debug.Debug.note(event.source.getEntity(), "Killed at the wrong stage: no drop or experience");
+            Trace.note(event.source.getEntity(), "Killed at the wrong stage: no drop or experience");
             return;
         }
         // Divine's Ender Watcher drops nothing half of the time, and its eye is needed to summon the Watcher - at least one set

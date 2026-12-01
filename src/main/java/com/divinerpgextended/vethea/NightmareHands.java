@@ -13,6 +13,8 @@ import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
+import com.divinerpgextended.core.Trace;
+
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
@@ -70,7 +72,7 @@ public class NightmareHands {
         boolean air = e.action == PlayerInteractEvent.Action.RIGHT_CLICK_AIR;
         if (air || overrides(h.getItem(), USE_FIRST, "onItemUseFirst")) e.setCanceled(true);
         if (air && !p.worldObj.isRemote) Nightmare.hint(p, "use");
-        com.divinerpgextended.debug.Debug.note(p, "Nightmare: right click with a foreign item does nothing (" + Item.itemRegistry.getNameForObject(h.getItem()) + ")");
+        if (Trace.on(p)) Trace.note(p, "Nightmare: right click with a foreign item does nothing (" + Item.itemRegistry.getNameForObject(h.getItem()) + ")");
     }
 
     public static void onEntityInteract(EntityInteractEvent e) {

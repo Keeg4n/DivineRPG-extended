@@ -13,6 +13,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -256,7 +257,7 @@ public class EntityWindLord extends EntityGroveGuardian {
             worldObj.playSoundAtEntity(this, "mob.enderdragon.growl", 2.0F, 0.6F);
             FrostPowers.tell(this, "dre.chat.wind_lord_grounded");
         } else super.attackEntityFrom(TOTEM, getMaxHealth() * 0.25F);
-        com.divinerpgextended.debug.Debug.note(this, "Wind Lord: totem charged, total " + lit);
+        if (Trace.on(this)) Trace.note(this, "Wind Lord: totem charged, total " + lit);
     }
 
     /** Gust: blows the target and everyone near it away from the Lord (Stone Wall holds you). */

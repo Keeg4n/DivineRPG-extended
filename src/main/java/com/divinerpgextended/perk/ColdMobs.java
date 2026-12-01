@@ -9,6 +9,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.core.Trace;
+
 
 /**
  * Cold mobs ({@link #isCold}: Glacons, Frosts, Iceika mobs, the Colossus, the Lich King and their undead) fear the infernal: infernal
@@ -48,17 +50,17 @@ public class ColdMobs {
         if (isCold(event.entityLiving)) {
             if (event.source.isFireDamage()) {
                 event.ammount *= 2.0F;
-                com.divinerpgextended.debug.Debug.note(event.entityLiving, "Cold mob: fire x2");
+                Trace.note(event.entityLiving, "Cold mob: fire x2");
             }
             if (attacker instanceof EntityPlayer && isHellWeapon((EntityPlayer) attacker)) {
                 event.ammount *= 2.0F;
                 event.entityLiving.setFire(5);
-                com.divinerpgextended.debug.Debug.note(attacker, "Nether weapon on a cold mob: x2 and ignite");
+                Trace.note(attacker, "Nether weapon on a cold mob: x2 and ignite");
             }
         } else if (event.entityLiving instanceof EntityPlayer && isCold(attacker)
             && PerkEffects.wearsFireArmor((EntityPlayer) event.entityLiving)) {
                 event.ammount *= 0.5F;
-                com.divinerpgextended.debug.Debug.note(event.entityLiving, "Fire armor: from cold mobs x0.5");
+                Trace.note(event.entityLiving, "Fire armor: from cold mobs x0.5");
             }
     }
 }

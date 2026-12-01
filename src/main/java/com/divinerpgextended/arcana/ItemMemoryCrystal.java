@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -36,7 +37,7 @@ public class ItemMemoryCrystal extends Item {
             p.addChatMessage(new ChatComponentTranslation("dre.chat.crystal_only_arcana"));
             return s;
         }
-        ColdHandler.NET.sendTo(ArcanaMerchants.openMessage(p), (EntityPlayerMP) p);
+        Net.CH.sendTo(ArcanaMerchants.openMessage(p), (EntityPlayerMP) p);
         return s;
     }
 

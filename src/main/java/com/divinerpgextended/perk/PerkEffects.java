@@ -27,7 +27,8 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.gear.DivineSet;
@@ -39,7 +40,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.Side;
 
 /** Effects of perks and the core of the full Wanderer armor set, and bonuses of Divine's water sets (Kraken, Aquastrive). */
 public class PerkEffects {
@@ -104,10 +104,10 @@ public class PerkEffects {
         if (event.source.isFireDamage() && ArmorData.hasEquippedPerk(player, Perk.FIRE_PROTECTION)) {
             player.extinguish();
             event.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(player, "Fire Protection perk: fire does not hurt");
+            Trace.note(player, "Fire Protection perk: fire does not hurt");
         } else if (event.source.isExplosion() && ArmorData.hasEquippedPerk(player, Perk.EXPLOSION_PROTECTION)) {
             event.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(player, "Explosion Protection perk: explosion does not hurt");
+            Trace.note(player, "Explosion Protection perk: explosion does not hurt");
         }
     }
 
@@ -147,21 +147,21 @@ public class PerkEffects {
         if (attacker instanceof EntityPlayer && !attacker.worldObj.isDaytime()
             && ArmorData.hasEquippedPerk((EntityPlayer) attacker, Perk.NIGHT_REAPER)) {
             event.ammount *= 1.2F;
-            com.divinerpgextended.debug.Debug.note(attacker, "Night Reaper perk: at night x1.2");
+            Trace.note(attacker, "Night Reaper perk: at night x1.2");
         }
         if (attacker instanceof EntityCarcinus && "mob".equals(event.source.damageType)
             && event.entityLiving instanceof EntityPlayer
             && wearsWaterArmor((EntityPlayer) event.entityLiving)) {
             event.ammount *= (float) Config.carcinusWaterArmorFactor;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Water armor against Carcinus claws: x" + Config.carcinusWaterArmorFactor);
+            if (Trace.on(event.entityLiving)) Trace.note(event.entityLiving, "Water armor against Carcinus claws: x" + Config.carcinusWaterArmorFactor);
         }
         if (attacker instanceof EntityPlayer && isAquatic(event.entityLiving) && Gear.wears((EntityPlayer) attacker, DivineSet.KRAKEN)) {
             event.ammount *= 1.5F;
-            com.divinerpgextended.debug.Debug.note(attacker, "Kraken armor: against water mobs x1.5");
+            Trace.note(attacker, "Kraken armor: against water mobs x1.5");
         } else if (event.entityLiving instanceof EntityPlayer && isAquatic(attacker)
             && Gear.wears((EntityPlayer) event.entityLiving, DivineSet.KRAKEN)) {
                 event.ammount *= 0.7F;
-                com.divinerpgextended.debug.Debug.note(event.entityLiving, "Kraken armor: from water mobs x0.7");
+                Trace.note(event.entityLiving, "Kraken armor: from water mobs x0.7");
             }
     }
 
@@ -354,13 +354,9 @@ public class PerkEffects {
         return Double.isNaN(shadowFromServer) ? 1.0 : shadowFromServer;
     }
 
-    public static void registerMessages() {
-        ColdHandler.NET.registerMessage(ShadowSpeedHandler.class, ShadowSpeed.class, 30, Side.CLIENT);
-    }
-
     /** Login step: the server's Shadow core speed goes to the client. */
     public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new ShadowSpeed(Config.coreShadowSpeed), (EntityPlayerMP) e.player);
+        if (e.player instanceof EntityPlayerMP) Net.CH.sendTo(new ShadowSpeed(Config.coreShadowSpeed), (EntityPlayerMP) e.player);
     }
 
     public static class ShadowSpeed implements IMessage {

@@ -9,6 +9,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntitySkyCart;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -30,7 +31,7 @@ public class ItemSkyCart extends Item {
         if (!com.divinerpgextended.block.BlockSkyRail.track(w.getBlock(x, y, z))) return false;
         if (!w.isRemote) {
             w.spawnEntityInWorld(new EntitySkyCart(w, x, y, z, p.rotationYaw));
-            com.divinerpgextended.debug.Debug.note(p, "Apalachia Cart placed at " + x + " " + y + " " + z);
+            if (Trace.on(p)) Trace.note(p, "Apalachia Cart placed at " + x + " " + y + " " + z);
             if (!p.capabilities.isCreativeMode) s.stackSize--;
         }
         return true;

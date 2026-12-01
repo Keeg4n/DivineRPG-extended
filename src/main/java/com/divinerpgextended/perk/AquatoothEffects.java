@@ -113,8 +113,7 @@ public class AquatoothEffects {
     }
 
     /** Bleeding: once a second until it runs out. */
-    @com.divinerpgextended.core.OnLivingUpdate
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || v.ticksExisted % 20 != 0) return;
         long until = v.getEntityData().getLong(BLEED);

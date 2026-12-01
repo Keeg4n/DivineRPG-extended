@@ -6,6 +6,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 
@@ -52,8 +53,7 @@ public class HomeArmor {
      * A tempered set protects against the cadillion move of its own world: Eden - against blinding, Wildwood - against slowing by
      * vines, Skythern - against lightning (see onHurt), Mortum - against wither; Apalachia - against fall damage.
      */
-    @com.divinerpgextended.core.OnLivingUpdate(EntityPlayer.class)
-    public void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.entityLiving.ticksExisted % 5 != 0) return;
         TwilightWorld w = temperedSet((EntityPlayer) e.entityLiving);
         if (w == null) return;
@@ -77,6 +77,6 @@ public class HomeArmor {
         float cut = cut(p);
         if (cut <= 0) return;
         e.ammount *= 1 - cut;
-        com.divinerpgextended.debug.Debug.note(e.entityLiving, "Home armor: mob damage x" + (1 - cut));
+        if (Trace.on(e.entityLiving)) Trace.note(e.entityLiving, "Home armor: mob damage x" + (1 - cut));
     }
 }

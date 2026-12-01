@@ -44,6 +44,8 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.core.Trace;
+
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -94,8 +96,6 @@ public class EarlyWeapons {
 
     private static final List<EntityThrowable> STORMS = new ArrayList<EntityThrowable>();
     private static final List<Cloud> CLOUDS = new ArrayList<Cloud>();
-    private static Enchantment tcRepair;
-    private static boolean tcLooked;
 
     static final class Cloud {
 
@@ -239,7 +239,7 @@ public class EarlyWeapons {
             float m = cannonDepth(((EntityThrowable) src).getThrower());
             if (m > 1F) {
                 e.ammount *= m;
-                com.divinerpgextended.debug.Debug.note(v, String.format("Damaged cannon at depth: x%.2f", m));
+                if (Trace.on(v)) Trace.note(v, String.format("Damaged cannon at depth: x%.2f", m));
             }
             return;
         }
@@ -249,17 +249,17 @@ public class EarlyWeapons {
             double dx = v.posX - d.getDouble(SX), dy = v.posY + v.height / 2 - d.getDouble(SY), dz = v.posZ - d.getDouble(SZ);
             float m = snipeMult(Math.sqrt(dx * dx + dy * dy + dz * dz));
             e.ammount *= m;
-            if (m > 1F) com.divinerpgextended.debug.Debug.note(v, String.format("Hunting bow from afar: x%.2f", m));
+            if (m > 1F && Trace.on(v)) Trace.note(v, String.format("Hunting bow from afar: x%.2f", m));
         } else if ("run".equals(k)) {
             float m = src.getEntityData().getFloat(RUN_MULT);
             if (m > 1F) {
                 e.ammount *= m;
-                com.divinerpgextended.debug.Debug.note(v, String.format("Shadow bow at a run: x%.2f", m));
+                if (Trace.on(v)) Trace.note(v, String.format("Shadow bow at a run: x%.2f", m));
             }
         } else if ("shuriken".equals(k) && atk instanceof EntityPlayer) {
             float m = series((EntityPlayer) atk, v.worldObj.getTotalWorldTime());
             e.ammount *= m;
-            if (m > 1F) com.divinerpgextended.debug.Debug.note(v, String.format("Shuriken, streak: x%.2f", m));
+            if (m > 1F && Trace.on(v)) Trace.note(v, String.format("Shuriken, streak: x%.2f", m));
         }
         // Poison Saber: a poisoned target cannot heal
         if (atk instanceof EntityPlayer && src == atk) {
@@ -281,7 +281,7 @@ public class EarlyWeapons {
         float rate = p.getHealth() < p.getMaxHealth() / 3F ? VAMP_LOW : VAMP;
         float dealt = Math.min(e.ammount, e.entityLiving.getHealth() + e.entityLiving.getAbsorptionAmount());
         p.heal(dealt * rate);
-        com.divinerpgextended.debug.Debug.note(p, String.format("Stone-blood sword: +%.1f health (%.0f%%)", dealt * rate, rate * 100));
+        if (Trace.on(p)) Trace.note(p, String.format("Stone-blood sword: +%.1f health (%.0f%%)", dealt * rate, rate * 100));
     }
 
     /** A target poisoned by the Poison Saber cannot heal. */
@@ -336,7 +336,7 @@ public class EarlyWeapons {
         if (p.getHeldItem() != null && p.getHeldItem().stackSize <= 0) p.destroyCurrentEquippedItem();
         p.worldObj.playSoundAtEntity(t, net.divinerpg.libs.Sounds.heal.getPrefixedName(), 0.7F, 1.2F);
         if (p.worldObj instanceof WorldServer) ((WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height + 0.3, t.posZ, 3, 0.3, 0.1, 0.3, 0);
-        com.divinerpgextended.debug.Debug.note(t, String.format("Healing sword: +%.1f health", heal));
+        if (Trace.on(t)) Trace.note(t, String.format("Healing sword: +%.1f health", heal));
     }
 
     // ---------------- Golden Fury ----------------
@@ -353,6 +353,13 @@ public class EarlyWeapons {
     }
 
     // ---------------- Sneaky Hurricane ----------------
+
+    /** A world unloads: its hurricanes and poison clouds leave the lists. A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        World w = e.world;
+        STORMS.removeIf(s -> s.worldObj == w);
+        CLOUDS.removeIf(c -> c.w == w);
+    }
 
     /** The hurricane landed - a poison cloud appears in its place; clouds poison mobs in a radius. */
     public static void onWorldTick(TickEvent.WorldTickEvent e) {
@@ -449,7 +456,7 @@ public class EarlyWeapons {
             ChatComponentTranslation c = new ChatComponentTranslation("dre.chat.serenade_death");
             c.getChatStyle().setColor(EnumChatFormatting.GOLD);
             p.addChatMessage(c);
-            com.divinerpgextended.debug.Debug.note(p, "Death Serenade: saved from death and broke");
+            Trace.note(p, "Death Serenade: saved from death and broke");
             return;
         }
     }
@@ -511,12 +518,7 @@ public class EarlyWeapons {
 
     /** Thaumcraft Repair (null - no Thaumcraft). */
     public static Enchantment tcRepair() {
-        if (!tcLooked) {
-            tcLooked = true;
-            for (Enchantment en : Enchantment.enchantmentsList)
-                if (en != null && en.getClass().getName().equals("thaumcraft.common.lib.enchantment.EnchantmentRepair")) tcRepair = en;
-        }
-        return tcRepair;
+        return com.divinerpgextended.compat.Thaumcraft.repairEnchantment();
     }
 
     /** Whether this enchantment book can go on a Divine ranged weapon: Infinity - if it has ammo, Durability and Repair - if it breaks. */
@@ -568,15 +570,7 @@ public class EarlyWeapons {
         for (int i = 0; i < 9; i++) {
             ItemStack s = p.inventory.mainInventory[i];
             if (s == null || !s.isItemDamaged() || !divineRanged(s) || EnchantmentHelper.getEnchantmentLevel(r.effectId, s) <= 0) continue;
-            try {
-                if (doRepair == null) doRepair = Class.forName("thaumcraft.common.lib.events.EventHandlerEntity").getMethod("doRepair", ItemStack.class, EntityPlayer.class);
-                doRepair.invoke(null, s, p);
-            } catch (Throwable t) {
-                tcRepair = null; // a different Thaumcraft - no repair
-                return;
-            }
+            if (!com.divinerpgextended.compat.Thaumcraft.repair(s, p)) return; // a different Thaumcraft - no repair
         }
     }
-
-    private static java.lang.reflect.Method doRepair;
 }

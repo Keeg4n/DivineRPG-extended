@@ -26,14 +26,13 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.common.network.NetworkRegistry;
-import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
-import cpw.mods.fml.relauncher.Side;
 
 /**
  * Iceika cold. The 0-100 scale grows from zero to full freezing in about 4 minutes (twice as fast in water, twice as slow in the
@@ -43,8 +42,6 @@ import cpw.mods.fml.relauncher.Side;
  * fully protects and warms.
  */
 public class ColdHandler {
-
-    public static final SimpleNetworkWrapper NET = NetworkRegistry.INSTANCE.newSimpleChannel("dre_cold");
 
     /** The player's cold, 0..100 (float, in his entity data). */
     public static final String KEY = "dreCold";
@@ -56,8 +53,6 @@ public class ColdHandler {
     private static final Map<Item, Integer> FOOD = new HashMap<Item, Integer>();
 
     public static void init() {
-        NET.registerMessage(ColdMessage.Handler.class, ColdMessage.class, 0, Side.CLIENT);
-        NET.registerMessage(com.divinerpgextended.world.twilight.WorldStateMessage.Handler.class, com.divinerpgextended.world.twilight.WorldStateMessage.class, 40, Side.CLIENT);
         FOOD.put(ItemsFood.tomato, 25);
         FOOD.put(ItemsFood.hotPie, 50);
         FOOD.put(ItemsFood.advMushroomStew, 40);
@@ -153,7 +148,7 @@ public class ColdHandler {
         if (!inIceika(p) && Math.abs(sent - cold) < 0.01F && p.ticksExisted % 100 != 0) return;
         d.setFloat(SENT, cold);
         Blizzard b = inIceika(p) ? Blizzard.get(p.worldObj) : null;
-        NET.sendTo(new ColdMessage(cold, warm, b == null ? Blizzard.CALM : b.phase, b == null ? 0 : b.windX,
+        Net.CH.sendTo(new ColdMessage(cold, warm, b == null ? Blizzard.CALM : b.phase, b == null ? 0 : b.windX,
             b == null ? 0 : b.windZ), (EntityPlayerMP) p);
     }
 
@@ -211,7 +206,7 @@ public class ColdHandler {
             .startsWith("net.divinerpg.entities.iceika")) return;
         if (Gear.wears((EntityPlayer) event.entityLiving, DivineSet.FROZEN)) {
             event.ammount *= 0.9F;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Frozen set: x0.9 from Iceika mobs");
+            Trace.note(event.entityLiving, "Frozen set: x0.9 from Iceika mobs");
         }
     }
 }

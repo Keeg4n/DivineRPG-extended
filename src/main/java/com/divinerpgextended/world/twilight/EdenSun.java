@@ -9,7 +9,7 @@ import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Perk;
@@ -86,6 +86,6 @@ public class EdenSun {
         int[] last = SENT.get(p);
         if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < com.divinerpgextended.DreUtil.SYNC_KEEP_ALIVE) return;
         SENT.put(p, new int[] { Float.floatToIntBits(heat), phase, p.dimension, p.ticksExisted });
-        ColdHandler.NET.sendTo(new WorldStateMessage(heat, phase), (EntityPlayerMP) p);
+        Net.CH.sendTo(new WorldStateMessage(heat, phase), (EntityPlayerMP) p);
     }
 }

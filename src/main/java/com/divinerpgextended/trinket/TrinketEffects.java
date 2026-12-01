@@ -29,6 +29,7 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.arcana.WeaponOrigin;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -54,14 +55,14 @@ public class TrinketEffects {
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (e.source.isFireDamage() && wears(p, Trinket.BLUE_FLAME)) {
             e.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(p, "Blue Flame: fire does not hurt");
+            Trace.note(p, "Blue Flame: fire does not hurt");
             return;
         }
         // Ancient Charm: 8% chance to dodge any hit (except falling into the void)
         if (e.source != DamageSource.outOfWorld && wears(p, Trinket.ANCIENT_CHARM) && p.worldObj.rand.nextFloat() < 0.08F) {
             e.setCanceled(true);
             p.worldObj.playSoundAtEntity(p, "random.bow", 0.4F, 1.8F);
-            com.divinerpgextended.debug.Debug.note(p, "Ancient Charm: dodge");
+            Trace.note(p, "Ancient Charm: dodge");
         }
     }
 
@@ -75,47 +76,47 @@ public class TrinketEffects {
             EntityPlayer p = (EntityPlayer) src;
             if (e.source.isProjectile() && wears(p, Trinket.BONE_RING)) {
                 e.ammount *= 1.2F;
-                com.divinerpgextended.debug.Debug.note(p, "Bone Archer Ring: arrows x1.2");
+                Trace.note(p, "Bone Archer Ring: arrows x1.2");
             }
             if (melee && wears(p, Trinket.WITHER_RING) && p.worldObj.rand.nextFloat() < 0.2F) {
                 e.entityLiving.addPotionEffect(new PotionEffect(Potion.wither.id, 60, 1));
-                com.divinerpgextended.debug.Debug.note(p, "Wither Ring: wither on target");
+                Trace.note(p, "Wither Ring: wither on target");
             }
             if (!p.worldObj.isDaytime() && wears(p, Trinket.JACK_AMULET)) {
                 e.ammount *= 1.15F;
-                com.divinerpgextended.debug.Debug.note(p, "Pumpkin Amulet: at night x1.15");
+                Trace.note(p, "Pumpkin Amulet: at night x1.15");
             }
             if (melee && wears(p, Trinket.PARASECTA_STING)) {
                 e.entityLiving.addPotionEffect(new PotionEffect(Potion.poison.id, 60, 0));
-                com.divinerpgextended.debug.Debug.note(p, "Parasecta Sting: poison on target");
+                Trace.note(p, "Parasecta Sting: poison on target");
             }
             if (melee && wears(p, Trinket.ETERNAL_ICE_RING) && p.worldObj.rand.nextFloat() < 0.1F) {
                 e.entityLiving.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 20, 4));
                 e.entityLiving.addPotionEffect(new PotionEffect(Potion.digSlowdown.id, 20, 2));
-                com.divinerpgextended.debug.Debug.note(p, "Ring of Eternal Ice: freeze on target");
+                Trace.note(p, "Ring of Eternal Ice: freeze on target");
             }
             if (melee && WeaponOrigin.of(p.getCurrentEquippedItem()) != null && wears(p, Trinket.MASTER_SCABBARD)) {
                 e.ammount *= 1.1F;
-                com.divinerpgextended.debug.Debug.note(p, "Master Scabbard: Divine sword x1.1");
+                Trace.note(p, "Master Scabbard: Divine sword x1.1");
             }
             if (e.entityLiving instanceof IBossDisplayData && wears(p, Trinket.VALOR_MEDAL)) {
                 e.ammount *= 1.1F;
-                com.divinerpgextended.debug.Debug.note(p, "Medal of Valor: against boss x1.1");
+                Trace.note(p, "Medal of Valor: against boss x1.1");
             }
         }
         if (e.entityLiving instanceof EntityPlayer && !e.entityLiving.worldObj.isRemote) {
             EntityPlayer v = (EntityPlayer) e.entityLiving;
             if (e.source.isExplosion() && wears(v, Trinket.BLAST_BELT)) {
                 e.ammount *= 0.25F;
-                com.divinerpgextended.debug.Debug.note(v, "Creeper Tamer Belt: explosion x0.25");
+                Trace.note(v, "Creeper Tamer Belt: explosion x0.25");
             }
             if (!e.source.isUnblockable() && wears(v, Trinket.COLOSSUS_PAULDRON)) {
                 e.ammount *= 0.88F; // like +3 armor
-                com.divinerpgextended.debug.Debug.note(v, "Colossus Pauldron: x0.88");
+                Trace.note(v, "Colossus Pauldron: x0.88");
             }
             if (src != null && src.getClass().getName().startsWith("net.divinerpg.entities.arcana") && wears(v, Trinket.DUNGEON_LAMP)) {
                 e.ammount *= 0.85F;
-                com.divinerpgextended.debug.Debug.note(v, "Dungeon Lamp: Arcana mob x0.85");
+                Trace.note(v, "Dungeon Lamp: Arcana mob x0.85");
             }
             // Carcinus Shell: 15% - a melee hit is reflected back (thorns are not reflected, to avoid ping-pong)
             if (melee && src instanceof EntityLivingBase && !(src instanceof EntityPlayer) && !"thorns".equals(e.source.damageType)
@@ -123,7 +124,7 @@ public class TrinketEffects {
                 && v.worldObj.rand.nextFloat() < 0.15F) {
                 src.attackEntityFrom(DamageSource.causeThornsDamage(v), e.ammount);
                 e.ammount = 0;
-                com.divinerpgextended.debug.Debug.note(v, "Carcinus Shell: hit reflected");
+                Trace.note(v, "Carcinus Shell: hit reflected");
             }
         }
     }
@@ -141,7 +142,7 @@ public class TrinketEffects {
         if (!wears(p, Trinket.PHARAOH_ANKH) || now < p.getEntityData().getLong(ANKH_CD)) return;
         e.setCanceled(true);
         p.setHealth(p.getMaxHealth() / 2);
-        com.divinerpgextended.debug.Debug.note(p, "Pharaoh's Ankh: saved from death");
+        Trace.note(p, "Pharaoh's Ankh: saved from death");
         p.getEntityData().setLong(ANKH_CD, now + 12000);
         p.worldObj.playSoundAtEntity(p, "mob.zombie.unfect", 1.0F, 1.2F);
         ChatComponentTranslation c = new ChatComponentTranslation("dre.chat.ankh");
@@ -200,7 +201,7 @@ public class TrinketEffects {
             long now = p.worldObj.getTotalWorldTime();
             if (p.getHealth() < p.getMaxHealth() * 0.3F && now >= p.getEntityData().getLong(DEAD_CD)) {
                 p.addPotionEffect(new PotionEffect(Potion.regeneration.id, 100, 1));
-                com.divinerpgextended.debug.Debug.note(p, "Dead Man's Amulet: Regeneration II");
+                Trace.note(p, "Dead Man's Amulet: Regeneration II");
                 p.getEntityData().setLong(DEAD_CD, now + 600);
             }
         }
@@ -220,7 +221,7 @@ public class TrinketEffects {
             && (Realm.EDEN.is(p.dimension) || p.worldObj.isDaytime()) && com.divinerpgextended.world.twilight.WorldWeather.open(p)) p.heal(SUN_HALO_HEAL);
         if (p.ticksExisted % 600 == 0 && wears(p, Trinket.LICH_CROWN) && !p.isPotionActive(Potion.field_76444_x)) {
             p.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 600, 1, true)); // absorption: a shield of 4 hearts
-            com.divinerpgextended.debug.Debug.note(p, "Lich Crown: shield for 4 hearts");
+            Trace.note(p, "Lich Crown: shield for 4 hearts");
         }
         if (wears(p, Trinket.DEEP_SHELL) && p.isInsideOfMaterial(Material.water)) {
             p.setAir(Math.min(300, p.getAir() + 5)); // air runs out twice as slowly

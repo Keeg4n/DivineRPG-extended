@@ -33,24 +33,13 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         com.divinerpgextended.world.ScatterGen.register();
         Config.load(event.getSuggestedConfigurationFile());
+        com.divinerpgextended.perk.MeleeRoles.config(Config.file()); // melee.<subtype>: windows and damage
+        com.divinerpgextended.perk.DreEnchants.config(Config.file()); // enchants.*
+        Config.save();
         ModItems.register();
         ModBlocks.register();
         ColdHandler.init();
-        com.divinerpgextended.arcana.MerchantMessages.register();
-        com.divinerpgextended.accessory.AccessoryMessages.register();
-        com.divinerpgextended.boss.ProgressSync.register();
-        com.divinerpgextended.trinket.DoubleJump.register();
-        com.divinerpgextended.boss.EnderGear.register();
-        com.divinerpgextended.perk.RangedRoles.registerMessages();
-        com.divinerpgextended.perk.MeleeRoles.registerMessages();
-        com.divinerpgextended.ServerBalance.registerMessages(); // balance values the client shows
-        com.divinerpgextended.perk.DreEnchants.registerMessages();
-        com.divinerpgextended.perk.PerkEffects.registerMessages(); // the Shadow core speed - to the clients
-        com.divinerpgextended.world.NoteInstruments.registerMessages();
-        com.divinerpgextended.perk.AmmoLoad.register();
-        com.divinerpgextended.debug.Debug.register();
-        com.divinerpgextended.perk.FrostBite.register(); // ice block of a frozen mob - to the clients
-        com.divinerpgextended.block.DreamWaterWorlds.register(); // worlds with Dream Water - to the clients
+        com.divinerpgextended.core.Net.register(); // all network messages
     }
 
     public void init(FMLInitializationEvent event) {
@@ -70,25 +59,9 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(sessions);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldRules()); // worlds and chunks
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.WorldRules.Generation()); // map generators, population
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons: bleeding (living update)
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.tick.LivingTicks()); // the living update of every entity, in order
 
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.LairSummons()); // lair leash and arena calm (living update)
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SetPerks());
-        com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
-        com.divinerpgextended.core.EventHub.forge(skythernWinds);
-        com.divinerpgextended.core.EventHub.fml(skythernWinds);
-        com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
-        com.divinerpgextended.easter.Easter.registerMessages();
-        com.divinerpgextended.boss.BossArena arena = new com.divinerpgextended.boss.BossArena();
-        com.divinerpgextended.core.EventHub.forge(arena);
-        com.divinerpgextended.core.EventHub.fml(arena);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.ColorGear());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.BossMinions());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',
             VanillaBlocks.realmiteBlock, 'A', Blocks.anvil, 'I', Items.iron_ingot);
@@ -109,7 +82,6 @@ public class CommonProxy {
             RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         GameRegistry.addRecipe(new com.divinerpgextended.boss.NetherArsenal.Reload());
 
-        com.divinerpgextended.bestiary.Bestiary.registerMessages();
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
         // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)
@@ -231,6 +203,9 @@ public class CommonProxy {
 
     /** Client-only steps of a click (PlayerActions.interact); none on a dedicated server. */
     public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {}
+
+    /** Client-only steps when the client's world unloads: disconnect, world change (WorldRules.worldUnload); none on a dedicated server. */
+    public void worldUnloadClient(net.minecraftforge.event.world.WorldEvent.Unload e) {}
 
     public void postInit(FMLPostInitializationEvent event) {
         HatsCompat.apply();

@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.arcana.ArcanaMerchant;
 import com.divinerpgextended.arcana.MerchantMessages;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Net;
 
 /** Memory Crystal window: portraits of the Arcana merchants, the ones met can be called. */
 public class GuiMemoryCrystal extends GuiScreen {
@@ -58,7 +58,7 @@ public class GuiMemoryCrystal extends GuiScreen {
 
     @Override
     protected void actionPerformed(GuiButton b) {
-        ColdHandler.NET.sendToServer(new MerchantMessages.Summon(b.id));
+        Net.CH.sendToServer(new MerchantMessages.Summon(b.id));
         mc.displayGuiScreen(null);
     }
 

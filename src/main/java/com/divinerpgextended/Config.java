@@ -85,7 +85,6 @@ public class Config {
     /** Required armor tier against the Great Cadillion: Eden, Wildwood, Apalachia, Skythern. */
     public static int[] cadillionRequiredTier = { 1, 2, 3, 4 };
     public static int twilightDemonRequiredTier = 5;
-    public static int karotRequiredTier = 6;
     /** How many times the boss damage grows for each armor tier below the required one. */
     public static double underTierMultiplier = 3.0;
 
@@ -167,6 +166,9 @@ public class Config {
     public static boolean auditLog = true, auditHawkEye = true;
     /** Overworld melee weapon kinds: everything as a whole and combat between players; the kind numbers are in {@link com.divinerpgextended.perk.MeleeRoles.Kind}. */
     public static boolean meleeRoles = true, meleeRolesPvp = false;
+
+    /** The file Config was read from, open until the features have read their sections ({@link #file}). */
+    private static Configuration opened;
 
     /** Array from the config; if it is shorter in an old file than in the new one, it is padded with default values. */
     private static int[] intList(Configuration cfg, String cat, String key, int[] def, String comment) {
@@ -297,8 +299,6 @@ public class Config {
             "Required armor tier against the Great Cadillion: Eden, Wildwood, Apalachia, Skythern");
         twilightDemonRequiredTier = cfg.getInt("twilightDemonRequiredTier", "bosses", twilightDemonRequiredTier, 0, 9,
             "Required armor tier against the Twilight Demon");
-        karotRequiredTier = cfg.getInt("karotRequiredTier", "bosses", karotRequiredTier, 0, 9,
-            "Unused since 0.61.0: Karot is a mirror, its strength depends on the player's weapon and armor, not on the tier");
         underTierMultiplier = cfg.get("bosses", "underTierMultiplier", underTierMultiplier,
             "How many times boss damage grows for each armor tier below the required one (1 - off)").getDouble();
         String b = "bosses";
@@ -475,28 +475,64 @@ public class Config {
             "Overworld and Nether melee weapon subtypes (knife, rapier, sword, sledgehammer): each has its own target invulnerability window after a hit and its own damage. false - all weapons as in vanilla Minecraft, both against mobs and between players");
         meleeRolesPvp = cfg.getBoolean("pvp", "melee", meleeRolesPvp,
             "The same rules in player-versus-player combat (own numbers: windowTicksPvp, damagePvp). false - hits on players as in vanilla Minecraft. Claims that forbid PvP are not bypassed. TiC handles its own rapiers and cleavers itself, this switch does not affect them. The grounded crit of the full Terran set also applies to players only with this setting");
-        for (com.divinerpgextended.perk.MeleeRoles.Kind k : com.divinerpgextended.perk.MeleeRoles.Kind.values()) {
-            String c = "melee." + k.key();
-            k.window = cfg.getInt("windowTicks", c, k.window, 0, 200,
-                "How many ticks the target is invulnerable after a hit, against mobs (20 ticks = 1 second; 10 in vanilla Minecraft). A hit stronger than the previous one goes through even inside the window - by the difference");
-            k.damage = cfg.getFloat("damage", c, k.damage, 0F, 100F, "Damage multiplier against mobs");
-            k.windowPvp = cfg.getInt("windowTicksPvp", c, k.windowPvp, 0, 200, "The same window in player-versus-player combat (if melee.pvp is enabled)");
-            k.damagePvp = cfg.getFloat("damagePvp", c, k.damagePvp, 0F, 100F, "Damage multiplier in player-versus-player combat (if melee.pvp is enabled)");
-            if (k == com.divinerpgextended.perk.MeleeRoles.Kind.MAUL) { // before 0.99.122 the defaults were x2 and x1.5: old values - to the new ones
-                if (Math.abs(k.damage - 2F) < 1e-4F) {
-                    k.damage = 1.2F;
-                    cfg.getCategory(c).get("damage").set("1.2");
-                }
-                if (Math.abs(k.damagePvp - 1.5F) < 1e-4F) {
-                    k.damagePvp = 1.2F;
-                    cfg.getCategory(c).get("damagePvp").set("1.2");
-                }
-            }
+        tierFullReduction = range("tierFullReduction", tierFullReduction, 0, 100);
+        coreForgeStones = range("coreForgeStones", coreForgeStones, 0, Integer.MAX_VALUE);
+        cadillionHealth = range("cadillionHealth", cadillionHealth, 1, Integer.MAX_VALUE);
+        cadillionHit = range("cadillionHit", cadillionHit, 0);
+        carcinusHealth = range("carcinusHealth", carcinusHealth, 1);
+        snowGlaconHealth = range("snowGlaconHealth", snowGlaconHealth, 1);
+        colossusHealth = range("colossusHealth", colossusHealth, 1);
+        lichHealth = range("lichHealth", lichHealth, 1);
+        carcinusDamage = range("carcinusDamage", carcinusDamage, 0);
+        carcinusVortexDamage = range("carcinusVortexDamage", carcinusVortexDamage, 0);
+        snowGlaconDamage = range("snowGlaconDamage", snowGlaconDamage, 0);
+        colossusDamage = range("colossusDamage", colossusDamage, 0);
+        lichDamage = range("lichDamage", lichDamage, 0);
+        carcinusNonCrabDamageFactor = range("carcinusNonCrabDamageFactor", carcinusNonCrabDamageFactor, 0);
+        carcinusWaterArmorFactor = range("carcinusWaterArmorFactor", carcinusWaterArmorFactor, 0);
+        opened = cfg;
+    }
+
+    /** The open config file: a feature reads its own section from it when it initializes (MeleeRoles, DreEnchants), then {@link #save}. */
+    public static Configuration file() {
+        return opened;
+    }
+
+    /** Writes the file if reading it added or migrated anything. */
+    public static void save() {
+        if (opened.hasChanged()) {
+            opened.save();
         }
-        com.divinerpgextended.perk.DreEnchants.config(cfg);
-        if (cfg.hasChanged()) {
-            cfg.save();
+    }
+
+    // A number that breaks things outside its range (a boss with no health, a hit or a protection that heals, a negative price) is
+    // clamped to it with a warning; the file keeps what was written there.
+
+    private static double range(String key, double v, double min) {
+        if (v >= min) return v;
+        warn(key, String.valueOf(v), String.valueOf(min));
+        return min;
+    }
+
+    private static double[] range(String key, double[] v, double min) {
+        double[] out = v.clone();
+        for (int i = 0; i < out.length; i++) out[i] = range(key + "[" + i + "]", out[i], min);
+        return out;
+    }
+
+    private static int[] range(String key, int[] v, int min, int max) {
+        int[] out = v.clone();
+        for (int i = 0; i < out.length; i++) {
+            if (out[i] >= min && out[i] <= max) continue;
+            int c = out[i] < min ? min : max;
+            warn(key + "[" + i + "]", String.valueOf(out[i]), String.valueOf(c));
+            out[i] = c;
         }
+        return out;
+    }
+
+    private static void warn(String key, String was, String used) {
+        DivineRPGExtended.LOG.warn("Config {}: {} is out of range, {} is used instead", key, was, used);
     }
 
     public static int fullReduction(int tier) {

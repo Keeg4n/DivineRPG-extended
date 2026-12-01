@@ -42,6 +42,7 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.GenMath;
 
@@ -183,7 +184,7 @@ public class VetheaFloors {
                     // only in an inhabited chunk: otherwise Divine's trees and buildings later overwrite the edge (and even the shaft)
                     if (!w.getChunkFromChunkCoords(c[0] >> 4, c[1] >> 4).isTerrainPopulated) continue;
                     carve(w, c[0], c[1], f);
-                    com.divinerpgextended.debug.Debug.note(p, "Rift cut through: slab " + f + ", center " + c[0] + " " + c[1]);
+                    if (Trace.on(p)) Trace.note(p, "Rift cut through: slab " + f + ", center " + c[0] + " " + c[1]);
                     rifts.carved.add(key);
                     rifts.markDirty();
                 }
@@ -269,7 +270,7 @@ public class VetheaFloors {
         p.fallDistance = 0;
         p.motionY = 0;
         DreUtil.say(p, EnumChatFormatting.DARK_PURPLE, "dre.vethea.guard", String.valueOf(need));
-        com.divinerpgextended.debug.Debug.note(p, "Floor Guardian: dropped to floor " + floor + " (step needed: " + need + ")");
+        if (Trace.on(p)) Trace.note(p, "Floor Guardian: dropped to floor " + floor + " (step needed: " + need + ")");
     }
 
     public static void onTick(TickEvent.PlayerTickEvent e) {
@@ -299,7 +300,7 @@ public class VetheaFloors {
             s.lastRift = p.ticksExisted;
             if (tier < f - 1) {
                 p.motionY = -0.8;
-                if (p.ticksExisted % 20 == 0) com.divinerpgextended.debug.Debug.note(p, "Rift Current: downward, wing step " + tier + " < " + (f - 1));
+                if (p.ticksExisted % 20 == 0 && Trace.on(p)) Trace.note(p, "Rift Current: downward, wing step " + tier + " < " + (f - 1));
                 p.velocityChanged = true;
                 if (p.ticksExisted - s.lastMsg > 100) {
                     s.lastMsg = p.ticksExisted;
@@ -331,7 +332,7 @@ public class VetheaFloors {
         State s = STATE.get(p.getUniqueID());
         if (wingTier(p) > 0 || s != null && p.ticksExisted - s.lastRift < 100) {
             e.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(p, "Fall does not hurt: " + (wingTier(p) > 0 ? "Dream Wings" : "jump across the rift"));
+            if (Trace.on(p)) Trace.note(p, "Fall does not hurt: " + (wingTier(p) > 0 ? "Dream Wings" : "jump across the rift"));
         }
     }
 
@@ -341,7 +342,7 @@ public class VetheaFloors {
         if (!Config.vetheaFloors || !vethea(e.world) || e.getPlayer() == null || e.getPlayer().capabilities.isCreativeMode) return;
         if (!protectedSlab(e.y)) return;
         e.setCanceled(true);
-        com.divinerpgextended.debug.Debug.note(e.getPlayer(), "Floor base: cannot be broken (y " + e.y + ")");
+        if (Trace.on(e.getPlayer())) Trace.note(e.getPlayer(), "Floor base: cannot be broken (y " + e.y + ")");
         Nightmare.hint(e.getPlayer(), "slab");
     }
 
@@ -349,7 +350,7 @@ public class VetheaFloors {
         if (!Config.vetheaFloors || !vethea(e.world) || e.player == null || e.player.capabilities.isCreativeMode) return;
         if (!inShaft(e.world, e.x, e.y, e.z)) return;
         e.setCanceled(true);
-        com.divinerpgextended.debug.Debug.note(e.player, "Rift shaft: cannot build");
+        Trace.note(e.player, "Rift shaft: cannot build");
         Nightmare.hint(e.player, "rift_place");
     }
 
@@ -403,7 +404,7 @@ public class VetheaFloors {
         if ((done & bit) != 0) return;
         d.setInteger(GIFT_DONE, done | bit);
         d.setInteger(GIFT_PENDING, d.getInteger(GIFT_PENDING) | bit);
-        com.divinerpgextended.debug.Debug.note(p, "Dream gift marked: " + g.name());
+        if (Trace.on(p)) Trace.note(p, "Dream gift marked: " + g.name());
         DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift_marked", new ChatComponentTranslation(g.key()));
     }
 
@@ -419,7 +420,7 @@ public class VetheaFloors {
                 DreUtil.give(p, c);
             }
             p.addExperience(g.xp);
-            com.divinerpgextended.debug.Debug.note(p, "Dream gift given: " + g.name());
+            if (Trace.on(p)) Trace.note(p, "Dream gift given: " + g.name());
             DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift", new ChatComponentTranslation(g.key()));
         }
         p.inventoryContainer.detectAndSendChanges();

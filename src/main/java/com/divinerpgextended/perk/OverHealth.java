@@ -3,7 +3,7 @@ package com.divinerpgextended.perk;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 
-import com.divinerpgextended.debug.Debug;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 
@@ -23,10 +23,10 @@ public class OverHealth {
         if (hp < 20.0F || hp >= max || hp <= 0) return;
         if (Gear.wears(p, DivineSet.VEMOS)) {
             p.setHealth(Math.min(hp + 0.1F, max));
-            if (p.ticksExisted % 20 == 0) Debug.note(p, "Vemos set: healing above 20 (up to " + max + ")");
+            if (p.ticksExisted % 20 == 0 && Trace.on(p)) Trace.note(p, "Vemos set: healing above 20 (up to " + max + ")");
         } else if (p.isInsideOfMaterial(Material.water) && Gear.wears(p, DivineSet.WILDWOOD)) {
             p.heal(0.25F);
-            if (p.ticksExisted % 20 == 0) Debug.note(p, "Wildwood set in water: healing above 20 (up to " + max + ")");
+            if (p.ticksExisted % 20 == 0 && Trace.on(p)) Trace.note(p, "Wildwood set in water: healing above 20 (up to " + max + ")");
         }
     }
 

@@ -31,6 +31,7 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Trace;
 
 
 /**
@@ -196,7 +197,7 @@ public class PetTraining {
         int lvl = nearPet((EntityPlayer) e.entityLiving, EntityStoneGolem.class, 10);
         if (lvl >= 2) {
             e.ammount *= lvl >= 3 ? 0.25F : 0.5F;
-            com.divinerpgextended.debug.Debug.note(e.entityLiving, "Stone golem nearby: explosion x" + (lvl >= 3 ? "0.25" : "0.5"));
+            if (Trace.on(e.entityLiving)) Trace.note(e.entityLiving, "Stone golem nearby: explosion x" + (lvl >= 3 ? "0.25" : "0.5"));
         }
     }
 
@@ -275,7 +276,7 @@ public class PetTraining {
         int lvl = level(src);
         if (lvl <= 0) return;
         e.ammount *= 1.0F + 0.2F * lvl;
-        com.divinerpgextended.debug.Debug.note(src, "Pet of level " + lvl + ": damage x" + (1.0F + 0.2F * lvl));
+        if (Trace.on(src)) Trace.note(src, "Pet of level " + lvl + ": damage x" + (1.0F + 0.2F * lvl));
         if (src instanceof EntityFyracryx && lvl >= 3) e.entityLiving.setFire(4);
     }
 

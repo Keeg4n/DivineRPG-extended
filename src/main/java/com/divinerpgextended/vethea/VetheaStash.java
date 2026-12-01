@@ -12,6 +12,7 @@ import org.apache.logging.log4j.Logger;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -63,7 +64,7 @@ public class VetheaStash {
         ps.removeTag("OverworldInv");
         int n = give(p, locked);
         LOG.info("Vethea: {} - from the separate Divine inventory ({}), {} stacks returned", p.getCommandSenderName(), real, n);
-        com.divinerpgextended.debug.Debug.note(p, "Divine inventory: returned " + n + " stacks from " + real);
+        if (Trace.on(p)) Trace.note(p, "Divine inventory: returned " + n + " stacks from " + real);
         if (n > 0) DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.stash_done");
     }
 

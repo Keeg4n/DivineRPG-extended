@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
@@ -102,7 +103,7 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         if (windup >= 0 && com.divinerpgextended.perk.RangedRoles.kind(src.getSourceOfDamage()) == com.divinerpgextended.perk.RangedRoles.SLICER) {
             windup = -1; // wind-up interrupted - no wave
             worldObj.playSoundAtEntity(this, "random.anvil_land", 1.0F, 1.8F);
-            com.divinerpgextended.debug.Debug.noteNear(this, 40, "King: swing interrupted by the slicer");
+            Trace.noteNear(this, 40, "King: swing interrupted by the slicer");
         }
         return super.attackEntityFrom(src, amount);
     }
@@ -118,7 +119,7 @@ public class EntityWarriorKing extends EntityGroveGuardian {
             slamState = 0;
             behindLeap = false;
             worldObj.playSoundAtEntity(this, "random.anvil_land", 1.5F, 0.4F);
-            com.divinerpgextended.debug.Debug.note(this, "Warrior King: step after encounter " + (round() + 1));
+            if (Trace.on(this)) Trace.note(this, "Warrior King: step after encounter " + (round() + 1));
             return;
         }
         super.setHealth(hp);

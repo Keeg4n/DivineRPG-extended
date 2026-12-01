@@ -41,6 +41,7 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
@@ -255,7 +256,7 @@ public class Nightmare {
             if (!alien) return;
             e.setCanceled(true);
             // note - before the repeated hit, otherwise debugging attaches it to it, not to the cancelled one
-            com.divinerpgextended.debug.Debug.note(p, "Nightmare: foreign armor, hit replaced with x" + String.format("%.2f", 1 + Math.min(guard, 1.0))
+            if (Trace.on(p)) Trace.note(p, "Nightmare: foreign armor, hit replaced with x" + String.format("%.2f", 1 + Math.min(guard, 1.0))
                 + " through armor");
             DamageSource again = e.source.getEntity() != null || e.source.getSourceOfDamage() != null ? new UnarmoredEntity(e.source)
                 : new Unarmored(e.source);
@@ -305,7 +306,7 @@ public class Nightmare {
             t.heal(amount);
             ((net.minecraft.world.WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height, t.posZ, 2, 0.3, 0.2, 0.3, 0);
         }
-        com.divinerpgextended.debug.Debug.note(p, "Nightmare: foreign weapon heals instead of damaging (" + amount + ")");
+        if (Trace.on(p)) Trace.note(p, "Nightmare: foreign weapon heals instead of damaging (" + amount + ")");
         hint(p, "weapon");
     }
 
@@ -315,7 +316,7 @@ public class Nightmare {
         Entity src = e.source.getEntity();
         if (src instanceof EntityPlayer && awake((EntityPlayer) src) && WeaponKind.of(e.source) != null) {
             e.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(src, "Awake: dream weapon does not hurt (not all Vethea bosses defeated)");
+            Trace.note(src, "Awake: dream weapon does not hurt (not all Vethea bosses defeated)");
             hint((EntityPlayer) src, "awake_weapon");
             return;
         }
@@ -329,7 +330,7 @@ public class Nightmare {
         }
         if (!dream) return;
         e.setCanceled(true);
-        com.divinerpgextended.debug.Debug.note(p, "Awake: dream armor does not protect, hit goes through armor");
+        Trace.note(p, "Awake: dream armor does not protect, hit goes through armor");
         DamageSource again = e.source.getEntity() != null || e.source.getSourceOfDamage() != null ? new UnarmoredEntity(e.source) : new Unarmored(e.source);
         p.attackEntityFrom(again, e.ammount);
         hint(p, "awake_armor");
@@ -361,7 +362,7 @@ public class Nightmare {
             t.setFloat("foodSaturationLevel", 0F);
             p.getFoodStats().readNBT(t);
             p.addPotionEffect(new PotionEffect(Potion.hunger.id, 300, 1));
-            com.divinerpgextended.debug.Debug.note(p, "Nightmare: foreign food, saturation -" + 2 * heal);
+            if (Trace.on(p)) Trace.note(p, "Nightmare: foreign food, saturation -" + 2 * heal);
             hint(p, "food");
         } else if (i instanceof ItemPotion) {
             List<?> effects = ((ItemPotion) i).getEffects(e.item);
@@ -379,7 +380,7 @@ public class Nightmare {
                 if (inv != null) p.addPotionEffect(new PotionEffect(inv.id, Math.max(pe.getDuration(), 100), pe.getAmplifier()));
                 else if (pot == Potion.fireResistance) p.setFire(Math.min(pe.getDuration() / 20, 10));
             }
-            com.divinerpgextended.debug.Debug.note(p, "Nightmare: foreign potion inverted");
+            Trace.note(p, "Nightmare: foreign potion inverted");
             hint(p, "potion");
         }
     }
