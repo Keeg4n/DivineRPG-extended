@@ -21,16 +21,12 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.twilight.MortumArenas;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Boss mechanics in the Mortum arenas ({@link MortumArenas}); they work only for bosses summoned in their own arena
@@ -59,7 +55,7 @@ public class MortumArenaBosses {
     public static final int DUEL = 400, HARASS = 60;
     public static final float PULL = 0.8F;
     public static final int REVIVE = 200;
-    public static final String REVIVED = "dreRevived", SOUL = "dreFiendSoul", DASH = "dreDash", WIND = "dreWind", STUNNED = "dreStun";
+    public static final String REVIVED = "dreRevived", REVIVE_AT = "dreReviveAt", SOUL = "dreFiendSoul", DASH = "dreDash", WIND = "dreWind", STUNNED = "dreStun";
     public static final int VOLLEY = 160, VOLLEY_WARN = 30, VOLLEY_ARROWS = 9, RAISE = 400, SOULS = 3, CHARGE = 160, WINDUP = 20, DASH_TICKS = 40, STUN = 60;
     public static final int STEP = 160, STEP_WARN = 20, GRAVE_R = 14, SOUL_R = 40;
     /** Broke a headstone while the Soul Fiend is alive: he heals by this fraction, a soul rises at the one who broke it, who gets Wither. */
@@ -68,15 +64,9 @@ public class MortumArenaBosses {
     /** Archer: runners along the gallery (no more than RUNNERS, reinforcements every RUNNER_EVERY), arrow rain every RAIN ticks. */
     public static final int RUNNERS = 3, RUNNER_EVERY = 300, RAIN = 240, RAIN_WARN = 25, RAIN_ARROWS = 12, PIERCE_BLOCKS = 4;
     public static final String ARCHER_ADD = "dreArcherAdd", PIERCED = "drePierced";
-    /** Arrows of a volley that pierce blocks: {arrow, gallery center x, floor, z}. */
-    private static final List<Object[]> PIERCING = new ArrayList<Object[]>();
-    /** Arrow rain armed: {world, x, y, z, tick, archer}. */
-    private static final List<Object[]> RAINS = new ArrayList<Object[]>();
 
-    /** Waiting for resurrection: {world, class, living brother, world tick}. */
-    private static final List<Object[]> REVIVES = new ArrayList<Object[]>();
-
-    static boolean arena(Entity e) {
+    /** Summoned in his own arena (has a lair home): only then these mechanics work. */
+    public static boolean arena(Entity e) {
         return LairSummons.home(e) != null;
     }
 
@@ -136,10 +126,9 @@ public class MortumArenaBosses {
         if (v instanceof EntityVamacheron && v.getEntityData().getInteger(STUNNED) > 0) e.ammount *= 2;
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
-        EntityLivingBase v = e.entityLiving;
-        if (v.worldObj.isRemote || !twin(v) || !arena(v)) return;
+    /** From a twin's onDeath: the living brother is enraged and raises the fallen one in REVIVE ticks (once). */
+    public static void twinDied(EntityLivingBase v) {
+        if (!arena(v)) return;
         EntityLivingBase b = brother(v, 64);
         if (b == null) return; // the other is already dead - victory
         v.worldObj.playSoundAtEntity(b, "mob.wither.idle", 1.5F, 0.6F);
@@ -147,33 +136,13 @@ public class MortumArenaBosses {
         b.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 20 * 600, 1));
         b.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 20 * 600, 0));
         if (v.getEntityData().getBoolean(REVIVED)) return; // the brother is raised once
-        REVIVES.add(new Object[] { v.worldObj, v.getClass(), b, v.worldObj.getTotalWorldTime() + REVIVE });
+        b.getEntityData().setLong(REVIVE_AT, v.worldObj.getTotalWorldTime() + REVIVE);
     }
 
-    /** Those raised by the brother and the archer's runners give no trophies (otherwise it is a farm). */
+    /** Those raised by the brother give no trophies (otherwise it is a farm); the archer's runners are boss minions ({@link BossMinions}). */
     @SubscribeEvent
     public void onDrops(LivingDropsEvent e) {
-        if (!e.entityLiving.worldObj.isRemote && (e.entityLiving.getEntityData().getBoolean(REVIVED) || e.entityLiving.getEntityData().hasKey(ARCHER_ADD))) e.drops.clear();
-    }
-
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
-        pierceTick(e.world);
-        rainTick(e.world);
-        if (REVIVES.isEmpty()) return;
-        for (Iterator<Object[]> it = REVIVES.iterator(); it.hasNext();) {
-            Object[] r = it.next();
-            if (r[0] != e.world) continue;
-            EntityLivingBase b = (EntityLivingBase) r[2];
-            if (!b.isEntityAlive()) { // both are dead
-                it.remove();
-                continue;
-            }
-            if (e.world.getTotalWorldTime() < (Long) r[3]) continue;
-            it.remove();
-            revive(e.world, (Class<?>) r[1], b);
-        }
+        if (!e.entityLiving.worldObj.isRemote && e.entityLiving.getEntityData().getBoolean(REVIVED)) e.drops.clear();
     }
 
     /** A brother raises a brother: near himself, half health, the same arena. */
@@ -194,17 +163,7 @@ public class MortumArenaBosses {
         }
     }
 
-    // ---------------------------------------------------------------- boss turn
-
-    @com.divinerpgextended.core.OnLivingUpdate({ EntityDensos.class, EntityReyvor.class, EntityEternalArcher.class, EntitySoulFiend.class, EntityVamacheron.class })
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
-        EntityLivingBase m = e.entityLiving;
-        if (m.worldObj.isRemote || !arena(m)) return;
-        if (twin(m)) twinTick((EntityLiving) m);
-        else if (m instanceof EntityEternalArcher) archer((EntityLiving) m);
-        else if (m instanceof EntitySoulFiend) fiend((EntityLiving) m);
-        else if (m instanceof EntityVamacheron) vamacheron((EntityLiving) m);
-    }
+    // ---------------------------------------------------------------- boss turn (server, from the bosses' onLivingUpdate)
 
     static EntityPlayer target(EntityLiving m, double r) {
         if (m.getAttackTarget() instanceof EntityPlayer) return (EntityPlayer) m.getAttackTarget();
@@ -213,9 +172,15 @@ public class MortumArenaBosses {
 
     // ---------------- twins: a duel on their own half, a step through the shadow
 
-    private void twinTick(EntityLiving t) {
+    /** A twin's turn: the brother's revival, the duel on his own half, a step through the shadow. */
+    public static void twinTurn(EntityLiving t) {
         int[] h = LairSummons.home(t);
         if (h == null) return;
+        NBTTagCompound tag = t.getEntityData();
+        if (tag.hasKey(REVIVE_AT) && t.worldObj.getTotalWorldTime() >= tag.getLong(REVIVE_AT)) {
+            tag.removeTag(REVIVE_AT);
+            if (t.isEntityAlive()) revive(t.worldObj, t instanceof EntityDensos ? EntityReyvor.class : EntityDensos.class, t);
+        }
         double cx = h[0] + 0.5;
         int side = side(t);
         if ((t.posX - cx) * side < 2.5) { // does not cross the rift
@@ -299,7 +264,11 @@ public class MortumArenaBosses {
 
     // ---------------- Eternal Archer
 
-    private void archer(EntityLiving a) {
+    /** The Eternal Archer's turn: his armed rains and piercing arrows, a volley, runners, arrow rain. */
+    public static void archerTurn(EntityEternalArcher a) {
+        if (!arena(a)) return;
+        rainTick(a);
+        pierceTick(a);
         int t = a.ticksExisted % VOLLEY;
         EntityPlayer p = target(a, 48);
         if (p == null) return;
@@ -341,19 +310,19 @@ public class MortumArenaBosses {
     }
 
     /** Arrow rain: a circle of sparks for RAIN_WARN ticks under the target's feet, then RAIN_ARROWS arrows fall from above. */
-    public static void rain(EntityLiving a, EntityLivingBase p) {
-        RAINS.add(new Object[] { a.worldObj, p.posX, p.posY, p.posZ, a.worldObj.getTotalWorldTime() + RAIN_WARN, a });
+    public static void rain(EntityEternalArcher a, EntityLivingBase p) {
+        a.rains.add(new double[] { p.posX, p.posY, p.posZ, a.worldObj.getTotalWorldTime() + RAIN_WARN });
         a.worldObj.playSoundAtEntity(p, "random.bow", 1.0F, 0.3F);
     }
 
-    private static void rainTick(World w) {
-        if (RAINS.isEmpty()) return;
+    private static void rainTick(EntityEternalArcher a) {
+        if (a.rains.isEmpty()) return;
+        World w = a.worldObj;
         long now = w.getTotalWorldTime();
-        for (Iterator<Object[]> it = RAINS.iterator(); it.hasNext();) {
-            Object[] r = it.next();
-            if (r[0] != w) continue;
-            double x = (Double) r[1], y = (Double) r[2], z = (Double) r[3];
-            if (now < (Long) r[4]) {
+        for (Iterator<double[]> it = a.rains.iterator(); it.hasNext();) {
+            double[] r = it.next();
+            double x = r[0], y = r[1], z = r[2];
+            if (now < r[3]) {
                 if (now % 3 == 0) for (int i = 0; i < 12; i++) {
                     double ang = i * Math.PI / 6;
                     ((WorldServer) w).func_147487_a("crit", x + Math.cos(ang) * 3, y + 0.1, z + Math.sin(ang) * 3, 1, 0, 0, 0, 0);
@@ -361,7 +330,7 @@ public class MortumArenaBosses {
                 continue;
             }
             it.remove();
-            arrowsFall(w, (EntityLivingBase) r[5], x, y, z);
+            arrowsFall(w, a, x, y, z);
         }
     }
 
@@ -387,7 +356,7 @@ public class MortumArenaBosses {
     }
 
     /** A fan volley at the target; the arrows pierce blocks inside the gallery; then the top of the cover column near the target is brought down. */
-    public static int volley(EntityLiving a, EntityLivingBase p) {
+    public static int volley(EntityEternalArcher a, EntityLivingBase p) {
         int n = 0;
         for (int i = 0; i < VOLLEY_ARROWS; i++) {
             EntityArrow ar = new EntityArrow(a.worldObj, a, p, 1.8F, 1.0F);
@@ -400,7 +369,7 @@ public class MortumArenaBosses {
             if (a.worldObj.spawnEntityInWorld(ar)) {
                 n++;
                 int[] h = LairSummons.home(a);
-                if (h != null) PIERCING.add(new Object[] { ar, h[0], h[1], h[2] });
+                if (h != null) a.piercing.add(ar);
             }
         }
         a.worldObj.playSoundAtEntity(a, "random.bow", 2.0F, 0.8F);
@@ -418,16 +387,17 @@ public class MortumArenaBosses {
     }
 
     /** Volley arrows fly through blocks: the block on the arrow's next step is broken (up to PIERCE_BLOCKS per arrow). */
-    public static int pierceTick(World w) {
+    public static int pierceTick(EntityEternalArcher a) {
+        if (a.piercing.isEmpty()) return 0;
+        World w = a.worldObj;
+        int[] h = LairSummons.home(a);
         int broken = 0;
-        for (Iterator<Object[]> it = PIERCING.iterator(); it.hasNext();) {
-            Object[] r = it.next();
-            EntityArrow ar = (EntityArrow) r[0];
-            if (ar.worldObj != w) continue;
+        for (Iterator<EntityArrow> it = a.piercing.iterator(); it.hasNext();) {
+            EntityArrow ar = it.next();
             double sp = ar.motionX * ar.motionX + ar.motionY * ar.motionY + ar.motionZ * ar.motionZ;
             int done = ar.getEntityData().getInteger(PIERCED);
             int ax = (int) Math.floor(ar.posX), ay = (int) Math.floor(ar.posY), az = (int) Math.floor(ar.posZ);
-            if (ar.isDead || ar.ticksExisted > 60 || sp < 0.04 || done >= PIERCE_BLOCKS || !w.checkChunksExist(ax - 2, ay - 2, az - 2, ax + 2, ay + 2, az + 2)) {
+            if (h == null || ar.worldObj != w || ar.isDead || ar.ticksExisted > 60 || sp < 0.04 || done >= PIERCE_BLOCKS || !w.checkChunksExist(ax - 2, ay - 2, az - 2, ax + 2, ay + 2, az + 2)) {
                 it.remove();
                 continue;
             }
@@ -435,7 +405,7 @@ public class MortumArenaBosses {
             net.minecraft.util.Vec3 to = net.minecraft.util.Vec3.createVectorHelper(ar.posX + ar.motionX * 1.3, ar.posY + ar.motionY * 1.3, ar.posZ + ar.motionZ * 1.3);
             net.minecraft.util.MovingObjectPosition hit = w.func_147447_a(from, to, false, true, false);
             if (hit == null || hit.typeOfHit != net.minecraft.util.MovingObjectPosition.MovingObjectType.BLOCK) continue;
-            if (!pierceable(w, hit.blockX, hit.blockY, hit.blockZ, (Integer) r[1], (Integer) r[2], (Integer) r[3])) continue;
+            if (!pierceable(w, hit.blockX, hit.blockY, hit.blockZ, h[0], h[1], h[2])) continue;
             w.func_147480_a(hit.blockX, hit.blockY, hit.blockZ, false);
             ar.getEntityData().setInteger(PIERCED, done + 1);
             broken++;
@@ -468,9 +438,9 @@ public class MortumArenaBosses {
 
     // ---------------- Soul Fiend
 
-    private void fiend(EntityLiving f) {
-        if (f.ticksExisted % RAISE != 60) return;
-        raise(f);
+    /** The Soul Fiend's turn: souls from the graves. */
+    public static void fiendTurn(EntityLiving f) {
+        if (arena(f) && f.ticksExisted % RAISE == 60) raise(f);
     }
 
     /** The grave headstone is intact (carved stone in place) - a soul can still be raised from it. */
@@ -526,13 +496,6 @@ public class MortumArenaBosses {
         return null;
     }
 
-    /** The Soul Fiend's own spiders (Divine) do not appear in his arena - only souls from graves. */
-    @SubscribeEvent
-    public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.divinerpg.entities.twilight.EntitySoulSpider) || e.entity.getEntityData().hasKey(SOUL)) return;
-        if (fiendNear(e.world, e.entity.posX, e.entity.posY, e.entity.posZ, 40) != null) e.setCanceled(true);
-    }
-
     /** A broken headstone in the graveyard while the Soul Fiend is alive: he heals, a soul rises from the grave, the one who broke it gets Wither. */
     @SubscribeEvent
     public void onBreak(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
@@ -551,25 +514,26 @@ public class MortumArenaBosses {
         e.world.playSoundEffect(e.x + 0.5, e.y + 0.5, e.z + 0.5, "mob.wither.hurt", 1.0F, 0.6F);
     }
 
-    /** While at least one of his souls is alive, the Soul Fiend is invulnerable. A twin outside his duel can't be hurt. */
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
-        EntityLivingBase v = e.entityLiving;
-        if (v.worldObj.isRemote || !arena(v) || e.source == DamageSource.outOfWorld) return;
+    /**
+     * From attackEntityFrom of the twins and the Soul Fiend: true - the hit does not land. While at least one of his souls is alive, the
+     * Soul Fiend is invulnerable. A twin outside his duel can't be hurt.
+     */
+    public static boolean shielded(EntityLiving v, DamageSource source) {
+        if (!arena(v) || source == DamageSource.outOfWorld) return false;
         if (twin(v) && !duelist(v)) {
-            e.setCanceled(true);
             ((WorldServer) v.worldObj).func_147487_a("magicCrit", v.posX, v.posY + v.height / 2, v.posZ, 8, 0.6, 0.6, 0.6, 0.1);
-            return;
+            return true;
         }
-        if (!(v instanceof EntitySoulFiend)) return;
-        if (souls((EntityLiving) v).isEmpty()) return;
-        e.setCanceled(true);
+        if (!(v instanceof EntitySoulFiend) || souls(v).isEmpty()) return false;
         ((WorldServer) v.worldObj).func_147487_a("witchMagic", v.posX, v.posY + v.height / 2, v.posZ, 10, 0.5, 0.8, 0.5, 0.05);
+        return true;
     }
 
     // ---------------- Vamacheron
 
-    private void vamacheron(EntityLiving v) {
+    /** Vamacheron's turn: stun, windup, charge. */
+    public static void vamacheronTurn(EntityLiving v) {
+        if (!arena(v)) return;
         NBTTagCompound d = v.getEntityData();
         int stun = d.getInteger(STUNNED), wind = d.getInteger(WIND), dash = d.getInteger(DASH);
         if (stun > 0) {
