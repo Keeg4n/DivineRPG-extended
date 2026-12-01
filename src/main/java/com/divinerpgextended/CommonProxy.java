@@ -163,7 +163,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.KingRace.Damage());
         com.divinerpgextended.boss.NetherArsenal arsenal = new com.divinerpgextended.boss.NetherArsenal();
         com.divinerpgextended.core.EventHub.forge(arsenal);
-        com.divinerpgextended.core.EventHub.fml(arsenal);
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
         com.divinerpgextended.easter.Easter.registerMessages();

@@ -1,7 +1,5 @@
 package com.divinerpgextended.boss;
 
-import java.util.Map;
-import java.util.WeakHashMap;
 
 import net.divinerpg.entities.iceika.projectile.EntityCarol;
 import net.divinerpg.entities.iceika.projectile.EntityMusic;
@@ -25,13 +23,10 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
-import net.minecraftforge.event.entity.PlaySoundAtEntityEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
@@ -52,7 +47,7 @@ public class NetherArsenal {
 
     public static final int PIERCE = 3, MUSIC_EVERY = 8, BOUNCES = 2, RELOAD = 50;
     public static final float MINION_MULT = 2F, ICE_MULT = 1.5F;
-    static final String PIERCED = "drePierced", BOUNCED = "dreBounced";
+    static final String PIERCED = "drePierced", BOUNCED = "dreBounced", LAST_NOTE = "dreLastNote";
 
     // ---------------------------------------------------------------- what shot with what
 
@@ -103,8 +98,8 @@ public class NetherArsenal {
         double sp = Math.sqrt(b.motionX * b.motionX + b.motionY * b.motionY + b.motionZ * b.motionZ);
         if (sp < 0.05) return;
         double k = (hit.width + 0.8) / sp;
-        EntityShooterBullet nb = b.getTextureName() != null ? new EntityShooterBullet(b.worldObj, b.getThrower(), damage(b), b.getTextureName())
-            : new EntityShooterBullet(b.worldObj, b.getThrower(), damage(b), VanillaItemsWeapons.maelstrom);
+        EntityShooterBullet nb = b.getTextureName() != null ? new EntityShooterBullet(b.worldObj, b.getThrower(), b.getDamage(), b.getTextureName())
+            : new EntityShooterBullet(b.worldObj, b.getThrower(), b.getDamage(), VanillaItemsWeapons.maelstrom);
         nb.setPosition(b.posX + b.motionX * k, b.posY + b.motionY * k, b.posZ + b.motionZ * k);
         nb.motionX = b.motionX;
         nb.motionY = b.motionY;
@@ -113,62 +108,20 @@ public class NetherArsenal {
         b.worldObj.spawnEntityInWorld(nb);
     }
 
-    private static java.lang.reflect.Field bulletDamage;
-
-    static float damage(EntityShooterBullet b) {
-        try {
-            if (bulletDamage == null) bulletDamage = ReflectionHelper.findField(EntityShooterBullet.class, "damage");
-            return bulletDamage.getFloat(b);
-        } catch (Throwable t) {
-            return 12F;
-        }
-    }
-
     // ---------------------------------------------------------------- music weapons
 
-    /** The last shot with a music weapon (world tick); the player whose extra shot was just cancelled. */
-    static final Map<EntityPlayer, Long> LAST_NOTE = new WeakHashMap<EntityPlayer, Long>();
-    static final Map<EntityPlayer, Long> MUTE = new WeakHashMap<EntityPlayer, Long>();
-
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof EntityMusic || e.entity instanceof EntityCarol)) return;
-        if (!(((EntityThrowable) e.entity).getThrower() instanceof EntityPlayer)) return;
-        EntityPlayer p = (EntityPlayer) ((EntityThrowable) e.entity).getThrower();
-        long now = e.world.getTotalWorldTime();
-        Long last = LAST_NOTE.get(p);
-        if (last != null && now - last < MUSIC_EVERY && now >= last) {
-            e.setCanceled(true);
-            MUTE.put(p, now);
-            ItemStack held = p.getHeldItem();
-            if (held != null && held.getItemDamage() > 0) held.setItemDamage(held.getItemDamage() - 1); // the charge will come back: Divine will remove it later
-            return;
-        }
-        LAST_NOTE.put(p, now);
+    /**
+     * From ItemMusicShooter: a music weapon fires no more than once per {@link #MUSIC_EVERY} ticks; an extra click does nothing (no shot,
+     * no sound, no charge spent).
+     */
+    public static boolean musicReady(EntityPlayer p) {
+        long now = p.worldObj.getTotalWorldTime(), last = p.getEntityData().getLong(LAST_NOTE);
+        if (now - last < MUSIC_EVERY && now >= last) return false;
+        p.getEntityData().setLong(LAST_NOTE, now);
+        return true;
     }
 
-    /** The sound of a cancelled music weapon shot should not play either. */
-    @SubscribeEvent
-    public void onSound(PlaySoundAtEntityEvent e) {
-        if (!(e.entity instanceof EntityPlayer) || e.entity.worldObj.isRemote || e.name == null) return;
-        Long m = MUTE.get(e.entity);
-        if (m != null && m == e.entity.worldObj.getTotalWorldTime() && (e.name.contains("soundOfMusic") || e.name.contains("soundOfCarols"))) e.setCanceled(true);
-    }
-
-    /** Notes without falling and with bouncing off walls. */
-    @SubscribeEvent
-    public void onTick(TickEvent.WorldTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
-        for (Object o : e.world.loadedEntityList) {
-            if (!(o instanceof EntityMusic || o instanceof EntityCarol)) continue;
-            EntityThrowable n = (EntityThrowable) o;
-            if (n.isDead) continue;
-            n.motionY += 0.03 * 0.99; // throw gravity - back
-            bounce(e.world, n);
-        }
-    }
-
-    /** A note bouncing off a block in its way this tick (no more than {@link #BOUNCES} times). */
+    /** From the notes' onUpdate (server): a note bouncing off a block in its way this tick (no more than {@link #BOUNCES} times). */
     public static void bounce(World w, EntityThrowable n) {
         int b = n.getEntityData().getInteger(BOUNCED);
         if (b >= BOUNCES) return;
