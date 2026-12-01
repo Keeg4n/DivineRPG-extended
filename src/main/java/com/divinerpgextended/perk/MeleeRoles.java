@@ -17,7 +17,6 @@ import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -123,8 +122,7 @@ public class MeleeRoles {
     }
 
     /** A hit cancelled by others does not arrive here. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onSwing(AttackEntityEvent e) {
+    public static void onSwing(AttackEntityEvent e) {
         if (e.entityPlayer.worldObj.isRemote) return;
         striker = e.entityPlayer;
         struck = e.target;

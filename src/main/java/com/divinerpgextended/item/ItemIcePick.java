@@ -19,7 +19,6 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.registry.ModBlocks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Iceika pickaxes. The Snow Pickaxe (from the Frosts' ice stones) digs frozen rock (stone, dirt, snow, ice)
@@ -65,8 +64,7 @@ public class ItemIcePick extends ItemPickaxe {
     /** Speed in Iceika: getDigSpeed is not passed the world, so via an event. */
     public static class Handler {
 
-        @SubscribeEvent
-        public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
             ItemStack held = event.entityPlayer.getHeldItem();
             if (held == null || !(held.getItem() instanceof ItemIcePick) || !isIcyRock(event.block)
                 || !inIceika(event.entityPlayer.worldObj)) return;

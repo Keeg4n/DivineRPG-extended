@@ -161,8 +161,7 @@ public class LairDomes implements IWorldGenerator {
     /** Foreign hostile mobs do not appear in domes (the light there is for looks, not from spawning). */
     public static class NoSpawns {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
+        public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
             if (e.world.isRemote || e.y > J_FL + J_H + 2 || !(e.entityLiving instanceof net.minecraft.entity.monster.IMob)) return;
             if (inside(e.world, e.x, e.y, e.z)) e.setResult(cpw.mods.fml.common.eventhandler.Event.Result.DENY);
         }

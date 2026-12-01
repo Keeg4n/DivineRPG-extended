@@ -188,8 +188,7 @@ public class WorldGates {
     private static final java.util.Map<java.util.UUID, Scan> SCANS = new java.util.HashMap<java.util.UUID, Scan>();
 
     /** Nightmare Bed outside Vethea: without the Spirit of the Universe bosses you cannot fall asleep - we say whom to defeat. */
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         // only on the server: the client does not know the progress, and a click cancelled there would not reach the server
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
         if (e.world.getBlock(e.x, e.y, e.z) != VetheaBlocks.nightmareBedBlock || e.entityPlayer.dimension == ConfigurationHelper.vethea) return;

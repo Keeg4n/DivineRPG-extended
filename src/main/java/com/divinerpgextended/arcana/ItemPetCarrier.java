@@ -25,8 +25,6 @@ import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Pet Carrier (sold by the Livestock Merchant). Right click your own pet - it folds into the carrier with everything
@@ -86,8 +84,7 @@ public class ItemPetCarrier extends Item {
     public static class Handler {
 
         /** Right click your own pet with the carrier - fold it. */
-        @SubscribeEvent(priority = EventPriority.HIGHEST)
-        public void onInteract(EntityInteractEvent e) {
+        public static void onInteract(EntityInteractEvent e) {
             EntityPlayer p = e.entityPlayer;
             ItemStack held = p.getCurrentEquippedItem();
             if (held != null && held.getItem() == ModItems.petCarrier && e.target instanceof EntityTameable) {

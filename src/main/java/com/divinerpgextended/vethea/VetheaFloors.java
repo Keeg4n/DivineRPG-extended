@@ -45,7 +45,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.trinket.Trinket;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -354,8 +353,7 @@ public class VetheaFloors {
     }
 
     /** Wings cancel the fall; through a rift you can also jump down without damage. */
-    @SubscribeEvent
-    public void onFall(LivingFallEvent e) {
+    public static void onFall(LivingFallEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || !vethea(e.entityLiving.worldObj)) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         State s = STATE.get(p.getUniqueID());
@@ -367,8 +365,7 @@ public class VetheaFloors {
 
     // ---------------- Slabs and shafts ----------------
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (!Config.vetheaFloors || !vethea(e.world) || e.getPlayer() == null || e.getPlayer().capabilities.isCreativeMode) return;
         if (!protectedSlab(e.y)) return;
         e.setCanceled(true);
@@ -376,8 +373,7 @@ public class VetheaFloors {
         Nightmare.hint(e.getPlayer(), "slab");
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onPlace(BlockEvent.PlaceEvent e) {
+    public static void onPlace(BlockEvent.PlaceEvent e) {
         if (!Config.vetheaFloors || !vethea(e.world) || e.player == null || e.player.capabilities.isCreativeMode) return;
         if (!inShaft(e.world, e.x, e.y, e.z)) return;
         e.setCanceled(true);
@@ -385,8 +381,7 @@ public class VetheaFloors {
         Nightmare.hint(e.player, "rift_place");
     }
 
-    @SubscribeEvent
-    public void onExplode(ExplosionEvent.Detonate e) {
+    public static void onExplode(ExplosionEvent.Detonate e) {
         if (!Config.vetheaFloors || !vethea(e.world)) return;
         for (Iterator<ChunkPosition> it = e.getAffectedBlocks().iterator(); it.hasNext();) {
             ChunkPosition c = it.next();

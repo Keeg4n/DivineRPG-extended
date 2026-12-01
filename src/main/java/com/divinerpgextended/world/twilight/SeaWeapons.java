@@ -25,7 +25,6 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.Protection;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -93,8 +92,7 @@ public class SeaWeapons {
         if (anchor(held.getItem()) >= 0) shot.getEntityData().setInteger(ANCHOR, anchor(held.getItem()));
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (!e.world.isRemote) tagShot(e.entity);
     }
 

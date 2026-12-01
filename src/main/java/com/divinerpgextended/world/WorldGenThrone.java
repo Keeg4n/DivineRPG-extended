@@ -263,8 +263,7 @@ public class WorldGenThrone implements IWorldGenerator {
      */
     public static class NoSpawns {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
+        public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
             if (!e.world.isRemote && shields(e.world, (int) Math.floor(e.x), (int) Math.floor(e.y), (int) Math.floor(e.z)))
                 e.setResult(cpw.mods.fml.common.eventhandler.Event.Result.DENY);
         }

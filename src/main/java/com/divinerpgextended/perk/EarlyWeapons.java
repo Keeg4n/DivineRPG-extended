@@ -45,7 +45,6 @@ import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -134,8 +133,7 @@ public class EarlyWeapons {
 
     // ---------------- projectiles: tags on firing ----------------
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote) return;
         Entity b = e.entity;
         if (b instanceof net.divinerpg.entities.vanilla.projectile.EntityVileStorm) {
@@ -287,8 +285,7 @@ public class EarlyWeapons {
     }
 
     /** A target poisoned by the Poison Saber cannot heal. */
-    @SubscribeEvent
-    public void onHeal(LivingHealEvent e) {
+    public static void onHeal(LivingHealEvent e) {
         NBTTagCompound d = e.entityLiving.getEntityData();
         if (!d.hasKey(NO_HEAL)) return;
         long until = d.getLong(NO_HEAL), now = e.entityLiving.worldObj.getTotalWorldTime();
@@ -329,8 +326,7 @@ public class EarlyWeapons {
      * {@link #HEAL_EVERY} ticks per target). Before everyone and even after someone else's hit cancellation: it heals even where a protected region forbids
      * PvP - we cancel the hit ourselves, so it never gets to damage.
      */
-    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
-    public void onSwing(AttackEntityEvent e) {
+    public static void onSwing(AttackEntityEvent e) {
         EntityPlayer p = e.entityPlayer;
         float heal = swordHeal(p.getHeldItem());
         if (heal <= 0 || !(e.target instanceof EntityLivingBase) || !friend(p, e.target)) return;
@@ -411,8 +407,7 @@ public class EarlyWeapons {
      * Right-click with the Serenade of Death heals to full (one unit of durability), instead of Divine's poison projectile. Right-click with the Serenade of
      * Infusion also gives arcana and Clarity (Divine's serenade itself heals as before).
      */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onUse(PlayerInteractEvent e) {
+    public static void onUse(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR) return;
         EntityPlayer p = e.entityPlayer;
         ItemStack h = p.getHeldItem();
@@ -471,8 +466,7 @@ public class EarlyWeapons {
      * A weapon's safe lightning hits only enemies: it does not touch items, experience, frames, players, pets or peaceful mobs (no burnt
      * loot, zombie pigmen from pigs, or witches from villagers). Later, easter eggs with the storm sword in lightning.
      */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onStruck(EntityStruckByLightningEvent e) {
+    public static void onStruck(EntityStruckByLightningEvent e) {
         if (!(e.lightning instanceof com.divinerpgextended.entity.EntitySafeLightning) || ((com.divinerpgextended.entity.EntitySafeLightning) e.lightning).boss) return;
         Entity t = e.entity;
         if (t instanceof net.minecraft.entity.player.EntityPlayer) { // other players - where PvP is allowed, yourself - never
@@ -496,8 +490,7 @@ public class EarlyWeapons {
      * Shurikens and slicers picked up from the ground add themselves to the gathered stack. After the handlers that forbid
      * pickup (personal loot, protected regions); we do not touch another player's item that has an owner, just like the game itself.
      */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onPickup(EntityItemPickupEvent e) {
+    public static void onPickup(EntityItemPickupEvent e) {
         if (e.entityPlayer.worldObj.isRemote || e.item == null || e.item.isDead) return;
         String owner = e.item.func_145798_i();
         if (owner != null && !owner.equals(e.entityPlayer.getCommandSenderName()) && e.item.lifespan - e.item.age > 200) return;

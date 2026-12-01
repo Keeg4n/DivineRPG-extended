@@ -9,7 +9,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.event.world.BlockEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Portal frames built by Divine's teleporter itself on that side (from blocks of the world the player came from: an Eden
@@ -87,8 +86,7 @@ public class PortalFrames extends WorldSavedData {
     /** A block of a frame built by the teleporter was mined: no drop, the mark is removed. */
     public static class Drops {
 
-        @SubscribeEvent
-        public void onHarvest(BlockEvent.HarvestDropsEvent e) {
+        public static void onHarvest(BlockEvent.HarvestDropsEvent e) {
             if (e.world.isRemote) return;
             PortalFrames d = get(e.world);
             if (!d.frames.remove(key(e.x, e.y, e.z))) return;

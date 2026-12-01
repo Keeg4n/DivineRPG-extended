@@ -13,7 +13,6 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Corrupted Divine items - items of darkness: corruption shards drop from the Grue (lives in the pitch dark of caves) and the Enthralled Dramcryx.
@@ -61,14 +60,12 @@ public class CorruptedGear {
         return true;
     }
 
-    @SubscribeEvent
-    public void onSpeed(PlayerEvent.BreakSpeed e) {
+    public static void onSpeed(PlayerEvent.BreakSpeed e) {
         if (e.entityPlayer == null || !tool(held(e.entityPlayer)) || e.newSpeed <= 0 || com.divinerpgextended.vethea.Nightmare.active(e.entityPlayer)) return;
         e.newSpeed *= speed(light(e.entityPlayer));
     }
 
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (e.getPlayer() != null && !com.divinerpgextended.perk.Protection.probing && tool(held(e.getPlayer()))) sight(e.getPlayer());
     }
 

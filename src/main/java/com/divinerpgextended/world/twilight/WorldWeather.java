@@ -25,7 +25,6 @@ import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.MeleeRoles;
 import com.divinerpgextended.perk.PerkEffects;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -187,8 +186,7 @@ public class WorldWeather extends WorldSavedData {
         }
 
         /** Stone Skin of Apalachia golems: they are not knocked back. Further the attribute is stored in the mob itself. */
-        @SubscribeEvent
-        public void onJoin(EntityJoinWorldEvent e) {
+        public static void onJoin(EntityJoinWorldEvent e) {
             if (!e.world.isRemote && e.entity instanceof net.divinerpg.entities.twilight.EntityApalachiaGolem)
                 ((EntityLiving) e.entity).getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1.0);
         }

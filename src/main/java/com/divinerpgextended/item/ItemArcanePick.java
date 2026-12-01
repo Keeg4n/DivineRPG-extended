@@ -22,8 +22,6 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Arcanite Pickaxe: the only thing that breaks the blocks and spawners of Arcana dungeons (in Divine they are unbreakable), and it only destroys them:
@@ -168,21 +166,18 @@ public class ItemArcanePick extends ItemPickaxe {
 
     public static class Handler {
 
-        @SubscribeEvent(priority = EventPriority.HIGH)
-        public void onSpeed(PlayerEvent.BreakSpeed e) {
+        public static void onSpeed(PlayerEvent.BreakSpeed e) {
             if (locked().contains(e.block) && !e.entityPlayer.capabilities.isCreativeMode && !holds(e.entityPlayer)) e.newSpeed = 0;
         }
 
-        @SubscribeEvent(priority = EventPriority.HIGH)
-        public void onBreak(BlockEvent.BreakEvent e) {
+        public static void onBreak(BlockEvent.BreakEvent e) {
             EntityPlayer p = e.getPlayer();
             if (p == null || !locked().contains(e.block) || p.capabilities.isCreativeMode || holds(p)) return;
             e.setCanceled(true);
         }
 
         /** An Arcana block does not drop from under the pickaxe, even with Silk Touch. It mines regular blocks like all pickaxes. */
-        @SubscribeEvent(priority = EventPriority.LOWEST)
-        public void onDrops(BlockEvent.HarvestDropsEvent e) {
+        public static void onDrops(BlockEvent.HarvestDropsEvent e) {
             if (e.harvester != null && locked().contains(e.block) && holds(e.harvester)) e.drops.clear();
         }
     }

@@ -193,8 +193,7 @@ public final class Easter {
     public static class Events {
 
         /** Lightning on a thrown Storm Sword: does not burn it, but transforms it into Musou no Hitotachi. */
-        @SubscribeEvent
-        public void onLightning(net.minecraftforge.event.entity.EntityStruckByLightningEvent e) {
+        public static void onLightning(net.minecraftforge.event.entity.EntityStruckByLightningEvent e) {
             if (!(e.entity instanceof net.minecraft.entity.item.EntityItem) || e.entity.worldObj.isRemote) return;
             net.minecraft.entity.item.EntityItem it = (net.minecraft.entity.item.EntityItem) e.entity;
             ItemStack s = it.getEntityItem();

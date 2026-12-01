@@ -15,7 +15,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Arena calm: while a fight is going on in a lair arena (the boss has a leash {@link LairSummons#home}), ordinary mobs do not
@@ -60,8 +59,7 @@ public class ArenaCalm {
         return a != null && !(a[5] == 1 && com.divinerpgextended.trinket.DoubleJump.skyMaster(p));
     }
 
-    @SubscribeEvent
-    public void onSpawn(LivingSpawnEvent.CheckSpawn e) {
+    public static void onSpawn(LivingSpawnEvent.CheckSpawn e) {
         if (e.world.isRemote || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof IBossDisplayData) return;
         if (arenaAt(e.world, e.x, e.y, e.z) != null) e.setResult(Event.Result.DENY);
     }

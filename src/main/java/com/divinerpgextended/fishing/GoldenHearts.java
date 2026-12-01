@@ -11,7 +11,6 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Golden Fish: eat it - permanently +1 heart (+2 health), up to {@link #MAX} in total. The count is stored in the player's persistent data
@@ -62,8 +61,7 @@ public class GoldenHearts {
         p.addChatMessage(m);
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (!e.world.isRemote && e.entity instanceof EntityPlayer) apply((EntityPlayer) e.entity);
     }
 }

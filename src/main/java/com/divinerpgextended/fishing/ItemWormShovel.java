@@ -14,7 +14,6 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** Worm Shovel: an iron shovel with which worms are sometimes dug from soil and grass (other shovels give no worms). */
 public class ItemWormShovel extends ItemSpade {
@@ -35,8 +34,7 @@ public class ItemWormShovel extends ItemSpade {
 
     public static class Handler {
 
-        @SubscribeEvent
-        public void onDrops(BlockEvent.HarvestDropsEvent e) {
+        public static void onDrops(BlockEvent.HarvestDropsEvent e) {
             EntityPlayer p = e.harvester;
             if (p == null || e.world.isRemote || e.isSilkTouching) return;
             ItemStack held = p.getCurrentEquippedItem();

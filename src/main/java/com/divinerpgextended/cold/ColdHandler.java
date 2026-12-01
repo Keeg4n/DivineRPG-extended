@@ -30,7 +30,6 @@ import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.registry.ModBlocks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
@@ -195,8 +194,7 @@ public class ColdHandler {
     }
 
     /** Hot food removes part of the cold. */
-    @SubscribeEvent
-    public void onEat(PlayerUseItemEvent.Finish event) {
+    public static void onEat(PlayerUseItemEvent.Finish event) {
         EntityPlayer p = event.entityPlayer;
         if (p.worldObj.isRemote || event.item == null) return;
         Integer warmth = FOOD.get(event.item.getItem());

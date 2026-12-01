@@ -22,7 +22,6 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -172,8 +171,7 @@ public final class DreamCrops {
 
         private static final String TICK = "dreDreamPlant";
 
-        @SubscribeEvent
-        public void onInteract(PlayerInteractEvent e) {
+        public static void onInteract(PlayerInteractEvent e) {
             if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.face != 1) return;
             EntityPlayer p = e.entityPlayer;
             ItemStack held = p.getHeldItem();
@@ -190,8 +188,7 @@ public final class DreamCrops {
             e.setCanceled(true);
         }
 
-        @SubscribeEvent
-        public void onEat(PlayerUseItemEvent.Start e) {
+        public static void onEat(PlayerUseItemEvent.Start e) {
             if (e.item != null && e.item.getItem() == VetheaItems.dreamCarrot
                 && e.entityPlayer.worldObj.getTotalWorldTime() - e.entityPlayer.getEntityData().getLong(TICK) <= 1) e.setCanceled(true);
         }

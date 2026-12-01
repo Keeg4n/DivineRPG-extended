@@ -14,7 +14,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
@@ -58,8 +57,7 @@ public class NightmareHands {
         return r;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (e.action == PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) {
             if (!p.worldObj.isRemote) DIGGING.put(p.getUniqueID(), new int[] { e.x, e.y, e.z });
@@ -76,8 +74,7 @@ public class NightmareHands {
         com.divinerpgextended.debug.Debug.note(p, "Nightmare: right click with a foreign item does nothing (" + Item.itemRegistry.getNameForObject(h.getItem()) + ")");
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onEntityInteract(EntityInteractEvent e) {
+    public static void onEntityInteract(EntityInteractEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (!Nightmare.active(p)) return;
         ItemStack h = p.getHeldItem();
@@ -90,8 +87,7 @@ public class NightmareHands {
      * A hit by a foreign weapon on a dream mob is stopped before the hit: the mob heals by the hit strength, and the weapon's properties on
      * hit (Divine special effects, lightning, Tinkers on-hit effects, addon perks) do not trigger.
      */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onMelee(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+    public static void onMelee(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote || !Nightmare.active(p) || !Nightmare.nativeTarget(e.target)) return;
         ItemStack h = p.getHeldItem();
@@ -106,8 +102,7 @@ public class NightmareHands {
     }
 
     /** A foreign tool in the dream breaks only the started block: extra area blocks are cancelled. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         EntityPlayer p = e.getPlayer();
         if (p == null || p instanceof FakePlayer || p.worldObj.isRemote || !Nightmare.active(p)) return;
         ItemStack h = p.getHeldItem();

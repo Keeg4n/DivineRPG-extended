@@ -10,7 +10,6 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Dyeing a Wanderer armor piece in the crafting table: piece + dyes, colors mix like leather armor (and with the one already applied).
@@ -90,8 +89,7 @@ public class RecipeWandererDye implements IRecipe {
     /** A cauldron with water washes a dyed piece and uses up a third of the water, as with leather armor. */
     public static class Wash {
 
-        @SubscribeEvent
-        public void onUse(PlayerInteractEvent e) {
+        public static void onUse(PlayerInteractEvent e) {
             if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world == null || e.world.isRemote) return;
             ItemStack s = e.entityPlayer.getCurrentEquippedItem();
             if (s == null || !(s.getItem() instanceof ItemWandererArmor) || ArmorData.color(s) < 0) return;

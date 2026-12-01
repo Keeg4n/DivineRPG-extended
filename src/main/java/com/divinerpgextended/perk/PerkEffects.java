@@ -30,7 +30,6 @@ import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /** Effects of perks and the core of the full Wanderer armor set, and bonuses of Divine's water sets (Kraken, Aquastrive). */
@@ -220,8 +219,7 @@ public class PerkEffects {
     }
 
     /** Infernal armor: a full Inferno or Netherite set - ore has a chance to drop already smelted, one to one, as from a furnace. */
-    @SubscribeEvent
-    public void onHarvest(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
+    public static void onHarvest(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
         EntityPlayer p = e.harvester;
         if (p == null || e.world.isRemote || e.isSilkTouching || !(wears(p, INFERNO) || wears(p, NETHERITE)) || com.divinerpgextended.vethea.Nightmare.active(p)) return;
         boolean any = false;
@@ -267,16 +265,14 @@ public class PerkEffects {
     }
 
     /** "Soft landing" (donor - elite realmite): no fall damage; foreign armor does not save you. */
-    @SubscribeEvent
-    public void onFall(LivingFallEvent event) {
+    public static void onFall(LivingFallEvent event) {
         if (event.entityLiving instanceof EntityPlayer && ArmorData.hasEquippedPerk((EntityPlayer) event.entityLiving, Perk.SOFT_LANDING)) {
             event.distance = 0;
         }
     }
 
     /** "Aqua Miner": digging in water without slowdown (as with the Diver) and even without footing. */
-    @SubscribeEvent
-    public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         EntityPlayer p = event.entityPlayer;
         if (!p.isInsideOfMaterial(Material.water) || !aquaMiner(p)) return;
         float speed = event.newSpeed;

@@ -23,7 +23,6 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -184,8 +183,7 @@ public class ItemPetWhistle extends Item {
         }
 
         /** Hitting your pet with the whistle - release it. */
-        @SubscribeEvent(priority = EventPriority.HIGH)
-        public void onAttack(AttackEntityEvent e) {
+        public static void onAttack(AttackEntityEvent e) {
             ItemStack held = e.entityPlayer.getHeldItem();
             if (held == null || !(held.getItem() instanceof ItemPetWhistle) || !pet(e.target)) return;
             e.setCanceled(true);
@@ -198,8 +196,7 @@ public class ItemPetWhistle extends Item {
         }
 
         /** Pets of one owner do not target each other. */
-        @SubscribeEvent
-        public void onTarget(LivingSetAttackTargetEvent e) {
+        public static void onTarget(LivingSetAttackTargetEvent e) {
             if (e.target == null || e.entityLiving.worldObj.isRemote || !kin(e.entityLiving, e.target)) return;
             calm(e.entityLiving);
         }
@@ -218,8 +215,7 @@ public class ItemPetWhistle extends Item {
          * An egg with a pet inside: that same pet hatches, not a new one (instead of Divine's summon). Only on the server: a click cancelled
          * on the client is not sent to the server at all (Minecraft.func_147121_ag); Divine's eggs spawn nothing on the client themselves.
          */
-        @SubscribeEvent(priority = EventPriority.HIGH)
-        public void onUseEgg(PlayerInteractEvent e) {
+        public static void onUseEgg(PlayerInteractEvent e) {
             if (e.world.isRemote || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) return;
             ItemStack held = e.entityPlayer.getHeldItem();
             if (held == null || !held.hasTagCompound() || !held.getTagCompound().hasKey(PET)) return;

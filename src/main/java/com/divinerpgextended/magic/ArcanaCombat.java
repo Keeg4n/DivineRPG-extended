@@ -124,8 +124,7 @@ public class ArcanaCombat {
 
     // ---------------- projectiles ----------------
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof EntityThrowable) || !e.entity.getClass().getName().startsWith("net.divinerpg.")) return;
         EntityThrowable t = (EntityThrowable) e.entity;
         NBTTagCompound d = t.getEntityData();
@@ -439,8 +438,7 @@ public class ArcanaCombat {
     }
 
     /** Storm Sword lightning hits around the owner, not the owner himself. */
-    @SubscribeEvent
-    public void onLightning(EntityStruckByLightningEvent e) {
+    public static void onLightning(EntityStruckByLightningEvent e) {
         if (!(e.entity instanceof EntityPlayer)) return;
         ItemStack h = ((EntityPlayer) e.entity).getHeldItem();
         if (h != null && h.getItem() == ArcanaItems.stormSword) e.setCanceled(true);

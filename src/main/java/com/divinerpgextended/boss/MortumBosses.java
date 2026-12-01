@@ -25,7 +25,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.google.common.collect.Multimap;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Bosses of the Mortum Demonic Circle:
@@ -331,8 +330,7 @@ public class MortumBosses {
     }
 
     /** Bowstrings snap near the Demon. */
-    @SubscribeEvent
-    public void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
+    public static void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote) return;
         if (p.worldObj.getEntitiesWithinAABB(EntityTwilightDemon.class, p.boundingBox.expand(40, 20, 40)).isEmpty()) return;

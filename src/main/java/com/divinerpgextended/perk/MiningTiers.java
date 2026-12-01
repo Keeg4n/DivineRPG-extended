@@ -14,7 +14,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Pickaxe tiers of the twilight worlds: 0 - divine (and the divine shickaxe), 1 - Eden ... 5 - Mortum, 6 - halite pickaxe and
@@ -65,8 +64,7 @@ public class MiningTiers {
         return need >= 0 && tier(p.getHeldItem()) < need;
     }
 
-    @SubscribeEvent
-    public void onSpeed(PlayerEvent.BreakSpeed e) {
+    public static void onSpeed(PlayerEvent.BreakSpeed e) {
         if (!blocked(e.entityPlayer, e.block)) return;
         e.newSpeed = 0;
         if (e.entityPlayer.worldObj.isRemote) return;
@@ -83,8 +81,7 @@ public class MiningTiers {
     }
 
     /** Safety net: instant breaking (enchantments, effects) does not go through either. */
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (blocked(e.getPlayer(), e.block)) e.setCanceled(true);
     }
 }

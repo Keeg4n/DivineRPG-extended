@@ -308,8 +308,7 @@ public class AnchorSummons {
      * Right click with a summoning anchor: summon instead of a throw. The sword and wand summon only by a click in the air (a click on a block also arrives
      * as in the air if the block did nothing): otherwise a chest would open together with the summon.
      */
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         if (e.action == PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         EntityPlayer p = e.entityPlayer;
         ItemStack held = p.getHeldItem();
@@ -340,8 +339,7 @@ public class AnchorSummons {
     }
 
     /** The owner has been targeted - the summons go at this enemy (if the owner is not hitting anyone himself). */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.target;
         if (LIVE.containsKey(p.getUniqueID()) && target(p) == null) mark(p, e.entityLiving);

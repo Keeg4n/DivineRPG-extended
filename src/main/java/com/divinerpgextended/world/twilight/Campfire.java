@@ -24,8 +24,7 @@ public class Campfire {
 
     private static final String KEY = "dreCampfire";
 
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote || !e.entityPlayer.isSneaking()) return;
         if (e.world.getBlock(e.x, e.y, e.z) != ModBlocks.brazier || TwilightWorld.of(e.world.provider.dimensionId) == null) return;
         EntityPlayer p = e.entityPlayer;

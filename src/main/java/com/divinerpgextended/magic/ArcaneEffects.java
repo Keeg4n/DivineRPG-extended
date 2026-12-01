@@ -18,7 +18,6 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 import com.divinerpgextended.cold.ColdHandler;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -122,8 +121,7 @@ public class ArcaneEffects {
     }
 
     /** Steady Hand: chance that the arrow returns - only for a real shot that spent an arrow ({@link com.divinerpgextended.trinket.TrinketEffects#realShot}). */
-    @SubscribeEvent
-    public void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         EntityPlayer p = com.divinerpgextended.trinket.TrinketEffects.realShot(e);
         if (p == null) return;
         int l = level(p, ArcaneEffect.STEADY_HAND);

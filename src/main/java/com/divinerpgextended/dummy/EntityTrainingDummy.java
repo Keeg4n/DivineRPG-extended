@@ -285,8 +285,7 @@ public class EntityTrainingDummy extends EntityLiving {
     /** Pick up the dummy: the player sneaked and hit it himself (the player's hit event, not damage). */
     public static class Pickup {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        public static void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
             if (!(e.target instanceof EntityTrainingDummy) || e.entityPlayer.worldObj.isRemote || !e.entityPlayer.isSneaking()) return;
             EntityTrainingDummy d = (EntityTrainingDummy) e.target;
             e.setCanceled(true);

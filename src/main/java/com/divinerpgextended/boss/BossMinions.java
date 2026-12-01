@@ -11,7 +11,6 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
@@ -66,8 +65,7 @@ public class BossMinions {
             && b.getClass().getName().startsWith("net.divinerpg.") ? b : null;
     }
 
-    @SubscribeEvent
-    public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         EntityLivingBase b = turn;
         if (b == null || e.world.isRemote || b.worldObj != e.world || !(e.entity instanceof EntityLiving) || e.entity == b
             || e.entity instanceof net.minecraft.entity.boss.IBossDisplayData || e.entity instanceof net.minecraft.entity.player.EntityPlayer
@@ -90,8 +88,7 @@ public class BossMinions {
     }
 
     /** The target is an ally: reset. */
-    @SubscribeEvent
-    public void onTarget(net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent e) {
+    public static void onTarget(net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent e) {
         if (e.entityLiving.worldObj.isRemote || !allies(e.entityLiving, e.target)) return;
         if (e.entityLiving instanceof EntityLiving && ((EntityLiving) e.entityLiving).getAttackTarget() == e.target) ((EntityLiving) e.entityLiving).setAttackTarget(null);
         if (e.entityLiving.getAITarget() == e.target) e.entityLiving.setRevengeTarget(null);

@@ -25,7 +25,6 @@ import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Divine mobs in the Overworld, the Nether and the End unlock by the player's rank.
@@ -101,8 +100,7 @@ public class ProgressSpawns {
         return Config.progressSpawns && (d == 0 || d == -1 || d == 1);
     }
 
-    @SubscribeEvent
-    public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
+    public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
         if (denied(event.world, event.entityLiving, event.x, event.z)) event.setResult(Event.Result.DENY);
     }
 
@@ -157,8 +155,7 @@ public class ProgressSpawns {
     }
 
     /** A mob does not target a player below its rank. */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent event) {
+    public static void onTarget(LivingSetAttackTargetEvent event) {
         if (!(event.target instanceof EntityPlayer) || !(event.entityLiving instanceof EntityLiving)
             || event.entityLiving.worldObj.isRemote || !gated(event.entityLiving.worldObj)) return;
         if (ready((EntityPlayer) event.target, event.entityLiving)) return;

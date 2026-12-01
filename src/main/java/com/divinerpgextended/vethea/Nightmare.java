@@ -278,8 +278,7 @@ public class Nightmare {
      * Explosion of a foreign item's projectile (rockets, grenades, fireballs from foreign weapons) in the dream before completion: does not
      * hurt dream mobs but heals them, does not break dream blocks.
      */
-    @SubscribeEvent
-    public void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
+    public static void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
         if (e.world.isRemote || !inVetheaWorld(e.world) || !Config.vetheaNightmare) return;
         EntityPlayer p = owner(e.explosion);
         if (p == null || !active(p) || vethean(p.getHeldItem())) return;
@@ -357,8 +356,7 @@ public class Nightmare {
 
     // ---------------- Food and potions ----------------
 
-    @SubscribeEvent
-    public void onEaten(PlayerUseItemEvent.Finish e) {
+    public static void onEaten(PlayerUseItemEvent.Finish e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote || !active(p) || e.item == null || vethean(e.item)) return;
         Item i = e.item.getItem();
@@ -433,8 +431,7 @@ public class Nightmare {
 
     // ---------------- Tools ----------------
 
-    @SubscribeEvent
-    public void onBreakSpeed(BreakSpeed e) {
+    public static void onBreakSpeed(BreakSpeed e) {
         EntityPlayer p = e.entityPlayer;
         if (!Config.vetheaNightmare || !inVethea(p) || p.capabilities.isCreativeMode || VetheaFloors.allBosses(p)) return;
         ItemStack held = p.getHeldItem();

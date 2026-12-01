@@ -27,7 +27,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Jack O Man's scythe (in Divine: right-click throws a spinning scythe, 6 damage, 18 with the full Jack O Man set).
@@ -100,8 +99,7 @@ public class Scythe {
     // ---------------- hit ----------------
 
     /** Divine's scythe is an EntityShooterBullet projectile; we tell it by the scythe in the thrower's hand. */
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.divinerpg.entities.vanilla.projectile.EntityShooterBullet)) return;
         EntityLivingBase t = ((EntityThrowable) e.entity).getThrower();
         if (!(t instanceof EntityPlayer)) return;
@@ -382,8 +380,7 @@ public class Scythe {
     }
 
     /** A frightened mob takes no target; a subordinate does not target players and peaceful mobs. */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (e.target == null || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
         EntityLiving m = (EntityLiving) e.entityLiving;
         if (afraid(m)) {

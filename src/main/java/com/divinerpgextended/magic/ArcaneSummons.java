@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Ghostbane summon: instead of Divine's 6-second ghost - {@link EntityArcaneWraith}, as long as arcana lasts. No more than
@@ -76,8 +75,7 @@ public class ArcaneSummons {
     }
 
     /** A Divine ghost with a player owner - replace with the addon's summon (before spawn filters: it is a summon, not a mob). */
-    @SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.HIGHEST)
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || e.entity.getClass() != EntityWraith.class) return;
         EntityPlayer o = owner((EntityWraith) e.entity);
         if (o == null) return;
@@ -126,8 +124,7 @@ public class ArcaneSummons {
     }
 
     /** The owner has been targeted - the ghosts go at this enemy (if the owner is not hitting anyone himself). */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.target;
         if (LIVE.containsKey(p.getUniqueID()) && target(p) == null) mark(p, e.entityLiving);

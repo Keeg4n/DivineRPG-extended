@@ -8,7 +8,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Divine's Mysterious Clock summons the Ancient Entity by right-clicking any block. Now - only on the Ancient
@@ -17,8 +16,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class ClockGuard {
 
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent event) {
+    public static void onInteract(PlayerInteractEvent event) {
         if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) return;
         ItemStack held = event.entityPlayer.getHeldItem();
         if (held == null || held.getItem() != VanillaItemsOther.mysteriousClock) return;

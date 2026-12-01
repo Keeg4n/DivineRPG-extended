@@ -8,7 +8,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Home armor: a twilight world set in its own world (Eden in Eden, Wildwood in Wildwood...) reduces mob damage - a full one
@@ -72,8 +71,7 @@ public class HomeArmor {
         if (potion >= 0 && e.entityLiving.isPotionActive(potion)) e.entityLiving.removePotionEffect(potion);
     }
 
-    @cpw.mods.fml.common.eventhandler.SubscribeEvent
-    public void onFall(net.minecraftforge.event.entity.living.LivingFallEvent e) {
+    public static void onFall(net.minecraftforge.event.entity.living.LivingFallEvent e) {
         if (e.entityLiving instanceof EntityPlayer && temperedSet((EntityPlayer) e.entityLiving) == TwilightWorld.APALACHIA) e.distance = 0;
     }
 

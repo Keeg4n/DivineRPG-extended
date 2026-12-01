@@ -26,7 +26,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.twilight.MortumArenas;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Boss mechanics in the Mortum arenas ({@link MortumArenas}); they work only for bosses summoned in their own arena
@@ -495,8 +494,7 @@ public class MortumArenaBosses {
     }
 
     /** A broken headstone in the graveyard while the Soul Fiend is alive: he heals, a soul rises from the grave, the one who broke it gets Wither. */
-    @SubscribeEvent
-    public void onBreak(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
+    public static void onBreak(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
         if (e.world.isRemote || com.divinerpgextended.perk.Protection.probing || e.block != Blocks.stonebrick || e.blockMetadata != 3 || e.getPlayer() == null) return;
         EntitySoulFiend f = fiendNear(e.world, e.x, e.y, e.z, 40);
         if (f == null) return;

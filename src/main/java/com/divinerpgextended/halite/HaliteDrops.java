@@ -70,8 +70,7 @@ public class HaliteDrops {
     }
 
     /** Someone else's share cannot be picked up (your own - as usual). */
-    @SubscribeEvent
-    public void onPickup(EntityItemPickupEvent e) {
+    public static void onPickup(EntityItemPickupEvent e) {
         String o = Halite.owner(e.item.getEntityItem());
         if (o != null && !o.equals(e.entityPlayer.getUniqueID().toString())) e.setCanceled(true);
     }

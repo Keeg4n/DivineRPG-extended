@@ -18,8 +18,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
@@ -82,8 +80,7 @@ public class AquatoothEffects {
     }
 
     /** Maul: a hit before the cooldown does not land (server; the client does not even allow the swing). */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(AttackEntityEvent e) {
+    public static void onAttack(AttackEntityEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote || !maul(p.getHeldItem())) return;
         long now = p.worldObj.getTotalWorldTime(), last = p.getEntityData().getLong(SWING);

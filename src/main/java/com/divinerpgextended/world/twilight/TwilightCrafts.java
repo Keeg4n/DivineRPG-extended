@@ -167,8 +167,7 @@ public final class TwilightCrafts {
             if (e.phase == cpw.mods.fml.common.gameevent.TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 20 == 0) convert(e.player);
         }
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onDrops(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
+        public static void onDrops(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
             Item mine = e.block == TwilightBlocks.apalachiaRails ? ModItems.apalachiaRails
                 : e.block == net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails ? ModItems.arcanaRails : null;
             if (mine == null) return;

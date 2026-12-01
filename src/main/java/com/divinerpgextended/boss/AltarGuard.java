@@ -9,7 +9,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import com.divinerpgextended.block.BlockArenaAltar;
 import com.divinerpgextended.block.BlockBossAltar;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -42,8 +41,7 @@ public class AltarGuard {
         return n;
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (!e.world.isRemote && e.entity instanceof EntityItem && altar(((EntityItem) e.entity).getEntityItem())) e.setCanceled(true);
     }
 

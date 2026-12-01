@@ -283,8 +283,7 @@ public class IceikaDecor implements IWorldGenerator {
     /** A frosted chest placed by a player is his own: generation does not fill it. */
     public static class Events {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onPlace(net.minecraftforge.event.world.BlockEvent.PlaceEvent e) {
+        public static void onPlace(net.minecraftforge.event.world.BlockEvent.PlaceEvent e) {
             if (e.world.isRemote || e.world.provider.dimensionId != ConfigurationHelper.iceika) return;
             if (e.placedBlock == IceikaBlocks.frostedChest || e.placedBlock == IceikaBlocks.decorativeFrostedChest) Seen.get(e.world).add(e.x, e.y, e.z);
         }

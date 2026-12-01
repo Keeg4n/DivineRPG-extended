@@ -37,8 +37,7 @@ public class FishingEvents {
     private static final String QUESTS = "dre_fish_quests", QUEST_DAY = "dre_fish_quest_day";
 
     /** The vanilla rod also fishes by our rules (power 5, baits, zones). */
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || e.entity.getClass() != EntityFishHook.class) return;
         EntityPlayer angler = ((EntityFishHook) e.entity).field_146042_b;
         e.setCanceled(true);

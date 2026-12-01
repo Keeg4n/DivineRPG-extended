@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
 import com.divinerpgextended.registry.ModBlocks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -150,8 +149,7 @@ public class MortumWorld {
     }
 
     /** The forgotten is not chosen as a target. */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (!(e.target instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || !forgotten((EntityPlayer) e.target)) return;
         if (e.entityLiving instanceof EntityLiving) ((EntityLiving) e.entityLiving).setAttackTarget(null);
         if (e.entityLiving instanceof EntityCreature) ((EntityCreature) e.entityLiving).setTarget(null);

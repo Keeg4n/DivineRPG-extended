@@ -286,8 +286,7 @@ public class RangedRoles {
      * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). Other shooters and bows
      * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link Ammo#canShoot}, {@link Ammo#spendShot}).
      */
-    @SubscribeEvent
-    public void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
+    public static void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
         if (e.world.isRemote || e.action == net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         EntityPlayer p = e.entityPlayer;
         ItemStack held = p.getHeldItem();
@@ -389,15 +388,13 @@ public class RangedRoles {
      * Quiver: a bow (vanilla and Divine) draws without arrows (both require an arrow even with Infinity - we draw
      * ourselves) and shoots as with Infinity - arrows are not needed and not spent.
      */
-    @SubscribeEvent
-    public void onNock(net.minecraftforge.event.entity.player.ArrowNockEvent e) {
+    public static void onNock(net.minecraftforge.event.entity.player.ArrowNockEvent e) {
         if (e.result == null || !quiver(e.entityPlayer)) return;
         e.entityPlayer.setItemInUse(e.result, e.result.getMaxItemUseDuration());
         e.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
+    public static void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
         if (quiver(e.entityPlayer)) lendInfinity(e.entityPlayer, e.bow);
     }
 
@@ -433,8 +430,7 @@ public class RangedRoles {
     }
 
     /** Arrows from the quiver are not picked back up (otherwise the quiver is an arrow farm). */
-    @SubscribeEvent
-    public void onArrow(EntityJoinWorldEvent e) {
+    public static void onArrow(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.projectile.EntityArrow)) return;
         net.minecraft.entity.projectile.EntityArrow a = (net.minecraft.entity.projectile.EntityArrow) e.entity;
         if (a.shootingEntity instanceof EntityPlayer && wears((EntityPlayer) a.shootingEntity, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER)
@@ -445,8 +441,7 @@ public class RangedRoles {
     public static final int FROST_ARCHER_MIN = 20, FROST_ARCHER_MAX = 40;
 
     /** The Frost Archer shoots like a skeleton - once per 1-2 seconds, not in a burst. */
-    @SubscribeEvent
-    public void onFrostArcher(EntityJoinWorldEvent e) {
+    public static void onFrostArcher(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.divinerpg.entities.iceika.EntityFrostArcher)) return;
         net.divinerpg.entities.iceika.EntityFrostArcher a = (net.divinerpg.entities.iceika.EntityFrostArcher) e.entity;
         for (Object o : new java.util.ArrayList<Object>(a.tasks.taskEntries)) {
@@ -469,8 +464,7 @@ public class RangedRoles {
             || d.hasKey(com.divinerpgextended.entity.EntityLairCrab.CARCINUS_ADD);
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof EntityShooterBullet)) return;
         Entity b = e.entity;
         NBTTagCompound d = b.getEntityData();

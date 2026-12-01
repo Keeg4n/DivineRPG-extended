@@ -18,7 +18,6 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.Config;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Auto-smelting without Fortune for ores from {@link Config#smeltNoFortune} (rupee, arlemite). The Tinkers' Construct "Lava" modifier
@@ -29,7 +28,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 public class SmeltNoFortune {
 
     private static Set<Block> ores;
-    private final List<Broken> broken = new ArrayList<Broken>();
+    private static final List<Broken> broken = new ArrayList<Broken>();
 
     private static class Broken {
 
@@ -58,8 +57,7 @@ public class SmeltNoFortune {
         return ores = s;
     }
 
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (e.world.isRemote || com.divinerpgextended.perk.Protection.probing || !ores().contains(e.block)) return;
         Item drop = e.block.getItemDropped(e.blockMetadata, e.world.rand, 0);
         ItemStack smelted = drop == null ? null : FurnaceRecipes.smelting().getSmeltingResult(new ItemStack(drop, 1, e.block.damageDropped(e.blockMetadata)));
@@ -69,8 +67,7 @@ public class SmeltNoFortune {
         broken.add(new Broken(e.world.provider.dimensionId, e.x, e.y, e.z, now, smelted));
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (broken.isEmpty() || e.world.isRemote || !(e.entity instanceof EntityItem)) return;
         EntityItem ei = (EntityItem) e.entity;
         ItemStack s = ei.getEntityItem();

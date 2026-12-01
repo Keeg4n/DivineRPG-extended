@@ -46,8 +46,7 @@ public class BlockJungleOre extends Block {
     /** Only the Halite Pickaxe and Multitool. */
     public static class Handler {
 
-        @SubscribeEvent
-        public void onSpeed(PlayerEvent.BreakSpeed e) {
+        public static void onSpeed(PlayerEvent.BreakSpeed e) {
             if (e.block instanceof BlockJungleOre && !HaliteTools.minesJungle(e.entityPlayer.getHeldItem())) e.newSpeed = 0;
         }
 

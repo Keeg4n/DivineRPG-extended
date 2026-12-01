@@ -15,7 +15,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
@@ -39,8 +38,7 @@ public class HomingArrows {
             || i == TwilightItemsWeapons.haliteBow;
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof EntityDivineArrow)) return;
         EntityDivineArrow a = (EntityDivineArrow) e.entity;
         if (a.shootingEntity instanceof EntityPlayer && twilightBow(((EntityPlayer) a.shootingEntity).getHeldItem())) {

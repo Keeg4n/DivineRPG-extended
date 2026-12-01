@@ -11,7 +11,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
@@ -28,8 +27,7 @@ public class ArrowCleanup {
     private static Field vanillaGround;
     private static int tick;
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote) return;
         if (e.entity instanceof EntityArrow) ARROWS.put(e.entity, ((EntityArrow) e.entity).shootingEntity instanceof EntityPlayer);
         else if (e.entity instanceof EntityDivineArrow) ARROWS.put(e.entity, ((EntityDivineArrow) e.entity).shootingEntity instanceof EntityPlayer);

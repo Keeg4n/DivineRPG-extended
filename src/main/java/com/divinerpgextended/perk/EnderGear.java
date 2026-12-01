@@ -51,8 +51,7 @@ public class EnderGear {
     }
 
     /** Ender bow arrow: tag from the bow in the shooter's hand. */
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof EntityArrow)) return;
         EntityArrow a = (EntityArrow) e.entity;
         if (a.getEntityData().getBoolean(ARROW)) {

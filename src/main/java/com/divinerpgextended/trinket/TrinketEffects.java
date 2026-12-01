@@ -31,7 +31,6 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /** Accessory effects. Work only when worn in accessory slots (not in the backpack). */
@@ -165,16 +164,14 @@ public class TrinketEffects {
     }
 
     /** Bone ring: 25% chance that the arrow returns. */
-    @SubscribeEvent
-    public void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         EntityPlayer p = realShot(e);
         if (p == null || !wears(p, Trinket.BONE_RING)) return;
         if (p.worldObj.rand.nextFloat() < 0.25F) p.inventory.addItemStackToInventory(new ItemStack(Items.arrow));
     }
 
     /** Jack's amulet: at night enemies do not notice the wearer beyond 8 blocks. */
-    @SubscribeEvent
-    public void onTarget(LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.target;
         if (p.worldObj.isDaytime() || !wears(p, Trinket.JACK_AMULET) || e.entityLiving.getDistanceSqToEntity(p) <= 64) return;

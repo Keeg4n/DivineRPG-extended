@@ -32,7 +32,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Pet training at Zelus. Sneak + right click Zelus: your nearest Divine pet (within 10 blocks) gets
@@ -186,8 +185,7 @@ public class PetTraining {
      * Smelter 2+: ore dropped from a block near the owner smelts at once on the ground - fire, smoke, hissing, the smelter
      * flares up. What the player dropped himself (he has a pickup delay of 40) we do not touch.
      */
-    @SubscribeEvent
-    public void onItemJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onItemJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.item.EntityItem)) return;
         net.minecraft.entity.item.EntityItem it = (net.minecraft.entity.item.EntityItem) e.entity;
         if (it.delayBeforeCanPickup >= 40 || !FurnaceRoles.ore(it.getEntityItem())) return;
@@ -215,8 +213,7 @@ public class PetTraining {
     }
 
     /** Smelter 2+: ore picked up nearby and not yet smelted on the ground (dropped far away) is smelted on pickup. */
-    @SubscribeEvent
-    public void onPickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent e) {
+    public static void onPickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote) return;
         int lvl = nearPet(p, EntitySmelter.class, 10);
@@ -236,8 +233,7 @@ public class PetTraining {
     }
 
     /** Snapper 3: you mine underwater without slowdown. */
-    @SubscribeEvent
-    public void onBreakSpeed(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed e) {
+    public static void onBreakSpeed(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed e) {
         EntityPlayer p = e.entityPlayer;
         if (!p.isInsideOfMaterial(net.minecraft.block.material.Material.water)) return;
         if (nearPet(p, EntitySnapper.class, 10) < 3) return;
@@ -297,8 +293,7 @@ public class PetTraining {
         if (lvl > 0) hp.applyModifier(new AttributeModifier(HP, "Training", 0.25 * lvl, 1).setSaved(false));
     }
 
-    @SubscribeEvent
-    public void onJoin(EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         if (!e.world.isRemote && e.entity instanceof EntityDivineRPGTameable && level(e.entity) > 0) {
             applyStats((EntityLivingBase) e.entity);
         }

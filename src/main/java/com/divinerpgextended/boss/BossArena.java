@@ -26,8 +26,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -281,8 +279,7 @@ public class BossArena {
      * Divine summon items outside a lair (lairs disabled or summon anywhere): a free area is needed. In a lair
      * the item is checked by {@link LairSummons}, Vethea and Arcana rooms are Divine structures, we do not touch them.
      */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
         ItemStack held = e.entityPlayer.getHeldItem();
         if (held == null || !summonItem(held.getItem()) || LairSummons.inLair(e.entityPlayer, held.getItem(), e.x, e.y, e.z)) return;

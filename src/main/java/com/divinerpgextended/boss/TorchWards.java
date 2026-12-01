@@ -138,18 +138,15 @@ public class TorchWards {
         if (!e.world.isRemote) dim(e.world).remove(chunk(e.getChunk().xPosition, e.getChunk().zPosition));
     }
 
-    @SubscribeEvent
-    public void onPlace(BlockEvent.PlaceEvent e) {
+    public static void onPlace(BlockEvent.PlaceEvent e) {
         if (!e.world.isRemote && isTorch(e.placedBlock)) add(e.world, e.x, e.y, e.z);
     }
 
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (!e.world.isRemote && !com.divinerpgextended.perk.Protection.probing && isTorch(e.block)) remove(e.world, e.x, e.y, e.z);
     }
 
-    @SubscribeEvent
-    public void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
+    public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
         if (e.world.isRemote || !(e.entityLiving instanceof IMob) || !e.entityLiving.getClass().getName().startsWith("net.divinerpg.")
             || e.entityLiving instanceof net.minecraft.entity.boss.IBossDisplayData) return;
         if (warded(e.world, e.entityLiving, MathHelper.floor_double(e.x), MathHelper.floor_double(e.y), MathHelper.floor_double(e.z)))

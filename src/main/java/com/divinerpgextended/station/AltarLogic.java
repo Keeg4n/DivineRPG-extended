@@ -28,7 +28,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Corruption altar from Divine, with the addon's rules.
@@ -244,8 +243,7 @@ public class AltarLogic {
      */
     public static class Open {
 
-        @SubscribeEvent
-        public void onInteract(PlayerInteractEvent e) {
+        public static void onInteract(PlayerInteractEvent e) {
             if (!Config.corruptAltar || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
             if (!altar(e.world, e.x, e.y, e.z)) return;
             EntityPlayer p = e.entityPlayer;

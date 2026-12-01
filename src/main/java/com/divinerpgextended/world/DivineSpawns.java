@@ -7,8 +7,6 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Whitelist of natural spawning in Divine worlds (Iceika, the twilight dimensions, Arcana, Vethea): only Divine and addon
@@ -38,8 +36,7 @@ public class DivineSpawns {
         return false;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onCheck(LivingSpawnEvent.CheckSpawn e) {
+    public static void onCheck(LivingSpawnEvent.CheckSpawn e) {
         if (!Config.divineSpawnFilter || e.world == null || e.world.isRemote || !divine(e.world.provider.dimensionId)) return;
         if (allowed(e.entityLiving.getClass())) return;
         e.setResult(Event.Result.DENY);

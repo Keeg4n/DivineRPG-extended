@@ -22,7 +22,6 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -63,8 +62,7 @@ public class ArcanaMerchants {
     }
 
     /** A merchant does not appear near someone to whom he is not yet open. */
-    @SubscribeEvent
-    public void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
+    public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
         if (e.world.isRemote || !arcana(e.world)) return;
         ArcanaMerchant m = ArcanaMerchant.of(e.entityLiving);
         if (m == null || m.gate == null) return;

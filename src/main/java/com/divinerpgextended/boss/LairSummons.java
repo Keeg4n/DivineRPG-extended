@@ -14,7 +14,6 @@ import com.divinerpgextended.world.WorldGenOuterLairs;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Bosses are summoned in their lairs, not anywhere (summonOnlyInLairs). We do not touch Divine's summon items - we cancel their
@@ -30,8 +29,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class LairSummons {
 
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote || !Config.summonOnlyInLairs) return;
         EntityPlayer p = e.entityPlayer;
         ItemStack held = p.getHeldItem();
@@ -73,8 +71,7 @@ public class LairSummons {
     }
 
     /** Bosses summoned by a crystal in a Mortum arena are put on a leash to the arena (the archer - straight onto his platform). */
-    @SubscribeEvent
-    public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.EntityLiving) || e.entity.getEntityData().hasKey(HOME)) return;
         if (!(e.entity instanceof net.minecraft.entity.boss.IBossDisplayData || e.entity instanceof net.divinerpg.entities.base.EntityDivineRPGBoss
             || e.entity instanceof net.divinerpg.entities.vanilla.EntityAyeraco)) return;

@@ -10,7 +10,6 @@ import net.minecraftforge.event.entity.player.FillBucketEvent;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Lethe Bucket. Lethe has the "water" material, and a regular bucket scooped plain water from the Mortum river: a bucket from a Lethe source
@@ -30,8 +29,7 @@ public class ItemLetheBucket extends ItemBucket {
     /** An empty bucket on a Lethe source becomes a Lethe Bucket (before, the vanilla logic made water out of it). */
     public static class Fill {
 
-        @SubscribeEvent
-        public void onFill(FillBucketEvent e) {
+        public static void onFill(FillBucketEvent e) {
             if (e.world.isRemote || e.current == null || e.current.getItem() != Items.bucket || e.target == null
                 || e.target.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return;
             int x = e.target.blockX, y = e.target.blockY, z = e.target.blockZ;

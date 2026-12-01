@@ -35,8 +35,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -166,8 +164,7 @@ public class FurnaceRoles {
      * Sneak + right click a Divine furnace with a module - install the module. Only on the server: the client sends the click to the
      * server only if its own event is not cancelled (Minecraft.func_147121_ag), so a cancel on the client means nothing is installed.
      */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onUse(PlayerInteractEvent e) {
+    public static void onUse(PlayerInteractEvent e) {
         if (e.world.isRemote || e.isCanceled() || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || !e.entityPlayer.isSneaking()) return;
         ItemStack held = e.entityPlayer.getCurrentEquippedItem();
         if (held == null || held.getItem() != ModItems.furnaceModule) return;
@@ -197,8 +194,7 @@ public class FurnaceRoles {
      * Breaking a furnace - the modules drop. Last of all and only if the break is not cancelled (protected region etc.): otherwise the furnace
      * would keep the modules and the modules would drop as well - a dupe.
      */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onBreak(BlockEvent.BreakEvent e) {
+    public static void onBreak(BlockEvent.BreakEvent e) {
         if (e.isCanceled() || com.divinerpgextended.perk.Protection.probing) return; // a trial event: the furnace stays
         if (e.world.isRemote) return;
         TileEntity te = e.world.getTileEntity(e.x, e.y, e.z);

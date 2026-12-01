@@ -21,7 +21,6 @@ import net.minecraftforge.event.world.ExplosionEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Combat in Vethea: why carry different weapons.
@@ -222,8 +221,7 @@ public class VetheaCombat {
     }
 
     /** In Vethea an explosion does not destroy lying items. */
-    @SubscribeEvent
-    public void onExplode(ExplosionEvent.Detonate e) {
+    public static void onExplode(ExplosionEvent.Detonate e) {
         if (!Nightmare.inVetheaWorld(e.world)) return;
         @SuppressWarnings("unchecked")
         List<Entity> list = e.getAffectedEntities();

@@ -16,7 +16,6 @@ import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.FrostPowers;
 import com.divinerpgextended.entity.ThroneCombat;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -74,8 +73,7 @@ public class IceikaCombat {
      * use, but while the sword is already "in hand" (block), repeated clicks do not trigger the start - in the Colossus fight healing went
      * without a cooldown. Each real healing adds hypothermia.
      */
-    @SubscribeEvent
-    public void onClick(net.minecraftforge.event.entity.player.PlayerInteractEvent event) {
+    public static void onClick(net.minecraftforge.event.entity.player.PlayerInteractEvent event) {
         EntityPlayer p = event.entityPlayer;
         if (event.action != net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_AIR || p.worldObj.isRemote) return;
         ItemStack s = p.getHeldItem();
@@ -106,8 +104,7 @@ public class IceikaCombat {
      * item within twice its strength, so a Fractite firing into a fight blew up the drops and a dead player's things. Each of
      * them explodes before setDead, so the projectile is still alive at the explosion point.
      */
-    @SubscribeEvent
-    public void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
+    public static void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
         if (e.world.isRemote || !iceBlast(e.world, e.explosion)) return;
         for (java.util.Iterator<Entity> it = e.getAffectedEntities().iterator(); it.hasNext();) {
             Entity en = it.next();

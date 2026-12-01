@@ -25,7 +25,6 @@ import com.divinerpgextended.entity.EntityWatcherEye;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -454,8 +453,7 @@ public class WatcherHunt {
     }
 
     /** Explosions in the lair: blocks stay intact, items and experience on the ground are unharmed, and so are the Watcher and his eyes. */
-    @SubscribeEvent
-    public void onDetonate(ExplosionEvent.Detonate e) {
+    public static void onDetonate(ExplosionEvent.Detonate e) {
         World w = e.world;
         if (w.isRemote) return;
         if (vault(w, e.explosion.explosionX, e.explosion.explosionY, e.explosion.explosionZ) == null) {
