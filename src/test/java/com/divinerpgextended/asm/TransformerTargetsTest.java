@@ -64,7 +64,6 @@ public class TransformerTargetsTest {
         need("DiskTransformer", "net.divinerpg.items.vethea.ItemVetheanDisk");
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("IceikaThroneTransformer", "net.divinerpg.dimensions.iceika.ChunkProviderIceika");
-        need("LightningTransformer", "net.divinerpg.items.vanilla.ItemSerenadeStriker", "net.divinerpg.items.arcana.ItemStormSword");
         need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
         need("TeleportTransformer", "net.divinerpg.items.arcana.ItemEnderScepter", "net.divinerpg.items.vanilla.ItemTeleportationCrystal");
         need("ThrowableTransformer", "net.divinerpg.items.base.ItemThrowable", "net.divinerpg.items.vanilla.ItemVileStorm");

@@ -14,8 +14,6 @@ import net.minecraft.world.World;
 public class EntitySafeLightning extends EntityLightningBolt {
 
     private static final ThreadLocal<boolean[]> BEFORE = new ThreadLocal<boolean[]>();
-    /** Who is currently striking with lightning: Divine weapons record the player before their lightning ({@link com.divinerpgextended.asm.LightningTransformer}). */
-    private static final ThreadLocal<EntityPlayer> CASTER = new ThreadLocal<EntityPlayer>();
 
     /** The player who summoned the lightning (null - unknown): it does not hit them, and hits other players only where PvP is allowed. */
     public EntityPlayer caster;
@@ -24,7 +22,6 @@ public class EntitySafeLightning extends EntityLightningBolt {
         super(snapshot(w, x, y, z), x, y, z);
         unfire(w, x, y, z, BEFORE.get());
         BEFORE.remove();
-        caster = CASTER.get();
     }
 
     public EntitySafeLightning(World w, double x, double y, double z, EntityPlayer by) {
@@ -40,11 +37,6 @@ public class EntitySafeLightning extends EntityLightningBolt {
         l.boss = true;
         l.caster = null;
         return l;
-    }
-
-    /** Called from a Divine weapon at the start of the method with lightning. */
-    public static void cast(EntityPlayer p) {
-        CASTER.set(p);
     }
 
     @Override
