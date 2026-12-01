@@ -7,7 +7,6 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.boss.TorchWards;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -25,8 +24,7 @@ public class WorldRules {
 
     @SubscribeEvent
     public void chunkLoad(ChunkEvent.Load e) {
-        TorchWards.onChunkLoad(e);
-        BlockSkyRail.Adopt.onLoad(e);
+        ChunkScan.onLoad(e); // one pass: torches (TorchWards) and old Apalachia rails (BlockSkyRail.Adopt)
     }
 
     @SubscribeEvent
@@ -37,6 +35,12 @@ public class WorldRules {
     @SubscribeEvent
     public void chunkData(ChunkDataEvent.Load e) {
         SkyRepair.onLoad(e);
+        ChunkScan.onData(e);
+    }
+
+    @SubscribeEvent
+    public void chunkSave(ChunkDataEvent.Save e) {
+        ChunkScan.onSave(e);
     }
 
     @SubscribeEvent
