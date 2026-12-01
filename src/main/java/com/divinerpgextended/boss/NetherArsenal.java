@@ -25,8 +25,6 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
@@ -71,8 +69,7 @@ public class NetherArsenal {
 
     // ---------------------------------------------------------------- damage
 
-    @SubscribeEvent(priority = EventPriority.NORMAL)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Entity proj = e.source.getSourceOfDamage();

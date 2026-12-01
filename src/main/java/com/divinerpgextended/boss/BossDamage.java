@@ -7,7 +7,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.item.ArmorData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Tiered boss damage depends on the player's armor: in armor of the required tier (or better) the fight is fair, and for each
@@ -43,8 +42,7 @@ public class BossDamage {
         return (float) (Config.cadillionHit[v] / Math.max(0.05, 1.0 - reduction));
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         if (!(event.entityLiving instanceof EntityPlayer) || Config.underTierMultiplier <= 1.0) return;
         Entity attacker = event.source.getEntity();
         if (attacker == null) return;

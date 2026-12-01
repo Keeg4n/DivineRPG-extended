@@ -194,8 +194,7 @@ public class MiniBosses {
     }
 
     /** Kill streaks in Mortum and Vethea: hostile mobs killed by a player. */
-    @SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOW)
-    public void onKill(LivingDeathEvent e) {
+    public static void onKill(LivingDeathEvent e) {
         if (e.isCanceled() || e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof EntityMiniBoss) return;
         int d = e.entityLiving.dimension;
         if (d != ConfigurationHelper.mortum && d != ConfigurationHelper.vethea) return;
@@ -203,8 +202,7 @@ public class MiniBosses {
     }
 
     /** A mob death nearby feeds the Mourner. */
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (e.entityLiving.worldObj.isRemote || e.entityLiving.dimension != ConfigurationHelper.mortum || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof EntityMiniBoss) return;
         double r = EntityMourner.REACH;
         for (Object o : e.entityLiving.worldObj.getEntitiesWithinAABB(EntityMourner.class, e.entityLiving.boundingBox.expand(r, r, r))) ((EntityMourner) o).feed();

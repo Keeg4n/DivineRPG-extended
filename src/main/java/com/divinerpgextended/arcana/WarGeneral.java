@@ -256,8 +256,7 @@ public class WarGeneral {
     }
 
     /** Kill count for the current order. */
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
         NBTTagCompound g = data(p);

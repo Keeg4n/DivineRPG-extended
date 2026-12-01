@@ -328,8 +328,7 @@ public class AnchorSummons {
     }
 
     /** The owner hits - the summons go to the same target; the owner is hit - they go at the attacker. */
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
         if (a instanceof EntityPlayer && LIVE.containsKey(a.getUniqueID())

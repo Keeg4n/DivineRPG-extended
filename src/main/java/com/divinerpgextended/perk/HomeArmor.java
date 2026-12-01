@@ -77,8 +77,7 @@ public class HomeArmor {
         if (e.entityLiving instanceof EntityPlayer && temperedSet((EntityPlayer) e.entityLiving) == TwilightWorld.APALACHIA) e.distance = 0;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if ("lightningBolt".equals(e.source.getDamageType()) && temperedSet(p) == TwilightWorld.SKYTHERN) {

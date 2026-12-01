@@ -18,7 +18,6 @@ import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.vethea.Nightmare;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -54,8 +53,7 @@ public class SkythernWinds {
         p.motionY += GRAVITY_CUT;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
         if (!(a instanceof EntityMob) || a.dimension != ConfigurationHelper.skythern || e.source.getSourceOfDamage() != a || special(a)) return;

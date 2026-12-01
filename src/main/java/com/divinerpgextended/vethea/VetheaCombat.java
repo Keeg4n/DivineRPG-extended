@@ -21,7 +21,6 @@ import net.minecraftforge.event.world.ExplosionEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -160,8 +159,7 @@ public class VetheaCombat {
     public static final float GATE_PREV = 0.5F, GATE_LOW = 0.1F;
 
     /** The wrong material barely hurts the boss: one tier below the needed one - 0.5 per hit, the rest - 0.1. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onBossHurt(LivingHurtEvent e) {
+    public static void onBossHurt(LivingHurtEvent e) {
         int need = gate(e.entityLiving);
         if (need == 0 || e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
@@ -173,8 +171,7 @@ public class VetheaCombat {
 
     // ---------------- Events ----------------
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase target = e.entityLiving;
         if (target.worldObj.isRemote) return;
         // explosion on a player in a full Vethean set
@@ -207,8 +204,7 @@ public class VetheaCombat {
     }
 
     /** Finished off with their own weapon kind - loot twice. */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         EnumSet<WeaponKind> w = weakness(e.entityLiving);
         if (w == null || e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         String last = e.entityLiving.getEntityData().getString(LAST);

@@ -21,8 +21,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * The color of Divine items (divine and ender swords, ender and rupee armor) is an element, the same for weapon and armor.
@@ -109,8 +107,7 @@ public class ColorGear {
         return a instanceof EntityPlayer && s.getSourceOfDamage() == a ? (EntityPlayer) a : null;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         EntityPlayer p = meleePlayer(e.source);

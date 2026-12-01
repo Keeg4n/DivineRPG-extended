@@ -460,8 +460,7 @@ public class VetheaFloors {
         p.inventoryContainer.detectAndSendChanges();
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (e.entityLiving.worldObj.isRemote || !vethea(e.entityLiving.worldObj)) return;
         Gift g = Gift.forBoss(e.entityLiving);
         if (g == null) return;

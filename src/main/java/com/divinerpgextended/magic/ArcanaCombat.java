@@ -278,8 +278,7 @@ public class ArcanaCombat {
     }
 
     /** A volley of arcane weapons: every projectile hits (in Divine after the first the target was invulnerable for half a second). */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         NBTTagCompound t = tagOf(e.source);
         if (t != null && t.hasKey(DMG) && (!(e.entityLiving instanceof EntityPlayer) || t.getBoolean(VOLLEY))) e.entityLiving.hurtResistantTime = 0;
@@ -296,8 +295,7 @@ public class ArcanaCombat {
     }
 
     /** Attack: arcane damage of Arcana projectiles and swords. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onHurtDealt(LivingHurtEvent e) {
+    public static void onHurtDealt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         NBTTagCompound t = tagOf(e.source);
         boolean mage = isMage(e.entityLiving);
@@ -428,8 +426,7 @@ public class ArcanaCombat {
     public static final float PVP_K = 1.5F;
 
     /** Defense: arcane damage is first taken by the player's arcana. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurtTaken(LivingHurtEvent e) {
+    public static void onHurtTaken(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || !incoming(e.source)) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         NBTTagCompound tag = tagOf(e.source);
@@ -452,8 +449,7 @@ public class ArcanaCombat {
     }
 
     /** From twilight dimension mages - their staff (4%, +1% per looting level). */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (!isMage(e.entityLiving) || !e.recentlyHit || e.entityLiving.worldObj.isRemote) return;
         int meta = ItemMageStaff.metaOf(e.entityLiving);
         if (meta < 0 || e.entityLiving.worldObj.rand.nextFloat() >= 0.04F + 0.01F * e.lootingLevel) return;
@@ -500,8 +496,7 @@ public class ArcanaCombat {
     }
 
     /** Death removes potion effects. */
-    @SubscribeEvent
-    public void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
         if (e.entityLiving instanceof EntityPlayer && !e.entityLiving.worldObj.isRemote) ArcaneEffects.clear((EntityPlayer) e.entityLiving);
     }
 }

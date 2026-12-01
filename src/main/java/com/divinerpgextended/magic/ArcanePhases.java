@@ -17,8 +17,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.boss.MortumArenaBosses;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Boss phases where arcane damage decides.
@@ -104,8 +102,7 @@ public class ArcanePhases {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase t = e.entityLiving;
         if (t.worldObj.isRemote) return;
         boolean arc = arcane(e.source);
@@ -124,7 +121,7 @@ public class ArcanePhases {
         if (t.getEntityData().hasKey(MortumArenaBosses.SOUL)) e.ammount *= arc ? SOUL_ARCANE : SOUL_OTHER;
     }
 
-    void parasecta(EntityParasecta b, LivingHurtEvent e, boolean arc) {
+    static void parasecta(EntityParasecta b, LivingHurtEvent e, boolean arc) {
         NBTTagCompound d = b.getEntityData();
         long now = b.worldObj.getTotalWorldTime();
         if (now < d.getLong(EXPOSED_UNTIL)) {

@@ -168,8 +168,7 @@ public class ProgressSpawns {
     }
 
     /** A mob does not damage a player below its rank (or one who has not reached its world). */
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent event) {
+    public static void onAttack(LivingAttackEvent event) {
         if (!(event.entityLiving instanceof EntityPlayer) || event.entityLiving.worldObj.isRemote
             || !gated(event.entityLiving.worldObj)) return;
         Entity src = event.source.getEntity();
@@ -189,8 +188,7 @@ public class ProgressSpawns {
     }
 
     /** Killed by a player below the rank: no experience and (in onDrops) no drop. */
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent event) {
+    public static void onDeath(LivingDeathEvent event) {
         if (!Config.lowRankNoDrops || event.entityLiving.worldObj.isRemote || !gated(event.entityLiving.worldObj)
             || !(event.entityLiving instanceof EntityLiving)) return;
         if (tier(event.entityLiving) == 0 && foreign(event.entityLiving) == null) return; // bosses are decided by BossTracker
@@ -346,8 +344,7 @@ public class ProgressSpawns {
     }
 
     /** Last: whatever other handlers add, nothing drops from a marked one. */
-    @SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOWEST)
-    public void onDrops(LivingDropsEvent event) {
+    public static void onDrops(LivingDropsEvent event) {
         if (event.entityLiving.getEntityData()
             .getBoolean(NO_DROPS)) {
             event.drops.clear();

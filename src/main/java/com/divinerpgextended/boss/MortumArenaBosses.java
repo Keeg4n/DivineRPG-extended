@@ -119,8 +119,7 @@ public class MortumArenaBosses {
         return t instanceof EntityDensos ? -1 : 1;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || !arena(v)) return;
         if (v instanceof EntityVamacheron && v.getEntityData().getInteger(STUNNED) > 0) e.ammount *= 2;
@@ -140,8 +139,7 @@ public class MortumArenaBosses {
     }
 
     /** Those raised by the brother give no trophies (otherwise it is a farm); the archer's runners are boss minions ({@link BossMinions}). */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (!e.entityLiving.worldObj.isRemote && e.entityLiving.getEntityData().getBoolean(REVIVED)) e.drops.clear();
     }
 

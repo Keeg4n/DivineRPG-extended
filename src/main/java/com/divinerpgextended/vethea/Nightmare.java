@@ -46,7 +46,6 @@ import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.registry.GameData;
@@ -232,8 +231,7 @@ public class Nightmare {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (e.isCanceled() || e.entityLiving.worldObj.isRemote || !Config.vetheaNightmare) return;
         if (!inVethea(e.entityLiving)) {
             awakeAttack(e);

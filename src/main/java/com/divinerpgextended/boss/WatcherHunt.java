@@ -25,7 +25,6 @@ import com.divinerpgextended.entity.EntityWatcherEye;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -404,8 +403,7 @@ public class WatcherHunt {
     }
 
     /** Nether weapons against the Watcher (only in the lair), the open eye, overheating; explosion damage to fighters is capped. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer && e.source.isExplosion() && inVault(e.entityLiving)) {
             e.ammount = Math.min(e.ammount, BLAST_CAP);

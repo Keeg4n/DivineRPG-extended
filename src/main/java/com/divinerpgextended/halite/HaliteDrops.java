@@ -17,7 +17,6 @@ import net.minecraft.util.StatCollector;
 
 import com.divinerpgextended.boss.Boss;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -50,8 +49,7 @@ public class HaliteDrops {
     }
 
     /** Earlier than the boss loot invulnerability - our shares will become invulnerable too. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Boss b = Boss.of(v);

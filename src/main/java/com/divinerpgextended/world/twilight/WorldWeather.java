@@ -194,8 +194,7 @@ public class WorldWeather extends WorldSavedData {
                 ((EntityLiving) e.entity).getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1.0);
         }
 
-        @SubscribeEvent
-        public void onHurt(LivingHurtEvent e) {
+        public static void onHurt(LivingHurtEvent e) {
             if (e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof net.divinerpg.entities.twilight.EntityApalachiaGolem) || !(e.source.getEntity() instanceof EntityPlayer)
                 || e.source.getSourceOfDamage() != e.source.getEntity()) return;
             if (MeleeRoles.kind(((EntityPlayer) e.source.getEntity()).getHeldItem()) == MeleeRoles.Kind.MAUL) e.ammount *= MAUL_VS_GOLEM;

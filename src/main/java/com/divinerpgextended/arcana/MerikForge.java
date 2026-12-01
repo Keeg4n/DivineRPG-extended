@@ -24,7 +24,6 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -96,8 +95,7 @@ public class MerikForge {
     }
 
     /** Properties in combat: only a direct hit by the player with a reforged sword. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         Entity src = e.source.getEntity();
         if (!(src instanceof EntityPlayer) || e.source.getSourceOfDamage() != src || src.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) return; // reforge properties - only against mobs, not in PvP

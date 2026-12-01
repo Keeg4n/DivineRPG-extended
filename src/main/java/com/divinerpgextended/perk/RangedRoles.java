@@ -203,8 +203,7 @@ public class RangedRoles {
      * A blitz's pellets all hit one target: the invulnerability after a hit does not apply to them. But the knockback from five pellets
      * added up and blew even bosses off the arena - we remember the velocity before the first pellet and trim the knockback at the end of the tick.
      */
-    @SubscribeEvent
-    public void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || !shotgun(kind(e.source.getSourceOfDamage()))) return;
         v.hurtResistantTime = 0;
@@ -271,8 +270,7 @@ public class RangedRoles {
      * Quivers are not craftable. The Endless Quiver drops from any monster killed by a player with the same chance
      * ({@link #dropChance}), the Eternal Archer always gives his; the dust pouch and the slicer sling - from mages and sorcerers.
      */
-    @SubscribeEvent
-    public void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+    public static void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !e.recentlyHit || !(e.source.getEntity() instanceof EntityPlayer)) return;
         com.divinerpgextended.trinket.Trinket q = com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER, t = quiverOf(e.entityLiving);
         boolean boss = e.entityLiving instanceof net.divinerpg.entities.twilight.EntityEternalArcher;
@@ -545,8 +543,7 @@ public class RangedRoles {
         return c;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity b = e.source.getSourceOfDamage();
         if (b instanceof net.minecraft.entity.projectile.EntityArrow && kind(b) == 0) {

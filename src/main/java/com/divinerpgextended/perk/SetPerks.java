@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Perks of full twilight world sets (on top of Divine's effects):
@@ -66,8 +65,7 @@ public class SetPerks {
         return p.worldObj.getBlock(x, y, z).getMaterial() == Material.leaves;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote || e.ammount <= 0) return;
         // Stone Wall: return part of the melee damage
         if (e.entityLiving instanceof EntityPlayer && wears((EntityPlayer) e.entityLiving, TwilightWorld.APALACHIA)

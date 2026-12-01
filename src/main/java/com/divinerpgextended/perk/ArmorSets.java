@@ -16,7 +16,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.vethea.Nightmare;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Properties of Divine full sets - the same numbers as in EventArmorFullSet, but armor is read from the right player right in
@@ -63,8 +62,7 @@ public class ArmorSets {
 
     // ---------------- Protection: player is attacked ----------------
 
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (Nightmare.active(p)) return; // there are no Vethea sets among these
@@ -99,8 +97,7 @@ public class ArmorSets {
 
     // ---------------- Damage: victim's protection and attacker's bonus ----------------
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) defend(e, (EntityPlayer) e.entityLiving);
         if (e.isCanceled()) return;

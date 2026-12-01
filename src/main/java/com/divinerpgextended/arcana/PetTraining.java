@@ -226,8 +226,7 @@ public class PetTraining {
     }
 
     /** Stone Golem 2+: the owner nearby takes half (3 - a quarter) as much explosion damage. */
-    @SubscribeEvent
-    public void onOwnerHurt(LivingHurtEvent e) {
+    public static void onOwnerHurt(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || !e.source.isExplosion()) return;
         int lvl = nearPet((EntityPlayer) e.entityLiving, EntityStoneGolem.class, 10);
         if (lvl >= 2) {
@@ -306,8 +305,7 @@ public class PetTraining {
     }
 
     /** +20% damage per level; Fyracryx 3 sets on fire. */
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         Entity src = e.source.getEntity();
         if (!(src instanceof EntityDivineRPGTameable) || src.worldObj.isRemote || e.entityLiving instanceof EntityPlayer
             || com.divinerpgextended.perk.Protection.spare(src, e.entityLiving)) return;

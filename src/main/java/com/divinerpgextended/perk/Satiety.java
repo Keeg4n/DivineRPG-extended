@@ -70,8 +70,7 @@ public class Satiety {
     }
 
     /** Hunger does not hurt. */
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (e.source == DamageSource.starve && e.entityLiving instanceof EntityPlayer && !e.entityLiving.worldObj.isRemote && has((EntityPlayer) e.entityLiving))
             e.setCanceled(true);
     }

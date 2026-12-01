@@ -9,7 +9,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Cold mobs ({@link #isCold}: Glacons, Frosts, Iceika mobs, the Colossus, the Lich King and their undead) fear the infernal: infernal
@@ -38,8 +37,7 @@ public class ColdMobs {
             || i == VanillaItemsWeapons.scorchingSword || i == VanillaItemsWeapons.bluefireSword || i == VanillaItemsWeapons.infernoBow;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         Entity attacker = event.source.getEntity();
         // Divine's Scorching sword is a plain sword with no properties: we set the fire ourselves
         if (attacker instanceof EntityPlayer && event.source.getSourceOfDamage() == attacker && !event.entityLiving.worldObj.isRemote) {

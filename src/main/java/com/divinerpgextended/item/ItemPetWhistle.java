@@ -205,8 +205,7 @@ public class ItemPetWhistle extends Item {
         }
 
         /** ...and do not hurt each other. */
-        @SubscribeEvent(priority = EventPriority.HIGH)
-        public void onHurt(LivingAttackEvent e) {
+        public static void onHurt(LivingAttackEvent e) {
             if (e.entityLiving.worldObj.isRemote) return;
             Entity src = e.source.getEntity();
             if (src != null && kin(src, e.entityLiving)) {

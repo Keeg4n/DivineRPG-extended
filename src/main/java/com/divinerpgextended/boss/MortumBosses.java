@@ -524,8 +524,7 @@ public class MortumBosses {
     }
 
     /** Karot hits like the player's weapon and takes a blow like the player's armor. The Twilight Demon is pierced only by a phaser. */
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityTwilightDemon && e.source != DamageSource.outOfWorld
             && com.divinerpgextended.perk.RangedRoles.kind(e.source.getSourceOfDamage()) != com.divinerpgextended.perk.RangedRoles.PHASER) {

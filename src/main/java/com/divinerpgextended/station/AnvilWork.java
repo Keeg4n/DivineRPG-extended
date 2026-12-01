@@ -55,8 +55,7 @@ public class AnvilWork extends InventoryBasic {
             close(e.player);
         }
 
-        @SubscribeEvent
-        public void onDeath(LivingDeathEvent e) {
+        public static void onDeath(LivingDeathEvent e) {
             if (e.entityLiving instanceof EntityPlayer) close((EntityPlayer) e.entityLiving);
         }
 

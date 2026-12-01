@@ -28,7 +28,6 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Where accessories come from (besides Jack's orders):
@@ -117,8 +116,7 @@ public class AccessorySources {
     }
 
     /** Dungeon Lamp is a rare drop from Arcana mobs. */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !e.recentlyHit || !(e.source.getEntity() instanceof EntityPlayer)) return;
         if (!(e.entityLiving instanceof IMob) || !e.entityLiving.getClass().getName().startsWith("net.divinerpg.entities.arcana")) return;
         int looting = EnchantmentHelper.getLootingModifier((EntityPlayer) e.source.getEntity());

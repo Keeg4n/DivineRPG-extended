@@ -55,8 +55,7 @@ public class WorldGates {
     /** The player's last safe place in a world he has reached: dimension and coordinates. */
     private static final Map<UUID, double[]> SAFE = new HashMap<UUID, double[]>();
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent event) {
+    public static void onDrops(LivingDropsEvent event) {
         if (!(event.entityLiving instanceof EntityTheWatcher) || event.entityLiving.worldObj.isRemote) return;
         EntityItem eye = new EntityItem(event.entityLiving.worldObj, event.entityLiving.posX, event.entityLiving.posY + 1,
             event.entityLiving.posZ, new ItemStack(ModItems.watcherEye));

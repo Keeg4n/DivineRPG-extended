@@ -28,7 +28,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -676,8 +675,7 @@ public class AyeracoHorde {
     }
 
     /** Blue deflects projectiles; hits on an Ayeraco with armor of its color are stronger; the green armor color suppresses healing. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (!member(e.entityLiving) || e.entityLiving.worldObj.isRemote) return;
         Pack p = pack((EntityLiving) e.entityLiving);
         Entity shooter = e.source.getEntity();
@@ -688,8 +686,7 @@ public class AyeracoHorde {
         }
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
         // on the player: red's rage (fire too)
@@ -809,8 +806,7 @@ public class AyeracoHorde {
     }
 
     /** A fallen horde Ayeraco - its color passes to the last one. */
-    @SubscribeEvent
-    public void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
         if (!member(e.entityLiving) || e.entityLiving.worldObj.isRemote) return;
         Pack p = pack((EntityLiving) e.entityLiving);
         Hue h = Hue.of(e.entityLiving);

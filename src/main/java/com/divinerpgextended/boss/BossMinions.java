@@ -85,8 +85,7 @@ public class BossMinions {
     }
 
     /** Allies do not hurt each other (a stray minion shot at another minion) - and do not retaliate for it. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
         if (!e.entityLiving.worldObj.isRemote && allies(e.entityLiving, e.source.getEntity())) e.setCanceled(true);
     }
 
@@ -100,13 +99,11 @@ public class BossMinions {
             ((net.minecraft.entity.EntityCreature) e.entityLiving).setTarget(null);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (isMinion(e.entityLiving)) e.drops.clear();
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         if (isMinion(v)) {

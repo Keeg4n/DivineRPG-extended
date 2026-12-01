@@ -16,7 +16,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Counts the boss for all players who dealt damage to it, not just the one who finished it. The same players, if they have reached the
@@ -25,17 +24,16 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class BossTracker {
 
-    private final Map<EntityLivingBase, Set<UUID>> attackers = new WeakHashMap<EntityLivingBase, Set<UUID>>();
+    private static final Map<EntityLivingBase, Set<UUID>> attackers = new WeakHashMap<EntityLivingBase, Set<UUID>>();
     /** Ayeraco: who hit the fallen dragons of the horde - passed on to the living ones, the last one gives the wing to all of them. */
-    private final Map<EntityLivingBase, Set<UUID>> horde = new WeakHashMap<EntityLivingBase, Set<UUID>>();
+    private static final Map<EntityLivingBase, Set<UUID>> horde = new WeakHashMap<EntityLivingBase, Set<UUID>>();
 
     /** Tracked: the recorded bosses, the Ayeraco dragons and the Frost Colossus. */
     static boolean tracked(Entity e) {
         return Boss.of(e) != null || e instanceof net.divinerpg.entities.vanilla.EntityAyeraco || e instanceof com.divinerpgextended.entity.EntityFrostColossus;
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         if (event.entityLiving.worldObj.isRemote || !tracked(event.entityLiving)) return;
         Entity source = event.source.getEntity();
         if (source instanceof EntityPlayer) {
@@ -48,8 +46,7 @@ public class BossTracker {
         }
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent event) {
+    public static void onDeath(LivingDeathEvent event) {
         if (event.entityLiving.worldObj.isRemote) return;
         Boss boss = Boss.of(event.entityLiving);
         if (!tracked(event.entityLiving)) return;

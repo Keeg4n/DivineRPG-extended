@@ -31,7 +31,6 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -51,8 +50,7 @@ public class TrinketEffects {
 
     // ---------------- Before damage: evasion and immunities ----------------
 
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (e.source.isFireDamage() && wears(p, Trinket.BLUE_FLAME)) {
@@ -70,8 +68,7 @@ public class TrinketEffects {
 
     // ---------------- Damage ----------------
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         Entity src = e.source.getEntity();
         boolean melee = src != null && e.source.getSourceOfDamage() == src && !e.source.isProjectile();
         // accessory bonuses apply only against mobs: players take only normal damage (PvP-disabled protected regions cannot be bypassed)
@@ -138,8 +135,7 @@ public class TrinketEffects {
     }
 
     /** Pharaoh's Ankh: once per 10 minutes, instead of death - half health. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.source == DamageSource.outOfWorld) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         long now = p.worldObj.getTotalWorldTime();

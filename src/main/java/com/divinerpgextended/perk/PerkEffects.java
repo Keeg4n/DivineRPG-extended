@@ -91,8 +91,7 @@ public class PerkEffects {
         return wears(p, AQUASTRIVE) || ArmorData.hasEquippedPerk(p, Perk.AQUA_MINER);
     }
 
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent event) {
+    public static void onAttack(LivingAttackEvent event) {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entityLiving;
         if (!player.worldObj.isRemote) {
@@ -138,8 +137,7 @@ public class PerkEffects {
      * "Deep Hunter": a full Kraken set - +50% damage to aquatic creatures and -30% damage from them. Carcinus barely pierces
      * water armor with his claws: it was made precisely against dwellers of the deep. The Sand Whirl hits in full.
      */
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         Entity attacker = event.source.getEntity();
         if (attacker instanceof EntityPlayer && !attacker.worldObj.isRemote && attacker != event.entityLiving) {
             EntityPlayer a = (EntityPlayer) attacker;

@@ -32,7 +32,6 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Jack O Man:
@@ -55,8 +54,7 @@ public class JackOMan {
 
     // ---------------- Heads ----------------
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !e.recentlyHit || !(e.source.getEntity() instanceof EntityPlayer)) return;
         int meta;
         if (e.entityLiving instanceof EntitySkeleton) meta = ((EntitySkeleton) e.entityLiving).getSkeletonType() == 1 ? 1 : 0;

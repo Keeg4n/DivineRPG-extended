@@ -94,8 +94,7 @@ public class AquatoothEffects {
         p.getEntityData().setLong(SWING, now);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || inWave) return;
         Entity a = e.source.getEntity();

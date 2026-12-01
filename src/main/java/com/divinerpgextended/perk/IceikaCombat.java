@@ -40,8 +40,7 @@ public class IceikaCombat {
     private static final String HEAL_TICK = "dreFrossivence", CHILL = "dreChill";
     private static final int COOLDOWN = 40;
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         Entity attacker = event.source.getEntity();
         if (event.entityLiving instanceof EntityPlayer) {
             EntityPlayer p = (EntityPlayer) event.entityLiving;

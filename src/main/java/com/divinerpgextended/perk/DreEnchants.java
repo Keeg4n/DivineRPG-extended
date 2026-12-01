@@ -30,7 +30,6 @@ import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.station.AltarEnchant;
 import com.divinerpgextended.vethea.WeaponKind;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -297,8 +296,7 @@ public final class DreEnchants {
         return t == null ? Long.MAX_VALUE / 2 : p.worldObj.getTotalWorldTime() - t;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving instanceof EntityPlayer && !e.entityLiving.worldObj.isRemote && e.ammount > 0)
             HURT.put(e.entityLiving.getUniqueID(), e.entityLiving.worldObj.getTotalWorldTime());
     }

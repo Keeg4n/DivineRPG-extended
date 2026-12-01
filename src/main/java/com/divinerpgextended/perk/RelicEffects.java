@@ -21,7 +21,6 @@ import com.divinerpgextended.item.ItemSoulHarvest;
 import com.divinerpgextended.item.ItemStormBow;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -68,8 +67,7 @@ public class RelicEffects {
         return e instanceof EntityArrow && e.getEntityData().getBoolean(ItemStormBow.TAG);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Entity src = e.source.getSourceOfDamage();
@@ -107,8 +105,7 @@ public class RelicEffects {
         w.playSoundAtEntity(center, "mob.wither.hurt", 0.8F, 0.6F);
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer) || e.entityLiving instanceof EntityPlayer) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
         ItemStack held = p.getHeldItem();

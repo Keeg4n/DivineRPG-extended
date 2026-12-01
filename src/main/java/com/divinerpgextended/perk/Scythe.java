@@ -27,7 +27,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -110,8 +109,7 @@ public class Scythe {
         if (h != null && h.getItem() == net.divinerpg.utils.items.VanillaItemsWeapons.scythe) e.entity.getEntityData().setBoolean(TAG, true);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase t = e.entityLiving;
         if (t.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
@@ -371,8 +369,7 @@ public class Scythe {
     // ---------------- restrictions ----------------
 
     /** A frightened mob hurts no one; a subordinate hurts only hostile mobs (not players, not peaceful ones, not bosses). */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
         if (!(a instanceof EntityLiving) || a == e.entityLiving) return;

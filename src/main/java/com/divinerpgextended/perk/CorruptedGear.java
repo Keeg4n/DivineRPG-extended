@@ -72,8 +72,7 @@ public class CorruptedGear {
         if (e.getPlayer() != null && !com.divinerpgextended.perk.Protection.probing && tool(held(e.getPlayer()))) sight(e.getPlayer());
     }
 
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (!(e.source.getEntity() instanceof EntityPlayer) || e.source.getSourceOfDamage() != e.source.getEntity()) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
         if (weapon(held(p))) sight(p);

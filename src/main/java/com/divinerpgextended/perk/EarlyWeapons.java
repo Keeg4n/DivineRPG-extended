@@ -234,8 +234,7 @@ public class EarlyWeapons {
 
     // ---------------- damage ----------------
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Entity src = e.source.getSourceOfDamage(), atk = e.source.getEntity();
@@ -274,8 +273,7 @@ public class EarlyWeapons {
     }
 
     /** Stone-blood sword: vampirism from the damage dealt (last, after all multipliers). */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onVampire(LivingHurtEvent e) {
+    public static void onVampire(LivingHurtEvent e) {
         if (e.ammount <= 0 || e.entityLiving.worldObj.isRemote) return;
         Entity atk = e.source.getEntity();
         if (!(atk instanceof EntityPlayer) || e.source.getSourceOfDamage() != atk) return;
@@ -355,8 +353,7 @@ public class EarlyWeapons {
     // ---------------- Golden Fury ----------------
 
     /** Mobs killed with Golden Fury drop gold. Boss minions and mobs of the wrong stage - nothing (their loot is cleaned up last). */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         EntityLivingBase v = e.entityLiving;
         Entity src = e.source.getSourceOfDamage();
         if (v.worldObj.isRemote || src == null || !"fury".equals(src.getEntityData().getString(TAG)) || v instanceof EntityPlayer
@@ -447,8 +444,7 @@ public class EarlyWeapons {
      * Twilight Forest). Before the addon's death handlers - for them the player did not die. A ready Pharaoh's Ankh saves first
      * (it recharges, the serenade does not). Does not work in Vethea: only Vethea items work there; the void and /kill are not saved from.
      */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.source == DamageSource.outOfWorld) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (p.dimension == net.divinerpg.utils.config.ConfigurationHelper.vethea || com.divinerpgextended.trinket.TrinketEffects.ankhReady(p)) return;

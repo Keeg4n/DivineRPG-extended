@@ -89,8 +89,7 @@ public class ArcaneEffects {
     }
 
     /** On the player: Charm Ward, Stone Skin, Missile ward, Fortitude, Bramble Hide. Before arcana defense. */
-    @SubscribeEvent
-    public void onHurtTaken(LivingHurtEvent e) {
+    public static void onHurtTaken(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         float k = 1F;
@@ -107,8 +106,7 @@ public class ArcaneEffects {
     }
 
     /** From the player: sorcerous might, Battle Fervor, Steady Hand, Arcane Hunger. After the arcane damage rules. */
-    @SubscribeEvent
-    public void onHurtDealt(LivingHurtEvent e) {
+    public static void onHurtDealt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
         Entity src = e.source.getSourceOfDamage();

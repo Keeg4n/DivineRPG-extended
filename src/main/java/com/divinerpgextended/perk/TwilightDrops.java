@@ -8,15 +8,13 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** Mobs of the twilight worlds killed by a player drop their material besides souls: 35% and +10% per Looting level. */
 public class TwilightDrops {
 
     public static final float CHANCE = 0.35F, PER_LOOTING = 0.10F;
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         TwilightMaterial m = TwilightMaterial.of(e.entityLiving);
         if (m == null || e.entityLiving.worldObj.rand.nextFloat() >= CHANCE + PER_LOOTING * e.lootingLevel) return;

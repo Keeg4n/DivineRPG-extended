@@ -4,7 +4,6 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Gear from Divine mobs (the inferno bow from Wildfire, etc.) drops whole: the game drops a mob's gear with random wear,
@@ -12,8 +11,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class WholeGear {
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !e.entityLiving.getClass().getName().startsWith("net.divinerpg.")) return;
         for (EntityItem ei : e.drops) {
             ItemStack s = ei.getEntityItem();

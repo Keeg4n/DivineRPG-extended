@@ -24,8 +24,6 @@ import com.divinerpgextended.world.ScorcherPit;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * The King of Scorchers' race in his chamber ({@link ScorcherPit}); each king owns one ({@link EntityKingOfScorchers#race}) and runs
@@ -280,21 +278,18 @@ public class KingRace {
             || b instanceof net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersShot;
     }
 
-    /** Damage to the king (the flame shield, water weapons) and from him (heat armor). */
-    public static class Damage {
-
-        @SubscribeEvent(priority = EventPriority.NORMAL)
-        public void onHurt(LivingHurtEvent e) {
-            if (e.entityLiving.worldObj.isRemote) return;
-            if (e.entityLiving instanceof EntityPlayer) {
-                if (fromKing(e.source) && heatproof((EntityPlayer) e.entityLiving)) e.ammount *= HEAT_ARMOR;
-                return;
-            }
-            if (!(e.entityLiving instanceof EntityKingOfScorchers)) return;
-            Item melee = com.divinerpgextended.entity.ThroneCombat.melee(e.source);
-            boolean stop = ((EntityKingOfScorchers) e.entityLiving).race.pitStop();
-            if (melee != null) e.ammount *= aquatic(melee) ? (stop ? PIT_AQUA : AQUA) : (stop ? 1F : SHIELD);
-            else if (NetherArsenal.maelstrom(e.source) || e.source.getSourceOfDamage() instanceof net.divinerpg.entities.iceika.projectile.EntityMusic) e.ammount *= RANGED;
+    /** Damage to the king (the flame shield, water weapons) and from him (heat armor); a step of Combat. */
+    public static void onHurt(LivingHurtEvent e) {
+        if (e.entityLiving.worldObj.isRemote) return;
+        if (e.entityLiving instanceof EntityPlayer) {
+            if (fromKing(e.source) && heatproof((EntityPlayer) e.entityLiving)) e.ammount *= HEAT_ARMOR;
+            return;
         }
+        if (!(e.entityLiving instanceof EntityKingOfScorchers)) return;
+        Item melee = com.divinerpgextended.entity.ThroneCombat.melee(e.source);
+        boolean stop = ((EntityKingOfScorchers) e.entityLiving).race.pitStop();
+        if (melee != null) e.ammount *= aquatic(melee) ? (stop ? PIT_AQUA : AQUA) : (stop ? 1F : SHIELD);
+        else if (NetherArsenal.maelstrom(e.source) || e.source.getSourceOfDamage() instanceof net.divinerpg.entities.iceika.projectile.EntityMusic) e.ammount *= RANGED;
     }
+
 }

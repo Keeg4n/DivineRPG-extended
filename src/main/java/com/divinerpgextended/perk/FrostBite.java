@@ -35,8 +35,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.cold.ColdHandler;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -82,8 +80,7 @@ public class FrostBite {
         return s.getSourceOfDamage() == s.getEntity() ? melee.contains(h.getItem()) : ranged.contains(h.getItem());
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase t = e.entityLiving;
         if (!Config.iceFreeze || e.isCanceled() || t.worldObj.isRemote || e.ammount <= 0 || !(t instanceof EntityLiving)) return;
         if (t instanceof EntityTameable && ((EntityTameable) t).isTamed()) return; // we do not freeze pets
@@ -182,8 +179,7 @@ public class FrostBite {
     }
 
     /** A frozen mob does not hit or shoot: its hits and projectiles do not hurt. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         Entity a = e.source.getEntity();
         if (a instanceof EntityLiving && !a.worldObj.isRemote && frozen((EntityLivingBase) a)) e.setCanceled(true);
     }

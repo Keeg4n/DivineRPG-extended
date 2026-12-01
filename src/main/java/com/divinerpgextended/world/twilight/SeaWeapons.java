@@ -26,7 +26,6 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.Protection;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -100,8 +99,7 @@ public class SeaWeapons {
         if (!e.world.isRemote) tagShot(e.entity);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer)) return;
         EntityPlayer p = (EntityPlayer) e.source.getEntity();
         Entity via = e.source.getSourceOfDamage();

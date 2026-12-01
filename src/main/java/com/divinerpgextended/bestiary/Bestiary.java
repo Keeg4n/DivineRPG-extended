@@ -32,7 +32,6 @@ import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -230,8 +229,7 @@ public final class Bestiary {
             || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.SOUL) || d.getBoolean(com.divinerpgextended.boss.MortumArenaBosses.REVIVED);
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || !(e.source.getEntity() instanceof EntityPlayer) || v instanceof EntityPlayer || summoned(v)) return;
         String name = EntityList.getEntityString(v);
@@ -259,8 +257,7 @@ public final class Bestiary {
         return new float[] { dmg, def };
     }
 
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Entity src = e.source.getEntity();

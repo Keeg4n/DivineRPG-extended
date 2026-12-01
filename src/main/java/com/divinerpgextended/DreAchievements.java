@@ -154,8 +154,7 @@ public final class DreAchievements {
     /** Handler: crab, check of what was already done on join and every 5 seconds. */
     public static class Handler {
 
-        @SubscribeEvent
-        public void onKill(LivingDeathEvent e) {
+        public static void onKill(LivingDeathEvent e) {
             if (!(e.source.getEntity() instanceof EntityPlayer)) return;
             if (e.entityLiving instanceof EntityCrab || e.entityLiving instanceof EntityKingCrab || e.entityLiving instanceof EntityLairCrab) {
                 give((EntityPlayer) e.source.getEntity(), crab);
@@ -163,8 +162,7 @@ public final class DreAchievements {
         }
 
         /** Numbed: frostbite from the cold of Iceika. */
-        @SubscribeEvent
-        public void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
             if (e.entityLiving instanceof EntityPlayer && e.source == com.divinerpgextended.cold.ColdHandler.FROSTBITE) {
                 give((EntityPlayer) e.entityLiving, frostbite);
             }

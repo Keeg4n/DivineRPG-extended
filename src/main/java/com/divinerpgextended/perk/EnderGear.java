@@ -67,8 +67,7 @@ public class EnderGear {
     }
 
     /** A hit with an ender sword pins the ender mob in place. */
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) {
             pinPlayer((EntityPlayer) e.entityLiving, e.source);
@@ -93,8 +92,7 @@ public class EnderGear {
     }
 
     /** A vanilla enderman with nowhere to jump accepts any projectile - ender mobs are wounded only by ender bow arrows. */
-    @SubscribeEvent
-    public void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
         if (!e.entityLiving.worldObj.isRemote && e.entityLiving instanceof EntityEnderman && e.source instanceof net.minecraft.util.EntityDamageSourceIndirect)
             e.setCanceled(true);
     }

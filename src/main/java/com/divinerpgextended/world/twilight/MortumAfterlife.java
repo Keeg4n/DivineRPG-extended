@@ -14,8 +14,6 @@ import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.entity.EntityLostSoul;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
@@ -31,8 +29,7 @@ public class MortumAfterlife {
         return e.getEntityData().getBoolean(RISEN);
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || v.dimension != ConfigurationHelper.mortum) return;
         if (risen(v)) {
@@ -47,8 +44,7 @@ public class MortumAfterlife {
         v.worldObj.spawnEntityInWorld(new EntityLostSoul(v.worldObj, (EntityLiving) v));
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onDrops(LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (risen(e.entityLiving)) e.drops.clear();
     }
 }

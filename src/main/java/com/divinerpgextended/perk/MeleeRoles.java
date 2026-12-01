@@ -132,8 +132,7 @@ public class MeleeRoles {
     }
 
     /** Before the rest: percentages of armor, accessories and bosses are already counted from the subtype's damage, and so is the mace wave. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onHurt(LivingHurtEvent e) {
+    public static void onHurt(LivingHurtEvent e) {
         EntityPlayer p = striker;
         Entity target = struck;
         if (p == null || e.source.getEntity() != p || e.source.getSourceOfDamage() != p) return;

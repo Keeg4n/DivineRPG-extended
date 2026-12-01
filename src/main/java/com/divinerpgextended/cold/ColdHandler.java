@@ -209,8 +209,7 @@ public class ColdHandler {
     }
 
     /** The Frozen set in Iceika: -10% damage from local mobs. */
-    @SubscribeEvent
-    public void onHurt(LivingHurtEvent event) {
+    public static void onHurt(LivingHurtEvent event) {
         if (!(event.entityLiving instanceof EntityPlayer) || !inIceika(event.entityLiving)) return;
         Entity attacker = event.source.getEntity();
         if (attacker == null || !attacker.getClass()
