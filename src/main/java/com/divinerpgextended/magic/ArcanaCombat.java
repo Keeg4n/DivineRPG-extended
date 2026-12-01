@@ -403,6 +403,14 @@ public class ArcanaCombat {
         }
     }
 
+    /**
+     * An arcane hit dealt by a player: the Arcana swords' arcane strike, summons, Divine's arcana damage. It comes "from the player" but is
+     * not melee - set and core melee bonuses do not apply to it.
+     */
+    public static boolean arcaneHit(DamageSource s) {
+        return ARCANE.equals(s.damageType) || "arcana".equals(s.damageType);
+    }
+
     /** Whether this hit on a player is arcane. */
     public static boolean incoming(DamageSource s) {
         if ("arcana".equals(s.damageType) || ARCANE.equals(s.damageType)) return true;

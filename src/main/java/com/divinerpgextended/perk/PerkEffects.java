@@ -151,7 +151,7 @@ public class PerkEffects {
             ArmorCore c = core(a);
             // the arcane hit of Arcana swords and the hits of summons come "from the player", but that is not their melee: no core bonus (before 0.99.120 +6 applied to them too)
             if (c == ArmorCore.DIVINE && event.source.getSourceOfDamage() == a && !event.source.isProjectile() && !event.source.isMagicDamage()
-                && !com.divinerpgextended.magic.ArcanaCombat.ARCANE.equals(event.source.damageType)) event.ammount += divineMelee(event.entityLiving);
+                && !com.divinerpgextended.magic.ArcanaCombat.arcaneHit(event.source)) event.ammount += divineMelee(event.entityLiving);
             if (event.source.isProjectile()) {
                 if (c == ArmorCore.CORRUPTED) event.ammount *= CORE_CORRUPTED_RANGED;
                 if (ArmorData.hasEquippedPerk(a, Perk.MARKSMAN)) event.ammount *= MARKSMAN;

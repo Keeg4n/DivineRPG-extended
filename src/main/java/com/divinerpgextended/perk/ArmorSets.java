@@ -184,7 +184,7 @@ public class ArmorSets {
     private static void attack(LivingHurtEvent e, EntityPlayer p) {
         Item[] a = armor(p);
         DamageSource s = e.source;
-        boolean melee = !s.isProjectile() && !s.isMagicDamage(), dream = Nightmare.active(p);
+        boolean melee = !s.isProjectile() && !s.isMagicDamage() && !com.divinerpgextended.magic.ArcanaCombat.arcaneHit(s), dream = Nightmare.active(p);
         if (!dream) {
             if (melee && set(a, IceikaItems.santaBoots, IceikaItems.santaPants, IceikaItems.santaTunic, IceikaItems.santaCap)
                 && e.entityLiving.worldObj.provider.dimensionId == ConfigurationHelper.iceika) {
