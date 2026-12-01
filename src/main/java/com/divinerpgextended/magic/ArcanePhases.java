@@ -62,29 +62,30 @@ public class ArcanePhases {
 
     static final String HINT_AT = "dreArcBossHint";
 
-    /** A regular hit on an Arcana boss does not land (no damage, no knockback); the attacker gets a hint once every 10 s. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
-        if (e.entityLiving.worldObj.isRemote || !arcanaBoss(e.entityLiving) || hurtsArcanaBoss(e.source)) return;
-        e.setCanceled(true);
-        Entity a = e.source.getEntity();
-        if (!(a instanceof EntityPlayer)) return;
+    /**
+     * Called by Dramix and Parasecta from attackEntityFrom: true - a regular hit does not land (no damage, no knockback); the attacker gets
+     * a hint once every 10 s. An Arcana sword's regular part misses, its arcane hit is queued for the next tick.
+     */
+    public static boolean blocksRegularHit(EntityLivingBase boss, DamageSource source) {
+        if (hurtsArcanaBoss(source)) return false;
+        Entity a = source.getEntity();
+        if (!(a instanceof EntityPlayer)) return true;
         EntityPlayer p = (EntityPlayer) a;
         // Arcana sword: the regular part of the hit does not land, while the arcane hit (on the next tick) does
         net.minecraft.item.ItemStack h = p.getHeldItem();
-        if (e.source.getSourceOfDamage() == p && "player".equals(e.source.damageType) && h != null && ArcanaCombat.arcanaSword(h.getItem())) {
-            // rhythm of regular hits: the attack event fires on every click, while the boss is invulnerable for half a second after a hit
-            EntityLivingBase b = e.entityLiving;
-            if (b.hurtResistantTime > b.maxHurtResistantTime / 2 || ArcanaCombat.edgeQueued(b)) return;
-            if (ArcanaCombat.edgePaidOnArcanaBoss(p, h.getItem())) ArcanaCombat.queueEdge(b, p);
-            return;
+        if (source.getSourceOfDamage() == p && "player".equals(source.damageType) && h != null && ArcanaCombat.arcanaSword(h.getItem())) {
+            // rhythm of regular hits: an attack comes on every click, while the boss is invulnerable for half a second after a hit
+            if (boss.hurtResistantTime > boss.maxHurtResistantTime / 2 || ArcanaCombat.edgeQueued(boss)) return true;
+            if (ArcanaCombat.edgePaidOnArcanaBoss(p, h.getItem())) ArcanaCombat.queueEdge(boss, p);
+            return true;
         }
         long now = p.worldObj.getTotalWorldTime();
-        if (now - p.getEntityData().getLong(HINT_AT) < 200) return;
+        if (now - p.getEntityData().getLong(HINT_AT) < 200) return true;
         p.getEntityData().setLong(HINT_AT, now);
         ChatComponentTranslation m = new ChatComponentTranslation("dre.chat.arcana_boss_immune");
         m.getChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE);
         p.addChatMessage(m);
+        return true;
     }
 
     private static int playersNear(EntityLivingBase b) {
@@ -162,18 +163,7 @@ public class ArcanePhases {
         }
     }
 
-    /** Parasecta's cocoon is visible: shell particles around her. */
-    @com.divinerpgextended.core.OnLivingUpdate(EntityParasecta.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
-        EntityLivingBase b = e.entityLiving;
-        if (!(b instanceof EntityParasecta) || b.worldObj.isRemote || b.ticksExisted % 5 != 0) return;
-        if (b.worldObj.getTotalWorldTime() < b.getEntityData().getLong(SHELL_UNTIL) && b.worldObj instanceof WorldServer) {
-            ((WorldServer) b.worldObj).func_147487_a("blockcrack_49_0", b.posX, b.posY + b.height * 0.5, b.posZ, 6, b.width * 0.5, b.height * 0.4,
-                b.width * 0.5, 0.02);
-        }
-    }
-
-    /** For the autotest: whether it is in the cocoon. */
+    /** Whether Parasecta is in her chitin cocoon. */
     public static boolean shelled(EntityLivingBase b) {
         return b.worldObj.getTotalWorldTime() < b.getEntityData().getLong(SHELL_UNTIL);
     }
