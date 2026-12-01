@@ -7,8 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -20,8 +18,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class TooltipWrap {
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         if (e.itemStack == null) return;
         TooltipShift.apply(e); // first hide the descriptions, then wrap what is left
         Minecraft mc = Minecraft.getMinecraft();

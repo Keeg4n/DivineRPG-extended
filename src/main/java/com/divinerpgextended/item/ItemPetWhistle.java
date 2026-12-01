@@ -23,8 +23,6 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Pet Whistle (pets of Divine, of the addon, ghosts from the ghost bone and summons on arcana: slime, crab, eye, shark).
  * <ul>
@@ -175,8 +173,7 @@ public class ItemPetWhistle extends Item {
     public static class Events {
 
         /** An egg with a pet: who is inside. */
-        @SubscribeEvent
-        public void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
             if (e.itemStack == null || !e.itemStack.hasTagCompound() || !e.itemStack.getTagCompound().hasKey(PET)) return;
             e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + com.divinerpgextended.client.TooltipShift.KEEP
                 + StatCollector.translateToLocalFormatted("dre.tooltip.egg_pet", e.itemStack.getTagCompound().getString("DrePetName")));

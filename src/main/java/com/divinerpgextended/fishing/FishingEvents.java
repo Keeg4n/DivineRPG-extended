@@ -29,8 +29,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */
 public class FishingEvents {
 
@@ -44,8 +42,7 @@ public class FishingEvents {
         if (angler != null) e.world.spawnEntityInWorld(new EntityDreHook(e.world, angler, Rod.VANILLA));
     }
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         Bait b = Bait.of(e.itemStack.getItem());
         if (b == null) return;
         e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.bait_power", b.power));

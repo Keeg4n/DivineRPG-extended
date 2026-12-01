@@ -72,20 +72,11 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.fml(dreamView);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryWear()); // accessories from armor sockets on the body
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipShift());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipWrap());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TemperTooltip());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ColorTooltip());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipRu());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.PickTierTooltip());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EnchantTooltip());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.InfusionTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.SocketTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EarlyWeaponsTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EdenWater());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaTooltips());
         com.divinerpgextended.client.WeatherHud weatherHud = new com.divinerpgextended.client.WeatherHud();
         com.divinerpgextended.core.EventHub.forge(weatherHud);
         com.divinerpgextended.core.EventHub.fml(weatherHud);

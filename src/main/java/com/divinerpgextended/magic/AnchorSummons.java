@@ -18,7 +18,6 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Summons on arcana: the Slime Sword calls a slime, the Crab Anchor (from Carcinus) - a crab, the Cyclops Wand - an eye, the Liopleurodon
@@ -293,8 +292,7 @@ public class AnchorSummons {
     }
 
     /** Tooltip of the summoning anchors. */
-    @SubscribeEvent
-    public void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+    public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
         Kind k = e.itemStack == null ? null : kind(e.itemStack.getItem());
         if (k == null) return;
         if (k == Kind.FROST) while (e.toolTip.size() > 1) e.toolTip.remove(1); // the Sound of Carols no longer shoots notes: Divine's damage lines would lie

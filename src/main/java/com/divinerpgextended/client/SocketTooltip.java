@@ -22,8 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class SocketTooltip {
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         ItemStack s = e.itemStack;
         if (s == null) return;
         if (Sockets.socketable(s)) {

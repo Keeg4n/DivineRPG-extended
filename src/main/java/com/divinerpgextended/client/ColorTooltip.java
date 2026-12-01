@@ -7,7 +7,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.perk.ColorGear;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -18,8 +17,7 @@ public class ColorTooltip {
     private static final EnumChatFormatting[] COLOR = { EnumChatFormatting.RED, EnumChatFormatting.BLUE, EnumChatFormatting.GREEN, EnumChatFormatting.YELLOW,
         EnumChatFormatting.GRAY };
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         if (e.itemStack == null) return;
         melee(e);
         ColorGear.Hue h = ColorGear.hue(e.itemStack);

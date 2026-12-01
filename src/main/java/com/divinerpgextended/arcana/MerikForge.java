@@ -24,8 +24,6 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge
  * for arcanium. The property is written into the item and works in combat (see {@link Reforge}).
@@ -163,8 +161,7 @@ public class MerikForge {
     }
 
     /** Tooltip: the property in the name and what it does. */
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         Reforge r = Reforge.of(e.itemStack);
         if (r == null || e.toolTip.isEmpty()) return;
         e.toolTip.set(0, r.color + StatCollector.translateToLocal("dre.reforge." + r.key()) + " " + EnumChatFormatting.RESET

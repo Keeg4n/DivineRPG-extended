@@ -65,8 +65,7 @@ public class FrostRender {
         GL11.glPopMatrix();
     }
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         if (e.itemStack == null || !FrostBite.iceWeapon(e.itemStack.getItem()) || !com.divinerpgextended.Config.iceFreeze) return;
         e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.frost", FrostBite.FREEZE / 20F));
     }

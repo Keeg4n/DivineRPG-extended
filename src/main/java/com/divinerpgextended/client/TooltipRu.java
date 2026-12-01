@@ -8,13 +8,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Translation of Divine item descriptions hardcoded in English in the code ("Shoots Lightning", "Fills 3.0 Hunger Bars"): they can't be translated
  * by a language file. The tooltip line is compared with patterns and replaced with the Russian one from ru_RU.lang; the color at the start of the line
- * is kept. The keys exist only in the Russian file - nothing changes in other languages. Subscribed only on the client.
+ * is kept. The keys exist only in the Russian file - nothing changes in other languages. Runs only on the client ({@link Tooltips}).
  */
 public class TooltipRu {
 
@@ -83,8 +80,7 @@ public class TooltipRu {
         return line.substring(0, i);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         List<String> tip = e.toolTip;
         for (int i = 1; i < tip.size(); i++) { // the first line is the item name
             String t = translate(tip.get(i));

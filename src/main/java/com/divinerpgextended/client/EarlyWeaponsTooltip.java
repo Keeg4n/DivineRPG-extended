@@ -14,7 +14,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import com.divinerpgextended.perk.EarlyWeapons;
 import com.divinerpgextended.perk.ThrowStack;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -46,8 +45,7 @@ public class EarlyWeaponsTooltip {
         for (int i = 0; i < info.size() && (n < 0 || i < n); i++) e.toolTip.remove(String.valueOf(info.get(i)));
     }
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         ItemStack s = e.itemStack;
         if (s == null) return;
         Item i = s.getItem();

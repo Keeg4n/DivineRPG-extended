@@ -11,8 +11,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -31,9 +29,8 @@ public class TooltipShift {
     private static ItemTooltipEvent seen;
     private static List<String> base;
 
-    /** The vanilla part of the tooltip - before all handlers. */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public void first(ItemTooltipEvent e) {
+    /** The vanilla part of the tooltip - before all the other steps and other mods (HIGHEST). */
+    public static void first(ItemTooltipEvent e) {
         seen = e;
         base = new ArrayList<String>(e.toolTip);
     }
@@ -43,7 +40,7 @@ public class TooltipShift {
         return id != null && (id.startsWith("divinerpg:") || id.startsWith("divinerpgextended:"));
     }
 
-    /** Hide descriptions (from {@link TooltipWrap}, after all handlers). */
+    /** Hide descriptions (from {@link TooltipWrap}, after all the other steps). */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     static void apply(ItemTooltipEvent e) {
         if (e.itemStack == null || e.toolTip.size() < 2 || GuiScreen.isShiftKeyDown()) return;

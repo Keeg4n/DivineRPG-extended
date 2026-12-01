@@ -70,7 +70,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.PlayerSessions()); // logins, logouts, respawns, in order
         com.divinerpgextended.core.EventHub.forge(arcanaCombat);
         com.divinerpgextended.core.EventHub.fml(arcanaCombat);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
         com.divinerpgextended.perk.EarlyWeapons early = new com.divinerpgextended.perk.EarlyWeapons(); // Overworld weapons: roles, serenades, anvil
@@ -91,13 +90,9 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.EnderGear());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.TorchWards());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemPetWhistle.Events());
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
         com.divinerpgextended.easter.Easter.registerMessages();
-        com.divinerpgextended.easter.Easter.Events easter = new com.divinerpgextended.easter.Easter.Events();
-        com.divinerpgextended.core.EventHub.forge(easter);
-        com.divinerpgextended.core.EventHub.fml(easter);
         com.divinerpgextended.boss.BossArena arena = new com.divinerpgextended.boss.BossArena();
         com.divinerpgextended.core.EventHub.forge(arena);
         com.divinerpgextended.core.EventHub.fml(arena);
@@ -112,7 +107,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.SkyRepair());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.ScatterGen.Init());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.VanillaClearance());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.halite.HaliteDrops());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockJungleOre.Handler());
         com.divinerpgextended.perk.OverHealth overHealth = new com.divinerpgextended.perk.OverHealth();
         com.divinerpgextended.core.EventHub.forge(overHealth);
@@ -142,8 +136,6 @@ public class CommonProxy {
             RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         GameRegistry.addRecipe(new com.divinerpgextended.boss.NetherArsenal.Reload());
 
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.FishingEvents());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.arcana.MerikForge());
         com.divinerpgextended.bestiary.Bestiary.registerMessages();
         com.divinerpgextended.perk.RelicEffects relics = new com.divinerpgextended.perk.RelicEffects(); // items from the world reliquaries
         com.divinerpgextended.core.EventHub.forge(relics);

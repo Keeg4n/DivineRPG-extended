@@ -10,7 +10,6 @@ import com.divinerpgextended.vethea.Infusion;
 import com.divinerpgextended.vethea.VetheaCombat;
 import com.divinerpgextended.vethea.WeaponKind;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -21,8 +20,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class InfusionTooltip {
 
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         if (e.itemStack == null) return;
         List<Infusion.Recipe> rs = Infusion.byTemplate(e.itemStack);
         if (!rs.isEmpty()) {

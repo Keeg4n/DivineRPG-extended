@@ -15,7 +15,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -219,9 +218,8 @@ public final class Easter {
         }
 
         /** Suit helmet: which look and how to change it. */
-        @SubscribeEvent
         @SuppressWarnings("unchecked")
-        public void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
             if (!hev(e.itemStack) || e.itemStack.getItem() != VanillaItemsArmor.realmiteHelmet) return;
             e.toolTip.add(EnumChatFormatting.GOLD + net.minecraft.util.StatCollector.translateToLocal(goggles(e.itemStack) ? "dre.tooltip.hev_goggles" : "dre.tooltip.hev_helmet"));
         }

@@ -17,8 +17,6 @@ import net.minecraft.util.StatCollector;
 
 import com.divinerpgextended.boss.Boss;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * Boss loot: the Mortum bosses have no finished halite items (Divine drops them - we remove them). Each player nearby
  * ({@link Halite#SHARE_R}) gets their own share on the ground: shards, trophy, soul spark; only they can pick it up
@@ -76,8 +74,7 @@ public class HaliteDrops {
     }
 
     /** In the tooltip - whose loot it is. */
-    @SubscribeEvent
-    public void onTooltip(ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         String n = Halite.ownerName(e.itemStack);
         if (n != null) e.toolTip.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.loot_owner", n));
     }
