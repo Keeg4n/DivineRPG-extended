@@ -31,9 +31,12 @@ public class ItemTrinket extends Item {
         setCreativeTab(com.divinerpgextended.DreTab.TAB);
     }
 
+    /** Trinket.values() clones the array on every call; of() runs per tooltip line and per drawn accessory. */
+    private static final Trinket[] ALL = Trinket.values();
+
     public static Trinket of(ItemStack s) {
         int m = s.getItemDamage();
-        return Trinket.values()[m >= 0 && m < Trinket.values().length ? m : 0];
+        return ALL[m >= 0 && m < ALL.length ? m : 0];
     }
 
     @Override
