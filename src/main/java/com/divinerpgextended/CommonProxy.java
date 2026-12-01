@@ -18,7 +18,6 @@ import net.minecraftforge.oredict.RecipeSorter;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
 import com.divinerpgextended.item.ItemWandererClock;
-import com.divinerpgextended.perk.IceikaCombat;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.GuiHandler;
@@ -62,29 +61,23 @@ public class CommonProxy {
 
         com.divinerpgextended.magic.ArcanaCombat.init();
         com.divinerpgextended.magic.ArcanaPrices.init();
-        com.divinerpgextended.magic.ArcanaCombat arcanaCombat = new com.divinerpgextended.magic.ArcanaCombat();
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.combat.Combat()); // all combat rules, in order
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.tick.Ticks()); // all timed rules, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.EntityRules()); // entities in the world, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PlayerActions()); // what players do, in order
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.PlayerSessions()); // logins, logouts, respawns, in order
-        com.divinerpgextended.core.EventHub.forge(arcanaCombat);
-        com.divinerpgextended.core.EventHub.fml(arcanaCombat);
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
         com.divinerpgextended.perk.EarlyWeapons early = new com.divinerpgextended.perk.EarlyWeapons(); // Overworld weapons: roles, serenades, anvil
         com.divinerpgextended.core.EventHub.forge(early);
         com.divinerpgextended.core.EventHub.fml(early);
 
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Satiety());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SetPerks());
         com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
         com.divinerpgextended.core.EventHub.forge(skythernWinds);
         com.divinerpgextended.core.EventHub.fml(skythernWinds);
-        com.divinerpgextended.entity.mini.MiniBosses miniBosses = new com.divinerpgextended.entity.mini.MiniBosses();
-        com.divinerpgextended.core.EventHub.forge(miniBosses);
         com.divinerpgextended.perk.RangedRoles ranged = new com.divinerpgextended.perk.RangedRoles();
         com.divinerpgextended.core.EventHub.forge(ranged);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
@@ -108,14 +101,6 @@ public class CommonProxy {
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.ScatterGen.Init());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.VanillaClearance());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockJungleOre.Handler());
-        com.divinerpgextended.perk.OverHealth overHealth = new com.divinerpgextended.perk.OverHealth();
-        com.divinerpgextended.core.EventHub.forge(overHealth);
-        IceikaCombat iceikaCombat = new IceikaCombat();
-        com.divinerpgextended.core.EventHub.forge(iceikaCombat);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(iceikaCombat);
-        ColdHandler cold = new ColdHandler();
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',
             VanillaBlocks.realmiteBlock, 'A', Blocks.anvil, 'I', Items.iron_ingot);
@@ -137,8 +122,6 @@ public class CommonProxy {
         GameRegistry.addRecipe(new com.divinerpgextended.boss.NetherArsenal.Reload());
 
         com.divinerpgextended.bestiary.Bestiary.registerMessages();
-        com.divinerpgextended.perk.RelicEffects relics = new com.divinerpgextended.perk.RelicEffects(); // items from the world reliquaries
-        com.divinerpgextended.core.EventHub.forge(relics);
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
         com.divinerpgextended.station.AnvilWork.Events anvilWork = new com.divinerpgextended.station.AnvilWork.Events();
         com.divinerpgextended.core.EventHub.forge(anvilWork);
@@ -151,7 +134,6 @@ public class CommonProxy {
             .bus()
             .register(socketGuard);
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.VetheaCombat());
         // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)
         fishingRecipes();
         DreAchievements.register();
