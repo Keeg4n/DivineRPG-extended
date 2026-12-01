@@ -1,14 +1,9 @@
 package com.divinerpgextended.magic;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import net.divinerpg.entities.arcana.EntityWraith;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -26,53 +21,16 @@ public class ArcaneSummons {
     public static final int CAP = 2, CAP_KORMA = 3, MEMORY = 200;
     /** Ghost aggro radius - the largest of the summons (slime 6 - crab 8 - eye 10 - shark 12). */
     public static final double AGGRO = 16;
-    static final Map<UUID, List<EntityArcaneWraith>> LIVE = new HashMap<UUID, List<EntityArcaneWraith>>();
-    /** Owner -> {weak reference to the target, when it was marked}: a target in a world that unloads does not keep the world in memory. */
-    static final Map<UUID, Object[]> TARGET = new HashMap<UUID, Object[]>();
-
-    static List<EntityArcaneWraith> of(EntityPlayer p) {
-        List<EntityArcaneWraith> l = LIVE.get(p.getUniqueID());
-        if (l == null) LIVE.put(p.getUniqueID(), l = new ArrayList<EntityArcaneWraith>());
-        for (java.util.Iterator<EntityArcaneWraith> it = l.iterator(); it.hasNext();) if (!AnchorSummons.present(it.next())) it.remove();
-        return l;
-    }
-
-    public static int count(EntityPlayer p) {
-        return of(p).size();
-    }
-
-    static int index(EntityArcaneWraith w) {
-        EntityPlayer o = w.owner();
-        return o == null ? 0 : Math.max(0, of(o).indexOf(w));
-    }
-
-    public static void dismissAll(EntityPlayer p) {
-        for (EntityArcaneWraith w : new ArrayList<EntityArcaneWraith>(of(p))) AnchorSummons.dismiss(w);
-        LIVE.remove(p.getUniqueID());
-    }
-
-    /** The target of the owner's ghosts (or null). */
-    static Entity target(EntityPlayer p) {
-        Object[] t = TARGET.get(p.getUniqueID());
-        if (t == null) return null;
-        Entity e = (Entity) ((java.lang.ref.Reference<?>) t[0]).get(); // null only when nothing holds it: not in a loaded world
-        if (e == null || e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
-            || p.worldObj.getTotalWorldTime() - (Long) t[1] > MEMORY || e.getDistanceSqToEntity(p) > 24 * 24
-            || com.divinerpgextended.perk.Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim
-            TARGET.remove(p.getUniqueID());
-            return null;
-        }
-        return e;
-    }
+    /** The owners' ghosts and their targets. */
+    static final SummonRoster<EntityArcaneWraith> ROSTER = new SummonRoster<EntityArcaneWraith>(MEMORY);
 
     /** Forget the target of the owner's ghosts (whistle). */
     public static void forget(EntityPlayer p) {
-        TARGET.remove(p.getUniqueID());
+        ROSTER.forget(p);
     }
 
     public static void mark(EntityPlayer p, Entity t) {
-        if (t == p || AnchorSummons.own(p, t) || com.divinerpgextended.perk.Protection.spare(p, t)) return; // claims protect players and peaceful creatures
-        TARGET.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
+        ROSTER.mark(p, t);
     }
 
     /** A Divine ghost with a player owner - replace with the addon's summon (before spawn filters: it is a summon, not a mob). */
@@ -100,7 +58,7 @@ public class ArcaneSummons {
     }
 
     public static EntityArcaneWraith summon(EntityPlayer p, double x, double y, double z) {
-        List<EntityArcaneWraith> l = of(p);
+        List<EntityArcaneWraith> l = ROSTER.of(p);
         AnchorSummons.dismissAll(p); // one owner's summons are of one kind
         int cap = AnchorSummons.summoner(p) ? CAP_KORMA : CAP; // Korma or the R8 arcana Crown
         while (l.size() >= cap) l.remove(0).setDead(); // the extra one is the oldest
@@ -114,20 +72,11 @@ public class ArcaneSummons {
 
     /** The owner hits - the ghosts go to the same target; the owner is hit - they go at the attacker. */
     public static void onAttack(LivingAttackEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        Entity a = e.source.getEntity();
-        if (a instanceof EntityPlayer && LIVE.containsKey(a.getUniqueID())
-            && (!(e.entityLiving instanceof EntityPlayer) || !com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) a, e.entityLiving); // a player - where PvP is allowed
-        // someone hits the owner - the summons go at the attacker (many mobs use the old AI and never announce their target);
-        // a projectile counts by its shooter, a player only where PvP is allowed
-        if (e.entityLiving instanceof EntityPlayer && a instanceof net.minecraft.entity.EntityLivingBase && a != e.entityLiving && LIVE.containsKey(e.entityLiving.getUniqueID())
-            && !(a instanceof EntityPlayer && com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) e.entityLiving, a);
+        ROSTER.onAttack(e);
     }
 
     /** The owner has been targeted - the ghosts go at this enemy (if the owner is not hitting anyone himself). */
     public static void onTarget(LivingSetAttackTargetEvent e) {
-        if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
-        EntityPlayer p = (EntityPlayer) e.target;
-        if (LIVE.containsKey(p.getUniqueID()) && target(p) == null) mark(p, e.entityLiving);
+        ROSTER.onTarget(e);
     }
 }

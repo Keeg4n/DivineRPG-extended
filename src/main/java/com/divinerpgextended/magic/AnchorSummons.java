@@ -1,10 +1,7 @@
 package com.divinerpgextended.magic;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.entity.Entity;
@@ -105,13 +102,32 @@ public class AnchorSummons {
         return new double[] { o.posX + Math.cos(a) * 1.3, o.posY, o.posZ + Math.sin(a) * 1.3 };
     }
 
+    /**
+     * Flight of a flying summon (shark, eye, Ayeraco, Frost, ghost) toward (tx, ty, tz) at up to speed blocks per tick, slowing down near it, turned
+     * along the way; fell behind by more than 24 blocks - it appears at its spot by the owner ({@link #near}) at height above the owner's feet.
+     */
+    static void flyTo(EntityLiving e, EntityPlayer o, int index, double tx, double ty, double tz, double speed, double height) {
+        double dx = tx - e.posX, dy = ty - e.posY, dz = tz - e.posZ, len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (len > 24) {
+            double[] at = near(o, index);
+            e.setPosition(at[0], at[1] + height, at[2]);
+            return;
+        }
+        double v = Math.min(speed, len * 0.35);
+        if (len > 0.01) {
+            e.motionX = dx / len * v;
+            e.motionY = dy / len * v;
+            e.motionZ = dz / len * v;
+            e.rotationYaw = e.renderYawOffset = e.rotationYawHead = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90F;
+        }
+    }
+
     /** Knockback of the eye's hit (speed, blocks per tick): for bosses - {@link #EYE_PUSH_BOSS} of it. */
     public static final double EYE_PUSH = 0.9, EYE_PUSH_BOSS = 0.25;
 
     public static final int MEMORY = 200, LEASH = 48;
-    static final Map<UUID, List<EntityLiving>> LIVE = new HashMap<UUID, List<EntityLiving>>();
-    /** Owner -> {weak reference to the target, when it was marked}: a target in a world that unloads does not keep the world in memory. */
-    static final Map<UUID, Object[]> TARGET = new HashMap<UUID, Object[]>();
+    /** The owners' anchor summons and their targets. */
+    static final SummonRoster<EntityLiving> ROSTER = new SummonRoster<EntityLiving>(MEMORY);
 
     public static Kind kind(Item i) {
         if (i == null) return null;
@@ -130,27 +146,13 @@ public class AnchorSummons {
     }
 
     static List<EntityLiving> of(EntityPlayer p) {
-        List<EntityLiving> l = LIVE.get(p.getUniqueID());
-        if (l == null) LIVE.put(p.getUniqueID(), l = new ArrayList<EntityLiving>());
-        for (java.util.Iterator<EntityLiving> it = l.iterator(); it.hasNext();) if (!present(it.next())) it.remove();
-        return l;
-    }
-
-    /**
-     * The summon is still in a loaded world. Summons are not saved: when their chunk unloads they leave the world without dying, and such
-     * an entry must not stay on the list - it would hold the world in memory and, being first, would "pay" the upkeep for the live ones.
-     */
-    static boolean present(Entity e) {
-        return !e.isDead && e.worldObj.getEntityByID(e.getEntityId()) == e
-            && net.minecraftforge.common.DimensionManager.getWorld(e.worldObj.provider.dimensionId) == e.worldObj;
+        return ROSTER.of(p);
     }
 
     /** The owner left the game: his summons and ghosts leave with him (they would vanish anyway), the lists forget him. A step of PlayerSessions. */
     public static void onLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent e) {
-        dismissAll(e.player);
-        ArcaneSummons.dismissAll(e.player);
-        TARGET.remove(e.player.getUniqueID());
-        ArcaneSummons.TARGET.remove(e.player.getUniqueID());
+        ROSTER.logout(e.player);
+        ArcaneSummons.ROSTER.logout(e.player);
     }
 
     public static int count(EntityPlayer p, Kind k) {
@@ -160,12 +162,11 @@ public class AnchorSummons {
     }
 
     static int index(EntityLiving e, EntityPlayer o) {
-        return o == null ? 0 : Math.max(0, of(o).indexOf(e));
+        return ROSTER.index(e, o);
     }
 
     public static void dismissAll(EntityPlayer p) {
-        for (EntityLiving e : new ArrayList<EntityLiving>(of(p))) dismiss(e);
-        LIVE.remove(p.getUniqueID());
+        ROSTER.dismissAll(p);
     }
 
     /** Summon at the owner. */
@@ -176,7 +177,7 @@ public class AnchorSummons {
             dismiss(o);
             l.remove(o);
         }
-        ArcaneSummons.dismissAll(p);
+        ArcaneSummons.ROSTER.dismissAll(p);
         int cap = cap(p, k);
         while (count(p, k) >= cap) for (EntityLiving e : l) if (kind(e) == k) {
             e.setDead();
@@ -218,16 +219,7 @@ public class AnchorSummons {
 
     /** The target of the owner's summons (or null). */
     static Entity target(EntityPlayer p) {
-        Object[] t = TARGET.get(p.getUniqueID());
-        if (t == null) return null;
-        Entity e = (Entity) ((java.lang.ref.Reference<?>) t[0]).get(); // null only when nothing holds it: not in a loaded world
-        if (e == null || e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
-            || p.worldObj.getTotalWorldTime() - (Long) t[1] > MEMORY || e.getDistanceSqToEntity(p) > 24 * 24
-            || com.divinerpgextended.perk.Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim // the player went into a no-PvP claim
-            TARGET.remove(p.getUniqueID());
-            return null;
-        }
-        return e;
+        return ROSTER.target(p);
     }
 
     /** A summon or ghost of this owner. */
@@ -289,8 +281,7 @@ public class AnchorSummons {
     }
 
     public static void mark(EntityPlayer p, Entity t) {
-        if (t == p || own(p, t) || com.divinerpgextended.perk.Protection.spare(p, t)) return; // other people's summons - allowed (PvP); claims protect players and peaceful creatures
-        TARGET.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
+        ROSTER.mark(p, t);
     }
 
     /**
@@ -344,20 +335,11 @@ public class AnchorSummons {
 
     /** The owner hits - the summons go to the same target; the owner is hit - they go at the attacker. */
     public static void onAttack(LivingAttackEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        Entity a = e.source.getEntity();
-        if (a instanceof EntityPlayer && LIVE.containsKey(a.getUniqueID())
-            && (!(e.entityLiving instanceof EntityPlayer) || !com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) a, e.entityLiving); // a player - where PvP is allowed
-        // someone hits the owner - the summons go at the attacker (many mobs use the old AI and never announce their target);
-        // a projectile counts by its shooter, a player only where PvP is allowed
-        if (e.entityLiving instanceof EntityPlayer && a instanceof net.minecraft.entity.EntityLivingBase && a != e.entityLiving && LIVE.containsKey(e.entityLiving.getUniqueID())
-            && !(a instanceof EntityPlayer && com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) e.entityLiving, a);
+        ROSTER.onAttack(e);
     }
 
     /** The owner has been targeted - the summons go at this enemy (if the owner is not hitting anyone himself). */
     public static void onTarget(LivingSetAttackTargetEvent e) {
-        if (!(e.target instanceof EntityPlayer) || !(e.entityLiving instanceof EntityLiving) || e.entityLiving.worldObj.isRemote) return;
-        EntityPlayer p = (EntityPlayer) e.target;
-        if (LIVE.containsKey(p.getUniqueID()) && target(p) == null) mark(p, e.entityLiving);
+        ROSTER.onTarget(e);
     }
 }

@@ -61,15 +61,8 @@ public class EntitySummonCrab extends EntityCreature implements AnchorSummons.Su
         super.updateAITasks();
         if (worldObj.isRemote) return;
         EntityPlayer o = owner();
-        if (o == null || o.dimension != dimension || getDistanceSqToEntity(o) > AnchorSummons.LEASH * AnchorSummons.LEASH) {
-            setDead();
-            return;
-        }
         // the first in the owner's list pays - for all at once
-        if (++life % 20 == 0 && AnchorSummons.index(this, o) == 0 && !AnchorSummons.pay(o, AnchorSummons.of(o).size())) {
-            AnchorSummons.dismissAll(o);
-            return;
-        }
+        if (!AnchorSummons.ROSTER.keep(this, o, ++life % 20 == 0)) return;
         Entity t = aim.pick(o, AnchorSummons.target(o), kind().aggro);
         if (t != null) {
             getNavigator().tryMoveToEntityLiving(t, 1.3D);
