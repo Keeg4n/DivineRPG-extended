@@ -5,13 +5,11 @@ import java.util.List;
 import net.divinerpg.entities.twilight.EntityKarot;
 import net.divinerpg.entities.twilight.EntityTwilightDemon;
 import net.divinerpg.utils.items.TwilightItemsOther;
-import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -22,10 +20,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.google.common.collect.Multimap;
@@ -62,8 +57,6 @@ public class MortumBosses {
     public static final int OFFER = 200;
     public static final float NON_PHASER = 0.1F, RUNE_DMG = 10;
     public static final int SPELL = 80, RUNE_FUSE = 30, RUNES = 3, BOLTS = 3;
-    /** Runes armed: {world, x, y, z, explosion tick, demon}. */
-    private static final List<Object[]> RUNE_LIST = new java.util.ArrayList<Object[]>();
     /** A weapon with this damage - Karot hits with full Divine strength; a fist - 0.2, top weapons - up to x3. */
     public static final float MIRROR_REF = 10F;
     /**
@@ -84,25 +77,15 @@ public class MortumBosses {
         return e.getEntityData().getInteger(OFFER_LEFT);
     }
 
-    @com.divinerpgextended.core.OnLivingUpdate({ EntityTwilightDemon.class, EntityKarot.class })
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        if (e.entityLiving instanceof EntityTwilightDemon) demonTick((EntityTwilightDemon) e.entityLiving);
-        else if (e.entityLiving instanceof EntityKarot) {
-            EntityKarot k = (EntityKarot) e.entityLiving;
-            if (k.ticksExisted % 10 == 0) mirror(k);
-            gazeTick(k);
-        }
-    }
-
-    private void demonTick(EntityTwilightDemon d) {
+    /** The Demon's server turn (from his onLivingUpdate): runes, the offer, tower floors, spells and summons. */
+    public static void demonTurn(EntityTwilightDemon d) {
         NBTTagCompound tag = d.getEntityData();
         WorldServer ws = (WorldServer) d.worldObj;
+        burnRunes(d, ws);
         int offer = tag.getInteger(OFFER_LEFT);
         if (offer > 0) {
             d.motionX = d.motionZ = 0;
             d.getNavigator().clearPathEntity();
-            setShooting(d, 0);
             if (offer % 5 == 0) ws.func_147487_a("portal", d.posX, d.posY + 2, d.posZ, 20, 1.5, 1.5, 1.5, 0.5);
             tag.setInteger(OFFER_LEFT, offer - 1);
             if (offer == 1) leave(d);
@@ -144,7 +127,7 @@ public class MortumBosses {
         int n = 0;
         for (int i = 0; i < RUNES; i++) {
             double x = i == 0 ? t.posX : t.posX + (d.getRNG().nextDouble() - 0.5) * 7, z = i == 0 ? t.posZ : t.posZ + (d.getRNG().nextDouble() - 0.5) * 7;
-            RUNE_LIST.add(new Object[] { d.worldObj, x, t.posY, z, d.worldObj.getTotalWorldTime() + RUNE_FUSE, d });
+            d.runes.add(new double[] { x, t.posY, z, d.worldObj.getTotalWorldTime() + RUNE_FUSE });
             n++;
         }
         d.worldObj.playSoundAtEntity(t, "mob.wither.idle", 0.7F, 1.6F);
@@ -233,7 +216,7 @@ public class MortumBosses {
     }
 
     /** Crown hall: a thread stretches from the burning focus to the Demon; a broken focus is lit again by the Demon after FOCUS_RELIGHT ticks. */
-    private void crownTick(EntityTwilightDemon d, int[] sp) {
+    private static void crownTick(EntityTwilightDemon d, int[] sp) {
         NBTTagCompound tag = d.getEntityData();
         int[] f = com.divinerpgextended.world.twilight.MortumArenas.crownFocus();
         double fx = sp[0] + f[0] + 0.5, fy = f[1] + 0.5, fz = sp[1] + f[2] + 0.5;
@@ -321,25 +304,21 @@ public class MortumBosses {
     }
 
     /** Runes: sparks while armed, explosion on schedule. */
-    @SubscribeEvent
-    public void onWorldTick(cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent e) {
-        if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || e.world.isRemote || RUNE_LIST.isEmpty()) return;
-        long now = e.world.getTotalWorldTime();
-        for (java.util.Iterator<Object[]> it = RUNE_LIST.iterator(); it.hasNext();) {
-            Object[] r = it.next();
-            if (r[0] != e.world) continue;
-            double x = (Double) r[1], y = (Double) r[2], z = (Double) r[3];
-            WorldServer ws = (WorldServer) e.world;
-            if (now < (Long) r[4]) {
+    private static void burnRunes(EntityTwilightDemon d, WorldServer ws) {
+        if (d.runes.isEmpty()) return;
+        long now = ws.getTotalWorldTime();
+        for (java.util.Iterator<double[]> it = d.runes.iterator(); it.hasNext();) {
+            double[] r = it.next();
+            double x = r[0], y = r[1], z = r[2];
+            if (now < r[3]) {
                 if (now % 4 == 0) ws.func_147487_a("witchMagic", x, y + 0.1, z, 12, 0.9, 0.02, 0.9, 0);
                 continue;
             }
             it.remove();
             ws.func_147487_a("largeexplode", x, y + 0.5, z, 3, 0.5, 0.2, 0.5, 0);
-            e.world.playSoundEffect(x, y, z, "random.explode", 1.0F, 1.3F);
-            Entity src = (Entity) r[5];
-            for (EntityPlayer p : players(e.world, x, y, z, 2.2)) {
-                p.attackEntityFrom(DamageSource.causeIndirectMagicDamage(src, src), RUNE_DMG);
+            ws.playSoundEffect(x, y, z, "random.explode", 1.0F, 1.3F);
+            for (EntityPlayer p : players(ws, x, y, z, 2.2)) {
+                p.attackEntityFrom(DamageSource.causeIndirectMagicDamage(d, d), RUNE_DMG);
                 p.addVelocity(0, 0.7, 0);
                 p.velocityChanged = true;
             }
@@ -351,12 +330,6 @@ public class MortumBosses {
         return w.getEntitiesWithinAABB(EntityPlayer.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - r, y - 1, z - r, x + r, y + 3, z + r));
     }
 
-    /** Divine projectiles (nausea) are not needed by the Demon - he has spells. */
-    @SubscribeEvent
-    public void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
-        if (!e.world.isRemote && e.entity instanceof net.divinerpg.entities.twilight.projectile.EntityTwilightDemonShot) e.setCanceled(true);
-    }
-
     /** Bowstrings snap near the Demon. */
     @SubscribeEvent
     public void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
@@ -366,16 +339,6 @@ public class MortumBosses {
         e.setCanceled(true);
         p.worldObj.playSoundAtEntity(p, "random.break", 0.8F, 1.4F);
         ((WorldServer) p.worldObj).func_147487_a("witchMagic", p.posX, p.posY + 1.2, p.posZ, 10, 0.3, 0.3, 0.3, 0.05);
-    }
-
-    private static void setShooting(EntityTwilightDemon d, int v) {
-        try {
-            java.lang.reflect.Field f = EntityTwilightDemon.class.getDeclaredField("shooting");
-            f.setAccessible(true);
-            f.setInt(d, v);
-        } catch (Exception ignored) {
-            // no such field in this version of Divine - shooting as in Divine
-        }
     }
 
     @SuppressWarnings("unchecked")
@@ -411,21 +374,18 @@ public class MortumBosses {
     }
 
     /**
-     * In the tower: the Demon can't be reached while you are not on his floor (from outside, through windows, from the stairs); in the crown hall - while the
-     * main focus burns. A hit during the offer is a refusal: the fight continues, the phase advances. The hit itself does not go through.
+     * Called by the Demon from attackEntityFrom: true - the hit does not go through. In the tower he can't be reached while you are not on
+     * his floor (from outside, through windows, from the stairs); in the crown hall - while the main focus burns. A hit during the offer is
+     * a refusal: the fight continues, the phase advances.
      */
-    @SubscribeEvent
-    public void onAttack(LivingAttackEvent e) {
-        if (!(e.entityLiving instanceof EntityTwilightDemon) || e.entityLiving.worldObj.isRemote) return;
-        EntityTwilightDemon dm = (EntityTwilightDemon) e.entityLiving;
-        NBTTagCompound tag = e.entityLiving.getEntityData();
+    public static boolean demonDodges(EntityTwilightDemon dm, DamageSource source) {
+        NBTTagCompound tag = dm.getEntityData();
         int stage = tag.getInteger(STAGE);
         int[] sp = tag.getIntArray(SPIRE);
-        if (stage > 0 && sp.length == 2 && e.source != DamageSource.outOfWorld && tag.getInteger(OFFER_LEFT) <= 0) {
-            EntityPlayer by = e.source.getEntity() instanceof EntityPlayer ? (EntityPlayer) e.source.getEntity() : null;
+        if (stage > 0 && sp.length == 2 && source != DamageSource.outOfWorld && tag.getInteger(OFFER_LEFT) <= 0) {
+            EntityPlayer by = source.getEntity() instanceof EntityPlayer ? (EntityPlayer) source.getEntity() : null;
             String why = by != null && !onFloor(dm, by) ? "dre.chat.demon_floor" : stage == STAGE_AT.length && focusLit(dm.worldObj, sp) ? "dre.chat.demon_focus" : null;
             if (why != null) {
-                e.setCanceled(true);
                 ((WorldServer) dm.worldObj).func_147487_a("witchMagic", dm.posX, dm.posY + 2, dm.posZ, 12, 0.6, 1, 0.6, 0.05);
                 long now = dm.worldObj.getTotalWorldTime();
                 if (by != null && now - tag.getLong(HINT) > 100) {
@@ -434,16 +394,16 @@ public class MortumBosses {
                     m.getChatStyle().setColor(EnumChatFormatting.DARK_PURPLE).setItalic(true);
                     by.addChatMessage(m);
                 }
-                return;
+                return true;
             }
         }
-        if (tag.getInteger(OFFER_LEFT) <= 0) return;
-        e.setCanceled(true);
-        if (!(e.source.getEntity() instanceof EntityPlayer)) return;
+        if (tag.getInteger(OFFER_LEFT) <= 0) return false;
+        if (!(source.getEntity() instanceof EntityPlayer)) return true;
         tag.setInteger(OFFER_LEFT, 0);
         tag.setInteger(PHASE, tag.getInteger(PHASE) + 1);
-        say(e.entityLiving, tag.getInteger(PHASE) >= 2 ? "dre.chat.demon_refuse2" : "dre.chat.demon_refuse");
-        e.entityLiving.worldObj.playSoundAtEntity(e.entityLiving, "mob.wither.spawn", 1.5F, 0.6F);
+        say(dm, tag.getInteger(PHASE) >= 2 ? "dre.chat.demon_refuse2" : "dre.chat.demon_refuse");
+        dm.worldObj.playSoundAtEntity(dm, "mob.wither.spawn", 1.5F, 0.6F);
+        return true;
     }
 
     /** Left: the victory is counted for those who fought, trophies of this phase. */
@@ -457,29 +417,18 @@ public class MortumBosses {
         d.setDead();
     }
 
-    /** Halite weapons do not drop from the Demon (they are crafted, not farmed). A full victory (phase 3) - a statue and more souls. */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        if (e.entityLiving instanceof EntityTwilightDemon) {
-            for (java.util.Iterator<EntityItem> it = e.drops.iterator(); it.hasNext();) {
-                net.minecraft.item.Item i = it.next().getEntityItem().getItem();
-                if (i == TwilightItemsWeapons.haliteBlitz || i == TwilightItemsWeapons.haliteBow || i == TwilightItemsWeapons.halitePhaser) it.remove();
-            }
-            if (phase(e.entityLiving) >= 2) {
-                drop(e, new ItemStack(TwilightItemsOther.mortumSoul, 16));
-                drop(e, new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.twilightDemonStatue)));
-            }
-        }
-        if (e.entityLiving instanceof EntityKarot) {
-            float power = e.entityLiving.getEntityData().getFloat(MAX_POWER);
-            drop(e, new ItemStack(TwilightItemsOther.mortumSoul, 4 + (int) (power * 4)));
-            if (power >= 1.5F) drop(e, new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.karotStatue)));
-        }
+    /** From the Demon's dropFewItems: a full victory (phase 3) - a statue and more souls. Halite weapons are taken out by HaliteDrops. */
+    public static void trophies(EntityTwilightDemon d) {
+        if (phase(d) < 2) return;
+        d.entityDropItem(new ItemStack(TwilightItemsOther.mortumSoul, 16), 1);
+        d.entityDropItem(new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.twilightDemonStatue)), 1);
     }
 
-    private static void drop(LivingDropsEvent e, ItemStack s) {
-        e.drops.add(new EntityItem(e.entityLiving.worldObj, e.entityLiving.posX, e.entityLiving.posY + 1, e.entityLiving.posZ, s));
+    /** From Karot's dropFewItems: souls by the strongest gear he mirrored, a statue for top gear. */
+    public static void trophies(EntityKarot k) {
+        float power = k.getEntityData().getFloat(MAX_POWER);
+        k.entityDropItem(new ItemStack(TwilightItemsOther.mortumSoul, 4 + (int) (power * 4)), 1);
+        if (power >= 1.5F) k.entityDropItem(new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.karotStatue)), 1);
     }
 
     // ---------------- Karot ----------------
@@ -500,7 +449,13 @@ public class MortumBosses {
         return weapon / 10F + armor / 20F;
     }
 
-    private void mirror(EntityKarot k) {
+    /** Karot's server turn (from his onLivingUpdate): mirrors the fighter's gear, looks into the mirror on schedule. */
+    public static void karotTurn(EntityKarot k) {
+        if (k.ticksExisted % 10 == 0) mirror(k);
+        gazeTick(k);
+    }
+
+    private static void mirror(EntityKarot k) {
         EntityLivingBase t = k.getAttackTarget();
         if (!(t instanceof EntityPlayer)) t = k.worldObj.getClosestVulnerablePlayerToEntity(k, 40);
         if (!(t instanceof EntityPlayer)) return;
@@ -556,18 +511,16 @@ public class MortumBosses {
         return false;
     }
 
-    /** A projectile at Karot while he is not looking into the mirror is reflected back at the shooter. */
-    @SubscribeEvent
-    public void onKarotAttack(LivingAttackEvent e) {
-        if (!(e.entityLiving instanceof EntityKarot) || e.entityLiving.worldObj.isRemote || LairSummons.home(e.entityLiving) == null) return;
-        Entity direct = e.source.getSourceOfDamage(), owner = e.source.getEntity();
-        if (direct == null || direct == owner || e.entityLiving.getEntityData().getInteger(GAZE_LEFT) > 0) return; // melee or the mirror window
-        e.setCanceled(true);
-        EntityKarot k = (EntityKarot) e.entityLiving;
+    /** Called by Karot from attackEntityFrom: true - a projectile at him while he is not looking into the mirror is reflected back at the shooter. */
+    public static boolean mirrorReflects(EntityKarot k, DamageSource source, float amount) {
+        if (LairSummons.home(k) == null) return false;
+        Entity direct = source.getSourceOfDamage(), owner = source.getEntity();
+        if (direct == null || direct == owner || k.getEntityData().getInteger(GAZE_LEFT) > 0) return false; // melee or the mirror window
         ((WorldServer) k.worldObj).func_147487_a("magicCrit", k.posX, k.posY + k.height / 2, k.posZ, 15, 0.6, 0.8, 0.6, 0.2);
         k.worldObj.playSoundAtEntity(k, "random.glass", 0.8F, 1.6F);
-        if (direct != null) direct.setDead();
-        if (owner instanceof EntityLivingBase && owner != k) ((EntityLivingBase) owner).attackEntityFrom(DamageSource.causeThornsDamage(k), e.ammount * REFLECT);
+        direct.setDead();
+        if (owner instanceof EntityLivingBase && owner != k) ((EntityLivingBase) owner).attackEntityFrom(DamageSource.causeThornsDamage(k), amount * REFLECT);
+        return true;
     }
 
     /** Karot hits like the player's weapon and takes a blow like the player's armor. The Twilight Demon is pierced only by a phaser. */

@@ -128,7 +128,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.fml(seaWeapons);
         com.divinerpgextended.boss.MortumBosses mortumBosses = new com.divinerpgextended.boss.MortumBosses();
         com.divinerpgextended.core.EventHub.forge(mortumBosses);
-        com.divinerpgextended.core.EventHub.fml(mortumBosses);
         com.divinerpgextended.boss.MortumArenaBosses arenaBosses = new com.divinerpgextended.boss.MortumArenaBosses();
         com.divinerpgextended.core.EventHub.forge(arenaBosses);
         com.divinerpgextended.world.twilight.MortumWorld mortum = new com.divinerpgextended.world.twilight.MortumWorld();
