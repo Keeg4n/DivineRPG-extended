@@ -216,7 +216,7 @@ public class RangedRoles {
         if (held.getItemDamage() != 0) held.setItemDamage(0); // phasers worn out before they stopped breaking
         fixCooldown(held);
         boolean inf = infiniteDust(p, held);
-        // Divine takes dust from the weapon's loaded ammo itself - via AmmoHooks
+        // DivineRPG's shooters take dust from the weapon's loaded ammo themselves (Ammo.canShoot / spendShot)
         try {
             ammoField().set(held.getItem(), inf ? null : d);
             ARMED.add(held.getItem());
@@ -334,7 +334,7 @@ public class RangedRoles {
 
     /**
      * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). Other shooters and bows
-     * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link com.divinerpgextended.asm.hooks.AmmoHooks}).
+     * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link Ammo#canShoot}, {@link Ammo#spendShot}).
      */
     @SubscribeEvent
     public void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {

@@ -64,7 +64,7 @@ public class ItemStormBow extends ItemBow {
         ArrowNockEvent ev = new ArrowNockEvent(p, s);
         MinecraftForge.EVENT_BUS.post(ev);
         if (ev.isCanceled()) return ev.result;
-        if (p.capabilities.isCreativeMode || com.divinerpgextended.asm.hooks.AmmoHooks.has(p.inventory, ammo()) || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0)
+        if (p.capabilities.isCreativeMode || com.divinerpgextended.perk.Ammo.canShoot(p.inventory, ammo()) || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0)
             p.setItemInUse(s, getMaxItemUseDuration(s));
         return s;
     }
@@ -77,7 +77,7 @@ public class ItemStormBow extends ItemBow {
         if (ev.isCanceled()) return;
         charge = ev.charge;
         boolean infinite = p.capabilities.isCreativeMode || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0;
-        if (!infinite && !com.divinerpgextended.asm.hooks.AmmoHooks.has(p.inventory, ammo())) return;
+        if (!infinite && !com.divinerpgextended.perk.Ammo.canShoot(p.inventory, ammo())) return;
         float f = charge / 20.0F;
         f = (f * f + f * 2.0F) / 3.0F;
         if (f < 0.1F) return;
@@ -90,7 +90,7 @@ public class ItemStormBow extends ItemBow {
         if (punch > 0) arrow.setKnockbackStrength(punch);
         if (EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, s) > 0) arrow.setFire(100);
         if (infinite) arrow.canBePickedUp = 2;
-        else com.divinerpgextended.asm.hooks.AmmoHooks.consume(p.inventory, ammo()); // first the bow's charge, then the inventory
+        else com.divinerpgextended.perk.Ammo.spendShot(p.inventory, ammo()); // first the bow's charge, then the inventory
         if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
         int shots = s.getTagCompound().getInteger(SHOTS) + 1;
         s.getTagCompound().setInteger(SHOTS, shots % 1000);

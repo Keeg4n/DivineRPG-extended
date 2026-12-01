@@ -1,21 +1,20 @@
 # Bytecode patches (coremod)
 
-The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 29 class transformers. Transformers live in
-`com.divinerpgextended.asm`, the static methods the patched code calls live in `com.divinerpgextended.asm.hooks`.
+The add-on part ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 14 class transformers, all on code there is no
+source for: Minecraft and Forge, and other mods of the modpack. DivineRPG is changed in its own source in this tree, so no
+transformer touches it. Transformers live in `com.divinerpgextended.asm`, the static methods the patched code calls live in
+`com.divinerpgextended.asm.hooks`.
 
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
 obfuscated). If the target is not found or does not look as expected, the class is left untouched and the fix is silently
 off: the game does not crash, but the patch does not work either. A rebuilt or renamed copy of a target mod therefore needs
-the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the DivineRPG classes of this build and the jars given with
+the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the jars given with
 `-PtestJars` and fails on a target that is not patched, on patched bytecode that does not verify and on a call to a
 missing hook.
 
 To see what the coremod did to a class, start the game with `-Ddre.asm.dump=true`: every class the add-on's transformers
 changed is written to `asm-dump/` of the game directory as `<class>.orig.class` (as it came) and `<class>.class` (after the
 patches); `javap -c` or any decompiler shows the difference. `-Ddre.asm.dump=<directory>` writes elsewhere.
-
-The table says where each patch belongs if the target mod is maintained as a fork (rebuilt from sources). In that case
-the change is better made directly in the fork's source and the transformer removed.
 
 ## DivineRPG bug fixes
 
@@ -32,20 +31,21 @@ no longer patches them at load time.
 | Bosses lack `IBossDisplayData` | BossStatusTransformer |
 | Infinite furnaces do not work with hoppers and pipes | FurnaceTransformer |
 | Vethea decoration generates neighbor chunks in a chain | VetheaGenTransformer |
-| Trees of the twilight worlds placed without the +8 shift | the shift of TreeShiftHooks (now 0) |
+| Trees of the twilight worlds placed without the +8 shift | the shift of TreeShiftHooks |
 | Mob and boss sounds in the master category | (resources) |
 
-Patches on DivineRPG classes that remain (to be moved into the source the same way):
+## Add-on rules on DivineRPG classes
 
-| Transformer | Target | What it does |
-|---|---|---|
+Calls in the DivineRPG source, where a coremod patch used to be: weapon lightning (`EntitySafeLightning`), item teleports
+(`TeleportGuard.itemTeleport`), the attractor pull (`SeaWeapons.attract`), Vethea disks (`DiskThrow`), throwing stacks
+(`ThrowStack`), the Frozen Throne shield of Iceika population (`WorldGenThrone.generateOutside`), the Vethea inventory swap only
+while the nightmare is off (`VetheaStash.divineSwap`), the Watcher lair fight (`WatcherHunt`), the aerie horde (`AyeracoHorde`),
+the arcana reserve (`ArcanaReserve`) and spending rules (`ArcanaHelper.useBar(cost, owner)` -> `ArcanaRules`), loaded ammo of
+shooters (`Ammo.canShoot`, `Ammo.spendShot`), the infusion altar (`Infusion`), L'Heiva and the Miner's Amulet, built-in goggles
+(Thaumcraft interfaces with `@Optional`), new portal placement (`TwilightTeleporter`), population marks for `PopulationResend`
+and the Skythern temple island without trees.
 
-## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes
-
-| Transformer | Target | What it does |
-|---|---|---|
-
-## Fixes in other mods of the modpack - belong in those mods' forks
+## Fixes in other mods of the modpack
 
 | Transformer | Target | What it fixes |
 |---|---|---|
@@ -56,7 +56,7 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | BaublesTransformer | Baubles | other mods' accessories are silent in the Vethea dream |
 | BiomeMutationTransformer | vanilla `GenLayerHills`, BoP `GenLayerMutationBOP` | Twilight Forest biomes registered at ID+128 grow in the Overworld as "mutations" |
 
-## Minecraft and Forge hooks - no fork possible, no Forge event exists
+## Minecraft and Forge hooks (no Forge event exists)
 
 | Transformer | Target | Why |
 |---|---|---|

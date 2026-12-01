@@ -15,8 +15,8 @@ import net.minecraft.nbt.NBTTagCompound;
  * number in NBT ({@link #LOADED}). No window and no items inside - nothing to dupe.
  * <ul>
  * <li>to load - sneak and right-click with the weapon ({@link #load}): everything suitable from the inventory, up to {@link #STACKS} stacks;</li>
- * <li>a shot takes the loaded ammo first, then the inventory: the weapon asks the inventory itself, and
- * {@link com.divinerpgextended.asm.AmmoTransformer} replaces that query with {@link com.divinerpgextended.asm.hooks.AmmoHooks};</li>
+ * <li>a shot takes the loaded ammo first, then the inventory: DivineRPG's shooters ask {@link #canShoot} and {@link #spendShot},
+ * the vanilla bow is patched to ask them too ({@link com.divinerpgextended.asm.AmmoTransformer});</li>
  * <li>to unload - at the Wanderer Anvil ({@link #unload}); if the weapon breaks, the loaded ammo spills to the player ({@link #spill}).</li>
  * </ul>
  * Every transfer is minus at the source first, then plus at the target, in one call on the server.

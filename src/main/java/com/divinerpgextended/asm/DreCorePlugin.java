@@ -5,14 +5,20 @@ import java.util.Map;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 /**
- * Addon coremod (DivineRPG bug fixes live in the DivineRPG source of this tree): removes the hardcoded arcana maximum of 200
- * ({@link ArcanaTransformer}), turns off the Vethea inventory
- * swap in Divine without the vetheaInventory setting ({@link VetheaSwapTransformer}), speeds up the search for the paired
- * portal in the twilight worlds ({@link PortalTransformer}), places their trees inside the populated area
- * ({@link TreeShiftTransformer}) and marks the time of their population (for resending chunks whole), tilts the view in the Apalachia
- * Cart ({@link CameraTransformer}), steers the aerie Ayeraco horde ({@link AyeracoTransformer}), keeps Iceika population out of the
- * Frozen Throne ({@link IceikaThroneTransformer}), fixes biome selection by the Blood Magic Gaia ritual ({@link BiomeRitualTransformer}), drives the infusion altar, L Heiva and the Vethea Miner's Amulet ({@link VetheaTransformer}), paints Eden water gold ({@link WaterTransformer}), routes arcana spending through the addon rules ({@link ArcanaUseTransformer}), keeps Morph from throwing the player out of the world on Divine models ({@link MorphModelTransformer}), chooses the mob kind for spawning from those allowed by rank ({@link SpawnTransformer}), lets bows and shooters fire with ammo loaded in the weapon itself ({@link AmmoTransformer}), hides the real durability of protected blocks from other mods' miners ({@link MiningGuardTransformer}), routes other mods' area breaking through the break event ({@link AreaBreakTransformer}), silences other mods' Baubles accessories ({@link BaublesTransformer}) and the tick of other mods' armor ({@link ArmorTickTransformer}) in the dream.
- * Divine biome IDs, the Ayeraco sibling save and the Ayeraco summon messages are fixed in DivineRPG itself (see docs/redserver-magic-divine.md).
+ * Coremod of the DivineRPG Extended part. DivineRPG itself is changed in its source (this tree); the coremod only touches code there is
+ * no source for:
+ * <ul>
+ * <li>Minecraft and Forge: the camera roll in the Apalachia cart ({@link CameraTransformer}), Eden's golden water
+ * ({@link WaterTransformer}), spawning by progression rank ({@link SpawnTransformer}), ammo loaded into the vanilla bow
+ * ({@link AmmoTransformer}) and its count on item icons ({@link AmmoCountTransformer}), armor models on stands and mobs
+ * ({@link EasterArmorTransformer}), the real hardness of guarded blocks ({@link MiningGuardTransformer}), no armor tick in the Vethea
+ * dream ({@link ArmorTickTransformer});</li>
+ * <li>other mods of the modpack: area breaking through the break event ({@link AreaBreakTransformer}), silent Baubles accessories in the
+ * dream ({@link BaublesTransformer}), Twilight Forest biomes kept out of Overworld mutations ({@link BiomeMutationTransformer}), the
+ * Blood Magic Gaia ritual ({@link BiomeRitualTransformer}), Morph models of Divine mobs ({@link MorphModelTransformer}), spawners that
+ * may be moved but not mined ({@link MoverTransformer}).</li>
+ * </ul>
+ * TransformerTargetsTest checks every patch against the real jars; see extended/docs/asm-patches.md.
  */
 @IFMLLoadingPlugin.MCVersion("1.7.10")
 @IFMLLoadingPlugin.Name("DivineRPG Extended Core")
@@ -22,12 +28,14 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
     @Override
     public String[] getASMTransformerClass() {
         // Dump.Before / Dump.After stand around the add-on's transformers (-Ddre.asm.dump: dumps of the changed classes)
-        return new String[] { Dump.Before.class.getName(), CameraTransformer.class.getName(),
-            BiomeRitualTransformer.class.getName(), WaterTransformer.class.getName(),
-            MorphModelTransformer.class.getName(), BiomeMutationTransformer.class.getName(), EasterArmorTransformer.class.getName(),
-            SpawnTransformer.class.getName(), AmmoTransformer.class.getName(), MiningGuardTransformer.class.getName(), MoverTransformer.class.getName(),
-            AmmoCountTransformer.class.getName(),
-            AreaBreakTransformer.class.getName(), BaublesTransformer.class.getName(), ArmorTickTransformer.class.getName(),
+        return new String[] { Dump.Before.class.getName(),
+            // Minecraft and Forge
+            CameraTransformer.class.getName(), WaterTransformer.class.getName(), SpawnTransformer.class.getName(), AmmoTransformer.class.getName(),
+            AmmoCountTransformer.class.getName(), EasterArmorTransformer.class.getName(), MiningGuardTransformer.class.getName(),
+            ArmorTickTransformer.class.getName(),
+            // other mods of the modpack
+            AreaBreakTransformer.class.getName(), BaublesTransformer.class.getName(), BiomeMutationTransformer.class.getName(),
+            BiomeRitualTransformer.class.getName(), MorphModelTransformer.class.getName(), MoverTransformer.class.getName(),
             Dump.After.class.getName() };
     }
 
