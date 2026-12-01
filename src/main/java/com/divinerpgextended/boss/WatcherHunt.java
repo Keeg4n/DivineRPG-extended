@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 
 import net.divinerpg.entities.vanilla.EntityTheWatcher;
 import net.divinerpg.entities.vanilla.projectile.EntityWatcherShot;
@@ -20,7 +18,6 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
@@ -33,8 +30,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * The Watcher in his lair ({@link WatcherVault}) is an eye that is hit from afar. Instead of his behavior from Divine (via
- * {@link com.divinerpgextended.asm.WatcherTransformer}).
+ * The Watcher in his lair ({@link WatcherVault}) is an eye that is hit from afar. Instead of his behavior from Divine:
+ * EntityTheWatcher.onLivingUpdate runs {@link #act}, the fight state lives in the boss ({@link EntityTheWatcher#hunt}).
  * <ul>
  * <li>First phase: hangs above the hall and watches the nearest fighter. If he sees one - charges a shot ({@link #CHARGE} ticks, a
  * beam stretches, the aim freezes a third before the shot). While charging, the eye is open: projectiles hit him twice as hard. If the fighter hid
@@ -73,7 +70,7 @@ public class WatcherHunt {
     }
 
     /** Fight state (for the boss's lifetime; no need to save). */
-    static final class State {
+    public static final class State {
         int phase = 1, charge, cooldown = 40, heat, stun, blind, warmth, hidden, eyesTimer, roar;
         int wind, dash, dashes, rest, hoverTimer;
         double aimX, aimY, aimZ, hoverX, hoverY, hoverZ, dirX, dirY, dirZ;
@@ -82,14 +79,11 @@ public class WatcherHunt {
         final List<EntityWatcherEye> eyes = new ArrayList<EntityWatcherEye>();
     }
 
-    static final Map<Entity, State> STATES = new WeakHashMap<Entity, State>();
     /** Lairs that are already of the new kind (during this server run): center x and z. */
     static final Set<Long> TIDY = new HashSet<Long>();
 
-    static State state(Entity e) {
-        State s = STATES.get(e);
-        if (s == null) STATES.put(e, s = new State());
-        return s;
+    static State state(EntityTheWatcher w) {
+        return w.hunt;
     }
 
     static long key(int[] c) {
@@ -107,76 +101,6 @@ public class WatcherHunt {
 
     public static boolean inVault(Entity e) {
         return vault(e.worldObj, e.posX, e.posY + e.height / 2, e.posZ) != null;
-    }
-
-    // ---------------------------------------------------------------- for tests
-
-    /** Phase: 1, 2 or 0 - the transition roar. */
-    public static int phase(Entity e) {
-        State s = STATES.get(e);
-        return s == null ? 1 : s.roar > 0 ? 0 : s.phase;
-    }
-
-    public static boolean charging(Entity e) {
-        State s = STATES.get(e);
-        return s != null && s.charge > 0;
-    }
-
-    public static boolean winding(Entity e) {
-        State s = STATES.get(e);
-        return s != null && s.wind > 0;
-    }
-
-    public static boolean dashing(Entity e) {
-        State s = STATES.get(e);
-        return s != null && s.dash > 0;
-    }
-
-    public static boolean stunned(Entity e) {
-        State s = STATES.get(e);
-        return s != null && s.stun > 0;
-    }
-
-    public static boolean overheated(Entity e) {
-        State s = STATES.get(e);
-        return s != null && s.heat > 0;
-    }
-
-    /** How many fighters the last dash hit. */
-    public static int dashHits(Entity e) {
-        State s = STATES.get(e);
-        return s == null ? 0 : s.hitThisDash.size();
-    }
-
-    public static int eyes(Entity e) {
-        State s = STATES.get(e);
-        if (s == null) return 0;
-        prune(s);
-        return s.eyes.size();
-    }
-
-    public static void startCharge(EntityTheWatcher w) {
-        State s = state(w);
-        s.charge = CHARGE;
-        s.locked = false;
-    }
-
-    /** Straight to the second phase, to the dash windup. */
-    public static void startWind(EntityTheWatcher w) {
-        State s = state(w);
-        s.phase = 2;
-        s.roar = 0;
-        s.rest = 0;
-        s.wind = WIND;
-    }
-
-    public static void reset(Entity e) {
-        STATES.remove(e);
-    }
-
-    /** For tests: forget which lairs are already of the new kind. */
-    public static void forgetTidy() {
-        TIDY.clear();
     }
 
     // ---------------------------------------------------------------- turn
@@ -394,11 +318,6 @@ public class WatcherHunt {
         return e;
     }
 
-    /** For tests: release an eye. */
-    public static EntityWatcherEye spawnEyeFor(EntityTheWatcher w) {
-        return spawnEye(w, state(w), EYES_MAX_2);
-    }
-
     /** The nearest living fighter in the Watcher's lair (for the boss and his servants; creative mode does not count). */
     public static EntityPlayer nearestFighter(World world, Entity from) {
         EntityPlayer best = null;
@@ -479,12 +398,9 @@ public class WatcherHunt {
         return s.charge > 0 || s.wind > 0;
     }
 
-    /** Transition roar: invulnerable. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onAttack(LivingAttackEvent e) {
-        if (!(e.entityLiving instanceof EntityTheWatcher) || e.entityLiving.worldObj.isRemote) return;
-        State s = STATES.get(e.entityLiving);
-        if (s != null && s.roar > 0 && e.source != DamageSource.outOfWorld) e.setCanceled(true);
+    /** The transition roar: invulnerable (from EntityTheWatcher.attackEntityFrom). */
+    public static boolean roaring(EntityTheWatcher w) {
+        return w.hunt.roar > 0;
     }
 
     /** Nether weapons against the Watcher (only in the lair), the open eye, overheating; explosion damage to fighters is capped. */
