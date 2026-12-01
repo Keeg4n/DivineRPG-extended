@@ -30,6 +30,8 @@ public class DreBossBar {
     private static String theme;
     /** Draws the strips: drawTexturedModalRect is not static. */
     private static final Gui GUI = new Gui();
+    /** The strip texture by theme, made once instead of every frame. */
+    private static final java.util.Map<String, ResourceLocation> TEX = new java.util.HashMap<String, ResourceLocation>();
 
     /** Called by the boss renderer every frame while the boss is visible. */
     public static void show(EntityLiving e) {
@@ -63,8 +65,9 @@ public class DreBossBar {
         int x = event.resolution.getScaledWidth() / 2 - 91, y = 12, len = 183;
         GL11.glColor4f(1, 1, 1, 1);
         GL11.glEnable(GL11.GL_BLEND);
-        mc.getTextureManager()
-            .bindTexture(new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
+        ResourceLocation tex = TEX.get(theme);
+        if (tex == null) TEX.put(theme, tex = new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
+        mc.getTextureManager().bindTexture(tex);
         GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
         int fill = (int) (Math.max(0, Math.min(1, health)) * len);
         if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture

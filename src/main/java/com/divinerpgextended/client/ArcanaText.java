@@ -24,6 +24,9 @@ public class ArcanaText {
      */
     private static final float[] last = new float[4];
     private static int at;
+    /** The last drawn "current/maximum" and its numbers. */
+    private static String text;
+    private static int textValue, textMax;
 
     public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
@@ -42,7 +45,13 @@ public class ArcanaText {
         if (e.phase != TickEvent.Phase.END || mc.currentScreen != null || mc.thePlayer == null || mc.gameSettings.hideGUI) return;
         ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
         int x = r.getScaledWidth() - ConfigurationHelper.arcanaX, y = r.getScaledHeight() - ConfigurationHelper.arcanaY;
-        String t = (int) shown() + "/" + (int) ArcanaReserve.clientMax();
+        int v = (int) shown(), max = (int) ArcanaReserve.clientMax();
+        if (text == null || v != textValue || max != textMax) { // the same string, built only when a number changes
+            textValue = v;
+            textMax = max;
+            text = v + "/" + max;
+        }
+        String t = text;
         FontRenderer f = mc.fontRenderer;
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         f.drawStringWithShadow(t, x + 50 - f.getStringWidth(t) / 2, y + 1, 0xFFFFFF);

@@ -40,16 +40,18 @@ public class WeatherHud extends Gui {
         GL11.glColor4f(1, 1, 1, 1);
     }
 
-    /** Haze: warm stripes along the edges, fading out toward the center. */
+    /** Haze: warm stripes along the edges, fading out toward the center. The four stripes of a step share a color: one draw call each step. */
     private static void haze(int w, int h, float k) {
         int steps = 8, bandX = w / 6, bandY = h / 6;
         for (int s = 0; s < steps; s++) {
             int c = ((int) (k * 0.45F * (1 - s / (float) steps) * 255) << 24) | 0xFF8020;
             int dx = bandX * s / steps, dx2 = bandX * (s + 1) / steps, dy = bandY * s / steps, dy2 = bandY * (s + 1) / steps;
-            drawRect(dx, 0, dx2, h, c);
-            drawRect(w - dx2, 0, w - dx, h, c);
-            drawRect(dx2, dy, w - dx2, dy2, c);
-            drawRect(dx2, h - dy2, w - dx2, h - dy, c);
+            ColdHud.beginRects(c);
+            ColdHud.rect(dx, 0, dx2, h);
+            ColdHud.rect(w - dx2, 0, w - dx, h);
+            ColdHud.rect(dx2, dy, w - dx2, dy2);
+            ColdHud.rect(dx2, h - dy2, w - dx2, h - dy);
+            ColdHud.endRects();
         }
     }
 

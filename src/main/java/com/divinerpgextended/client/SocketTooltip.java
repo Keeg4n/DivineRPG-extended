@@ -64,6 +64,10 @@ public class SocketTooltip {
         return Math.round(f * 100);
     }
 
+    /** The last drawn counter and its numbers. */
+    private static String counter;
+    private static int counterLoaded, counterCapacity;
+
     /** To the right of the hotbar: loaded / capacity for the weapon in hand. */
     public static void onOverlay(RenderGameOverlayEvent.Post e) {
         if (e.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
@@ -71,9 +75,14 @@ public class SocketTooltip {
         if (mc.thePlayer == null || mc.playerController == null || !mc.playerController.shouldDrawHUD()) return;
         ItemStack held = mc.thePlayer.getHeldItem();
         if (held == null || Ammo.of(held) == null) return;
-        int n = Ammo.loaded(held);
+        int n = Ammo.loaded(held), cap = Ammo.capacity(held);
         ScaledResolution r = e.resolution;
-        String text = n + "/" + Ammo.capacity(held);
+        if (counter == null || n != counterLoaded || cap != counterCapacity) { // the same string, built only when a number changes
+            counterLoaded = n;
+            counterCapacity = cap;
+            counter = n + "/" + cap;
+        }
+        String text = counter;
         mc.fontRenderer.drawStringWithShadow(text, r.getScaledWidth() / 2 + 91 + 6, r.getScaledHeight() - 15, n > 0 ? 0xFFFFE070 : 0xFF909090);
     }
 }
