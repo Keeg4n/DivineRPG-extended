@@ -77,19 +77,17 @@ public class ItemArcanePick extends ItemPickaxe {
     private static java.util.Set<Block> locked;
 
     /**
-     * All unbreakable Arcana blocks (in Divine their hardness is infinite: dungeon bricks and stone, lamps, spawners...),
-     * except the portal.
+     * All unbreakable Arcana blocks (in Divine their hardness is infinite: dungeon bricks and stone, lamps, traps, doors, star bridges,
+     * altars, the extractor, spawners), except the portal and its hard frame.
      */
     public static synchronized java.util.Set<Block> locked() {
         if (locked != null) return locked;
         java.util.Set<Block> s = new java.util.HashSet<Block>(spawners());
-        for (java.lang.reflect.Field f : net.divinerpg.utils.blocks.ArcanaBlocks.class.getFields()) {
-            try {
-                Object o = f.get(null);
-                if (!(o instanceof Block) || o instanceof net.minecraft.block.BlockPortal || f.getName().toLowerCase().contains("portal")) continue;
-                if (((Block) o).blockHardness < 0) s.add((Block) o);
-            } catch (Throwable ignored) {}
-        }
+        s.addAll(java.util.Arrays.asList(ArcanaBlocks.arcaniumMetal, ArcanaBlocks.arcaniumPower, ArcanaBlocks.dungenLamp, ArcanaBlocks.heatTrap,
+            ArcanaBlocks.heatTrapOn, ArcanaBlocks.soulStone, ArcanaBlocks.soulSludge, ArcanaBlocks.degradedBrick, ArcanaBlocks.darkDegradedBrick,
+            ArcanaBlocks.ancientBrick, ArcanaBlocks.ancientStone, ArcanaBlocks.lightDegradedBrick, ArcanaBlocks.ancientTile, ArcanaBlocks.starBridge,
+            ArcanaBlocks.starBridgeOn, ArcanaBlocks.soulSludgeDoor, ArcanaBlocks.ancientBrickDoor, ArcanaBlocks.soulStoneDoor,
+            ArcanaBlocks.degradedBrickDoor, ArcanaBlocks.dramixAltar, ArcanaBlocks.parasectaAltar, ArcanaBlocks.arcanaExtractor));
         return locked = s;
     }
 

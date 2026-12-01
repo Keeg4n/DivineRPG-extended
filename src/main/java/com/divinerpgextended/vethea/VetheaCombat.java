@@ -99,21 +99,22 @@ public class VetheaCombat {
 
     // ---------------- Vethean armor ----------------
 
-    private static final String[] TIERS = { "degraded", "finished", "glistening", "demonized", "tormented" };
-    private static final String[] HEADS = { "Helmet", "Mask", "Hood" };
     private static Item[][] sets;
 
     private static synchronized Item[][] sets() {
         if (sets != null) return sets;
-        // [tier][0..2 helmet/mask/hood, 3 chestplate, 4 leggings, 5 boots]
-        Item[][] s = new Item[TIERS.length][6];
-        for (int t = 0; t < TIERS.length; t++) {
-            for (int h = 0; h < 3; h++) s[t][h] = Infusion.vethea(TIERS[t] + HEADS[h]);
-            s[t][3] = Infusion.vethea(TIERS[t] + "Body", TIERS[t] + "Chestplate");
-            s[t][4] = Infusion.vethea(TIERS[t] + "Legs", TIERS[t] + "Leggings");
-            s[t][5] = Infusion.vethea(TIERS[t] + "Boots");
-        }
-        return sets = s;
+        // [tier: degraded, finished, glistening, demonized, tormented][0..2 helmet/mask/hood, 3 chestplate, 4 leggings, 5 boots]
+        return sets = new Item[][] {
+            { VetheaItems.degradedHelmet, VetheaItems.degradedMask, VetheaItems.degradedHood, VetheaItems.degradedBody, VetheaItems.degradedLegs,
+                VetheaItems.degradedBoots },
+            { VetheaItems.finishedHelmet, VetheaItems.finishedMask, VetheaItems.finishedHood, VetheaItems.finishedBody, VetheaItems.finishedLegs,
+                VetheaItems.finishedBoots },
+            { VetheaItems.glisteningHelmet, VetheaItems.glisteningMask, VetheaItems.glisteningHood, VetheaItems.glisteningBody,
+                VetheaItems.glisteningLegs, VetheaItems.glisteningBoots },
+            { VetheaItems.demonizedHelmet, VetheaItems.demonizedMask, VetheaItems.demonizedHood, VetheaItems.demonizedBody,
+                VetheaItems.demonizedLegs, VetheaItems.demonizedBoots },
+            { VetheaItems.tormentedHelmet, VetheaItems.tormentedMask, VetheaItems.tormentedHood, VetheaItems.tormentedBody,
+                VetheaItems.tormentedLegs, VetheaItems.tormentedBoots } };
     }
 
     /** Full Vethean set: {tier 1..5, head 0 helmet / 1 mask / 2 hood} or null. */

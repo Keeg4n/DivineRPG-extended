@@ -1,7 +1,6 @@
 package com.divinerpgextended.vethea;
 
 import net.divinerpg.utils.recipes.RecipesInfusionTable;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -73,32 +72,11 @@ public final class Infusion {
         return s;
     }
 
-    /** A Vethea item by field name or by the end of the internal name (the fields are named differently in different Divine versions). */
-    public static Item vethea(String... names) {
-        for (String n : names) {
-            try {
-                Object o = VetheaItems.class.getField(n).get(null);
-                if (o instanceof Item) return (Item) o;
-            } catch (Throwable ignored) {}
-        }
-        for (Field f : VetheaItems.class.getFields()) {
-            try {
-                Object o = f.get(null);
-                if (!(o instanceof Item)) continue;
-                String u = ((Item) o).getUnlocalizedName();
-                for (String n : names) if (u != null && u.endsWith("." + n)) return (Item) o;
-            } catch (Throwable ignored) {}
-        }
-        return null;
-    }
-
     /** Moon weapon: [Arksiane weapon, Luna weapon]. */
     public static Item[][] lunar() {
-        return new Item[][] { { vethea("arksianeSword", "arksianeWrathsword"), vethea("everlight") },
-            { vethea("arksianeClaw", "arksianeWrathclaw"), vethea("everbright") },
-            { vethea("arksianeBow", "arksianeWrathbow"), vethea("everfright") },
-            { vethea("arksianeStaff", "arksianeWrathstaff"), vethea("evernight") },
-            { vethea("arksianeCannon", "arksianeWrathcannon"), vethea("eversight") } };
+        return new Item[][] { { VetheaItems.arksianeSword, VetheaItems.everlight }, { VetheaItems.arksianeClaw, VetheaItems.everbright },
+            { VetheaItems.arksianeBow, VetheaItems.everfright }, { VetheaItems.arksianeStaff, VetheaItems.evernight },
+            { VetheaItems.arksianeCannon, VetheaItems.eversight } };
     }
 
     public static final int LUNAR_SHARDS = 4;

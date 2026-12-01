@@ -252,11 +252,7 @@ public class AltarLogic {
             e.setCanceled(true);
             p.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).removeTag(OLD_TAG);
             p.openGui(DivineRPGExtended.instance, GuiHandler.ALTAR, e.world, e.x, e.y, e.z);
-            try {
-                p.triggerAchievement(net.divinerpg.libs.DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
-            } catch (Throwable t) {
-                // the achievement may not exist in another version of Divine
-            }
+            p.triggerAchievement(net.divinerpg.libs.DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
         }
     }
 }
