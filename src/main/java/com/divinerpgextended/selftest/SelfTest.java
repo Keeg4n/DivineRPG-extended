@@ -15879,6 +15879,7 @@ public class SelfTest {
                         if (ls[li] instanceof cpw.mods.fml.common.eventhandler.EventPriority) continue;
                         long t0 = System.nanoTime();
                         for (int r = 0; r < reps; r++) for (int i = 0; i < n; i++) {
+                            zs.get(i).ticksExisted++; // as in the game: listeners that work every N ticks are measured on average
                             ev[i].setCanceled(false);
                             ls[li].invoke(ev[i]);
                         }
@@ -15916,24 +15917,36 @@ public class SelfTest {
                 cpw.mods.fml.common.eventhandler.IEventListener[] pl = pe.getListenerList().getListeners(fbus);
                 long pOurs = 0;
                 int pCount = 0, preps = 20000;
+                java.util.Map<String, Long> pCost = new java.util.HashMap<String, Long>();
+                cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent ps = new cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent(cpw.mods.fml.common.gameevent.TickEvent.Phase.START, e);
                 for (int round = 0; round < 3; round++) {
                     long sum = 0;
                     for (cpw.mods.fml.common.eventhandler.IEventListener l : pl) {
                         if (l instanceof cpw.mods.fml.common.eventhandler.EventPriority || !String.valueOf(l).contains("com.divinerpgextended")) continue;
                         if (round == 2) pCount++;
                         long t0 = System.nanoTime();
-                        for (int r = 0; r < preps; r++) l.invoke(pe);
-                        sum += System.nanoTime() - t0;
+                        for (int r = 0; r < preps; r++) {
+                            e.ticksExisted++;
+                            l.invoke(pe);
+                            l.invoke(ps);
+                        }
+                        long dt = System.nanoTime() - t0;
+                        sum += dt;
+                        if (round == 2) pCost.put(String.valueOf(l).replace("ASM: ", "").replace("com.divinerpgextended.", "").replaceAll("@\\w+", "").replaceAll("\\(.*", ""), dt / preps);
                     }
                     if (round == 2) pOurs = sum;
                 }
-                double pNs = (double) pOurs / preps;
+                double pNs = (double) pOurs / preps / 2; // per phase
+                java.util.List<java.util.Map.Entry<String, Long>> pTop = new java.util.ArrayList<java.util.Map.Entry<String, Long>>(pCost.entrySet());
+                pTop.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
+                StringBuilder pTopS = new StringBuilder();
+                for (int i = 0; i < Math.min(8, pTop.size()); i++) pTopS.append(pTop.get(i).getKey()).append(' ').append(pTop.get(i).getValue()).append(" ns; ");
                 // a busy server: 2000 living entities, 50 players; one tick has 50 ms
                 double msEntities = ours * 2000 / 1e6, msPlayers = pNs * 2 * 50 / 1e6;
                 check(msEntities + msPlayers < 5.0, String.format("add-on listeners take %.2f ms of a 50 ms tick", msEntities + msPlayers));
                 return String.format("living update: add-on %d listeners %.0f ns per entity, other mods %.0f ns, the whole zombie update %.0f ns "
                     + "(add-on %.1f%%); player tick: add-on %d listeners %.0f ns per phase. For 2000 entities and 50 players: %.2f + %.2f ms of a 50 ms tick. "
-                    + "Costliest: %s", oursCount, ours, others, fullNs, 100 * ours / fullNs, pCount, pNs, msEntities, msPlayers, top);
+                    + "Costliest: %s; player tick, both phases per listener: %s", oursCount, ours, others, fullNs, 100 * ours / fullNs, pCount, pNs, msEntities, msPlayers, top, pTopS);
             } finally {
                 for (net.minecraft.entity.monster.EntityZombie z : zs) {
                     z.setDead();
