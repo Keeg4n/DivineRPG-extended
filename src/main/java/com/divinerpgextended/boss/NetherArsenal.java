@@ -42,6 +42,8 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 public class NetherArsenal {
 
     public static final int PIERCE = 3, MUSIC_EVERY = 8, BOUNCES = 2, RELOAD = 50;
+    /** A note lives this many ticks: without gravity one shot into the sky would otherwise fly forever. */
+    public static final int NOTE_LIFE = 100;
     public static final float MINION_MULT = 2F, ICE_MULT = 1.5F;
     static final String PIERCED = "drePierced", BOUNCED = "dreBounced", LAST_NOTE = "dreLastNote";
 
