@@ -34,7 +34,8 @@ public class DreamWaterView {
     /** Keyboard input: when flipped, left and right are swapped. */
     static class FlipInput extends MovementInput {
 
-        final MovementInput base;
+        /** The wrapped input (ShadowBowMove may put its own in here). */
+        MovementInput base;
         final EntityPlayer p;
 
         FlipInput(MovementInput base, EntityPlayer p) {

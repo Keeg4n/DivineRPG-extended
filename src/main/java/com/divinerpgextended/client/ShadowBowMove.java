@@ -40,6 +40,11 @@ public class ShadowBowMove {
         if (e.phase != TickEvent.Phase.START) return;
         Minecraft mc = Minecraft.getMinecraft();
         EntityPlayerSP p = mc.thePlayer;
-        if (p != null && p.movementInput != null && p.movementInput.getClass() == MovementInputFromOptions.class) p.movementInput = new Input(mc.gameSettings);
+        if (p == null || p.movementInput == null) return;
+        // the Dream Water view may already have wrapped the vanilla input (after a respawn or a world change it comes first): go inside
+        if (p.movementInput instanceof DreamWaterView.FlipInput) {
+            DreamWaterView.FlipInput f = (DreamWaterView.FlipInput) p.movementInput;
+            if (f.base != null && f.base.getClass() == MovementInputFromOptions.class) f.base = new Input(mc.gameSettings);
+        } else if (p.movementInput.getClass() == MovementInputFromOptions.class) p.movementInput = new Input(mc.gameSettings);
     }
 }
