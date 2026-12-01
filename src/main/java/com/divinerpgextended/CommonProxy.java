@@ -48,6 +48,7 @@ public class CommonProxy {
         com.divinerpgextended.boss.EnderGear.register();
         com.divinerpgextended.perk.RangedRoles.registerMessages();
         com.divinerpgextended.perk.MeleeRoles.registerMessages();
+        com.divinerpgextended.ServerBalance.registerMessages(); // balance values the client shows
         com.divinerpgextended.perk.DreEnchants.registerMessages();
         com.divinerpgextended.perk.PerkEffects.registerMessages(); // the Shadow core speed - to the clients
         com.divinerpgextended.world.NoteInstruments.registerMessages();

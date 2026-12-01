@@ -64,7 +64,7 @@ public class AnvilHandler extends DreHandler {
             p.add(wanderer(i, t.tier - 1, ArmorCore.DIVINE), 3 + i * 18, ROW1, ARMOR_C, null, true);
             p.add(new ItemStack(donor[i]), 3 + i * 18, ROW2, DONOR_C, null, true);
         }
-        p.add(new ItemStack(t.fuel(), Config.upgradeTwilightFuelCount), 3, FUEL_Y, FUEL_C, null, true);
+        p.add(new ItemStack(t.fuel(), com.divinerpgextended.ServerBalance.upgradeTwilightFuelCount), 3, FUEL_Y, FUEL_C, null, true);
         outputs(p, t.tier, ArmorCore.DIVINE, want);
         p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.anvil.boss", StatCollector.translateToLocal(t.boss.langKey())));
         return p;
@@ -78,7 +78,7 @@ public class AnvilHandler extends DreHandler {
             p.add(new ItemStack(donor[i]), 3 + i * 18, ROW2, DONOR_C, null, true);
         }
         ItemStack fuel = com.divinerpgextended.station.AnvilLogic.r8Fuel();
-        fuel.stackSize = Math.max(1, Config.upgradeR8Spirits);
+        fuel.stackSize = Math.max(1, com.divinerpgextended.ServerBalance.upgradeR8Spirits);
         p.add(fuel, 3, FUEL_Y, FUEL_C, null, true);
         outputs(p, 8, ArmorCore.DIVINE, want, c);
         p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.anvil.boss", StatCollector.translateToLocal(com.divinerpgextended.boss.Boss.LADY_LUNA.langKey())));

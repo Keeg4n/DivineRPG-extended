@@ -99,8 +99,8 @@ public class TradeHandler extends DreHandler {
         p.result = p.add(new ItemStack(ModItems.worm), gx(3), gy(0), tierColor(View.BAIT), null, false);
         p.others.remove(p.result);
         p.noteY = gy(0) + 20;
-        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.worms.chance", (int) Math.round(Config.wormChance * 100),
-            (int) Math.round(Config.wormRainChance * 100)));
+        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.worms.chance", (int) Math.round(com.divinerpgextended.ServerBalance.wormChance * 100),
+            (int) Math.round(com.divinerpgextended.ServerBalance.wormRainChance * 100)));
         p.notes.add(StatCollector.translateToLocal("dre.nei.worms.only"));
         return p;
     }

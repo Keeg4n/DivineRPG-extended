@@ -44,6 +44,7 @@ public class PlayerSessions {
         VetheaStash.onLogin(e);
         DreAchievements.Handler.onLogin(e);
         DreamWaterWorlds.onLogin(e);
+        com.divinerpgextended.ServerBalance.onLogin(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

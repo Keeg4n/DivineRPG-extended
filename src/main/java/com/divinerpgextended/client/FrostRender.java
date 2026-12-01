@@ -64,7 +64,7 @@ public class FrostRender {
     }
 
     public static void onTooltip(ItemTooltipEvent e) {
-        if (e.itemStack == null || !FrostBite.iceWeapon(e.itemStack.getItem()) || !com.divinerpgextended.Config.iceFreeze) return;
+        if (e.itemStack == null || !FrostBite.iceWeapon(e.itemStack.getItem()) || !com.divinerpgextended.ServerBalance.iceFreeze) return;
         e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.frost", FrostBite.FREEZE / 20F));
     }
 }
