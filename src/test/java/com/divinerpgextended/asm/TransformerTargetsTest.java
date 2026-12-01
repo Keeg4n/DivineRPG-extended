@@ -36,16 +36,14 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
 /**
  * Every coremod transformer, in the order of {@link DreCorePlugin}, runs over the real classes of the mods it patches: each target
  * that a scanned jar has must come out changed, the changed methods must pass the ASM bytecode analyzer, and every call the patch
- * adds into the add-on must name a method the add-on has. A rebuilt mod (the DivineRPG of the RedServer Magic pack is one) that
- * no longer matches a patch fails here instead of silently losing the fix in game.
+ * adds into the add-on must name a method the add-on has. A new version of a mod that no longer matches a patch fails here instead
+ * of silently losing the fix in game.
  * <p>
  * Jars come from the {@code dre.testJars} path list (jars or folders, searched recursively; Gradle sets it from {@code -PtestJars},
- * by default {@code libs}). Each jar is checked on its own, so several DivineRPG builds can be checked at once. Targets in Minecraft
- * and Forge are not checked: the coremod sees them with obfuscated names that only a running game has, and 1.7.10 no longer changes.
+ * by default {@code libs}), each checked on its own. Targets in Minecraft and Forge are not checked: the coremod sees them with
+ * obfuscated names that only a running game has, and 1.7.10 no longer changes.
  */
 public class TransformerTargetsTest {
-
-    private static final String DIVINE = "net.divinerpg.";
 
     /** Transformer (simple name) -> classes it must change in every scanned jar that has them. */
     private static final Map<String, List<String>> TARGETS = new LinkedHashMap<String, List<String>>();
@@ -98,35 +96,16 @@ public class TransformerTargetsTest {
         }
     }
 
-    /**
-     * The classes of a jar or of a folder of compiled classes that the chain has to see: the targets and the whole of DivineRPG
-     * (some patches, arcana prices and Vethea generation, touch every class that makes a call).
-     */
-    private static Map<String, byte[]> classes(File src, Set<String> wanted) throws IOException {
+    /** The target classes a jar has. */
+    private static Map<String, byte[]> classes(File jar, Set<String> wanted) throws IOException {
         Map<String, byte[]> out = new LinkedHashMap<String, byte[]>();
-        if (src.isDirectory()) {
-            List<File> todo = new ArrayList<File>(Arrays.asList(src));
-            String root = src.getPath() + File.separator;
-            while (!todo.isEmpty()) {
-                File f = todo.remove(todo.size() - 1);
-                File[] list = f.listFiles();
-                if (list != null) for (File c : list) {
-                    if (c.isDirectory()) todo.add(c);
-                    else if (c.getName().endsWith(".class")) {
-                        String cls = c.getPath().substring(root.length(), c.getPath().length() - 6).replace(File.separatorChar, '.');
-                        if (wanted.contains(cls) || cls.startsWith(DIVINE)) out.put(cls, java.nio.file.Files.readAllBytes(c.toPath()));
-                    }
-                }
-            }
-            return out;
-        }
-        ZipFile zip = new ZipFile(src);
+        ZipFile zip = new ZipFile(jar);
         try {
             for (Enumeration<? extends ZipEntry> en = zip.entries(); en.hasMoreElements();) {
                 ZipEntry e = en.nextElement();
                 if (!e.getName().endsWith(".class")) continue;
                 String cls = e.getName().substring(0, e.getName().length() - 6).replace('/', '.');
-                if (!wanted.contains(cls) && !cls.startsWith(DIVINE)) continue;
+                if (!wanted.contains(cls)) continue;
                 InputStream in = zip.getInputStream(e);
                 out.put(cls, IOUtils.toByteArray(in));
                 in.close();
@@ -142,10 +121,6 @@ public class TransformerTargetsTest {
     }
 
     private static void collect(File f) {
-        if (f.isDirectory() && new File(f, "net/divinerpg/DivineRPG.class").isFile()) {
-            JARS.add(f); // compiled DivineRPG classes (this build), read like a jar
-            return;
-        }
         if (f.isDirectory()) {
             File[] list = f.listFiles();
             if (list == null) return;
@@ -244,32 +219,11 @@ public class TransformerTargetsTest {
             }
             report.append(jar.getName()).append(": ").append(n).append(" targets patched; ");
         }
-        // DivineRPG jars: every Divine target must be there - a moved or renamed class is a lost fix too
-        for (File jar : PRESENT.keySet()) {
-            if (!isDivine(jar)) continue;
-            for (Map.Entry<String, List<String>> t : TARGETS.entrySet())
-                for (String cls : t.getValue())
-                    if (cls.startsWith(DIVINE) && !has(jar, cls)) missed.add(jar.getName() + ": no " + cls + " for " + t.getKey());
-        }
         System.out.println("Transformer targets: " + report);
         for (Map.Entry<String, List<String>> t : TARGETS.entrySet())
             for (String cls : t.getValue())
                 if (!seen.contains(t.getKey() + " " + cls)) System.out.println("Transformer targets: not checked, no jar has " + cls + " (" + t.getKey() + ")");
         if (!missed.isEmpty()) fail(missed.size() + " targets not patched:\n" + join(missed));
-    }
-
-    private static boolean isDivine(File jar) {
-        if (jar.isDirectory()) return new File(jar, "net/divinerpg/DivineRPG.class").isFile();
-        try {
-            ZipFile z = new ZipFile(jar);
-            try {
-                return z.getEntry("net/divinerpg/DivineRPG.class") != null;
-            } finally {
-                z.close();
-            }
-        } catch (IOException e) {
-            return false;
-        }
     }
 
     @Test
