@@ -4,8 +4,9 @@ import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
-import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraft.world.World;
 
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.registry.ModItems;
@@ -42,15 +43,15 @@ public class BlockJungleOre extends Block {
         return 4 + new Random().nextInt(5);
     }
 
-    /** Only the Halite Pickaxe and Multitool. */
-    public static class Handler {
+    /** Only the Halite Pickaxe and Multitool dig it; other tools do not even scratch it. */
+    @Override
+    public float getPlayerRelativeBlockHardness(EntityPlayer player, World world, int x, int y, int z) {
+        return HaliteTools.minesJungle(player.getHeldItem()) ? super.getPlayerRelativeBlockHardness(player, world, x, y, z) : 0;
+    }
 
-        public static void onSpeed(PlayerEvent.BreakSpeed e) {
-            if (e.block instanceof BlockJungleOre && !HaliteTools.minesJungle(e.entityPlayer.getHeldItem())) e.newSpeed = 0;
-        }
-
-        public static void onHarvest(PlayerEvent.HarvestCheck e) {
-            if (e.block instanceof BlockJungleOre) e.success = HaliteTools.minesJungle(e.entityPlayer.getHeldItem());
-        }
+    /** ...and only they get the gem out of it. */
+    @Override
+    public boolean canHarvestBlock(EntityPlayer player, int meta) {
+        return HaliteTools.minesJungle(player.getHeldItem());
     }
 }

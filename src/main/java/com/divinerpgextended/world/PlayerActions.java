@@ -18,7 +18,6 @@ import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.ItemPetCarrier;
 import com.divinerpgextended.arcana.PetTraining;
-import com.divinerpgextended.block.BlockJungleOre;
 import com.divinerpgextended.block.DreamCrops;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.ClockGuard;
@@ -114,12 +113,10 @@ public class PlayerActions {
         ItemPetWhistle.Events.onAttack(e);
         if (e.isCanceled()) return;
         NightmareHands.onMelee(e);
+        if (e.isCanceled()) return;
+        EntityTrainingDummy.Pickup.onAttack(e); // was NORMAL, the only step there; no other mod's listener sits between
     }
 
-    @SubscribeEvent
-    public void attackEntity(AttackEntityEvent e) {
-        EntityTrainingDummy.Pickup.onAttack(e);
-    }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void attackEntityLowest(AttackEntityEvent e) {
@@ -146,7 +143,6 @@ public class PlayerActions {
         PerkEffects.onBreakSpeed(e);
         MiningTiers.onSpeed(e);
         CorruptedGear.onSpeed(e);
-        BlockJungleOre.Handler.onSpeed(e);
         ItemIcePick.Handler.onBreakSpeed(e);
         PetTraining.onBreakSpeed(e);
         Nightmare.onBreakSpeed(e);
@@ -250,10 +246,6 @@ public class PlayerActions {
         RangedRoles.onBreak(e);
     }
 
-    @SubscribeEvent
-    public void harvestCheck(PlayerEvent.HarvestCheck e) {
-        BlockJungleOre.Handler.onHarvest(e);
-    }
 
     @SubscribeEvent
     public void anvilUpdate(AnvilUpdateEvent e) {
