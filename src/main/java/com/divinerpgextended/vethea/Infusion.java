@@ -204,4 +204,30 @@ public final class Infusion {
         for (Recipe r : all()) if (same(t, r.template) && (r.tempered == null || r.tempered == tempered(t))) l.add(r);
         return l;
     }
+
+    /** decrStackSize of the altar: the result slot is taken with its cost, an input as usual, then the result is recomputed. */
+    public static ItemStack decr(ItemStack[] inv, int slot, int n) {
+        if (inv == null || slot < 0 || slot >= inv.length || inv[slot] == null || n <= 0) return null;
+        if (slot == 2) return takeResult(inv);
+        ItemStack out;
+        if (inv[slot].stackSize <= n) {
+            out = inv[slot];
+            inv[slot] = null;
+        } else {
+            out = inv[slot].splitStack(n);
+            if (inv[slot].stackSize <= 0) inv[slot] = null;
+        }
+        update(inv);
+        return out;
+    }
+
+    /** setInventorySlotContents of the altar: nothing is put into the result slot (it is only computed), an input as usual. */
+    public static void set(net.minecraft.inventory.IInventory altar, ItemStack[] inv, int slot, ItemStack s) {
+        if (inv == null || slot < 0 || slot >= inv.length) return;
+        if (slot != 2) {
+            inv[slot] = s;
+            if (s != null && s.stackSize > altar.getInventoryStackLimit()) s.stackSize = altar.getInventoryStackLimit();
+        }
+        update(inv);
+    }
 }

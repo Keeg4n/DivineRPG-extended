@@ -60,9 +60,6 @@ public class TransformerTargetsTest {
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
             "net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern", "net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
-        need("VetheaTransformer", "net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable",
-            "net.divinerpg.blocks.vethea.container.SlotInfusion", "net.divinerpg.entities.vethea.EntityLheiva",
-            "net.divinerpg.utils.events.EventArmorTick");
         // other mods of the modpack
         need("AreaBreakTransformer", "WayofTime.alchemicalWizardry.common.items.BoundPickaxe", "WayofTime.alchemicalWizardry.common.items.BoundAxe",
             "WayofTime.alchemicalWizardry.common.items.BoundShovel", "vazkii.botania.common.item.equipment.tool.ToolCommons",

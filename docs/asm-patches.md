@@ -47,7 +47,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | Transformer | Target | What it does |
 |---|---|---|
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
-| VetheaTransformer | infusion table, `EntityLheiva`, `EventArmorTick` | infusion recipes, L'Heiva without the belt, Vethea armor rules |
 
 ## Fixes in other mods of the modpack - belong in those mods' forks
 
