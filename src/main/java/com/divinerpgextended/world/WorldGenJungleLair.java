@@ -1,6 +1,5 @@
 package com.divinerpgextended.world;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,9 +14,9 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraft.world.gen.ChunkProviderGenerate;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraft.world.gen.structure.MapGenScatteredFeature;
-import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
@@ -29,7 +28,7 @@ import cpw.mods.fml.common.IWorldGenerator;
 
 /**
  * Jungle: Jungle Ore (only in jungles, deep) and the lair of the Ancient Dramcryx under the vanilla jungle temple.
- * We find the temple in the vanilla structure generator (by reflection on field types - names differ in development and in game); the lair
+ * We find the temple in the vanilla structure generator (its fields are opened by the access transformer); the lair
  * is built when all the temple's chunks are already populated (otherwise the temple, when completed, would bury the descent). From the temple a
  * moss-lined well with a spiral staircase leads down to the abandoned underground city ({@link LairDomes.JungleCity}); the altar is on the arena at the center
  * of the city ({@link #ALTAR_DZ} north of its center; the boss stands at the center).
@@ -65,32 +64,18 @@ public class WorldGenJungleLair implements IWorldGenerator {
 
     // ---------------------------------------------------------------- temples
 
-    private static Field scattered, structures;
-
-    /** Bounding boxes of jungle temples that the vanilla generator has already planned. */
+    /** Bounding boxes of jungle temples that the vanilla generator has already planned (another world generator - none, we do not know its temples). */
     @SuppressWarnings("unchecked")
     public static List<StructureBoundingBox> temples(IChunkProvider gen) {
         List<StructureBoundingBox> out = new ArrayList<StructureBoundingBox>();
-        try {
-            if (scattered == null) {
-                for (Class<?> c = gen.getClass(); c != null && scattered == null; c = c.getSuperclass())
-                    for (Field f : c.getDeclaredFields()) if (MapGenScatteredFeature.class.isAssignableFrom(f.getType())) scattered = f;
-                for (Field f : MapGenStructure.class.getDeclaredFields()) if (Map.class.isAssignableFrom(f.getType())) structures = f;
-                if (scattered != null) scattered.setAccessible(true);
-                if (structures != null) structures.setAccessible(true);
+        MapGenScatteredFeature g = gen instanceof ChunkProviderGenerate ? ((ChunkProviderGenerate) gen).scatteredFeatureGenerator : null;
+        if (g == null) return out;
+        for (Object o : ((Map<Object, Object>) g.structureMap).values()) {
+            StructureStart s = (StructureStart) o;
+            for (Object c : s.getComponents()) if (((StructureComponent) c).getClass().getName().contains("JunglePyramid")) {
+                out.add(((StructureComponent) c).getBoundingBox());
+                break;
             }
-            if (scattered == null || structures == null || !scattered.getDeclaringClass().isInstance(gen)) return out;
-            Object g = scattered.get(gen);
-            if (g == null) return out;
-            for (Object o : ((Map<Object, Object>) structures.get(g)).values()) {
-                StructureStart s = (StructureStart) o;
-                for (Object c : s.getComponents()) if (((StructureComponent) c).getClass().getName().contains("JunglePyramid")) {
-                    out.add(((StructureComponent) c).getBoundingBox());
-                    break;
-                }
-            }
-        } catch (Exception ex) {
-            // another world generator (biome mods) - we do not know the temples
         }
         return out;
     }
