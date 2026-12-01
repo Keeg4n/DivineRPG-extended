@@ -1,6 +1,7 @@
 package com.divinerpgextended.registry;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 
 import com.divinerpgextended.block.BlockBossAltar;
 import com.divinerpgextended.block.BlockBrazier;
@@ -9,7 +10,7 @@ import com.divinerpgextended.block.BlockBubbleCurtain;
 import com.divinerpgextended.block.BlockBurrow;
 import com.divinerpgextended.block.BlockCarcinusHeart;
 import com.divinerpgextended.block.BlockHearth;
-import com.divinerpgextended.block.BlockRimeOre;
+import com.divinerpgextended.block.BlockPlain;
 import com.divinerpgextended.block.BlockSharkNest;
 import com.divinerpgextended.block.BlockTrapFloor;
 import com.divinerpgextended.station.BlockWandererAnvil;
@@ -88,7 +89,10 @@ public final class ModBlocks {
         GameRegistry.registerBlock(brazier, "brazier");
         throneAltar = new BlockBossAltar(BlockBossAltar.THRONE);
         GameRegistry.registerBlock(throneAltar, "throneAltar");
-        rimeOre = new BlockRimeOre();
+        // Rime Ore: deep in Iceika, in frozen stone. Mined with an iron pickaxe and better, smelts into a Rime Ingot
+        rimeOre = new BlockPlain(Material.rock, Block.soundTypePiston).setHardness(3.0F).setResistance(5.0F).setBlockName("dre.rimeOre")
+            .setBlockTextureName("divinerpgextended:rimeOre");
+        rimeOre.setHarvestLevel("pickaxe", 2);
         GameRegistry.registerBlock(rimeOre, "rimeOre");
         tombAltar = new BlockBossAltar(BlockBossAltar.TOMB);
         GameRegistry.registerBlock(tombAltar, "tombAltar");
@@ -108,9 +112,12 @@ public final class ModBlocks {
             worldTorch[w.ordinal()] = new com.divinerpgextended.block.BlockWorldTorch(w, TORCH_COLOR[w.ordinal()]);
             GameRegistry.registerBlock(worldTorch[w.ordinal()], "worldTorch_" + w.key());
         }
+        // twilight world lamps - a pair to Divine's Eden lamp (the same flickering frame, the world's color): full light, crafted as in Divine
+        // (iron around a world shard); addon structures are lit with them instead of glowstone
         for (com.divinerpgextended.world.twilight.TwilightWorld w : com.divinerpgextended.world.twilight.TwilightWorld.values()) {
             if (w == com.divinerpgextended.world.twilight.TwilightWorld.EDEN) continue;
-            worldLamp[w.ordinal()] = new com.divinerpgextended.block.BlockWorldLamp(w);
+            worldLamp[w.ordinal()] = new BlockPlain(Material.glass, Block.soundTypeGlass).setHardness(3.0F).setResistance(10.0F).setLightLevel(1.0F)
+                .setBlockName("dre.worldLamp." + w.key()).setBlockTextureName("divinerpgextended:world_lamp_" + w.key());
             GameRegistry.registerBlock(worldLamp[w.ordinal()], "worldLamp_" + w.key());
         }
         for (com.divinerpgextended.block.BlockVetheaPlanks.Wood w : com.divinerpgextended.block.BlockVetheaPlanks.Wood.values()) {
@@ -203,8 +210,11 @@ public final class ModBlocks {
         GameRegistry.registerBlock(cloud, "cloud");
         windTotem = new com.divinerpgextended.block.BlockWindTotem();
         GameRegistry.registerBlock(windTotem, "windTotem");
+        // gate stones: the portal frame to the next twilight world (the Eden Gate Stone - to Wildwood and so on), assembled from blocks of the
+        // world's stones around the guardian heart that the Great Cadillion of that world drops
         for (com.divinerpgextended.world.CadillionWorld w : com.divinerpgextended.world.CadillionWorld.values()) {
-            gateStone[w.ordinal()] = new com.divinerpgextended.block.BlockGateStone(w);
+            gateStone[w.ordinal()] = new BlockPlain(Material.rock, Block.soundTypeStone).setHardness(3.0F).setResistance(30.0F).setLightLevel(0.4F)
+                .setBlockName("dre.gateStone." + w.key()).setBlockTextureName("divinerpgextended:gate_stone_" + w.key());
             GameRegistry.registerBlock(gateStone[w.ordinal()], "gateStone_" + w.key());
         }
     }

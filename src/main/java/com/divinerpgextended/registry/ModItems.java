@@ -8,7 +8,6 @@ import com.divinerpgextended.entity.EntityFrostCharge;
 import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 import com.divinerpgextended.item.ItemCadillionCall;
-import com.divinerpgextended.item.ItemDeepShell;
 import com.divinerpgextended.item.ItemIcePick;
 import com.divinerpgextended.item.ItemLairMap;
 import com.divinerpgextended.entity.EntityLairCrab;
@@ -106,7 +105,8 @@ public final class ModItems {
         GameRegistry.registerItem(timeGear, "timeGear");
         cadillionCall = new ItemCadillionCall();
         GameRegistry.registerItem(cadillionCall, "cadillionCall");
-        deepShell = new ItemDeepShell();
+        // Shell of the Deep: a Carcinus drop, the key to the Snow Glacon altar
+        deepShell = new ItemTrophy("dre.deepShell", "divinerpgextended:deep_shell", "dre.tooltip.deep_shell", true, net.minecraft.util.EnumChatFormatting.GRAY);
         GameRegistry.registerItem(deepShell, "deepShell");
         lairMap = new ItemLairMap();
         GameRegistry.registerItem(lairMap, "lairMap");
