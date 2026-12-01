@@ -208,20 +208,14 @@ public enum TwilightWorld {
         }
     }
 
+    /** The armor set of this world. */
+    public com.divinerpgextended.gear.DivineSet armorSet() {
+        return com.divinerpgextended.gear.DivineSet.valueOf(name());
+    }
+
     /** The full armor set of this world: helmet, chestplate, leggings, boots. */
     public Item[] armor() {
-        switch (this) {
-            case EDEN: return new Item[] { net.divinerpg.utils.items.TwilightItemsArmor.edenHelmet, net.divinerpg.utils.items.TwilightItemsArmor.edenChestplate,
-                net.divinerpg.utils.items.TwilightItemsArmor.edenLeggings, net.divinerpg.utils.items.TwilightItemsArmor.edenBoots };
-            case WILDWOOD: return new Item[] { net.divinerpg.utils.items.TwilightItemsArmor.wildwoodHelmet, net.divinerpg.utils.items.TwilightItemsArmor.wildwoodChestplate,
-                net.divinerpg.utils.items.TwilightItemsArmor.wildwoodLeggings, net.divinerpg.utils.items.TwilightItemsArmor.wildwoodBoots };
-            case APALACHIA: return new Item[] { net.divinerpg.utils.items.TwilightItemsArmor.apalachiaHelmet, net.divinerpg.utils.items.TwilightItemsArmor.apalachiaChestplate,
-                net.divinerpg.utils.items.TwilightItemsArmor.apalachiaLeggings, net.divinerpg.utils.items.TwilightItemsArmor.apalachiaBoots };
-            case SKYTHERN: return new Item[] { net.divinerpg.utils.items.TwilightItemsArmor.skythernHelmet, net.divinerpg.utils.items.TwilightItemsArmor.skythernChestplate,
-                net.divinerpg.utils.items.TwilightItemsArmor.skythernLeggings, net.divinerpg.utils.items.TwilightItemsArmor.skythernBoots };
-            default: return new Item[] { net.divinerpg.utils.items.TwilightItemsArmor.mortumHelmet, net.divinerpg.utils.items.TwilightItemsArmor.mortumChestplate,
-                net.divinerpg.utils.items.TwilightItemsArmor.mortumLeggings, net.divinerpg.utils.items.TwilightItemsArmor.mortumBoots };
-        }
+        return armorSet().pieces();
     }
 
     /** World mobs for ruins guards and dungeon spawners. */

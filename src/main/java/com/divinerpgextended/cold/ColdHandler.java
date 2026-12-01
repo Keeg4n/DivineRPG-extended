@@ -7,7 +7,6 @@ import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.ItemsFood;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -25,9 +24,10 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.block.BlockBrazier;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
-import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -66,11 +66,6 @@ public class ColdHandler {
         FOOD.put(Items.mushroom_stew, 20);
         FOOD.put(Items.baked_potato, 10);
     }
-
-    private static final Item[] SANTA = { IceikaItems.santaCap, IceikaItems.santaTunic, IceikaItems.santaPants,
-        IceikaItems.santaBoots };
-    private static final Item[] FROZEN = { VanillaItemsArmor.frozenHelmet, VanillaItemsArmor.frozenBody,
-        VanillaItemsArmor.frozenLegs, VanillaItemsArmor.frozenBoots };
 
     private static NBTTagCompound data(EntityPlayer p) {
         NBTTagCompound d = p.getEntityData();
@@ -123,7 +118,7 @@ public class ColdHandler {
             boolean nearHeat = nearHeat(p);
             heat = nearHeat ? heat + 1 : 0;
             if (heat >= HEAT_SECONDS) warm = WARM_SECONDS;
-            if (PerkEffects.wears(p, SANTA) || ArmorData.hasEquippedPerk(p, Perk.WARMTH)
+            if (Gear.wears(p, DivineSet.SANTA) || ArmorData.hasEquippedPerk(p, Perk.WARMTH)
                 || com.divinerpgextended.magic.ArcaneEffects.warm(p)) cold -= 3; // Santa, "Warmth" and the Inner Heat potion warm up
             else if (nearHeat) cold -= 4;
             else if (warm > 0) cold -= 1;
@@ -131,7 +126,7 @@ public class ColdHandler {
                 float r = RATE;
                 if (p.isInWater()) r *= 2;
                 if (blizzard) r *= 3;
-                if (PerkEffects.wears(p, FROZEN)) r *= 0.5F;
+                if (Gear.wears(p, DivineSet.FROZEN)) r *= 0.5F;
                 if (com.divinerpgextended.trinket.TrinketEffects.wears(p, com.divinerpgextended.trinket.Trinket.WARM_SCARF)) r *= 0.5F;
                 if (com.divinerpgextended.trinket.TrinketEffects.wears(p, com.divinerpgextended.trinket.Trinket.ICE_BROOCH)) r *= 0.67F;
                 cold += r;
@@ -212,7 +207,7 @@ public class ColdHandler {
         if (attacker == null || !attacker.getClass()
             .getName()
             .startsWith("net.divinerpg.entities.iceika")) return;
-        if (PerkEffects.wears((EntityPlayer) event.entityLiving, FROZEN)) {
+        if (Gear.wears((EntityPlayer) event.entityLiving, DivineSet.FROZEN)) {
             event.ammount *= 0.9F;
             com.divinerpgextended.debug.Debug.note(event.entityLiving, "Frozen set: x0.9 from Iceika mobs");
         }

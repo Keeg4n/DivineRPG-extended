@@ -1,7 +1,6 @@
 package com.divinerpgextended.perk;
 
 import net.divinerpg.utils.items.IceikaItems;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -14,6 +13,8 @@ import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.FrostPowers;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.entity.ThroneCombat;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -32,10 +33,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public class IceikaCombat {
 
-    private static final Item[] SANTA = { IceikaItems.santaCap, IceikaItems.santaTunic, IceikaItems.santaPants,
-        IceikaItems.santaBoots };
-    private static final Item[] FROZEN = { VanillaItemsArmor.frozenHelmet, VanillaItemsArmor.frozenBody,
-        VanillaItemsArmor.frozenLegs, VanillaItemsArmor.frozenBoots };
     private static final String HEAL_TICK = "dreFrossivence", CHILL = "dreChill";
     private static final int COOLDOWN = 40;
 
@@ -43,7 +40,7 @@ public class IceikaCombat {
         Entity attacker = event.source.getEntity();
         if (event.entityLiving instanceof EntityPlayer) {
             EntityPlayer p = (EntityPlayer) event.entityLiving;
-            if (attacker != null && attacker != p && ColdHandler.inIceika(p) && PerkEffects.wears(p, SANTA)) {
+            if (attacker != null && attacker != p && ColdHandler.inIceika(p) && Gear.wears(p, DivineSet.SANTA)) {
                 event.ammount *= 0.6F;
                 com.divinerpgextended.debug.Debug.note(p, "Santa in Iceika, addon bonus on top of Divine: x0.6");
             }
@@ -87,7 +84,7 @@ public class IceikaCombat {
         }
         if (p.getHealth() <= 0 || p.getHealth() >= 20) return; // Divine heals only below 20 - we do not spend the cooldown
         d.setLong(HEAL_TICK, now);
-        boolean santa = PerkEffects.wears(p, SANTA), frozen = PerkEffects.wears(p, FROZEN);
+        boolean santa = Gear.wears(p, DivineSet.SANTA), frozen = Gear.wears(p, DivineSet.FROZEN);
         if ((santa || frozen) && p.getHealth() < p.getMaxHealth()) {
             p.heal(p.getMaxHealth() / 2);
             com.divinerpgextended.debug.Debug.note(p, "Frossivence with the ice set: heals half health");

@@ -3,7 +3,6 @@ package com.divinerpgextended.perk;
 import java.util.List;
 import java.util.Random;
 
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
@@ -14,7 +13,6 @@ import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -62,26 +60,16 @@ public class Scythe {
 
     // ---------------- sets ----------------
 
-    private static boolean wears(EntityPlayer p, Item boots, Item legs, Item body, Item helmet) {
-        Item[] want = { boots, legs, body, helmet };
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.inventory.armorItemInSlot(i);
-            if (s == null || s.getItem() != want[i]) return false;
-        }
-        return true;
-    }
-
     public static boolean jackSet(EntityPlayer p) {
-        return wears(p, VanillaItemsArmor.jackOManBoots, VanillaItemsArmor.jackOManLegs, VanillaItemsArmor.jackOManBody, VanillaItemsArmor.jackOManHelmet);
+        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.JACK_O_MAN);
     }
 
     public static boolean skelemanSet(EntityPlayer p) {
-        return wears(p, VanillaItemsArmor.skelemanBoots, VanillaItemsArmor.skelemanLegs, VanillaItemsArmor.skelemanBody, VanillaItemsArmor.skelemanHelmet);
+        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.SKELEMAN);
     }
 
     public static boolean reaperSet(EntityPlayer p) {
-        return wears(p, VanillaItemsArmor.witherReaperBoots, VanillaItemsArmor.witherReaperLegs, VanillaItemsArmor.witherReaperBody,
-            VanillaItemsArmor.witherReaperHelmet);
+        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.WITHER_REAPER);
     }
 
     public static float fearChance(EntityPlayer p) {

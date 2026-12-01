@@ -1,10 +1,8 @@
 package com.divinerpgextended.world.twilight;
 
 import net.divinerpg.utils.config.ConfigurationHelper;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -28,7 +26,6 @@ public class EdenSun {
 
     public static final float FULL_SECONDS = 300F, SHADE_COOL = 1F, WATER_COOL = 5F, AWAY_COOL = 5F;
     private static final String KEY = "dreSunHeat";
-    private static final Item[] FROZEN = { VanillaItemsArmor.frozenHelmet, VanillaItemsArmor.frozenBody, VanillaItemsArmor.frozenLegs, VanillaItemsArmor.frozenBoots };
 
     private static NBTTagCompound data(EntityPlayer p) {
         NBTTagCompound d = p.getEntityData();
@@ -46,7 +43,7 @@ public class EdenSun {
 
     /** How many times faster than normal this player heats up in the sun. */
     public static float rate(EntityPlayer p) {
-        if (PerkEffects.wears(p, FROZEN) || com.divinerpgextended.accessory.Accessories.wears(p, com.divinerpgextended.trinket.Trinket.SUN_HALO)) return 0F;
+        if (com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.FROZEN) || com.divinerpgextended.accessory.Accessories.wears(p, com.divinerpgextended.trinket.Trinket.SUN_HALO)) return 0F;
         return PerkEffects.wearsFireArmor(p) || HomeArmor.wears(p, TwilightWorld.EDEN, false) || ArmorData.equippedTier(p) >= 2 || ArmorData.hasEquippedPerk(p, Perk.COLD_AURA) ? 0.5F : 1F;
     }
 

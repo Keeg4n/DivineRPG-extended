@@ -273,17 +273,8 @@ public final class ArmorData {
         // R1 - the final sets ({@link ArmorCore}), the Wanderer is forged from them; elite realmite is just an improved R0
         if (ArmorCore.wornSet(player) != null) return 1;
         int best = 0;
-        for (ArmorTier t : ArmorTier.values()) if (wearsSet(player, t.donorSet())) best = Math.max(best, t.tier);
+        for (ArmorTier t : ArmorTier.values()) if (com.divinerpgextended.gear.Gear.wears(player, t.donor)) best = Math.max(best, t.tier);
         return best;
-    }
-
-    /** set = [helmet, chestplate, leggings, boots]; player slots: 0 boots, 1 leggings, 2 chestplate, 3 helmet. */
-    private static boolean wearsSet(EntityPlayer player, Item[] set) {
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = player.getCurrentArmor(i);
-            if (s == null || s.getItem() != set[3 - i]) return false;
-        }
-        return true;
     }
 
     /** A perk works only if it is on all four pieces of the worn set; the Crown property - if the Crown is the same on all R8 pieces. */

@@ -1,10 +1,10 @@
 package com.divinerpgextended.world;
 
-import net.divinerpg.utils.items.TwilightItemsArmor;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.item.Item;
 
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.gear.DivineSet;
 
 /**
  * Tempering tiers of Wanderer armor R2-R7: each twilight world adds its own tier. The donor is a full armor set of the world,
@@ -12,43 +12,27 @@ import com.divinerpgextended.boss.Boss;
  */
 public enum ArmorTier {
 
-    R2_EDEN(2, Boss.CADILLION_EDEN),
-    R3_WILDWOOD(3, Boss.CADILLION_WILDWOOD),
-    R4_APALACHIA(4, Boss.CADILLION_APALACHIA),
-    R5_SKYTHERN(5, Boss.CADILLION_SKYTHERN),
-    R6_MORTUM(6, Boss.TWILIGHT_DEMON),
-    R7_HALITE(7, Boss.KAROT);
+    R2_EDEN(2, Boss.CADILLION_EDEN, DivineSet.EDEN),
+    R3_WILDWOOD(3, Boss.CADILLION_WILDWOOD, DivineSet.WILDWOOD),
+    R4_APALACHIA(4, Boss.CADILLION_APALACHIA, DivineSet.APALACHIA),
+    R5_SKYTHERN(5, Boss.CADILLION_SKYTHERN, DivineSet.SKYTHERN),
+    R6_MORTUM(6, Boss.TWILIGHT_DEMON, DivineSet.MORTUM),
+    R7_HALITE(7, Boss.KAROT, DivineSet.HALITE);
 
     public final int tier;
     public final Boss boss;
+    /** The donor: the full armor set of the world. */
+    public final DivineSet donor;
 
-    ArmorTier(int tier, Boss boss) {
+    ArmorTier(int tier, Boss boss, DivineSet donor) {
         this.tier = tier;
         this.boss = boss;
+        this.donor = donor;
     }
 
     /** [helmet, chestplate, leggings, boots] */
     public Item[] donorSet() {
-        switch (this) {
-            case R2_EDEN:
-                return new Item[] { TwilightItemsArmor.edenHelmet, TwilightItemsArmor.edenChestplate,
-                    TwilightItemsArmor.edenLeggings, TwilightItemsArmor.edenBoots };
-            case R3_WILDWOOD:
-                return new Item[] { TwilightItemsArmor.wildwoodHelmet, TwilightItemsArmor.wildwoodChestplate,
-                    TwilightItemsArmor.wildwoodLeggings, TwilightItemsArmor.wildwoodBoots };
-            case R4_APALACHIA:
-                return new Item[] { TwilightItemsArmor.apalachiaHelmet, TwilightItemsArmor.apalachiaChestplate,
-                    TwilightItemsArmor.apalachiaLeggings, TwilightItemsArmor.apalachiaBoots };
-            case R5_SKYTHERN:
-                return new Item[] { TwilightItemsArmor.skythernHelmet, TwilightItemsArmor.skythernChestplate,
-                    TwilightItemsArmor.skythernLeggings, TwilightItemsArmor.skythernBoots };
-            case R6_MORTUM:
-                return new Item[] { TwilightItemsArmor.mortumHelmet, TwilightItemsArmor.mortumChestplate,
-                    TwilightItemsArmor.mortumLeggings, TwilightItemsArmor.mortumBoots };
-            default:
-                return new Item[] { TwilightItemsArmor.haliteHelmet, TwilightItemsArmor.haliteChestplate,
-                    TwilightItemsArmor.haliteLeggings, TwilightItemsArmor.haliteBoots };
-        }
+        return donor.pieces();
     }
 
     public Item fuel() {

@@ -21,12 +21,8 @@ public class HomeArmor {
 
     /** A full set of this world on the player; tempered - and all pieces are tempered. */
     public static boolean wears(EntityPlayer p, TwilightWorld tw, boolean tempered) {
-        Item[] set = tw.armor();
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.getCurrentArmor(3 - i);
-            if (s == null || s.getItem() != set[i]) return false;
-            if (tempered && !com.divinerpgextended.item.TemperRecipe.tempered(s)) return false;
-        }
+        if (!com.divinerpgextended.gear.Gear.wears(p, tw.armorSet())) return false;
+        if (tempered) for (int i = 0; i < 4; i++) if (!com.divinerpgextended.item.TemperRecipe.tempered(p.getCurrentArmor(i))) return false;
         return true;
     }
 

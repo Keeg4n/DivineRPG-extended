@@ -1,6 +1,5 @@
 package com.divinerpgextended.item;
 
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -25,25 +24,9 @@ public enum ArmorCore {
         return name().toLowerCase();
     }
 
-    /** Set variants (End has colors): [variant][helmet, chestplate, leggings, boots]. Divine's fields are read at call time: they are filled in its preInit. */
+    /** Set variants (End has colors): [variant][helmet, chestplate, leggings, boots]. */
     private Item[][] sets() {
-        switch (this) {
-            case SHADOW:
-                return new Item[][] { { VanillaItemsArmor.shadowHelmet, VanillaItemsArmor.shadowBody, VanillaItemsArmor.shadowLegs, VanillaItemsArmor.shadowBoots } };
-            case BEDROCK:
-                return new Item[][] { { VanillaItemsArmor.bedrockHelmet, VanillaItemsArmor.bedrockBody, VanillaItemsArmor.bedrockLegs, VanillaItemsArmor.bedrockBoots } };
-            case ENDER:
-                return new Item[][] { { VanillaItemsArmor.enderHelmet, VanillaItemsArmor.enderBody, VanillaItemsArmor.enderLegs, VanillaItemsArmor.enderBoots },
-                    { VanillaItemsArmor.redEnderHelmet, VanillaItemsArmor.redEnderBody, VanillaItemsArmor.redEnderLegs, VanillaItemsArmor.redEnderBoots },
-                    { VanillaItemsArmor.blueEnderHelmet, VanillaItemsArmor.blueEnderBody, VanillaItemsArmor.blueEnderLegs, VanillaItemsArmor.blueEnderBoots },
-                    { VanillaItemsArmor.greenEnderHelmet, VanillaItemsArmor.greenEnderBody, VanillaItemsArmor.greenEnderLegs, VanillaItemsArmor.greenEnderBoots },
-                    { VanillaItemsArmor.yellowEnderHelmet, VanillaItemsArmor.yellowEnderBody, VanillaItemsArmor.yellowEnderLegs, VanillaItemsArmor.yellowEnderBoots },
-                    { VanillaItemsArmor.grayEnderHelmet, VanillaItemsArmor.grayEnderBody, VanillaItemsArmor.grayEnderLegs, VanillaItemsArmor.grayEnderBoots } };
-            case CORRUPTED:
-                return new Item[][] { { VanillaItemsArmor.corruptedHelmet, VanillaItemsArmor.corruptedBody, VanillaItemsArmor.corruptedLegs, VanillaItemsArmor.corruptedBoots } };
-            default:
-                return new Item[][] { { VanillaItemsArmor.divineHelmet, VanillaItemsArmor.divineBody, VanillaItemsArmor.divineLegs, VanillaItemsArmor.divineBoots } };
-        }
+        return com.divinerpgextended.gear.DivineSet.valueOf(name()).variants();
     }
 
     /** Set variants from outside (NEI): [variant][helmet, chestplate, leggings, boots]. */

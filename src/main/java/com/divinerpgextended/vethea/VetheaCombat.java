@@ -12,7 +12,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -99,31 +98,12 @@ public class VetheaCombat {
 
     // ---------------- Vethean armor ----------------
 
-    private static final String[] TIERS = { "degraded", "finished", "glistening", "demonized", "tormented" };
-    private static final String[] HEADS = { "Helmet", "Mask", "Hood" };
-    private static Item[][] sets;
-
-    private static synchronized Item[][] sets() {
-        if (sets != null) return sets;
-        // [tier][0..2 helmet/mask/hood, 3 chestplate, 4 leggings, 5 boots]
-        Item[][] s = new Item[TIERS.length][6];
-        for (int t = 0; t < TIERS.length; t++) {
-            for (int h = 0; h < 3; h++) s[t][h] = Infusion.vethea(TIERS[t] + HEADS[h]);
-            s[t][3] = Infusion.vethea(TIERS[t] + "Body", TIERS[t] + "Chestplate");
-            s[t][4] = Infusion.vethea(TIERS[t] + "Legs", TIERS[t] + "Leggings");
-            s[t][5] = Infusion.vethea(TIERS[t] + "Boots");
-        }
-        return sets = s;
-    }
-
     /** Full Vethean set: {tier 1..5, head 0 helmet / 1 mask / 2 hood} or null. */
     public static int[] vetheanSet(EntityPlayer p) {
-        Item[][] s = sets();
-        ItemStack head = p.getCurrentArmor(3), body = p.getCurrentArmor(2), legs = p.getCurrentArmor(1), boots = p.getCurrentArmor(0);
-        if (head == null || body == null || legs == null || boots == null) return null;
-        for (int t = 0; t < s.length; t++) {
-            if (body.getItem() != s[t][3] || legs.getItem() != s[t][4] || boots.getItem() != s[t][5]) continue;
-            for (int h = 0; h < 3; h++) if (s[t][h] != null && head.getItem() == s[t][h]) return new int[] { t + 1, h };
+        for (com.divinerpgextended.gear.DivineSet s : com.divinerpgextended.gear.DivineSet.VETHEA) {
+            if (!com.divinerpgextended.gear.Gear.wearsBody(p, s)) continue;
+            int h = com.divinerpgextended.gear.Gear.head(p, s);
+            if (h >= 0) return new int[] { s.vetheaTier(), h };
         }
         return null;
     }

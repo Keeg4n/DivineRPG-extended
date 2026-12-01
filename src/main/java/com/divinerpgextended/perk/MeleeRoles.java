@@ -115,8 +115,7 @@ public class MeleeRoles {
     /** Crit without a jump: the full Terran set, on the ground; like the regular crit - not mounted and not blind. In the Vethea nightmare foreign sets are silent. */
     static boolean terranCrit(EntityPlayer p) {
         return p.onGround && p.ridingEntity == null && !p.isPotionActive(net.minecraft.potion.Potion.blindness)
-            && PerkEffects.wears(p, new Item[] { net.divinerpg.utils.items.VanillaItemsArmor.terranHelmet, net.divinerpg.utils.items.VanillaItemsArmor.terranBody,
-                net.divinerpg.utils.items.VanillaItemsArmor.terranLegs, net.divinerpg.utils.items.VanillaItemsArmor.terranBoots })
+            && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.TERRAN)
             && !com.divinerpgextended.vethea.Nightmare.active(p);
     }
 

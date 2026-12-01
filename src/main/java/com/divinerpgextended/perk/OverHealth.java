@@ -1,12 +1,11 @@
 package com.divinerpgextended.perk;
 
-import net.divinerpg.utils.items.ArcanaItems;
-import net.divinerpg.utils.items.TwilightItemsArmor;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.debug.Debug;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -17,23 +16,15 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public class OverHealth {
 
-    private static boolean wears(EntityPlayer p, Object boots, Object legs, Object body, Object helmet) {
-        ItemStack b = p.inventory.armorItemInSlot(0), l = p.inventory.armorItemInSlot(1), c = p.inventory.armorItemInSlot(2),
-            h = p.inventory.armorItemInSlot(3);
-        return b != null && b.getItem() == boots && l != null && l.getItem() == legs && c != null && c.getItem() == body && h != null
-            && h.getItem() == helmet;
-    }
-
     public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         float hp = p.getHealth(), max = p.getMaxHealth();
         if (hp < 20.0F || hp >= max || hp <= 0) return;
-        if (wears(p, ArcanaItems.vemosBoots, ArcanaItems.vemosLegs, ArcanaItems.vemosBody, ArcanaItems.vemosHelmet)) {
+        if (Gear.wears(p, DivineSet.VEMOS)) {
             p.setHealth(Math.min(hp + 0.1F, max));
             if (p.ticksExisted % 20 == 0) Debug.note(p, "Vemos set: healing above 20 (up to " + max + ")");
-        } else if (p.isInsideOfMaterial(Material.water) && wears(p, TwilightItemsArmor.wildwoodBoots, TwilightItemsArmor.wildwoodLeggings,
-            TwilightItemsArmor.wildwoodChestplate, TwilightItemsArmor.wildwoodHelmet)) {
+        } else if (p.isInsideOfMaterial(Material.water) && Gear.wears(p, DivineSet.WILDWOOD)) {
             p.heal(0.25F);
             if (p.ticksExisted % 20 == 0) Debug.note(p, "Wildwood set in water: healing above 20 (up to " + max + ")");
         }

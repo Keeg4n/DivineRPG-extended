@@ -39,7 +39,7 @@ public final class ForeignTweaks {
      */
     public static int bedrockUnbreakable() {
         int n = 0;
-        for (Item i : new Item[] { VanillaItemsArmor.bedrockHelmet, VanillaItemsArmor.bedrockBody, VanillaItemsArmor.bedrockLegs, VanillaItemsArmor.bedrockBoots }) {
+        for (Item i : com.divinerpgextended.gear.DivineSet.BEDROCK.pieces()) {
             if (i == null) continue;
             i.setMaxDamage(0);
             if (i instanceof net.divinerpg.items.base.ItemDivineArmor) ((net.divinerpg.items.base.ItemDivineArmor) i).setUnbreakable(true);

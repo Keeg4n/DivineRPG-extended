@@ -4,10 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.divinerpg.utils.events.ArcanaHelper;
-import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.trinket.Trinket;
@@ -92,24 +89,12 @@ public final class ArcanaRules {
 
     /** Full Korma set. */
     public static boolean korma(EntityPlayer p) {
-        if (p == null) return false;
-        Item[] set = { ArcanaItems.kormaBoots, ArcanaItems.kormaLegs, ArcanaItems.kormaBody, ArcanaItems.kormaHelmet };
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.getCurrentArmor(i);
-            if (s == null || s.getItem() != set[i]) return false;
-        }
-        return true;
+        return p != null && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.KORMA);
     }
 
     /** Full Vemos set. */
     public static boolean vemos(EntityPlayer p) {
-        if (p == null) return false;
-        Item[] set = { ArcanaItems.vemosBoots, ArcanaItems.vemosLegs, ArcanaItems.vemosBody, ArcanaItems.vemosHelmet };
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.getCurrentArmor(i);
-            if (s == null || s.getItem() != set[i]) return false;
-        }
-        return true;
+        return p != null && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.VEMOS);
     }
 
     /** Arcana spend from Divine's code (instead of ArcanaHelper.useBar). */

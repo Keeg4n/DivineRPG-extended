@@ -9,7 +9,6 @@ import net.divinerpg.entities.vanilla.EntityKingCrab;
 import net.divinerpg.entities.vanilla.EntityLiopleurodon;
 import net.divinerpg.entities.vanilla.EntityShark;
 import net.divinerpg.entities.vanilla.EntityWhale;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
@@ -31,6 +30,8 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorData;
 
@@ -73,20 +74,6 @@ public class PerkEffects {
         return c == null || com.divinerpgextended.vethea.Nightmare.active(p) ? null : c;
     }
 
-    private static final Item[] KRAKEN = { VanillaItemsArmor.krakenHelmet, VanillaItemsArmor.krakenBody,
-        VanillaItemsArmor.krakenLegs, VanillaItemsArmor.krakenBoots };
-    private static final Item[] AQUASTRIVE = { VanillaItemsArmor.aquastriveHelmet, VanillaItemsArmor.aquastriveBody,
-        VanillaItemsArmor.aquastriveLegs, VanillaItemsArmor.aquastriveBoots };
-
-    /** Full Divine set: set = [helmet, chestplate, leggings, boots], player slots 0 boots ... 3 helmet. */
-    public static boolean wears(EntityPlayer p, Item[] set) {
-        for (int i = 0; i < 4; i++) {
-            ItemStack s = p.getCurrentArmor(i);
-            if (s == null || s.getItem() != set[3 - i]) return false;
-        }
-        return true;
-    }
-
     /** Aquatic creatures for the Kraken bonus. */
     public static boolean isAquatic(Entity e) {
         return e instanceof EntityShark || e instanceof EntityCrab || e instanceof EntityKingCrab
@@ -95,7 +82,7 @@ public class PerkEffects {
     }
 
     private static boolean aquaMiner(EntityPlayer p) {
-        return wears(p, AQUASTRIVE) || ArmorData.hasEquippedPerk(p, Perk.AQUA_MINER);
+        return Gear.wears(p, DivineSet.AQUASTRIVE) || ArmorData.hasEquippedPerk(p, Perk.AQUA_MINER);
     }
 
     public static void onAttack(LivingAttackEvent event) {
@@ -124,19 +111,14 @@ public class PerkEffects {
         }
     }
 
-    private static final Item[] INFERNO = { VanillaItemsArmor.infernoHelmet, VanillaItemsArmor.infernoBody,
-        VanillaItemsArmor.infernoLegs, VanillaItemsArmor.infernoBoots };
-    private static final Item[] NETHERITE = { VanillaItemsArmor.netheriteHelmet, VanillaItemsArmor.netheriteBody,
-        VanillaItemsArmor.netheriteLegs, VanillaItemsArmor.netheriteBoots };
-
     /** Fire armor: a full Inferno or Netherite set, or Wanderer armor with fire protection. */
     public static boolean wearsFireArmor(EntityPlayer p) {
-        return wears(p, INFERNO) || wears(p, NETHERITE) || ArmorData.hasEquippedPerk(p, Perk.FIRE_PROTECTION);
+        return Gear.wears(p, DivineSet.INFERNO) || Gear.wears(p, DivineSet.NETHERITE) || ArmorData.hasEquippedPerk(p, Perk.FIRE_PROTECTION);
     }
 
     /** Water armor: a full Kraken or Aquastrive set, or Wanderer armor with the water perk. */
     public static boolean wearsWaterArmor(EntityPlayer p) {
-        return wears(p, KRAKEN) || wears(p, AQUASTRIVE) || ArmorData.hasEquippedPerk(p, Perk.WATER_BREATHING)
+        return Gear.wears(p, DivineSet.KRAKEN) || Gear.wears(p, DivineSet.AQUASTRIVE) || ArmorData.hasEquippedPerk(p, Perk.WATER_BREATHING)
             || ArmorData.hasEquippedPerk(p, Perk.AQUA_MINER);
     }
 
@@ -173,17 +155,15 @@ public class PerkEffects {
             event.ammount *= (float) Config.carcinusWaterArmorFactor;
             com.divinerpgextended.debug.Debug.note(event.entityLiving, "Water armor against Carcinus claws: x" + Config.carcinusWaterArmorFactor);
         }
-        if (attacker instanceof EntityPlayer && isAquatic(event.entityLiving) && wears((EntityPlayer) attacker, KRAKEN)) {
+        if (attacker instanceof EntityPlayer && isAquatic(event.entityLiving) && Gear.wears((EntityPlayer) attacker, DivineSet.KRAKEN)) {
             event.ammount *= 1.5F;
             com.divinerpgextended.debug.Debug.note(attacker, "Kraken armor: against water mobs x1.5");
         } else if (event.entityLiving instanceof EntityPlayer && isAquatic(attacker)
-            && wears((EntityPlayer) event.entityLiving, KRAKEN)) {
+            && Gear.wears((EntityPlayer) event.entityLiving, DivineSet.KRAKEN)) {
                 event.ammount *= 0.7F;
                 com.divinerpgextended.debug.Debug.note(event.entityLiving, "Kraken armor: from water mobs x0.7");
             }
     }
-
-    private static final Item[] BEDROCK = { VanillaItemsArmor.bedrockHelmet, VanillaItemsArmor.bedrockBody, VanillaItemsArmor.bedrockLegs, VanillaItemsArmor.bedrockBoots };
 
     /**
      * Steadfastness: a full bedrock set or its core. The player stands still - protection accumulates: Resistance I, then II, no knockback
@@ -193,7 +173,7 @@ public class PerkEffects {
     public static void stance(EntityPlayer p) {
         net.minecraft.entity.ai.attributes.IAttributeInstance kb = p.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.knockbackResistance);
         net.minecraft.entity.ai.attributes.AttributeModifier cur = kb.getModifier(STANCE_ID);
-        boolean on = (wears(p, BEDROCK) || ArmorCore.worn(p) == ArmorCore.BEDROCK) && !com.divinerpgextended.vethea.Nightmare.active(p);
+        boolean on = (Gear.wears(p, DivineSet.BEDROCK) || ArmorCore.worn(p) == ArmorCore.BEDROCK) && !com.divinerpgextended.vethea.Nightmare.active(p);
         double[] s = STANCE.get(p);
         if (!on) {
             if (s != null) STANCE.remove(p);
@@ -229,7 +209,7 @@ public class PerkEffects {
     /** Infernal armor: a full Inferno or Netherite set - ore has a chance to drop already smelted, one to one, as from a furnace. */
     public static void onHarvest(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
         EntityPlayer p = e.harvester;
-        if (p == null || e.world.isRemote || e.isSilkTouching || !(wears(p, INFERNO) || wears(p, NETHERITE)) || com.divinerpgextended.vethea.Nightmare.active(p)) return;
+        if (p == null || e.world.isRemote || e.isSilkTouching || !(Gear.wears(p, DivineSet.INFERNO) || Gear.wears(p, DivineSet.NETHERITE)) || com.divinerpgextended.vethea.Nightmare.active(p)) return;
         boolean any = false;
         for (int i = 0; i < e.drops.size(); i++) {
             ItemStack s = e.drops.get(i);

@@ -8,7 +8,6 @@ import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.items.TwilightItemsArmor;
 import net.divinerpg.utils.items.TwilightItemsTools;
 import net.divinerpg.utils.items.TwilightItemsWeapons;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VanillaItemsTools;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
@@ -103,7 +102,7 @@ public final class TwilightCrafts {
      * ({@link com.divinerpgextended.perk.HomeArmor}).
      */
     public static Item[] prevArmor(TwilightWorld w) {
-        if (w == TwilightWorld.EDEN) return new Item[] { VanillaItemsArmor.divineHelmet, VanillaItemsArmor.divineBody, VanillaItemsArmor.divineLegs, VanillaItemsArmor.divineBoots };
+        if (w == TwilightWorld.EDEN) return com.divinerpgextended.gear.DivineSet.DIVINE.pieces();
         return TwilightWorld.values()[w.ordinal() - 1].armor();
     }
 

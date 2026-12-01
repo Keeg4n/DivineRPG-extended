@@ -9,12 +9,10 @@ import java.util.WeakHashMap;
 import net.divinerpg.entities.vanilla.EntityKingOfScorchers;
 import net.divinerpg.entities.vanilla.EntityScorcher;
 import net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersMeteor;
-import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -264,12 +262,8 @@ public class KingRace {
 
     /** A full Inferno or Netherite set. */
     public static boolean heatproof(EntityPlayer p) {
-        ItemStack[] a = p.inventory.armorInventory;
-        if (a[0] == null || a[1] == null || a[2] == null || a[3] == null) return false;
-        return a[0].getItem() == VanillaItemsArmor.infernoBoots && a[1].getItem() == VanillaItemsArmor.infernoLegs && a[2].getItem() == VanillaItemsArmor.infernoBody
-            && a[3].getItem() == VanillaItemsArmor.infernoHelmet
-            || a[0].getItem() == VanillaItemsArmor.netheriteBoots && a[1].getItem() == VanillaItemsArmor.netheriteLegs && a[2].getItem() == VanillaItemsArmor.netheriteBody
-                && a[3].getItem() == VanillaItemsArmor.netheriteHelmet;
+        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.INFERNO)
+            || com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.NETHERITE);
     }
 
     /** The king or his projectiles. */
