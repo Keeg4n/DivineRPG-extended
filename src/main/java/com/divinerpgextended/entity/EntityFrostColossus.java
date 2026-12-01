@@ -13,8 +13,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -48,7 +46,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * breaks the spell if it hits during the wind-up and causes confusion: raised dead with speed and strength
  * rush at their master, and he does not raise new ones for 8 seconds.
  */
-public class EntityFrostColossus extends EntityMob implements IBossDisplayData {
+public class EntityFrostColossus extends EntityDreBoss {
 
     public static final float SCALE = 9.0F;
     private static final int CAST_BLAST = 1, CAST_PRISON = 2, CAST_TICKS = 30;
@@ -83,16 +81,6 @@ public class EntityFrostColossus extends EntityMob implements IBossDisplayData {
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.26D);
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(160.0D); // sees the whole arena
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1.0D);
-    }
-
-    @Override
-    public boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     @Override

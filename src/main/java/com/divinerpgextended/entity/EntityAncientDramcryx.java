@@ -14,8 +14,6 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -34,7 +32,7 @@ import net.minecraft.world.WorldServer;
  * <li>At a quarter health - rage: everything more often.</li>
  * </ul>
  */
-public class EntityAncientDramcryx extends EntityMob implements IBossDisplayData {
+public class EntityAncientDramcryx extends EntityDreBoss {
 
     public static final float SCALE = 3.0F;
     public static final int SWEEP_EVERY = 100, SWEEP_WIND = 20, CHARGE_EVERY = 180, CHARGE_WIND = 20, CHARGE_TICKS = 30, STUN = 60;
@@ -63,11 +61,6 @@ public class EntityAncientDramcryx extends EntityMob implements IBossDisplayData
     }
 
     @Override
-    protected boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(1500);
@@ -75,11 +68,6 @@ public class EntityAncientDramcryx extends EntityMob implements IBossDisplayData
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.3);
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(48);
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1.0);
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     @Override

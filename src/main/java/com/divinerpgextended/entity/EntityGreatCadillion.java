@@ -13,9 +13,7 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.effect.EntityLightningBolt;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -34,7 +32,7 @@ import com.divinerpgextended.world.CadillionWorld;
  * Great Cadillion - a boss of the twilight dimensions (Eden, Wildwood, Apalachia, Skythern). The Cadillion model from Divine,
  * enlarged 2.5 times. It drops the time gear of its own dimension for the Wanderer's Clock.
  */
-public class EntityGreatCadillion extends EntityMob implements IBossDisplayData {
+public class EntityGreatCadillion extends EntityGroveBoss {
 
     private static final int DW_VARIANT = 20;
     private int abilityTimer = 100;
@@ -89,6 +87,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
         return dataWatcher.getWatchableObjectByte(DW_VARIANT);
     }
 
+    @Override
     public CadillionWorld world() {
         return CadillionWorld.byMeta(getVariant());
     }
@@ -101,19 +100,6 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(BossDamage.cadillionRawDamage(variant));
         setHealth(getMaxHealth());
     }
-
-    @Override
-    public boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
-    }
-
-    @Override
-    protected void fall(float distance) {}
 
     @Override
     public String getCommandSenderName() {
@@ -240,10 +226,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
         Class<? extends net.minecraft.entity.EntityLiving>[] mobs = tw.surfaceMobs(); // the grove is open to the sky
         Class<? extends net.minecraft.entity.EntityLiving> flyer = tw.flyer();
         // we count only its own minions: there are plenty of regular dimension mobs in the grove anyway
-        int alive = 0;
-        for (Object o : worldObj.getEntitiesWithinAABB(net.minecraft.entity.EntityLiving.class, boundingBox.expand(40, 24, 40))) {
-            if (((net.minecraft.entity.Entity) o).getEntityData().getInteger(ADD_TAG) == getEntityId()) alive++;
-        }
+        int alive = minionsAlive(ADD_TAG);
         int made = 0;
         for (int i = 0; i < 2 && alive + made < MAX_ADDS; i++) {
             try {
@@ -253,11 +236,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
                 boolean flies = m instanceof net.minecraft.entity.EntityFlying;
                 m.setLocationAndAngles(posX + Math.cos(a) * 6, posY + (flies ? 6 : 0.5), posZ + Math.sin(a) * 6, rand.nextFloat() * 360, 0);
                 if (!flies && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
-                m.setAttackTarget(getAttackTarget());
-                m.getEntityData().setInteger(ADD_TAG, getEntityId());
-                com.divinerpgextended.boss.BossMinions.mark(m, this);
-                worldObj.spawnEntityInWorld(m);
-                ((WorldServer) worldObj).func_147487_a("portal", m.posX, m.posY + 1, m.posZ, 20, 0.5, 0.8, 0.5, 0.1);
+                addMinion(m, ADD_TAG);
                 made++;
             } catch (Exception ignored) {
                 // the mob has no (World) constructor
@@ -273,21 +252,8 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
         return made;
     }
 
-    /** The attacker stands outside the lair glade (shooting from afar) - no damage. */
-    public boolean outOfLair(Entity attacker) {
-        int[] home = com.divinerpgextended.boss.LairSummons.home(this);
-        if (home == null || !(attacker instanceof EntityPlayer)) return false;
-        double dx = attacker.posX - home[0] - 0.5, dz = attacker.posZ - home[2] - 0.5;
-        return dx * dx + dz * dz > (home[3] + 4) * (home[3] + 4) || attacker.posY < home[1] - 4;
-    }
-
     @Override
-    public boolean attackEntityFrom(net.minecraft.util.DamageSource src, float amount) {
-        if (outOfLair(src.getEntity())) {
-            EntityPlayer p = (EntityPlayer) src.getEntity();
-            if (p.ticksExisted % 20 == 0 || src.isProjectile()) p.addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.cadillion_out_of_lair"));
-            return false;
-        }
+    protected boolean hit(net.minecraft.util.DamageSource src, float amount) {
         if (chargeState == STUNNED && !hornBroken && breaksHorn(src.getEntity())) {
             hornBroken = true;
             worldObj.playSoundAtEntity(this, "random.anvil_break", 2.0F, 0.6F);
@@ -298,7 +264,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
             com.divinerpgextended.debug.Debug.note(this, "Cadillion horn broken off");
             amount += getMaxHealth() * HORN_DAMAGE / 2; // below, it is doubled by the stun
         }
-        return super.attackEntityFrom(src, chargeState == STUNNED ? amount * 2 : amount);
+        return super.hit(src, chargeState == STUNNED ? amount * 2 : amount);
     }
 
     /** The share of health removed by the horn chip. */
@@ -358,14 +324,6 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
                 abilityTimer = 240;
                 break;
         }
-    }
-
-    @Override
-    protected void dropFewItems(boolean byPlayer, int looting) {
-        entityDropItem(new ItemStack(ModItems.timeGear, 1, getVariant()), 0.5F);
-        entityDropItem(new ItemStack(ModItems.guardianHeart, 1, getVariant()), 0.5F); // gate stones to the next dimension
-        int souls = 4 + rand.nextInt(5 + looting);
-        entityDropItem(new ItemStack(world().soul(), souls), 0.5F);
     }
 
     @Override
