@@ -15,23 +15,26 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
+import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.block.BlockSkyRail;
+import com.divinerpgextended.block.DreamWaterWorlds;
 import com.divinerpgextended.boss.TorchWards;
 
 /**
- * What the add-on looks for in a chunk when it loads, in one pass over its blocks: torches ({@link TorchWards} keeps them per chunk) and
- * Apalachia rails ({@link BlockSkyRail.Adopt} gives the ones from before 0.99.13 a shape). The pass reads the block id arrays of each
- * section against a table of the ids it looks for, instead of asking the registry for every block.
+ * What the add-on looks for in a chunk when it loads, in one pass over its blocks: torches ({@link TorchWards} keeps them per chunk),
+ * Apalachia rails ({@link BlockSkyRail.Adopt} gives the ones from before 0.99.13 a shape) and Dream Water ({@link DreamWaterWorlds}). The
+ * pass reads the block id arrays of each section against a table of the ids it looks for, instead of asking the registry for every block.
  * <p>
- * A chunk with nothing left to migrate is saved with the {@link #SETTLED} mark. In a world where no torch works (the End, other mods'
- * worlds) a chunk with the mark is not scanned again. A chunk saved without it - by an older version, or one that still holds a rail
- * without a tile entity - is scanned on its next load, so old worlds are still migrated.
+ * A chunk with nothing left to find is saved with the {@link #SETTLED} mark. In a world where no torch works (the End, other mods'
+ * worlds) a chunk with the mark is not scanned again. A chunk saved without it - by an older version, one that still holds a rail
+ * without a tile entity, or one with Dream Water outside Vethea - is scanned on its next load, so old worlds are still migrated and
+ * every world with Dream Water is known again after a restart.
  */
 public final class ChunkScan {
 
     /** Chunk NBT (in Level): nothing to migrate in this chunk. */
     public static final String SETTLED = "dreSettled";
-    static final byte TORCH = 1, RAIL = 2;
+    static final byte TORCH = 1, RAIL = 2, DREAM = 3;
 
     /** Chunks loaded without the mark, or with something still to migrate: saved without the mark. Server thread. */
     private static final Set<Chunk> UNSETTLED = Collections.newSetFromMap(new WeakHashMap<Chunk, Boolean>());
@@ -43,6 +46,7 @@ public final class ChunkScan {
     static byte kindOf(Block b) {
         if (TorchWards.isTorch(b)) return TORCH;
         if (b instanceof BlockSkyRail) return RAIL;
+        if (b instanceof BlockDreamWater) return DREAM;
         return 0;
     }
 
@@ -93,6 +97,11 @@ public final class ChunkScan {
         if (!e.getData().getCompoundTag("Level").getBoolean(SETTLED)) UNSETTLED.add(e.getChunk());
     }
 
+    /** Something to find again appeared in a loaded chunk (Dream Water outside Vethea): it is saved without the mark. */
+    public static void unsettle(Chunk c) {
+        UNSETTLED.add(c);
+    }
+
     public static void onSave(ChunkDataEvent.Save e) {
         if (e.world.isRemote || UNSETTLED.contains(e.getChunk())) return;
         e.getData().getCompoundTag("Level").setBoolean(SETTLED, true);
@@ -110,7 +119,7 @@ public final class ChunkScan {
         }
         Table t = table();
         Set<Long> found = null;
-        boolean old = false;
+        boolean again = false, dream = false;
         int bx = c.xPosition << 4, bz = c.zPosition << 4;
         for (ExtendedBlockStorage s : c.getBlockStorageArray()) {
             if (s == null || s.isEmpty()) continue;
@@ -127,12 +136,18 @@ public final class ChunkScan {
                     if (found == null) found = new HashSet<Long>();
                     found.add(TorchWards.key(bx + lx, y0 + ly, bz + lz));
                 } else if (k == RAIL) {
-                    old |= BlockSkyRail.Adopt.found(w, c, lx, y0 + ly, lz);
+                    again |= BlockSkyRail.Adopt.found(w, c, lx, y0 + ly, lz);
+                } else if (k == DREAM) {
+                    dream = true;
                 }
             }
         }
         TorchWards.loaded(w, c.xPosition, c.zPosition, found);
-        if (old) UNSETTLED.add(c);
+        if (dream && w.provider.dimensionId != net.divinerpg.utils.config.ConfigurationHelper.vethea) {
+            DreamWaterWorlds.mark(w);
+            again = true;
+        }
+        if (again) UNSETTLED.add(c);
         else UNSETTLED.remove(c);
     }
 }

@@ -24,7 +24,7 @@ public class WorldRules {
 
     @SubscribeEvent
     public void chunkLoad(ChunkEvent.Load e) {
-        ChunkScan.onLoad(e); // one pass: torches (TorchWards) and old Apalachia rails (BlockSkyRail.Adopt)
+        ChunkScan.onLoad(e); // one pass: torches (TorchWards), old Apalachia rails (BlockSkyRail.Adopt), Dream Water (DreamWaterWorlds)
     }
 
     @SubscribeEvent

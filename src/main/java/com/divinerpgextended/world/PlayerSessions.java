@@ -5,6 +5,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.arcana.Vatticus;
 import com.divinerpgextended.arcana.WarGeneral;
+import com.divinerpgextended.block.DreamWaterWorlds;
 import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.easter.Easter;
@@ -38,6 +39,7 @@ public class PlayerSessions {
         WarGeneral.onLogin(e);
         VetheaStash.onLogin(e);
         DreAchievements.Handler.onLogin(e);
+        DreamWaterWorlds.onLogin(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
