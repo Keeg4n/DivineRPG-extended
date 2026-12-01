@@ -520,8 +520,7 @@ public class RangedRoles {
         // shooter: without it the copy hit the shooter himself (spawned inside him) and did not count as his shot
         if (src instanceof net.minecraft.entity.projectile.EntityThrowable && c instanceof net.minecraft.entity.projectile.EntityThrowable) {
             EntityLivingBase owner = ((net.minecraft.entity.projectile.EntityThrowable) src).getThrower();
-            if (owner != null) cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.entity.projectile.EntityThrowable.class,
-                (net.minecraft.entity.projectile.EntityThrowable) c, owner, "thrower", "field_70192_c");
+            if (owner != null) ((net.minecraft.entity.projectile.EntityThrowable) c).thrower = owner;
         }
         c.setPosition(x, y, z);
         c.motionX = mx;

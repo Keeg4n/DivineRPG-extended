@@ -20,10 +20,7 @@ import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.registry.DerivedTextures;
-
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * A built-in resource pack with textures assembled from the textures of the installed DivineRPG ({@link DerivedTextures}).
@@ -43,13 +40,7 @@ public class DerivedTexturePack implements IResourcePack {
 
     @SuppressWarnings("unchecked")
     public static void install() {
-        try {
-            List<IResourcePack> packs = (List<IResourcePack>) ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "defaultResourcePacks",
-                "field_110449_ao");
-            packs.add(new DerivedTexturePack());
-        } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Textures from DivineRPG not hooked: " + t);
-        }
+        ((List<IResourcePack>) Minecraft.getMinecraft().defaultResourcePacks).add(new DerivedTexturePack());
     }
 
     private static String key(ResourceLocation rl) {

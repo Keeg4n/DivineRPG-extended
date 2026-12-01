@@ -26,8 +26,9 @@ public final class HatsCompat {
             Class<?> handler = Class.forName("hats.common.core.HatHandler");
             Map<Class<?>, Field> logic = (Map<Class<?>, Field>) ReflectionHelper.findField(handler, "mobSpawnerLogic").get(null);
             Map<Class<?>, Boolean> spawners = (Map<Class<?>, Boolean>) ReflectionHelper.findField(handler, "mobSpawners").get(null);
+            // Hats keeps a Field object per spawner class, so the logic field is handed over as a Field
             Field f = ReflectionHelper.findField(TileEntityMobSpawner.class, "field_145882_a");
-            Map<String, Class<?>> tiles = ReflectionHelper.getPrivateValue(TileEntity.class, null, "field_145855_i", "nameToClassMap");
+            Map<String, Class<?>> tiles = (Map<String, Class<?>>) TileEntity.nameToClassMap;
             int n = 0;
             for (Class<?> c : tiles.values()) {
                 if (c == null || c == TileEntityMobSpawner.class || !TileEntityMobSpawner.class.isAssignableFrom(c)) continue; // other mods sometimes have an empty entry

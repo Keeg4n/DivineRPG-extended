@@ -396,11 +396,7 @@ public class Nightmare {
      * we read the field itself.
      */
     public static boolean bad(Potion p) {
-        try {
-            return cpw.mods.fml.relauncher.ReflectionHelper.<Boolean, Potion>getPrivateValue(Potion.class, p, "isBadEffect", "field_76418_K");
-        } catch (Throwable t) {
-            return false;
-        }
+        return p != null && p.isBadEffect;
     }
 
     private static Potion inverse(Potion p) {

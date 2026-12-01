@@ -12,8 +12,6 @@ import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-
 /**
  * Lair spawner: looks and spins like an ordinary one, but places the lair's mobs at any light level. An ordinary spawner
  * asks the mob whether it may appear here, and the Glacon refuses in light - while the lair is lit throughout so that
@@ -40,7 +38,7 @@ public class BlockLairSpawner extends BlockMobSpawner {
     public static class Tile extends TileEntityMobSpawner {
 
         public Tile() {
-            ReflectionHelper.setPrivateValue(TileEntityMobSpawner.class, this, new Logic(this), "field_145882_a");
+            field_145882_a = new Logic(this);
         }
     }
 

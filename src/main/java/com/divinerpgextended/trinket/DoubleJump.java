@@ -13,7 +13,6 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.potion.Potion;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -29,7 +28,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -73,23 +71,13 @@ public class DoubleJump {
         boolean known;
     }
 
-    /** The server's flight counter of a player (packets in the air): looked up once, not by name every tick. */
-    private static final java.lang.reflect.Field FLOATING = ReflectionHelper.findField(NetHandlerPlayServer.class, "floatingTickCount", "field_147365_f");
-
+    /** The server's flight counter of a player (packets in the air). */
     private static int floating(EntityPlayerMP p) {
-        try {
-            return FLOATING.getInt(p.playerNetServerHandler);
-        } catch (IllegalAccessException e) {
-            return 1;
-        }
+        return p.playerNetServerHandler.floatingTickCount;
     }
 
     private static void resetFloating(EntityPlayerMP p) {
-        try {
-            FLOATING.setInt(p.playerNetServerHandler, 0);
-        } catch (IllegalAccessException ignored) {
-            // the flight kick then works as in vanilla
-        }
+        p.playerNetServerHandler.floatingTickCount = 0;
     }
 
     private static final Map<UUID, State> STATE = new HashMap<UUID, State>();

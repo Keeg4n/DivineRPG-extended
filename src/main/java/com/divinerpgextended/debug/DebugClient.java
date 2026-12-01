@@ -175,9 +175,7 @@ public class DebugClient {
         b.append(", rebuilt chunks ").append(Math.max(0, updates - lastChunkUpdates));
         lastChunkUpdates = updates;
         try {
-            java.util.List<?> queue = cpw.mods.fml.relauncher.ReflectionHelper.getPrivateValue(net.minecraft.client.renderer.RenderGlobal.class,
-                mc.renderGlobal, "worldRenderersToUpdate", "field_72767_j");
-            b.append(", awaiting rebuild ").append(queue.size());
+            b.append(", awaiting rebuild ").append(mc.renderGlobal.worldRenderersToUpdate.size());
         } catch (Throwable t) {
             // another renderer (OptiFine) - no queue
         }

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import net.divinerpg.entities.base.EntityDivineArrow;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityTameable;
@@ -30,28 +31,15 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class RelicEffects {
 
     private static final List<WeakReference<EntityArrow>> ARROWS = new ArrayList<WeakReference<EntityArrow>>();
-    private static java.lang.reflect.Field inGround;
 
     /** Track a storm arrow: stuck in the ground - lightning goes there. */
     public static void track(EntityArrow a) {
         ARROWS.add(new WeakReference<EntityArrow>(a));
     }
 
-    /** Whether the arrow is stuck (its own class's inGround field or the vanilla one). */
+    /** Whether the arrow is stuck: a Divine arrow (the Storm Bow shoots them) keeps its own inGround field, the vanilla one stays false. */
     public static boolean stuck(EntityArrow a) {
-        try {
-            if (inGround == null) {
-                for (Class<?> c = a.getClass(); c != null && inGround == null; c = c.getSuperclass()) for (java.lang.reflect.Field f : c.getDeclaredFields())
-                    if (f.getType() == boolean.class && ("field_70254_i".equals(f.getName()) || "inGround".equals(f.getName()))) {
-                        f.setAccessible(true);
-                        inGround = f;
-                        break;
-                    }
-            }
-            return inGround != null && inGround.getDeclaringClass().isInstance(a) && inGround.getBoolean(a);
-        } catch (Exception ex) {
-            return false;
-        }
+        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).isInGround() : a.inGround;
     }
 
     public static void bolt(World w, double x, double y, double z) {

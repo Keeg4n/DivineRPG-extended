@@ -11,7 +11,6 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Minions that a boss summons in battle: no loot and no experience, they die together with the boss. The owner is recorded in the minion
@@ -50,9 +49,7 @@ public class BossMinions {
     }
 
     public static void noXp(EntityLiving e) {
-        try {
-            ReflectionHelper.setPrivateValue(EntityLiving.class, e, 0, "experienceValue", "field_70728_aV");
-        } catch (Throwable ignored) {}
+        e.experienceValue = 0;
     }
 
     /** The Divine boss whose turn is in progress now (null - not a boss turn). */
@@ -105,9 +102,7 @@ public class BossMinions {
         if (v.worldObj.isRemote) return;
         if (isMinion(v)) {
             // experience drops while a player has hit it recently - remove the hit mark
-            try {
-                ReflectionHelper.setPrivateValue(EntityLivingBase.class, v, 0, "recentlyHit", "field_70718_bc");
-            } catch (Throwable ignored) {}
+            v.recentlyHit = 0;
             if (v instanceof EntityLiving) noXp((EntityLiving) v);
             return;
         }

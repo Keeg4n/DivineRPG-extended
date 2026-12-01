@@ -18,7 +18,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Aquatooth weapons and mauls (since 0.99.113, together with the Liopleurodon - a late boss):
@@ -53,17 +52,12 @@ public class AquatoothEffects {
     }
 
     static void setDamage(Item i, float d) {
-        if (!(i instanceof ItemSword)) return;
-        try {
-            ReflectionHelper.setPrivateValue(ItemSword.class, (ItemSword) i, d, "field_150934_a");
-        } catch (Throwable t) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Damage of " + i.getUnlocalizedName() + " not changed: " + t);
-        }
+        if (i instanceof ItemSword) ((ItemSword) i).field_150934_a = d;
     }
 
     /** Damage of the base sword. */
     public static float damage(Item i) {
-        return i instanceof ItemSword ? (Float) ReflectionHelper.getPrivateValue(ItemSword.class, (ItemSword) i, "field_150934_a") : -1F;
+        return i instanceof ItemSword ? ((ItemSword) i).field_150934_a : -1F;
     }
 
     @SuppressWarnings("unchecked")

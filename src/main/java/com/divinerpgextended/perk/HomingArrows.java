@@ -16,7 +16,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Bows of the twilight worlds (Eden, Wildwood, Apalachia, Skythern, Mortum, Twilight, Halite) aim the arrow at a flying

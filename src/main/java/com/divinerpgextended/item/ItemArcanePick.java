@@ -84,8 +84,7 @@ public class ItemArcanePick extends ItemPickaxe {
             try {
                 Object o = f.get(null);
                 if (!(o instanceof Block) || o instanceof net.minecraft.block.BlockPortal || f.getName().toLowerCase().contains("portal")) continue;
-                float h = (Float) cpw.mods.fml.relauncher.ReflectionHelper.getPrivateValue(Block.class, (Block) o, "blockHardness", "field_149782_v");
-                if (h < 0) s.add((Block) o);
+                if (((Block) o).blockHardness < 0) s.add((Block) o);
             } catch (Throwable ignored) {}
         }
         return locked = s;

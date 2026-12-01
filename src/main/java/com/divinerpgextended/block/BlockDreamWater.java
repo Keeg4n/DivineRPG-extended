@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -125,24 +124,13 @@ public class BlockDreamWater extends BlockFluidClassic {
     /** Inverted swimming (on both sides: the client computes player movement). */
     public static class Swim {
 
-        private static java.lang.reflect.Field jumping, floating;
-
         static boolean jumping(EntityLivingBase e) {
-            try {
-                if (jumping == null) jumping = ReflectionHelper.findField(EntityLivingBase.class, "isJumping", "field_70703_bu");
-                return jumping.getBoolean(e);
-            } catch (Throwable t) {
-                return false;
-            }
+            return e.isJumping;
         }
 
         /** The server considers one hanging at the surface "flying" and kicks after 4 s - we reset his counter. */
         static void notFlying(EntityPlayerMP p) {
-            if (p.playerNetServerHandler == null) return;
-            try {
-                if (floating == null) floating = ReflectionHelper.findField(net.minecraft.network.NetHandlerPlayServer.class, "floatingTickCount", "field_147365_f");
-                floating.setInt(p.playerNetServerHandler, 0);
-            } catch (Throwable ignored) {}
+            if (p.playerNetServerHandler != null) p.playerNetServerHandler.floatingTickCount = 0;
         }
 
         /** Released space at the surface: the next press throws him out of the lake. */

@@ -139,16 +139,10 @@ public class RenderSkyCart extends Render {
         }
 
         private final Set<net.minecraft.entity.EntityLivingBase> mobs = new HashSet<net.minecraft.entity.EntityLivingBase>();
-        private static java.lang.reflect.Field timer;
 
-        /** Fraction of the frame tick (the mob event does not have it; the game timer is closed). */
+        /** Fraction of the frame tick (the mob event does not have it, so it is read from the game timer). */
         private static float partialTicks() {
-            try {
-                if (timer == null) timer = cpw.mods.fml.relauncher.ReflectionHelper.findField(net.minecraft.client.Minecraft.class, "timer", "field_71428_T");
-                return ((net.minecraft.util.Timer) timer.get(net.minecraft.client.Minecraft.getMinecraft())).renderPartialTicks;
-            } catch (Throwable t) {
-                return 1.0F;
-            }
+            return net.minecraft.client.Minecraft.getMinecraft().timer.renderPartialTicks;
         }
 
         /** A mob in the cart is rotated together with it in the same way (drawn from e.x, e.y, e.z - the point of its feet). */

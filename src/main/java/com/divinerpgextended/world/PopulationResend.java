@@ -1,8 +1,5 @@
 package com.divinerpgextended.world;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-
 import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,7 +10,6 @@ import net.minecraftforge.event.world.WorldEvent;
 
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Eden and Wildwood: when population of a new chunk puts blocks (lakes, flowers, ore, crowns) into a neighboring chunk that the
@@ -27,8 +23,6 @@ public class PopulationResend implements IWorldAccess {
     /** For measurement: how many times a chunk went out whole instead of a batch of blocks. */
     public static int resends;
 
-    private static Method watcher;
-    private static Field count;
     private final WorldServer world;
 
     PopulationResend(WorldServer world) {
@@ -62,22 +56,12 @@ public class PopulationResend implements IWorldAccess {
     @Override
     public void markBlockForUpdate(int x, int y, int z) {
         if (populating == 0) return;
-        try {
-            if (watcher == null) {
-                watcher = ReflectionHelper.findMethod(PlayerManager.class, null, new String[] { "getOrCreateChunkWatcher", "func_72690_a" },
-                    int.class, int.class, boolean.class);
-                Class<?> inst = Class.forName("net.minecraft.server.management.PlayerManager$PlayerInstance");
-                count = ReflectionHelper.findField(inst, "numberOfTilesToUpdate", "field_73262_e");
-            }
-            Object w = watcher.invoke(world.getPlayerManager(), x >> 4, z >> 4, false);
-            if (w == null) return; // the chunk is not loaded by anyone - nothing to send
-            int n = count.getInt(w);
-            if (n > 0 && n < 64) {
-                count.setInt(w, 64); // the sections are already marked by Minecraft - they go out whole
-                resends++;
-            }
-        } catch (Throwable t) {
-            watcher = null;
+        PlayerManager.PlayerInstance w = world.getPlayerManager().getOrCreateChunkWatcher(x >> 4, z >> 4, false);
+        if (w == null) return; // the chunk is not loaded by anyone - nothing to send
+        int n = w.numberOfTilesToUpdate;
+        if (n > 0 && n < 64) {
+            w.numberOfTilesToUpdate = 64; // the sections are already marked by Minecraft - they go out whole
+            resends++;
         }
     }
 

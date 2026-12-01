@@ -1,6 +1,5 @@
 package com.divinerpgextended.dummy;
 
-import java.lang.reflect.Method;
 import java.util.UUID;
 
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,8 +11,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
 
 import com.mojang.authlib.GameProfile;
-
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * A hidden copy of the player for the dummy: the same damage path as the player's (armor and its sets, accessories, potions, arcana, all
@@ -28,7 +25,6 @@ public class DummyGhost extends FakePlayer {
 
     /** The copy's health reserve: so that any hit is measured in full. */
     static final float HEALTH = 100000F;
-    private static Method damageEntity;
 
     DummyGhost(WorldServer w, UUID id) {
         super(w, new GameProfile(id, "dre_dummy"));
@@ -121,9 +117,7 @@ public class DummyGhost extends FakePlayer {
         arcanaSpent = 0;
         try {
             if (net.minecraftforge.common.ForgeHooks.onLivingAttack(this, s, amount)) return 0;
-            if (damageEntity == null) damageEntity = ReflectionHelper.findMethod(net.minecraft.entity.EntityLivingBase.class, this,
-                new String[] { "damageEntity", "func_70665_d" }, DamageSource.class, float.class);
-            damageEntity.invoke(this, s, amount);
+            damageEntity(s, amount); // the player's own damage path (protected, inherited)
             if (h != null) {
                 arcanaSpent = Math.max(0, arcanaBefore - h.getBarValue());
                 arcanaDelay = h.regenDelay;
