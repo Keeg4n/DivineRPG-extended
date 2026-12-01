@@ -17,17 +17,13 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 /**
- * Loaded ammo inside the weapon ({@link com.divinerpgextended.perk.Ammo}): shooters ask the inventory themselves - "is there ammo" and
- * "consume ammo". In the bow (vanilla and Divine), Divine shooters, La Vekor and the Corruption Cannon these two calls go through
- * {@link AmmoHooks}: first the loaded ammo of the weapon in hand, then the inventory. On the client likewise - the bow is drawn loaded.
- * <p>
- * The vanilla bow arrives here still with game names (yx.b/yx.a with descriptor (Ladb;)Z), Divine classes - with SRG names.
+ * Loaded ammo inside the weapon ({@link com.divinerpgextended.perk.Ammo}) for the vanilla bow: its "is there ammo" and "consume ammo"
+ * inventory calls go through {@link AmmoHooks}. DivineRPG's shooters call Ammo themselves. The bow arrives here with game names
+ * (yx.b/yx.a with descriptor (Ladb;)Z).
  */
 public class AmmoTransformer implements IClassTransformer, Opcodes {
 
-    private static final Set<String> TARGETS = new HashSet<String>(Arrays.asList("net.minecraft.item.ItemBow",
-        "net.divinerpg.items.base.ItemModBow", "net.divinerpg.items.base.ItemProjectileShooter", "net.divinerpg.items.arcana.ItemLaVekor",
-        "net.divinerpg.items.vanilla.ItemCorruptedCannon"));
+    private static final Set<String> TARGETS = new HashSet<String>(Arrays.asList("net.minecraft.item.ItemBow"));
     private static final Set<String> OWNERS = new HashSet<String>(Arrays.asList("yx", "net/minecraft/entity/player/InventoryPlayer"));
     private static final Set<String> DESCS = new HashSet<String>(Arrays.asList("(Ladb;)Z", "(Lnet/minecraft/item/Item;)Z"));
     private static final Set<String> HAS = new HashSet<String>(Arrays.asList("b", "func_146028_b", "hasItem"));

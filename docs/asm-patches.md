@@ -46,7 +46,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 
 | Transformer | Target | What it does |
 |---|---|---|
-| AmmoTransformer | Divine bows and shooters, `ItemBow` | loaded ammo inside the weapon is used before the inventory |
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
 | VetheaTransformer | infusion table, `EntityLheiva`, `EventArmorTick` | infusion recipes, L'Heiva without the belt, Vethea armor rules |
 
@@ -66,6 +65,7 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | Transformer | Target | Why |
 |---|---|---|
 | AmmoCountTransformer | `RenderItem` | ammo count on the item icon |
+| AmmoTransformer | `ItemBow` | the vanilla bow shoots the ammo loaded into it first |
 | ArmorTickTransformer | `InventoryPlayer` | armor tick suppressed in the Vethea dream |
 | CameraTransformer | `EntityRenderer` | camera roll in the Apalachia cart |
 | EasterArmorTransformer | `Item`, `ForgeHooksClient` | armor model for stands and mobs |

@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
@@ -322,5 +323,26 @@ public final class Ammo {
             if (s.getTagCompound().hasNoTags()) s.setTagCompound(null);
         }
         unstash(p);
+    }
+
+    /**
+     * Whether a shooter has ammo for a shot (instead of inventory.hasItem): the ammo loaded into the weapon in hand first, then the
+     * inventory. Infinity on the weapon - always. A blitz needs {@link #perShot} dust per shot.
+     */
+    public static boolean canShoot(InventoryPlayer inv, Item ammo) {
+        if (infinity(inv.getCurrentItem())) return true;
+        int need = perShot(inv.getCurrentItem(), ammo);
+        if (need > 1) return stock(inv, inv.getCurrentItem(), ammo) >= need;
+        return has(inv.getCurrentItem(), ammo) || inv.hasItem(ammo);
+    }
+
+    /** Spend the ammo of one shot (instead of inventory.consumeInventoryItem): loaded ammo first; with infinity nothing is spent. */
+    public static boolean spendShot(InventoryPlayer inv, Item ammo) {
+        if (infinity(inv.getCurrentItem())) return true;
+        int need = perShot(inv.getCurrentItem(), ammo);
+        if (need <= 1) return take(inv.getCurrentItem(), ammo) || inv.consumeInventoryItem(ammo);
+        if (stock(inv, inv.getCurrentItem(), ammo) < need) return false; // not enough for a shot - touch nothing
+        for (int n = 0; n < need; n++) if (!take(inv.getCurrentItem(), ammo)) inv.consumeInventoryItem(ammo);
+        return true;
     }
 }
