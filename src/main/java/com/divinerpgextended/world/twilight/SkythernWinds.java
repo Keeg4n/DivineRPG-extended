@@ -9,7 +9,6 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.potion.Potion;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -36,8 +35,6 @@ public class SkythernWinds {
 
     /** Half of the normal gravity 0.08, with the correction for the 0.98 damping after it. */
     public static final double GRAVITY_CUT = 0.0392;
-    /** Divine's addition to the jump in the Skythern set. */
-    private static final double DIVINE_JUMP = 0.5, VANILLA_JUMP = 0.42;
     public static final double GUST_UP = 0.35;
     public static final int GUST_EVERY = 80, LEAP_EVERY = 60;
     /** Mob leap: the target is farther or higher than this, but not farther than {@link #LEAP_FAR}. */
@@ -46,7 +43,8 @@ public class SkythernWinds {
     /** The push waits for the player's next tick: right after the damage event the game itself cancels half the speed with its knockback. */
     private static final Map<EntityPlayer, double[]> PENDING = new WeakHashMap<EntityPlayer, double[]>();
 
-    private static boolean wearsSet(EntityPlayer p) {
+    /** The full Skythern set works by weak gravity (Divine's high jump of the set is off then: EventArmorFullSet.onJump). */
+    public static boolean wearsSet(EntityPlayer p) {
         return HomeArmor.wears(p, TwilightWorld.SKYTHERN, false) && !Nightmare.active(p);
     }
 
@@ -54,16 +52,6 @@ public class SkythernWinds {
     public static void floatStep(EntityPlayer p) {
         if (p.onGround || p.isSneaking() || p.capabilities.isFlying || p.isInWater() || p.handleLavaMovement() || p.isOnLadder() || p.isRiding() || !wearsSet(p)) return;
         p.motionY += GRAVITY_CUT;
-    }
-
-    /** Divine adds 0.5 to the jump in this set: we remove exactly that, others' additions remain. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onJump(LivingEvent.LivingJumpEvent e) {
-        if (!(e.entityLiving instanceof EntityPlayer) || !wearsSet((EntityPlayer) e.entityLiving)) return;
-        EntityPlayer p = (EntityPlayer) e.entityLiving;
-        double base = VANILLA_JUMP;
-        if (p.isPotionActive(Potion.jump)) base += (p.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1;
-        if (p.motionY >= base + DIVINE_JUMP - 0.01) p.motionY -= DIVINE_JUMP;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

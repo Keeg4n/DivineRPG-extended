@@ -7,12 +7,10 @@ import net.divinerpg.entities.arcana.EntityFyracryx;
 import net.divinerpg.entities.arcana.EntityGolemOfRejuv;
 import net.divinerpg.entities.arcana.EntityParatiku;
 import net.divinerpg.entities.arcana.EntitySeimer;
-import net.divinerpg.entities.arcana.EntityZelus;
 import net.divinerpg.entities.base.EntityDivineRPGTameable;
 import net.divinerpg.entities.vanilla.EntityEhu;
 import net.divinerpg.entities.vanilla.EntityGrizzle;
 import net.divinerpg.entities.vanilla.EntityHusk;
-import net.divinerpg.entities.vanilla.EntityLivestockMerchant;
 import net.divinerpg.entities.vanilla.EntitySmelter;
 import net.divinerpg.entities.vanilla.EntitySnapper;
 import net.divinerpg.entities.vanilla.EntityStoneGolem;
@@ -32,12 +30,8 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -116,13 +110,9 @@ public class PetTraining {
             || pet instanceof EntitySnapper || pet instanceof EntityEhu || pet instanceof EntityHusk;
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        boolean zelus = e.target instanceof EntityZelus, farmer = e.target instanceof EntityLivestockMerchant;
-        if (!zelus && !farmer || !p.isSneaking()) return;
-        e.setCanceled(true);
-        if (p.worldObj.isRemote) return;
+    /** Sneak + right click on Zelus (Arcana pets) or the Livestock Merchant (overworld pets), from their talk (server): train the nearest own pet. */
+    public static void train(EntityPlayer p, boolean zelus) {
+        boolean farmer = !zelus;
         String who = zelus ? "zelus" : "livestock";
         EntityDivineRPGTameable pet = null;
         double best = 100;
@@ -328,16 +318,8 @@ public class PetTraining {
         if (src instanceof EntityFyracryx && lvl >= 3) e.entityLiving.setFire(4);
     }
 
-    /** A flying Paratiku does not break. */
-    @SubscribeEvent
-    public void onFall(LivingFallEvent e) {
-        if (e.entityLiving instanceof EntityParatiku && level(e.entityLiving) >= 1) e.distance = 0;
-    }
-
-    @com.divinerpgextended.core.OnLivingUpdate(EntityDivineRPGTameable.class)
-    public void onUpdate(LivingEvent.LivingUpdateEvent e) {
-        if (!(e.entityLiving instanceof EntityDivineRPGTameable) || e.entityLiving.worldObj.isRemote) return;
-        EntityDivineRPGTameable pet = (EntityDivineRPGTameable) e.entityLiving;
+    /** A trained pet's turn (from EntityDivineRPGTameable.onLivingUpdate, server): skills that work over time. */
+    public static void petTurn(EntityDivineRPGTameable pet) {
         int lvl = level(pet);
         if (lvl <= 0 || !pet.isTamed() || !(pet.getOwner() instanceof EntityPlayer)) return;
         EntityPlayer owner = (EntityPlayer) pet.getOwner();

@@ -180,7 +180,6 @@ public class CommonProxy {
         com.divinerpgextended.block.BlockSkyRail.Adopt railAdopt = new com.divinerpgextended.block.BlockSkyRail.Adopt();
         com.divinerpgextended.core.EventHub.forge(railAdopt);
         com.divinerpgextended.core.EventHub.fml(railAdopt);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.twilight.MoonWolfHealth());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockDreamWater.Loose());
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockBurrow.Convert());
