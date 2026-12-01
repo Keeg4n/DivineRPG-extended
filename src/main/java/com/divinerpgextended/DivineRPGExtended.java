@@ -34,8 +34,12 @@ public class DivineRPGExtended {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        asm = event.getAsmData();
         proxy.preInit(event);
     }
+
+    /** FML's annotation table, kept for the startup check in postInit. */
+    private cpw.mods.fml.common.discovery.ASMDataTable asm;
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
@@ -57,6 +61,7 @@ public class DivineRPGExtended {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit(event);
+        com.divinerpgextended.core.EventHub.checkLivingUpdates(asm);
     }
 
     @Mod.EventHandler

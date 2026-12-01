@@ -44,6 +44,24 @@ public final class EventHub {
     }
 
     /** Synchronized: the debug handlers are put on at run time, by the server thread and the client thread of one game. */
+    /**
+     * Startup check: every class with an {@link OnLivingUpdate} method (from FML's annotation table) must have been registered here,
+     * otherwise its methods never run and nothing else would tell - an ERROR line names it.
+     */
+    public static void checkLivingUpdates(cpw.mods.fml.common.discovery.ASMDataTable asm) {
+        Set<String> scanned = new java.util.HashSet<String>();
+        synchronized (EventHub.class) {
+            for (Object o : SCANNED) scanned.add(o.getClass().getName());
+        }
+        Set<String> missing = new java.util.TreeSet<String>();
+        for (cpw.mods.fml.common.discovery.ASMDataTable.ASMData d : asm.getAll(OnLivingUpdate.class.getName())) {
+            String c = d.getClassName().replace('/', '.');
+            if (c.startsWith("com.divinerpgextended.") && !scanned.contains(c)) missing.add(c);
+        }
+        for (String c : missing)
+            com.divinerpgextended.DivineRPGExtended.LOG.error("@OnLivingUpdate methods of {} never run: no instance of the class is registered with EventHub", c);
+    }
+
     private static synchronized void scan(Object handler) {
         if (!SCANNED.add(handler)) return;
         for (Method m : handler.getClass().getMethods()) {

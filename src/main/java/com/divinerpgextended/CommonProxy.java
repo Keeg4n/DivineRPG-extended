@@ -74,9 +74,11 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldRules()); // worlds and chunks
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.WorldRules.Generation()); // map generators, population
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons: bleeding (living update)
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
 
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.LairSummons()); // lair leash and arena calm (living update)
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SetPerks());
         com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
