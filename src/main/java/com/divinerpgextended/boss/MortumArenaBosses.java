@@ -62,7 +62,7 @@ public class MortumArenaBosses {
     public static final float VOLLEY_DMG = 6, DASH_DMG = 10, STEP_DMG = 8;
     /** Archer: runners along the gallery (no more than RUNNERS, reinforcements every RUNNER_EVERY), arrow rain every RAIN ticks. */
     public static final int RUNNERS = 3, RUNNER_EVERY = 300, RAIN = 240, RAIN_WARN = 25, RAIN_ARROWS = 12, PIERCE_BLOCKS = 4;
-    public static final String ARCHER_ADD = "dreArcherAdd", PIERCED = "drePierced";
+    public static final String ARCHER_ADD = "dreArcherAdd", PIERCED = "drePierced", DESECRATED = "dreDesecrated";
 
     /** Summoned in his own arena (has a lair home): only then these mechanics work. */
     public static boolean arena(Entity e) {
@@ -497,9 +497,10 @@ public class MortumArenaBosses {
     public static void onBreak(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
         if (e.world.isRemote || com.divinerpgextended.perk.Protection.probing || e.block != Blocks.stonebrick || e.blockMetadata != 3 || e.getPlayer() == null) return;
         EntitySoulFiend f = fiendNear(e.world, e.x, e.y, e.z, 40);
-        if (f == null) return;
+        if (f == null || !desecrate(f, e.x, e.y, e.z)) return; // any other chiseled stone brick near him is just a block
         f.heal(f.getMaxHealth() * DESECRATE_HEAL);
         e.getPlayer().addPotionEffect(new PotionEffect(Potion.wither.id, 100, 1));
+        if (souls(f).size() >= SOULS) return; // no more of his souls at once than the graves raise
         net.divinerpg.entities.twilight.EntitySoulSpider s = new net.divinerpg.entities.twilight.EntitySoulSpider(e.world);
         s.setLocationAndAngles(e.x + 0.5, e.y, e.z + 0.5, 0, 0);
         s.getEntityData().setInteger(SOUL, f.getEntityId());
@@ -508,6 +509,28 @@ public class MortumArenaBosses {
         e.world.spawnEntityInWorld(s);
         ((WorldServer) e.world).func_147487_a("witchMagic", e.x + 0.5, e.y + 1, e.z + 0.5, 30, 0.4, 0.6, 0.4, 0.05);
         e.world.playSoundEffect(e.x + 0.5, e.y + 0.5, e.z + 0.5, "mob.wither.hurt", 1.0F, 0.6F);
+    }
+
+    /**
+     * A headstone of a grave in this Soul Fiend's graveyard, broken for the first time in his life: true (and it is remembered). A headstone placed
+     * again and broken again counts no more - otherwise "place, break" bred souls and healed him without end.
+     */
+    static boolean desecrate(EntitySoulFiend f, int x, int y, int z) {
+        int[] h = LairSummons.home(f);
+        if (h == null || y != h[1]) return false;
+        List<int[]> graves = MortumArenas.graves();
+        for (int i = 0; i < graves.size(); i++) {
+            int[] g = graves.get(i);
+            if (x != h[0] + g[0] || z != h[2] + g[1] + 1) continue;
+            NBTTagCompound d = f.getEntityData();
+            int[] done = d.getIntArray(DESECRATED);
+            for (int k : done) if (k == i) return false;
+            int[] more = java.util.Arrays.copyOf(done, done.length + 1);
+            more[done.length] = i;
+            d.setIntArray(DESECRATED, more);
+            return true;
+        }
+        return false;
     }
 
     /**
