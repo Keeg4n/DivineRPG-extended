@@ -675,10 +675,6 @@ public class WorldGenLairs implements IWorldGenerator {
      * The entrance to the Snow Glacon ice dome ({@link LairDomes.Glacon}): an igloo on the surface, from it down a 3x3 shaft with a
      * spiral staircase to the tunnel into the dome (the shaft bottom and the tunnel are built by the dome itself). @return {x, igloo floor, z} or null - the place did not fit
      */
-    public int[] buildSnowDungeon(World world, Random rand, int cx, int cz) {
-        return snowDungeon(world, rand, cx, cz);
-    }
-
     private int[] snowDungeon(World world, Random rand, int cx, int cz) {
         int surface = world.getTopSolidOrLiquidBlock(cx, cz);
         if (surface < LairDomes.G_FL + 24 || world.getBlock(cx, surface - 1, cz).getMaterial().isLiquid()) return null;
@@ -775,123 +771,6 @@ public class WorldGenLairs implements IWorldGenerator {
 
     static void set(World world, int x, int y, int z, Block b) {
         world.setBlock(x, y, z, b, 0, 2);
-    }
-
-    /** How many steps through air to a lamp are allowed: lamp light 15, after 5 steps still 10, with margin for snow and columns - monsters do not spawn (7 and below needed). */
-    static final int LIGHT_STEPS = 5;
-
-    private static long key(int x, int y, int z) {
-        return ((long) (x & 0x3FFFFFF) << 38) | ((long) (y & 0xFFF) << 26) | (z & 0x3FFFFFF);
-    }
-
-    private static boolean clear(World w, int x, int y, int z) {
-        return !w.getBlock(x, y, z).isOpaqueCube();
-    }
-
-    /**
-     * Light the whole cave: breadth-first search through cave air from glowing blocks; where the light is farther than
-     * {@link #LIGHT_STEPS} steps - an ice lamp in the ceiling above that spot. Steps through air, not in a straight line: light
-     * bends around corners the same way.
-     */
-    static int lightUp(World world, Carver c, int maxY) {
-        java.util.Map<Long, Integer> dist = new java.util.HashMap<Long, Integer>();
-        java.util.ArrayDeque<int[]> q = new java.util.ArrayDeque<int[]>();
-        int[][] nb = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
-        for (int[] p : c.cells) {
-            if (p[1] >= maxY || !clear(world, p[0], p[1], p[2])) continue;
-            for (int[] d : nb) {
-                if (world.getBlock(p[0] + d[0], p[1] + d[1], p[2] + d[2]).getLightValue() >= 14) {
-                    dist.put(key(p[0], p[1], p[2]), 1);
-                    q.add(p);
-                    break;
-                }
-            }
-        }
-        spread(world, c, dist, q, maxY, nb);
-        int added = 0;
-        for (int[] p : c.cells) {
-            if (p[1] >= maxY || !clear(world, p[0], p[1], p[2])) continue;
-            Integer d = dist.get(key(p[0], p[1], p[2]));
-            if (d != null && d <= LIGHT_STEPS) continue;
-            // a lamp in the ceiling; at the entrance the ceiling is already the surface, then in the floor or a wall nearby
-            int[] lamp = null, s0 = null;
-            int y = p[1];
-            while (c.has(p[0], y + 1, p[2]) && y + 1 < maxY) y++;
-            if (y + 1 < maxY - 3 && !c.has(p[0], y + 1, p[2])) {
-                lamp = new int[] { p[0], y + 1, p[2] };
-                s0 = new int[] { p[0], y, p[2] };
-            } else {
-                for (int[] o : nb) {
-                    int x = p[0] + o[0], yy = p[1] + o[1], z = p[2] + o[2];
-                    if (o[1] > 0 || c.has(x, yy, z) || !world.getBlock(x, yy, z).isOpaqueCube()) continue;
-                    lamp = new int[] { x, yy, z };
-                    s0 = p;
-                    if (o[1] < 0) break; // floor is better than wall
-                }
-            }
-            if (lamp == null) continue;
-            world.setBlock(lamp[0], lamp[1], lamp[2], VanillaBlocks.lamp2, 0, 2);
-            added++;
-            if (s0 == null) continue;
-            dist.put(key(s0[0], s0[1], s0[2]), 1);
-            q.add(s0);
-            spread(world, c, dist, q, maxY, nb);
-        }
-        // check against the world's real light: the step computation and the game's light may diverge (snow, columns, icicles)
-        for (int round = 0; round < 6; round++) {
-            int fixed = 0;
-            for (int[] p : c.cells) {
-                if (p[1] >= maxY || !clear(world, p[0], p[1], p[2]) || clear(world, p[0], p[1] - 1, p[2])) continue;
-                if (world.getSavedLightValue(net.minecraft.world.EnumSkyBlock.Block, p[0], p[1], p[2]) >= 8) continue;
-                int[] lamp = lampSpot(world, c, p, maxY, nb);
-                if (lamp == null) continue;
-                world.setBlock(lamp[0], lamp[1], lamp[2], VanillaBlocks.lamp2, 0, 2);
-                fixed++;
-            }
-            added += fixed;
-            if (fixed == 0) break;
-        }
-        return added;
-    }
-
-    /** Where to place a lamp for spot p: in the ceiling above it, and if the ceiling is already the surface, in the floor or a wall nearby. */
-    private static int[] lampSpot(World world, Carver c, int[] p, int maxY, int[][] nb) {
-        int y = p[1];
-        while (c.has(p[0], y + 1, p[2]) && y + 1 < maxY && clear(world, p[0], y + 1, p[2])) y++;
-        // ceiling - only below the surface (maxY - 3 = the ground under the igloo), above - floor or wall
-        if (y + 1 < maxY - 3 && y - p[1] <= 4 && world.getBlock(p[0], y + 1, p[2]).isOpaqueCube()) return new int[] { p[0], y + 1, p[2] };
-        int[] best = null;
-        for (int[] o : nb) {
-            int x = p[0] + o[0], yy = p[1] + o[1], z = p[2] + o[2];
-            if (o[1] > 0 || !world.getBlock(x, yy, z).isOpaqueCube() || world.getBlock(x, yy, z) == com.divinerpgextended.registry.ModBlocks.lairSpawner) continue;
-            best = new int[] { x, yy, z };
-            if (o[1] < 0) break;
-        }
-        return best;
-    }
-
-    private static void spread(World world, Carver c, java.util.Map<Long, Integer> dist, java.util.ArrayDeque<int[]> q, int maxY, int[][] nb) {
-        while (!q.isEmpty()) {
-            int[] p = q.poll();
-            int d = dist.get(key(p[0], p[1], p[2]));
-            if (d >= LIGHT_STEPS) continue;
-            for (int[] o : nb) {
-                int x = p[0] + o[0], y = p[1] + o[1], z = p[2] + o[2];
-                if (y >= maxY || !c.has(x, y, z) || !clear(world, x, y, z)) continue;
-                Integer was = dist.get(key(x, y, z));
-                if (was != null && was <= d + 1) continue;
-                dist.put(key(x, y, z), d + 1);
-                q.add(new int[] { x, y, z });
-            }
-        }
-    }
-
-    /** The lair spawner ({@link com.divinerpgextended.block.BlockLairSpawner}): spawns mobs in any light. */
-    static void lairSpawner(World world, int x, int y, int z, String entity) {
-        world.setBlock(x, y, z, com.divinerpgextended.registry.ModBlocks.lairSpawner, 0, 2);
-        TileEntityMobSpawner te = (TileEntityMobSpawner) world.getTileEntity(x, y, z);
-        if (te != null) te.func_145881_a()
-            .setEntityName(entity);
     }
 
     static void spawner(World world, int x, int y, int z, String entity) {

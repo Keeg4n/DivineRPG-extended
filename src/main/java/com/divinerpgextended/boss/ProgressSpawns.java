@@ -199,10 +199,6 @@ public class ProgressSpawns {
         if (e instanceof EntityLiving) ((EntityLiving) e).experienceValue = 0;
     }
 
-    public static boolean noDrops(Entity e) {
-        return e != null && e.getEntityData().getBoolean(NO_DROPS);
-    }
-
     // ---------------------------------------------------------------- mobs of other Divine worlds in the Overworld, and bosses
 
     /** The Divine world the mob is from, by the class package (Twilight - by the bestiary chapter); null - Overworld, Nether, End or not Divine. */

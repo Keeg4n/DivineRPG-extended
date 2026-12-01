@@ -133,10 +133,6 @@ public class EntityFrostColossus extends EntityDreBoss {
         else super.handleHealthUpdate(b);
     }
 
-    public boolean isStunned() {
-        return stunLeft > 0;
-    }
-
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (source == DamageSource.inWall || source == DamageSource.cactus || source == DamageSource.fall) return false;

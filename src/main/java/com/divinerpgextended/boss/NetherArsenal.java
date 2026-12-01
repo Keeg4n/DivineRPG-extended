@@ -205,18 +205,4 @@ public class NetherArsenal {
         return null;
     }
 
-    /** For tests: reload in the 3x3 grid of this player (null - not being crafted). */
-    public static ItemStack reloadFor(EntityPlayer p, ItemStack gun, ItemStack ammo, int count) {
-        net.minecraft.inventory.ContainerWorkbench c = new net.minecraft.inventory.ContainerWorkbench(p.inventory, p.worldObj, 0, 0, 0) {
-
-            @Override
-            public boolean canInteractWith(EntityPlayer pl) {
-                return true;
-            }
-        };
-        c.craftMatrix.setInventorySlotContents(0, gun);
-        for (int i = 0; i < count; i++) c.craftMatrix.setInventorySlotContents(i + 1, new ItemStack(ammo.getItem()));
-        Reload r = new Reload();
-        return r.matches(c.craftMatrix, p.worldObj) ? r.getCraftingResult(c.craftMatrix) : null;
-    }
 }

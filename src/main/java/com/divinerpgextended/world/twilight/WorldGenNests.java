@@ -182,7 +182,7 @@ public class WorldGenNests implements IWorldGenerator {
         if (tw == TwilightWorld.SKYTHERN) return new Temple(c[0], c[2]);
         if (tw == TwilightWorld.WILDWOOD) return new Henge(c[0], c[2]);
         if (tw == TwilightWorld.APALACHIA) return new Mound(c[0], c[2]);
-        return tw == TwilightWorld.MORTUM ? new Circle() : tw == TwilightWorld.EDEN ? new Sanctum(c[0], c[2]) : new Nest(tw, c[0], c[2]);
+        return tw == TwilightWorld.EDEN ? new Sanctum(c[0], c[2]) : new Nest(tw, c[0], c[2]); // Mortum: MortumArenas.shape
     }
 
     // ---------------------------------------------------------------- common
@@ -1133,68 +1133,6 @@ public class WorldGenNests implements IWorldGenerator {
                     new double[][] { { 2, 0, 0, 5, 2, 3.5 } }, 5, 1, k + 30, false, 1);
             }
             return deco = v;
-        }
-    }
-
-    // ---------------------------------------------------------------- Demonic Circle
-
-    static class Circle extends ColumnStructure {
-
-        /** The floor of the circle is in the Mortum cave. */
-        static final int TOP = MORTUM_TOP;
-        /** The hall above the circle: a dome of radius HALL_R and height HALL_H. */
-        static final int HALL_R = CIRCLE_R + 6, HALL_H = 26;
-
-        @Override
-        protected int metaOf(int code, int meta) {
-            return code == GLOW ? TwilightWorld.MORTUM.lampMeta() : meta;
-        }
-
-        @Override
-        protected Block block(int code, int meta) {
-            return palette(TwilightWorld.MORTUM, code);
-        }
-
-        @Override
-        protected boolean lit(Block b) {
-            return isLamp(b);
-        }
-
-        @Override
-        protected Block foundation() {
-            return palette(TwilightWorld.MORTUM, STONE);
-        }
-
-        @Override
-        protected boolean column(int dx, int dz, int[] col) {
-            double r = Math.sqrt(dx * dx + dz * dz), R = CIRCLE_R;
-            if (r > HALL_R + 0.5) return false;
-            // dome hall: higher toward the center, along the edge the cave floor is raised by a stone ledge
-            // cleared above the circle (no vault: Mortum has open caves, a vault would hang like an umbrella); stands on a foundation down to the ground
-            for (int y = TOP + 1; y <= TOP + 14; y++) put(col, y, AIR, 0);
-            put(col, TOP - 5, FOUNDATION, 0);
-            if (r > R + 0.5) {
-                put(col, TOP, STONE, 0);
-                for (int y = TOP - 4; y < TOP; y++) put(col, y, STONE, 0);
-                return true;
-            }
-            bowl(dx, dz, r, R, col, false, TOP);
-            int ri = (int) r;
-            put(col, TOP, ri % 4 == 0 || r < 2.5 ? GEM : STONE, 0);
-            if (r >= R - 1.5 && !gate(dx, dz)) {
-                put(col, TOP + 1, STONE, 0);
-                if (hash(dx, dz) % 3 != 0) put(col, TOP + 2, STONE, 0);
-            }
-            // six obelisks with a light on top
-            double ob = GenMath.ringDist(dx, dz, 16, 6, 0);
-            if (ob < 1.6) {
-                int h = ob < 0.9 ? 10 : 7;
-                for (int y = TOP + 1; y <= TOP + h; y++) put(col, y, GEM, 0);
-                if (ob < 0.9) put(col, TOP + 11, GLOW, 0);
-            }
-            // inner ring of light
-            if (GenMath.ringDist(dx, dz, 6, 12, 0) < 0.5) put(col, TOP, GLOW, 0);
-            return true;
         }
     }
 }

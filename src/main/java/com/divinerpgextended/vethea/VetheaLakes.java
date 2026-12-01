@@ -26,19 +26,10 @@ public class VetheaLakes implements IWorldGenerator {
     /** Floor surfaces. */
     public static final int[] FLOORS = { 16, 64, 112, 160 };
 
-    /** For measurements: how many nanoseconds went to lakes and for how many chunks. */
-    public static long nanos, chunks;
-
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World w, IChunkProvider gen, IChunkProvider prov) {
         if (w.provider.dimensionId != ConfigurationHelper.vethea || Config.vetheaLakeRarity <= 0) return;
-        long t0 = System.nanoTime();
-        try {
-            lakes(chunkX, chunkZ, w);
-        } finally {
-            nanos += System.nanoTime() - t0;
-            chunks++;
-        }
+        lakes(chunkX, chunkZ, w);
     }
 
     private void lakes(int chunkX, int chunkZ, World w) {

@@ -275,12 +275,6 @@ public class EntityAncientDramcryx extends EntityDreBoss {
         }
     }
 
-    /** Poison the player with spores right now (for tests): a cloud where he stands. */
-    public void sporeAt(double x, double y, double z) {
-        long now = worldObj.getTotalWorldTime();
-        spores.add(new double[] { x, y, z, now, now + SPORE_LIFE });
-    }
-
     /** Summon the Enthralled Dramcryxes. @return how many came */
     public int callAdds() {
         called = true;

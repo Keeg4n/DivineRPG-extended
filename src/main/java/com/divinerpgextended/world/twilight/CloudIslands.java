@@ -20,8 +20,6 @@ import cpw.mods.fml.common.IWorldGenerator;
  */
 public class CloudIslands implements IWorldGenerator {
 
-    public static int built;
-
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
         if (Config.cloudIslandRarity <= 0 || TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.SKYTHERN) return;
@@ -61,7 +59,6 @@ public class CloudIslands implements IWorldGenerator {
                 }
             }
         }
-        built++;
         return water;
     }
 }

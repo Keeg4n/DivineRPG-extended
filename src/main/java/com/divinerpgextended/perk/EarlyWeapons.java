@@ -291,12 +291,6 @@ public class EarlyWeapons {
         else d.removeTag(NO_HEAL);
     }
 
-    /** Whether the target cannot heal right now (Poison Saber). */
-    public static boolean noHeal(EntityLivingBase v) {
-        long until = v.getEntityData().getLong(NO_HEAL), now = v.worldObj.getTotalWorldTime();
-        return v.getEntityData().hasKey(NO_HEAL) && now < until && now >= until - NO_HEAL_TICKS - 1;
-    }
-
     // ---------------- healing swords ----------------
 
     /** Healing of a hit by a healing sword (0 - not a healing one). */

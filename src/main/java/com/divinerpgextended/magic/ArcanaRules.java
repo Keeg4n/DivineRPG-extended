@@ -226,8 +226,4 @@ public final class ArcanaRules {
         return amount - took;
     }
 
-    /** For the autotest. */
-    public static void resetCooldowns() {
-        LAST_USE.clear();
-    }
 }

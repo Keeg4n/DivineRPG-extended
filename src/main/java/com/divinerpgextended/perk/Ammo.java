@@ -50,12 +50,6 @@ public final class Ammo {
         return null;
     }
 
-    /** What a Divine shooter uses by its design (blitz - dust), without our fixes. */
-    public static Item divineAmmo(ItemStack held) {
-        if (held == null || !(held.getItem() instanceof net.divinerpg.items.base.ItemProjectileShooter)) return null;
-        return value(shooterAmmo(), held.getItem());
-    }
-
     private static Field bowArrow() {
         if (bowArrow == null) bowArrow = field(net.divinerpg.items.base.ItemModBow.class, "arrow");
         return bowArrow;

@@ -48,10 +48,6 @@ public class EntityMourner extends EntityMiniBoss {
         twilightLoot(TwilightWorld.MORTUM, looting);
     }
 
-    public int grief() {
-        return grief;
-    }
-
     /** Someone died nearby. */
     public void feed() {
         if (!isEntityAlive() || grief >= MAX_GRIEF) return;

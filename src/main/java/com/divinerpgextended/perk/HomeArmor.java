@@ -46,11 +46,6 @@ public class HomeArmor {
         return c;
     }
 
-    public static boolean atHome(EntityPlayer p) {
-        TwilightWorld tw = TwilightWorld.of(p.dimension);
-        return tw != null && wears(p, tw, false);
-    }
-
     /** Which world's tempered set is worn (or null). */
     public static TwilightWorld temperedSet(EntityPlayer p) {
         for (TwilightWorld w : TwilightWorld.values()) if (wears(p, w, true)) return w;

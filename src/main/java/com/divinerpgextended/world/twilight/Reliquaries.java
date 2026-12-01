@@ -110,7 +110,6 @@ public final class Reliquaries {
      */
     public static class Ships implements IWorldGenerator {
 
-        public static int built;
         public static final int L = 21, W = 7, TOP = 16;
 
         @Override
@@ -188,7 +187,6 @@ public final class Reliquaries {
             WorldGenTwilightFeatures.chest(w, r, x0 + 1, deck + 1, z0 + c + 1, TwilightLoot.ruins(tw), 4 + r.nextInt(3));
             int[] rel = { x0 + 1, deck + 1, z0 + c - 1 };
             offer(w, tw, rel[0], rel[1], rel[2], 5, Config.reliquaryShipChance, Config.reliquaryShipPity);
-            built++;
             return rel;
         }
     }

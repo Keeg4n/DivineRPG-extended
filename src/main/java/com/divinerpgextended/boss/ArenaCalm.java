@@ -49,10 +49,6 @@ public class ArenaCalm {
         return null;
     }
 
-    public static boolean inFight(EntityPlayer p) {
-        return arenaAt(p.worldObj, p.posX, p.posY, p.posZ) != null;
-    }
-
     /** Carpet is forbidden in a fight; in the Wind Lord arena - allowed in the Skythern set. */
     public static boolean carpetBlocked(EntityPlayer p) {
         long[] a = arenaAt(p.worldObj, p.posX, p.posY, p.posZ);

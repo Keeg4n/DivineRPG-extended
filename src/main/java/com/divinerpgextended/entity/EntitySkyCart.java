@@ -458,7 +458,4 @@ public class EntitySkyCart extends Entity {
         return speed;
     }
 
-    public int[] railPos() {
-        return new int[] { cx, cy, cz };
-    }
 }

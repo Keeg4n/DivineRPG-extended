@@ -72,10 +72,6 @@ public class MortumBosses {
         return e.getEntityData().getInteger(PHASE);
     }
 
-    public static int offerLeft(EntityLivingBase e) {
-        return e.getEntityData().getInteger(OFFER_LEFT);
-    }
-
     /** The Demon's server turn (from his onLivingUpdate): runes, the offer, tower floors, spells and summons. */
     public static void demonTurn(EntityTwilightDemon d) {
         NBTTagCompound tag = d.getEntityData();

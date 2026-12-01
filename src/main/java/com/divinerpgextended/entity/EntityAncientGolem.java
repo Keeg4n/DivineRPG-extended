@@ -96,10 +96,6 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         return (dataWatcher.getWatchableObjectByte(DW_BROKEN) & (1 << part)) != 0;
     }
 
-    public float partHealth(int part) {
-        return partHp[part];
-    }
-
     /** The core is open: the arms and legs are broken. */
     public boolean coreOpen() {
         return broken(ARM_R) && broken(ARM_L) && broken(LEGS);
@@ -333,11 +329,6 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         inSpring.keySet().retainAll(seen);
     }
 
-    /** The spring is asleep (for tests and hints). */
-    public boolean springAwake(int i) {
-        return worldObj.getTotalWorldTime() >= springWake[i];
-    }
-
     /** A shooter from afar gets a reply: a vine pulls him to the golem (or a boulder if the vine can't reach). */
     private void answerArcher(DamageSource src) {
         if (!src.isProjectile() || !(src.getEntity() instanceof EntityPlayer) || answerTimer > 0) return;
@@ -390,10 +381,6 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         worldObj.playSoundAtEntity(this, "mob.sheep.shear", 2.0F, 0.8F);
         ((WorldServer) worldObj).func_147487_a("slime", posX, posY + height * 0.6, posZ, 20, 1, 0.5, 1, 0.1);
         com.divinerpgextended.debug.Debug.noteNear(this, 40, "Golem: vine cut");
-    }
-
-    public boolean lashing() {
-        return lashTarget != null;
     }
 
     private void lashTick() {

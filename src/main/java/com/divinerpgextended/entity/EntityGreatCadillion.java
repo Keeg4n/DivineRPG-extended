@@ -126,10 +126,6 @@ public class EntityGreatCadillion extends EntityGroveBoss {
         return 0.6F;
     }
 
-    public int chargeState() {
-        return chargeState;
-    }
-
     /** Stun for ticks: does not attack, does not walk, takes double damage. */
     public void stun(int ticks) {
         chargeState = STUNNED;
@@ -269,10 +265,6 @@ public class EntityGreatCadillion extends EntityGroveBoss {
 
     /** The share of health removed by the horn chip. */
     public static final float HORN_DAMAGE = 0.15F;
-
-    public boolean hornBroken() {
-        return hornBroken;
-    }
 
     /** Horn chip: the Eden Cadillion, a pickaxe hit in a full Eden set (Sun Miner). */
     private boolean breaksHorn(Entity e) {
