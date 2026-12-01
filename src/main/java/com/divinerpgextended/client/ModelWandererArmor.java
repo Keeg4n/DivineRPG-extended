@@ -47,6 +47,12 @@ public class ModelWandererArmor extends ModelBiped {
     private ModelBiped owner;
     /** Dye color 0xRRGGBB or -1. */
     private int color = -1;
+    /**
+     * The player whose look texture {@link Events#onArmor} has just bound: RenderPlayer calls render() for him right after the event, so that
+     * call is the normal pass without asking OpenGL (glGetInteger stalls threaded drivers). Any render() call clears it; the glint passes and
+     * every other caller (mobs, stands, other mods) still ask OpenGL.
+     */
+    private Entity boundFor;
 
     private ModelWandererArmor() {
         super(0F);
@@ -94,9 +100,12 @@ public class ModelWandererArmor extends ModelBiped {
         setRotationAngles(f, f1, f2, f3, f4, scale, e);
         lend(this, owner);
         EasterMesh mesh = MESH[tier];
+        // the normal pass has the look texture bound, the enchantment glint pass has its own; drawing the mesh binds nothing, so one answer serves both checks
+        boolean normal = (boundFor != null && boundFor == e) || bound(TEX[tier]);
+        boundFor = null;
         // Wraith R8: the base is translucent (alpha in the atlas), the glow and the darkness under the hood are not. Only in the normal pass: in the pass
         // of the enchantment glint the blending is its own
-        boolean glass = ItemWandererArmor.translucent(tier) && bound(TEX[tier]), wasBlend = glass && GL11.glIsEnabled(GL11.GL_BLEND);
+        boolean glass = ItemWandererArmor.translucent(tier) && normal, wasBlend = glass && GL11.glIsEnabled(GL11.GL_BLEND);
         if (glass) {
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
@@ -104,7 +113,7 @@ public class ModelWandererArmor extends ModelBiped {
         draw(mesh, scale);
         if (glass && !wasBlend) GL11.glDisable(GL11.GL_BLEND);
         // dye and glow only in the normal pass (in the enchantment glint pass a different texture is bound)
-        if (!bound(TEX[tier])) return;
+        if (!normal) return;
         TextureManager tm = Minecraft.getMinecraft().getTextureManager();
         if (color >= 0 && has(DYE, HAS_DYE, tier)) {
             tm.bindTexture(DYE[tier]);
@@ -255,6 +264,7 @@ public class ModelWandererArmor extends ModelBiped {
             pose(m, e.entityPlayer, e.partialRenderTick);
             m.owner = e.renderer.modelBipedMain;
             Minecraft.getMinecraft().getTextureManager().bindTexture(TEX[look]);
+            m.boundFor = e.entityPlayer;
             e.renderer.setRenderPassModel(m);
             e.result = e.stack.isItemEnchanted() ? 15 : 1;
         }
