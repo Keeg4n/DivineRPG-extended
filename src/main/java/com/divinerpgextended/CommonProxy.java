@@ -162,7 +162,7 @@ public class CommonProxy {
         com.divinerpgextended.boss.WatcherHunt watcherHunt = new com.divinerpgextended.boss.WatcherHunt();
         com.divinerpgextended.core.EventHub.forge(watcherHunt);
         com.divinerpgextended.core.EventHub.fml(watcherHunt);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.KingRace());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.KingRace.Damage());
         com.divinerpgextended.boss.NetherArsenal arsenal = new com.divinerpgextended.boss.NetherArsenal();
         com.divinerpgextended.core.EventHub.forge(arsenal);
         com.divinerpgextended.core.EventHub.fml(arsenal);
