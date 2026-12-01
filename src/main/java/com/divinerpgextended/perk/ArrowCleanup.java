@@ -26,8 +26,7 @@ public class ArrowCleanup {
 
     public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote) return;
-        if (e.entity instanceof EntityArrow) ARROWS.put(e.entity, ((EntityArrow) e.entity).shootingEntity instanceof EntityPlayer);
-        else if (e.entity instanceof EntityDivineArrow) ARROWS.put(e.entity, ((EntityDivineArrow) e.entity).shootingEntity instanceof EntityPlayer);
+        if (e.entity instanceof EntityArrow) ARROWS.put(e.entity, ((EntityArrow) e.entity).shootingEntity instanceof EntityPlayer); // Divine arrows too
     }
 
     public static void onTick(TickEvent.ServerTickEvent e) {
@@ -54,16 +53,19 @@ public class ArrowCleanup {
         return n;
     }
 
-    /** Pickup mode: 0 - never, 1 - by anyone, 2 - only in creative (Infinity). */
+    /**
+     * Pickup mode: 0 - never, 1 - by anyone, 2 - only in creative (Infinity). A Divine arrow is an EntityArrow with its own fields of the same
+     * names (the vanilla ones stay unused), so it is asked first.
+     */
     public static int pickup(Entity a) {
-        if (a instanceof EntityArrow) return ((EntityArrow) a).canBePickedUp;
-        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).canBePickedUp : 1;
+        if (a instanceof EntityDivineArrow) return ((EntityDivineArrow) a).canBePickedUp;
+        return a instanceof EntityArrow ? ((EntityArrow) a).canBePickedUp : 1;
     }
 
     /** How many ticks the arrow has been stuck in a block. */
     public static int groundTicks(Entity a) {
-        if (a instanceof EntityArrow) return ((EntityArrow) a).ticksInGround;
-        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).getTicksInGround() : 0;
+        if (a instanceof EntityDivineArrow) return ((EntityDivineArrow) a).getTicksInGround();
+        return a instanceof EntityArrow ? ((EntityArrow) a).ticksInGround : 0;
     }
 
 }
