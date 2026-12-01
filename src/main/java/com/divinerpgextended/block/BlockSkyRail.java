@@ -10,6 +10,9 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Apalachia overhead rails: placed with Apalachia Rails ({@link com.divinerpgextended.item.ItemApalachiaRails}) on a wall or ceiling, on the floor - ordinary
  * Divine rails; at a wall the floor turns into the wall with a ramp ({@link SkyTrack#corner}) (meta 0-5 - the support face: 0 bottom, 1 top, 2-5 -
@@ -255,6 +258,7 @@ public class BlockSkyRail extends Block {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public net.minecraft.item.Item getItem(World w, int x, int y, int z) {
         return com.divinerpgextended.registry.ModItems.apalachiaRails;
     }

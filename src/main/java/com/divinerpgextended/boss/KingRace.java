@@ -34,7 +34,7 @@ import com.divinerpgextended.world.WorldGenOuterLairs;
  * the flame shield is down - point-blank hits go through in full. This is the window for melee.</li>
  * <li>Below {@link #LOW} health he sometimes cuts across the axes over the catwalks and the platform - you can no longer sit it out in the center.</li>
  * </ul>
- * Damage to him ({@link Damage}): the flame shield halves point-blank hits, but water weapons (the water dagger, maul and trident -
+ * Damage to him ({@link #onHurt}): the flame shield halves point-blank hits, but water weapons (the water dagger, maul and trident -
  * water puts out flame) deal 1.5 times, during the pit stop 2.5 times; Maelstrom and Sound of Music 1.5 times. Damage from
  * him: fire, heat and ignition - you can't survive without fire resistance; in a full Inferno or Netherite set (fire resistance) the ram,
  * shots and meteors are half as strong.

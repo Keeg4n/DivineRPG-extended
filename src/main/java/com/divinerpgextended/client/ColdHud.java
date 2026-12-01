@@ -55,7 +55,7 @@ public class ColdHud extends Gui {
         GL11.glEnable(GL11.GL_BLEND);
         if (storm(mc)) drawRect(0, 0, w, h, argb(0.28F, 0xF0F6FF)); // white blizzard veil
         if (cold > 15) frost(w, h, (cold - 15) / 85F);
-        thermometer(mc, w, h, cold, ColdMessage.clientWarm > 0);
+        thermometer(mc, w, h, cold, ColdMessage.clientWarm > 0 ? 0xFFFF9020 : 0xFF202830, 0xFF3A4450, COLD_FILL, 1);
         GL11.glColor4f(1, 1, 1, 1);
     }
 
@@ -184,14 +184,19 @@ public class ColdHud extends Gui {
         GL11.glDisable(GL11.GL_BLEND);
     }
 
-    /** Thermometer on the right above the food bar (higher than the air bubbles underwater). */
-    private static void thermometer(Minecraft mc, int w, int h, float cold, boolean warm) {
+    /** Colors of the cold thermometer's fill: below 50, from 50, from 75, at 100. */
+    private static final int[] COLD_FILL = { 0xFF3F9AD8, 0xFF7FC8F0, 0xFFBFE8FF, 0xFFFFFFFF };
+
+    /**
+     * Thermometer on the right above the food bar (higher than the air bubbles underwater), shared by the cold and the Eden heat: a frame, the
+     * empty scale and the fill by value (0..100) in fill[0..3] (below 50, from 50, from 75, at 100); marks at the quarters from firstMark on.
+     */
+    static void thermometer(Minecraft mc, int w, int h, float value, int frame, int empty, int[] fill, int firstMark) {
         int x = w / 2 + 10, y = h - (mc.thePlayer.isInWater() ? 59 : 49), len = 81;
-        drawRect(x - 1, y - 1, x + len + 1, y + 4, warm ? 0xFFFF9020 : 0xFF202830);
-        drawRect(x, y, x + len, y + 3, 0xFF3A4450);
-        int fill = (int) (len * cold / 100F);
-        int color = cold >= 100 ? 0xFFFFFFFF : cold >= 75 ? 0xFFBFE8FF : cold >= 50 ? 0xFF7FC8F0 : 0xFF3F9AD8;
-        drawRect(x, y, x + fill, y + 3, color);
-        for (int t = 1; t < 4; t++) drawRect(x + len * t / 4, y, x + len * t / 4 + 1, y + 3, 0x80000000); // marks at 25/50/75
+        drawRect(x - 1, y - 1, x + len + 1, y + 4, frame);
+        drawRect(x, y, x + len, y + 3, empty);
+        int color = value >= 100 ? fill[3] : value >= 75 ? fill[2] : value >= 50 ? fill[1] : fill[0];
+        drawRect(x, y, x + (int) (len * value / 100F), y + 3, color);
+        for (int t = firstMark; t < 4; t++) drawRect(x + len * t / 4, y, x + len * t / 4 + 1, y + 3, 0x80000000);
     }
 }

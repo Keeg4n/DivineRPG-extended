@@ -15,6 +15,7 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -35,7 +36,6 @@ public class MortumWorld {
     public static final int FORGET = 100, DRAIN = 3;
     /** Floor height of Mortum arenas (LEVEL + 4); the Lethe surface SEA (bottom of the world - 20..23), riverbed depth up to DEEP, above the water HEAD. */
     public static final int LEVEL = 32, SEA = 19, DEEP = 5, HEAD = 3;
-    public static int waterfalls;
     /** Riverbed width (in noise units: ~10 blocks). */
     static final double WIDTH = 0.11;
     /** Without the barge: damage per second, downward pull per tick; a normal boat corrodes in BOAT_ROT ticks. */
@@ -175,7 +175,7 @@ public class MortumWorld {
     }
 
     private static double rnd(long seed, int x, int z) {
-        long h = seed ^ x * 341873128712L ^ z * 132897987541L ^ 0x1E7EL;
+        long h = GenMath.seed(seed, x, z, 0x1E7EL);
         h ^= h >>> 33;
         h *= 0xff51afd7ed558ccdL;
         h ^= h >>> 33;
@@ -245,7 +245,6 @@ public class MortumWorld {
             if (!open) continue;
             for (int y = SEA + 1; y < top; y++) w.setBlock(x, y, z, ModBlocks.lethe, 0, 2);
             w.setBlock(wx, top - 1, wz, ModBlocks.lethe, 0, 2);
-            waterfalls++;
             return true;
         }
         return false;
@@ -281,8 +280,6 @@ public class MortumWorld {
     }
 
     // ---------------------------------------------------------------- arena pier and bridges
-
-    public static int arenaDocks, bridgeColumns;
 
     /** The river point by the arena of this square {x, z} (null - the arena is not by the river). */
     static int[] arenaRiver(long seed, int dim, int[] c) {
@@ -333,7 +330,6 @@ public class MortumWorld {
         com.divinerpgextended.entity.EntityCharon ch = new com.divinerpgextended.entity.EntityCharon(w);
         ch.setLocationAndAngles(ex + 0.5 + dx, SEA + 2, ez + 0.5 + dz, 0, 0);
         w.spawnEntityInWorld(ch);
-        arenaDocks++;
         return true;
     }
 
@@ -465,7 +461,6 @@ public class MortumWorld {
                 n++;
             }
         }
-        bridgeColumns += n;
         return n;
     }
 
@@ -552,7 +547,7 @@ public class MortumWorld {
 
     public static boolean dockChunk(long seed, int cx, int cz) {
         int qx = Math.floorDiv(cx, DOCK_CELL), qz = Math.floorDiv(cz, DOCK_CELL);
-        Random q = new Random(seed ^ qx * 341873128712L ^ qz * 132897987541L ^ 0xC4A0L);
+        Random q = new Random(GenMath.seed(seed, qx, qz, 0xC4A0L));
         return Math.floorMod(cx, DOCK_CELL) == q.nextInt(DOCK_CELL) && Math.floorMod(cz, DOCK_CELL) == q.nextInt(DOCK_CELL);
     }
 
@@ -581,8 +576,6 @@ public class MortumWorld {
     }
 
     // ---------------------------------------------------------------- remains of giants
-
-    public static int giantSkulls, giantRibs;
 
     /** A bone block of the giant remains: milk stone (quartz before 1.1.5; carved seams and lying ribs no longer differ - meta is ignored). */
     private static void bone(World w, int x, int y, int z, int meta) {
@@ -632,7 +625,6 @@ public class MortumWorld {
         int sy = g + 1;
         while (sy < g + 4 && !w.isAirBlock(cx, sy, cz)) sy++;
         if (w.isAirBlock(cx, sy, cz)) WorldGenTwilightFeatures.chest(w, r, cx, sy, cz, TwilightLoot.dungeon(tw), 4 + r.nextInt(3));
-        giantSkulls++;
         return true;
     }
 
@@ -667,7 +659,6 @@ public class MortumWorld {
                 if (y >= g) bone(w, x, y, z, 0);
             }
         }
-        giantRibs++;
         return true;
     }
 }

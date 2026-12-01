@@ -459,15 +459,12 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
     /** Mortum's drowned one surfaces at the bobber. */
     private void drowned(EntityPlayer p) {
         Class<? extends net.minecraft.entity.EntityLiving>[] mobs = com.divinerpgextended.world.twilight.TwilightWorld.MORTUM.mobs();
-        try {
-            net.minecraft.entity.EntityLiving m = mobs[rand.nextInt(mobs.length)].getConstructor(net.minecraft.world.World.class).newInstance(worldObj);
-            m.setLocationAndAngles(posX, posY, posZ, rand.nextFloat() * 360F, 0F);
-            m.onSpawnWithEgg(null);
-            worldObj.spawnEntityInWorld(m);
-            m.setAttackTarget(p);
-        } catch (Exception ex) {
-            return;
-        }
+        net.minecraft.entity.EntityLiving m = com.divinerpgextended.DreUtil.newEntity(mobs[rand.nextInt(mobs.length)], worldObj);
+        if (m == null) return;
+        m.setLocationAndAngles(posX, posY, posZ, rand.nextFloat() * 360F, 0F);
+        m.onSpawnWithEgg(null);
+        worldObj.spawnEntityInWorld(m);
+        m.setAttackTarget(p);
         if (worldObj instanceof WorldServer) ((WorldServer) worldObj).func_147487_a("bubble", posX, posY + 0.5, posZ, 30, 0.5, 0.3, 0.5, 0.1);
         playSound("random.splash", 1.0F, 0.6F);
         net.minecraft.util.ChatComponentTranslation msg = new net.minecraft.util.ChatComponentTranslation("dre.chat.drowned");

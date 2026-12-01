@@ -81,11 +81,6 @@ public final class ExplorerMaps {
         d.playersVisibleOnMap.put(MARK, d.new MapCoord(RED, (byte) mx, (byte) mz, (byte) 8));
     }
 
-    /** Whether the map has a lair marker (for the autotest). */
-    public static boolean marked(MapData d) {
-        return d != null && d.playersVisibleOnMap.containsKey(MARK);
-    }
-
     /** Puts the marker back on the lair maps in the inventory: the game rebuilds icons and does not save them. */
     public static class Marks {
 

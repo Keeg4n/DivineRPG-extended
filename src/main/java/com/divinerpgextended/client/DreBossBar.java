@@ -5,6 +5,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
 
 import org.lwjgl.opengl.GL11;
 
@@ -33,8 +34,15 @@ public class DreBossBar {
     /** The strip texture by theme, made once instead of every frame. */
     private static final java.util.Map<String, ResourceLocation> TEX = new java.util.HashMap<String, ResourceLocation>();
 
-    /** Called by the boss renderer every frame while the boss is visible. */
-    public static void show(EntityLiving e) {
+    /**
+     * Every frame a living entity is drawn (its renderer's doRender, cancelled draws too): one of our bosses shows its bar, so the bar is up while
+     * the boss is on screen and for a second after.
+     */
+    public static void onRender(RenderLivingEvent.Pre e) {
+        if (e.entity instanceof EntityLiving) show((EntityLiving) e.entity);
+    }
+
+    private static void show(EntityLiving e) {
         String t = themeOf(e);
         if (t == null) return;
         health = e.getHealth() / e.getMaxHealth();
@@ -63,14 +71,19 @@ public class DreBossBar {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.theWorld == null || theme == null || mc.theWorld.getTotalWorldTime() - shownAt > 20) return;
         int x = event.resolution.getScaledWidth() / 2 - 91, y = 12, len = 183;
-        GL11.glColor4f(1, 1, 1, 1);
-        GL11.glEnable(GL11.GL_BLEND);
-        ResourceLocation tex = TEX.get(theme);
-        if (tex == null) TEX.put(theme, tex = new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
-        mc.getTextureManager().bindTexture(tex);
-        GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
-        int fill = (int) (Math.max(0, Math.min(1, health)) * len);
-        if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
-        GL11.glColor4f(1, 1, 1, 1);
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT); // the blend stays with the bar
+        try {
+            GL11.glColor4f(1, 1, 1, 1);
+            GL11.glEnable(GL11.GL_BLEND);
+            ResourceLocation tex = TEX.get(theme);
+            if (tex == null) TEX.put(theme, tex = new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
+            mc.getTextureManager().bindTexture(tex);
+            GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
+            int fill = (int) (Math.max(0, Math.min(1, health)) * len);
+            if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
+            GL11.glColor4f(1, 1, 1, 1);
+        } finally {
+            GL11.glPopAttrib();
+        }
     }
 }

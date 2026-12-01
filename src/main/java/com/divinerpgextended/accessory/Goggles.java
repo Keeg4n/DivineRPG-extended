@@ -8,7 +8,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Thaumcraft Goggles of Revealing in a Divine or Wanderer helmet. The helmet is fitted with them at the Wanderer Anvil ({@link Sockets}), and Thaum and
- * other mods of the modpack recognize a helmet with goggles by the item interface: it is added by {@link com.divinerpgextended.asm.GogglesTransformer},
+ * other mods of the modpack recognize a helmet with goggles by the item interface: Divine armor ({@link net.divinerpg.items.base.ItemDivineArmor}) and the Wanderer armor implement it,
  * whose methods call {@link #reveal} and {@link #discount}. Without Thaum none of this works or loads.
  */
 public final class Goggles {

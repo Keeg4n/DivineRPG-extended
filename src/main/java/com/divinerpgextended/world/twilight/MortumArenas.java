@@ -10,6 +10,7 @@ import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.world.GenMath;
 
 /**
  * Mortum boss arenas: each crystal has its own, the boss can be summoned only on it. In each Mortum square
@@ -17,7 +18,7 @@ import com.divinerpgextended.realm.Realm;
  * All are separate structures at height {@link WorldGenNests#MORTUM_TOP} on their own foundation down to the ground, with a cleared
  * space around (the cave vault above the slopes, no cut passages) ({@link Building}).
  * <ul>
- * <li>Mage Castle - Twilight Demon: walls, corner towers, the mage spire, in the courtyard a ritual circle with obelisks.</li>
+ * <li>Mage Tower - Twilight Demon: a tower on a cliff above Lethe, a ritual circle with obelisks on the summit platform ({@link Spire}).</li>
  * <li>Hall of Twins - Densos and Reyvor: a fortress of light and dark halves, a rift with bridges, a brother's dais in each.</li>
  * <li>Hall of Mirrors - Karot: a closed building with buttresses, inside walls of black mirrors.</li>
  * <li>Gallery - Eternal Archer: an arcade under a gabled roof, the archer's throne on a dais, columns as cover.</li>
@@ -165,43 +166,6 @@ public final class MortumArenas {
         return n;
     }
 
-    /**
-     * Voids under the structure: air in the foundation and floor layers where the blueprint defines nothing (or defines a block), and above is
-     * a block. Air intended by the blueprint (pit, moat, passages under bridges) does not count. {count, dx, dy, dz of the first; then the same for
-     * places where the blueprint places a block but it is missing (washed out later, for example by the river)}.
-     */
-    public static int[] floorHoles(World w, int[] c) {
-        Type t = typeAt(w, c);
-        Building b = (Building) shape(t);
-        int top = holesTop(t), reach = b.reach();
-        int[] out = new int[8];
-        int[] col = new int[256 * 2];
-        for (int dx = -reach; dx <= reach; dx++) for (int dz = -reach; dz <= reach; dz++) {
-            if (!b.footprint(dx, dz)) continue;
-            for (int i = 0; i < col.length; i += 2) col[i] = ColumnStructure.KEEP;
-            if (!b.columnAt(dx, dz, col)) continue;
-            if (!b.floorLayer() && (col[top * 2] == ColumnStructure.KEEP || col[top * 2] == ColumnStructure.AIR)) continue; // cliff slope: natural terrain and dome, not floor
-            for (int y = top - 5; y <= top; y++) {
-                if (col[y * 2] == ColumnStructure.AIR || !w.isAirBlock(c[0] + dx, y, c[2] + dz)) continue;
-                Block up = w.getBlock(c[0] + dx, y + 1, c[2] + dz);
-                if (!up.getMaterial().isSolid() || up.getMaterial() == net.minecraft.block.material.Material.leaves) continue;
-                int code = col[y * 2], at = code == ColumnStructure.KEEP || code == ColumnStructure.FOUNDATION ? 0 : 4;
-                if (!b.floorLayer() && code == ColumnStructure.KEEP) continue; // in the body of the cliff - natural caves, the blueprint does not touch them
-                if (out[at]++ == 0) {
-                    out[at + 1] = dx;
-                    out[at + 2] = y - top;
-                    out[at + 3] = dz;
-                }
-            }
-        }
-        return out;
-    }
-
-    /** Floor height under which {@link #floorHoles} looks for voids: the common arena height, at the demon cliff - its platform. */
-    public static int holesTop(Type t) {
-        return ((Building) shape(t)).floorLayer() ? WorldGenNests.MORTUM_TOP : floorY(t);
-    }
-
     /** The column (offset from the center) is part of the arena structure itself, without the slopes around. */
     public static boolean footprint(Type t, int dx, int dz) {
         return ((Building) shape(t)).footprint(dx, dz);
@@ -240,11 +204,6 @@ public final class MortumArenas {
     public static final int SPIRE_TX = Spire.TX, SPIRE_TZ = Spire.TZ, SPIRE_TR = Spire.TR, SPIRE_TOP = Spire.TOP, SPIRE_CROWN = Spire.CROWN,
         SPIRE_BASE = Spire.BASE, SPIRE_COURT = Spire.COURT, SPIRE_LIFT = Spire.LIFT, SPIRE_MOAT = Spire.MOAT_OUT, SPIRE_H = Spire.SPIRE_H,
         SPIRE_CRYSTALS = Spire.CRYSTALS.length;
-
-    /** The floating crystal n of the Demon spire: its glowing core {dx, y, dz} from the arena center. */
-    public static int[] spireCrystal(int n) {
-        return Spire.crystal(n);
-    }
 
     /** The Demon's main power focus: a block on the crown hall pedestal {dx, y, dz} from the arena center. */
     public static int[] crownFocus() {
@@ -714,7 +673,7 @@ public final class MortumArenas {
             if (light) set(col, TOP, ring == 0 ? BONE_CHISEL : hash(dx, dz) % 9 == 0 ? CRACKED : BONE); // light - only on the columns
             else set(col, TOP, ring == 0 ? WorldGenNests.GEM : hash(dx, dz) % 3 == 0 ? OBSIDIAN : WorldGenNests.STONE);
             // ring of columns
-            double cd = WorldGenNests.ringDist(dx, dz, 18, 10, Math.PI / 10);
+            double cd = GenMath.ringDist(dx, dz, 18, 10, Math.PI / 10);
             if (cd < 0.8) {
                 for (int y = TOP + 1; y <= TOP + 7; y++) set(col, y, light ? PILLAR : OBSIDIAN);
                 set(col, TOP + 8, light ? WorldGenNests.GLOW : WorldGenNests.GEM);
@@ -1218,7 +1177,7 @@ public final class MortumArenas {
         }
 
         static boolean pillar(int dx, int dz) {
-            return WorldGenNests.ringDist(dx + 0.5, dz + 0.5, RING, PILLARS, Math.PI / PILLARS) < 1.1;
+            return GenMath.ringDist(dx + 0.5, dz + 0.5, RING, PILLARS, Math.PI / PILLARS) < 1.1;
         }
 
         @Override
@@ -1255,116 +1214,6 @@ public final class MortumArenas {
                     boolean broken = rib == 8 && dz < 0 && y < base + 6; // one rib is broken off
                     if (Math.abs(d - 13) < 0.6 && !broken) set(col, y, BONE);
                 }
-            }
-        }
-    }
-
-    // ---------------------------------------------------------------- Twilight Demon
-
-    /**
-     * Mage Castle: a square nether brick wall (2 blocks, 10 high, crenellations, a gate with a portcullis in the south), four
-     * round corner towers with conical roofs; the northwest one is the mage spire, twice as high with crimson fire on top.
-     * In the courtyard - the Demon's ritual circle: rings of obsidian and Mortum stone, a ring of light, six obelisks, braziers.
-     */
-    static class Castle extends Building {
-
-        static final int WALL = 23, WALL_H = 10, TOWER = 23, TOWER_R = 5, TOWER_H = 18, SPIRE_H = 32, COURT = 19;
-
-        /** Mortum palette: walls and towers are dark degraded brick, belts and rim are nether brick, roofs and obelisks are dark stone. */
-        @Override
-        int skin(int code) {
-            switch (code) {
-                case NETHER: return DDBRICK;
-                case CHISEL: return NETHER;
-                case OBSIDIAN: return DARK;
-                case BRICK: case MOSSY: case CRACKED: return DARK;
-                default: return code;
-            }
-        }
-
-        @Override
-        protected void decorate(World w, int cx, int cz, int x0, int z0) {
-            altar(w, cx, cz, x0, z0, 0, TOP + 1, -11);
-        }
-
-        @Override
-        double outside(int dx, int dz) {
-            return Math.max(Math.abs(dx), Math.abs(dz)) - reach();
-        }
-
-        @Override
-        boolean footprint(int dx, int dz) {
-            return Math.max(Math.abs(dx), Math.abs(dz)) <= WALL + TOWER_R;
-        }
-
-        @Override
-        int reach() {
-            return WALL + TOWER_R;
-        }
-
-        @Override
-        int clear(int dx, int dz) {
-            return dx < -WALL + TOWER_R && dz < -WALL + TOWER_R ? SPIRE_H + 8 : TOWER_H + 6;
-        }
-
-        @Override
-        void build(int dx, int dz, int[] col) {
-            int ax = Math.abs(dx), az = Math.abs(dz), m = Math.max(ax, az);
-            double r = Math.sqrt(dx * dx + dz * dz);
-            // corner towers
-            double tr = Math.sqrt((ax - TOWER) * (ax - TOWER) + (az - TOWER) * (az - TOWER));
-            if (tr <= TOWER_R) {
-                boolean spire = dx < 0 && dz < 0;
-                int h = spire ? SPIRE_H : TOWER_H;
-                set(col, TOP, NETHER);
-                if (tr > TOWER_R - 1.3) { // tower wall, window lamps
-                    for (int y = TOP + 1; y <= TOP + h; y++) set(col, y, (y - TOP) % 6 == 4 && (ax + az) % 3 == 0 ? WorldGenNests.GLOW : NETHER);
-                    if ((ax * 3 + az) % 2 == 0) set(col, TOP + h + 1, NETHER); // crenellations
-                }
-                // conical roof
-                int cone = TOP + h + 1 + (int) Math.round((TOWER_R - tr) * (spire ? 2.4 : 1.4));
-                set(col, cone, OBSIDIAN);
-                if (tr < 0.8) {
-                    set(col, cone + 1, spire ? WorldGenNests.GEM : OBSIDIAN);
-                    if (spire) set(col, cone + 2, WorldGenNests.GLOW);
-                }
-                return;
-            }
-            // wall with crenellations and a gate
-            if (m >= WALL && m <= WALL + 1) {
-                set(col, TOP, NETHER);
-                boolean gate = dz > 0 && ax <= 1;
-                for (int y = TOP + 1; y <= TOP + WALL_H; y++) set(col, y, gate && y <= TOP + 4 ? AIR : (y - TOP) % 5 == 0 ? CHISEL : NETHER);
-                if (gate) set(col, TOP + 4, BARS); // gate portcullis
-                if (m == WALL + 1 && (ax + az) % 2 == 0) set(col, TOP + WALL_H + 1, NETHER);
-                if (m == WALL && (ax + az) % 8 == 0 && !gate) set(col, TOP + WALL_H - 3, WorldGenNests.GLOW);
-                return;
-            }
-            if (m > WALL + 1) { // behind the wall
-                set(col, TOP, worn(dx, dz));
-                return;
-            }
-            // courtyard
-            if (r > COURT) {
-                set(col, TOP, ((dx + dz) & 1) == 0 ? NETHER : OBSIDIAN);
-                if (WorldGenNests.ringDist(dx, dz, 21, 12, 0) < 0.5) {
-                    set(col, TOP + 1, FENCE);
-                    set(col, TOP + 2, WorldGenNests.GLOW); // braziers
-                }
-                return;
-            }
-            int ri = (int) r;
-            set(col, TOP, r < 2.5 ? WorldGenNests.GEM : ri % 4 == 0 ? OBSIDIAN : ri % 4 == 2 ? WorldGenNests.GEM : WorldGenNests.STONE);
-            if (r < 0.7) set(col, TOP, WorldGenNests.GLOW);
-            if (WorldGenNests.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
-            // rim of the circle with passages
-            if (r > COURT - 0.6 && !(ax <= 1 || az <= 1)) set(col, TOP + 1, CHISEL);
-            // obelisks
-            double ob = WorldGenNests.ringDist(dx, dz, 15, 6, 0);
-            if (ob < 1.6) {
-                int oh = ob < 0.9 ? 9 : 6;
-                for (int y = TOP + 1; y <= TOP + oh; y++) set(col, y, ob < 0.9 ? OBSIDIAN : WorldGenNests.GEM);
-                if (ob < 0.9) set(col, TOP + oh + 1, WorldGenNests.GLOW);
             }
         }
     }
@@ -1602,8 +1451,8 @@ public final class MortumArenas {
                 for (int y = TOP - LIFT - 4; y < TOP; y++) set(col, y, rock(dx, y, dz));
                 int ri = (int) r;
                 set(col, TOP, r < 2.5 ? WorldGenNests.GEM : ri % 4 == 0 ? OBSIDIAN : ri % 4 == 2 ? NETHER : worn(dx, dz));
-                if (r < 0.7 || WorldGenNests.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
-                double ob = WorldGenNests.ringDist(dx, dz, 11, 6, Math.PI / 6);
+                if (r < 0.7 || GenMath.ringDist(dx, dz, 6, 12, 0) < 0.5) set(col, TOP, WorldGenNests.GLOW);
+                double ob = GenMath.ringDist(dx, dz, 11, 6, Math.PI / 6);
                 if (ob < 1.2 && td > TR + 2) {
                     for (int y = TOP + 1; y <= TOP + (ob < 0.7 ? 6 : 4); y++) set(col, y, OBSIDIAN);
                     if (ob < 0.7) set(col, TOP + 7, WorldGenNests.GLOW);

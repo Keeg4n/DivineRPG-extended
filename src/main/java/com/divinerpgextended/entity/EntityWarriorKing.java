@@ -79,10 +79,6 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         return dataWatcher.getWatchableObjectByte(DW_ROUND);
     }
 
-    public int slamState() {
-        return slamState;
-    }
-
     /** How much longer he stays kneeling (0 - fighting). */
     public int kneeling() {
         return dataWatcher.getWatchableObjectInt(DW_KNEEL);
@@ -98,11 +94,6 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         getEntityAttribute(SharedMonsterAttributes.attackDamage)
             .setBaseValue(com.divinerpgextended.boss.BossDamage.cadillionRawDamage(world().meta) * DAMAGE[r]);
         setHealth(getMaxHealth());
-    }
-
-    /** Wave wind-up right now (the slicer interrupts it). */
-    public boolean windingUp() {
-        return windup >= 0;
     }
 
     @Override

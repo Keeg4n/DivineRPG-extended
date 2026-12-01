@@ -2,7 +2,6 @@ package com.divinerpgextended.client;
 
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -23,12 +22,6 @@ public class RenderAncientDramcryx extends RenderLiving {
 
     public RenderAncientDramcryx() {
         super(new net.divinerpg.client.render.entity.vanilla.model.ModelDramcryx(), 2.4F);
-    }
-
-    @Override
-    public void doRender(EntityLiving e, double x, double y, double z, float yaw, float partial) {
-        DreBossBar.show(e); // a bar like Divine bosses', not the vanilla one
-        super.doRender(e, x, y, z, yaw, partial);
     }
 
     @Override

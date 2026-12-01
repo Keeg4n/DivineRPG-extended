@@ -20,7 +20,6 @@ import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
@@ -30,7 +29,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
@@ -42,8 +40,10 @@ import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -103,7 +103,7 @@ public class VetheaFloors {
 
     /** Rift center in slab f for region (rx, rz): {x, z}. */
     public static int[] rift(World w, int rx, int rz, int f) {
-        Random r = new Random(w.getSeed() ^ rx * 341873128712L ^ rz * 132897987541L ^ f * 0x5DEECE66DL);
+        Random r = new Random(GenMath.seed(w.getSeed(), rx, rz, f * 0x5DEECE66DL));
         r.nextInt();
         int cx = rx * REGION + r.nextInt(REGION), cz = rz * REGION + r.nextInt(REGION);
         return new int[] { cx * 16 + 8, cz * 16 + 8 };
@@ -169,23 +169,7 @@ public class VetheaFloors {
         }
     }
 
-    /** For measurements: time of cutting rifts and the checks around players. */
-    public static long carveNanos, carves, nearNanos;
-
-    public static void carveNearForTest(EntityPlayer p) {
-        carveNear(p);
-    }
-
     private static void carveNear(EntityPlayer p) {
-        long t0 = System.nanoTime();
-        try {
-            carveNear0(p);
-        } finally {
-            nearNanos += System.nanoTime() - t0;
-        }
-    }
-
-    private static void carveNear0(EntityPlayer p) {
         World w = p.worldObj;
         Rifts rifts = Rifts.get(w);
         int rx0 = floorDiv(((int) Math.floor(p.posX)) >> 4, REGION), rz0 = floorDiv(((int) Math.floor(p.posZ)) >> 4, REGION);
@@ -198,10 +182,7 @@ public class VetheaFloors {
                     if (!w.getChunkProvider().chunkExists(c[0] >> 4, c[1] >> 4)) continue;
                     // only in an inhabited chunk: otherwise Divine's trees and buildings later overwrite the edge (and even the shaft)
                     if (!w.getChunkFromChunkCoords(c[0] >> 4, c[1] >> 4).isTerrainPopulated) continue;
-                    long c0 = System.nanoTime();
                     carve(w, c[0], c[1], f);
-                    carveNanos += System.nanoTime() - c0;
-                    carves++;
                     com.divinerpgextended.debug.Debug.note(p, "Rift cut through: slab " + f + ", center " + c[0] + " " + c[1]);
                     rifts.carved.add(key);
                     rifts.markDirty();
@@ -275,13 +256,6 @@ public class VetheaFloors {
         return 1 + Math.max(persisted(p).getInteger(TIER), wingTier(p));
     }
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     private static void sendDown(EntityPlayerMP p, int floor, int need) {
         World w = p.worldObj;
         int x = (int) Math.floor(p.posX), z = (int) Math.floor(p.posZ), base = surface(floor) + 1, ty = base;
@@ -294,7 +268,7 @@ public class VetheaFloors {
         p.setPositionAndUpdate(x + 0.5, ty, z + 0.5);
         p.fallDistance = 0;
         p.motionY = 0;
-        say(p, EnumChatFormatting.DARK_PURPLE, "dre.vethea.guard", String.valueOf(need));
+        DreUtil.say(p, EnumChatFormatting.DARK_PURPLE, "dre.vethea.guard", String.valueOf(need));
         com.divinerpgextended.debug.Debug.note(p, "Floor Guardian: dropped to floor " + floor + " (step needed: " + need + ")");
     }
 
@@ -329,7 +303,7 @@ public class VetheaFloors {
                 p.velocityChanged = true;
                 if (p.ticksExisted - s.lastMsg > 100) {
                     s.lastMsg = p.ticksExisted;
-                    say(p, EnumChatFormatting.DARK_PURPLE, "dre.vethea.downdraft", String.valueOf(f - 1));
+                    DreUtil.say(p, EnumChatFormatting.DARK_PURPLE, "dre.vethea.downdraft", String.valueOf(f - 1));
                 }
             }
         }
@@ -430,7 +404,7 @@ public class VetheaFloors {
         d.setInteger(GIFT_DONE, done | bit);
         d.setInteger(GIFT_PENDING, d.getInteger(GIFT_PENDING) | bit);
         com.divinerpgextended.debug.Debug.note(p, "Dream gift marked: " + g.name());
-        say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift_marked", new ChatComponentTranslation(g.key()));
+        DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift_marked", new ChatComponentTranslation(g.key()));
     }
 
     private static void deliverGifts(EntityPlayer p) {
@@ -442,11 +416,11 @@ public class VetheaFloors {
             if ((pending & 1 << g.ordinal()) == 0) continue;
             for (ItemStack s : g.items) {
                 ItemStack c = s.copy();
-                if (!p.inventory.addItemStackToInventory(c)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, c));
+                DreUtil.give(p, c);
             }
             p.addExperience(g.xp);
             com.divinerpgextended.debug.Debug.note(p, "Dream gift given: " + g.name());
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift", new ChatComponentTranslation(g.key()));
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.gift", new ChatComponentTranslation(g.key()));
         }
         p.inventoryContainer.detectAndSendChanges();
     }

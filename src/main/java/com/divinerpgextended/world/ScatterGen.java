@@ -89,7 +89,7 @@ public class ScatterGen extends MapGenScatteredFeature {
 
     /** The structure chunk in region (rx, rz) of the vanilla grid (as in MapGenScatteredFeature; its own Random - the world one is not touched). */
     public static int[] spot(World w, int rx, int rz) {
-        Random r = new Random(rx * 341873128712L + rz * 132897987541L + w.getWorldInfo().getSeed() + SALT);
+        Random r = new Random(GenMath.seedAdd(w.getWorldInfo().getSeed(), rx, rz, SALT));
         return new int[] { rx * MAX + r.nextInt(MAX - MIN), rz * MAX + r.nextInt(MAX - MIN) };
     }
 

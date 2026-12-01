@@ -81,12 +81,6 @@ public class WatcherVault extends ColumnStructure {
         return r < R - 6 ? TOP : TOP - (int) Math.ceil((r - (R - 6)) * 1.1);
     }
 
-    /** Inside the hall (the shell and tunnel - no). */
-    public static boolean interior(int dx, int y, int dz) {
-        double r = Math.sqrt(dx * dx + dz * dz);
-        return r < R && y > FLOOR && y <= top(r);
-    }
-
     /** Height where the boss hovers (the bottom of its frame is lower by half its height). */
     public static int bossY() {
         return FLOOR + 9;

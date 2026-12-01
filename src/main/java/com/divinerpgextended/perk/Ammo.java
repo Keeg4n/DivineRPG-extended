@@ -44,16 +44,9 @@ public final class Ammo {
         if (i instanceof net.divinerpg.items.base.ItemModBow) return value(bowArrow(), i);
         if (i instanceof ItemBow) return Items.arrow;
         if (i instanceof net.divinerpg.items.base.ItemProjectileShooter) return value(shooterAmmo(), i);
-        String cn = i.getClass().getName();
-        if (cn.endsWith(".ItemLaVekor")) return net.divinerpg.utils.items.ArcanaItems.grenade;
-        if (cn.endsWith(".ItemCorruptedCannon")) return net.divinerpg.utils.items.VanillaItemsOther.corruptedBullet;
+        if (i.getClass() == net.divinerpg.items.arcana.ItemLaVekor.class) return net.divinerpg.utils.items.ArcanaItems.grenade;
+        if (i.getClass() == net.divinerpg.items.vanilla.ItemCorruptedCannon.class) return net.divinerpg.utils.items.VanillaItemsOther.corruptedBullet;
         return null;
-    }
-
-    /** What a Divine shooter uses by its design (blitz - dust), without our fixes. */
-    public static Item divineAmmo(ItemStack held) {
-        if (held == null || !(held.getItem() instanceof net.divinerpg.items.base.ItemProjectileShooter)) return null;
-        return value(shooterAmmo(), held.getItem());
     }
 
     private static Field bowArrow() {

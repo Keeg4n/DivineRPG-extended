@@ -9,11 +9,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+
+import com.divinerpgextended.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -182,12 +182,6 @@ public final class Easter {
         return enabled && s != null && s.getItem() == ArcanaItems.meriksMissile && named(s, "rpg", "rpg-7", "rpg7");
     }
 
-    static void say(EntityPlayer p, String key) {
-        ChatComponentTranslation m = new ChatComponentTranslation(key);
-        m.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD));
-        p.addChatMessage(m);
-    }
-
     /** Suit voice and morphine (server). */
     public static class Events {
 
@@ -236,25 +230,25 @@ public final class Easter {
         if (musou(held) && MUSOU_NAME.equals(held.getDisplayName())) held.setStackDisplayName(EnumChatFormatting.RESET + MUSOU_NAME);
         NBTTagCompound d = p.getEntityData();
         boolean full = fullHev(p);
-        if (full && !d.getBoolean(WORN)) say(p, "dre.hev.logon");
+        if (full && !d.getBoolean(WORN)) DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.hev.logon");
         d.setBoolean(WORN, full);
         if (!full || !p.isEntityAlive() || p.getHealth() > MORPHINE_AT) return;
         long now = p.worldObj.getTotalWorldTime(), last = d.getLong(MORPHINE);
         if (d.hasKey(MORPHINE) && now - last < MORPHINE_EVERY && now >= last) return;
         d.setLong(MORPHINE, now);
         p.addPotionEffect(new PotionEffect(Potion.regeneration.id, 100, 1));
-        say(p, "dre.hev.morphine");
+        DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.hev.morphine");
     }
 
     /** A hit on a player in the suit: fractures on falling, critical health. */
     public static void hurt(EntityPlayer p, DamageSource s, float amount) {
         if (!fullHev(p)) return;
-        if (s == DamageSource.fall) say(p, amount >= 6 ? "dre.hev.major_fracture" : "dre.hev.minor_fracture");
+        if (s == DamageSource.fall) DreUtil.tell(p, EnumChatFormatting.GOLD, amount >= 6 ? "dre.hev.major_fracture" : "dre.hev.minor_fracture");
         if (p.getHealth() - amount <= MORPHINE_AT && p.getHealth() - amount > 0) {
             long now = p.worldObj.getTotalWorldTime(), last = p.getEntityData().getLong(CRITICAL);
             if (!p.getEntityData().hasKey(CRITICAL) || now - last >= CRITICAL_EVERY || now < last) {
                 p.getEntityData().setLong(CRITICAL, now);
-                say(p, "dre.hev.health_critical");
+                DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.hev.health_critical");
             }
         }
     }

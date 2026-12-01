@@ -38,7 +38,6 @@ public class WorldGenJungleLair implements IWorldGenerator {
 
     public static final int ORE_VEINS = 3, ORE_SIZE = 5, ORE_MIN_Y = 8, ORE_MAX_Y = 36;
     public static final int BOSS_R = 16, ALTAR_DZ = 6;
-    public static int built;
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
@@ -53,7 +52,7 @@ public class WorldGenJungleLair implements IWorldGenerator {
             if (!templeReady(world, t, chunkX, chunkZ) || isBuilt(world, t)) continue;
             // a vanilla temple (without our own temple generator) next to another - no lair: lairs of one kind no closer than lairGap
             if (!ScatterGen.allowed(world, Math.floorDiv(t.minX >> 4, ScatterGen.MAX), Math.floorDiv(t.minZ >> 4, ScatterGen.MAX))) continue;
-            int[] a = build(world, new Random(world.getSeed() ^ t.minX * 341873128712L ^ t.minZ * 132897987541L), t);
+            int[] a = build(world, new Random(GenMath.seed(world.getSeed(), t.minX, t.minZ, 0)), t);
             if (a != null) DivineRPGExtended.LOG.info("Jungle lair under temple " + t.minX + " " + t.minZ + ": altar " + a[0] + " " + a[1] + " " + a[2]);
         }
     }
@@ -135,7 +134,6 @@ public class WorldGenJungleLair implements IWorldGenerator {
                 else world.setBlock(x, y, z, Blocks.air, 0, 2);
             } else if (y < g) shell(world, x, y, z, rand);
         }
-        built++;
         int[] h = hall(t);
         return new int[] { h[0], h[1] + 2, h[2] - ALTAR_DZ };
     }

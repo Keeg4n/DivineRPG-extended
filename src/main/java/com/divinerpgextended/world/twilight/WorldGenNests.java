@@ -11,6 +11,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -64,7 +65,7 @@ public class WorldGenNests implements IWorldGenerator {
     public static int[] center(long seed, int dim, int rx, int rz) {
         int g = spacing(dim);
         if (g <= 0) return null;
-        Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ (dim * 0x9E3779B97F4A7C15L) ^ 0x4E35L);
+        Random r = new Random(GenMath.seedSum(seed, rx, rz, dim * 0x9E3779B97F4A7C15L ^ 0x4E35L));
         int margin = Math.min(g / 3, NEST_R + 40);
         int x = rx * g + margin + r.nextInt(Math.max(1, g - 2 * margin)), z = rz * g + margin + r.nextInt(Math.max(1, g - 2 * margin));
         if (Realm.MORTUM.is(dim)) {
@@ -123,7 +124,7 @@ public class WorldGenNests implements IWorldGenerator {
     public static int[] riverPoint(long seed, int dim, int rx, int rz) {
         int g = spacing(dim);
         if (g <= 0) return null;
-        Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ (dim * 0x9E3779B97F4A7C15L) ^ 0x4E35L);
+        Random r = new Random(GenMath.seedSum(seed, rx, rz, dim * 0x9E3779B97F4A7C15L ^ 0x4E35L));
         int margin = Math.min(g / 3, NEST_R + 40);
         int x = rx * g + margin + r.nextInt(Math.max(1, g - 2 * margin)), z = rz * g + margin + r.nextInt(Math.max(1, g - 2 * margin));
         int ext = MortumArenas.extent(MortumArenas.type(seed, rx, rz)), m2 = ext + 6;
@@ -182,7 +183,7 @@ public class WorldGenNests implements IWorldGenerator {
         if (tw == TwilightWorld.SKYTHERN) return new Temple(c[0], c[2]);
         if (tw == TwilightWorld.WILDWOOD) return new Henge(c[0], c[2]);
         if (tw == TwilightWorld.APALACHIA) return new Mound(c[0], c[2]);
-        return tw == TwilightWorld.MORTUM ? new Circle() : tw == TwilightWorld.EDEN ? new Sanctum(c[0], c[2]) : new Nest(tw, c[0], c[2]);
+        return tw == TwilightWorld.EDEN ? new Sanctum(c[0], c[2]) : new Nest(tw, c[0], c[2]); // Mortum: MortumArenas.shape
     }
 
     // ---------------------------------------------------------------- common
@@ -354,15 +355,6 @@ public class WorldGenNests implements IWorldGenerator {
         return w == TwilightWorld.EDEN ? new Sanctum(cx, cz) : new Nest(w, cx, cz);
     }
 
-    /** Nearest center of a ring item (radius ring, count pieces) - the distance to it. */
-    static double ringDist(double dx, double dz, double ring, int count, double phase) {
-        double a = Math.atan2(dz, dx) - phase, step = Math.PI * 2 / count;
-        double k = Math.round(a / step);
-        double ca = k * step + phase;
-        double px = Math.cos(ca) * ring, pz = Math.sin(ca) * ring;
-        return Math.sqrt((dx - px) * (dx - px) + (dz - pz) * (dz - pz));
-    }
-
     /** Passage in the side: the four cardinal directions, about 14 degrees each. */
     static boolean gate(int dx, int dz) {
         double ang = (Math.toDegrees(Math.atan2(dz, dx)) + 360) % 90;
@@ -472,7 +464,7 @@ public class WorldGenNests implements IWorldGenerator {
         protected void glade(int dx, int dz, double r, int[] col) {
             // clearing: a stone ring path, a colonnade, a spring, a platform with the altar
             if (r > 11.5 && r < 13.5 && hash(dz, dx) % 4 != 0) put(col, TOP, STONE, 0);
-            double colDist = ringDist(dx, dz, 15, 8, Math.PI / 8 + salt % 7 * 0.1);
+            double colDist = GenMath.ringDist(dx, dz, 15, 8, Math.PI / 8 + salt % 7 * 0.1);
             if (colDist < 1.0) {
                 int k = (int) Math.round((Math.atan2(dz, dx) + Math.PI) / (Math.PI * 2 / 8)) % 8;
                 int ch = 3 + hash(k, salt) % 8; // broken off differently
@@ -637,7 +629,7 @@ public class WorldGenNests implements IWorldGenerator {
             }
             if (r < 0.5) put(col, TOP, GLOW, 0); // light in the center: the sky above it stays open
             // twelve columns of pillar quartz with yellow capitals under a ring architrave, open above
-            if (ringDist(dx, dz, COL_R, COLS, Math.PI / COLS) < 1.6) {
+            if (GenMath.ringDist(dx, dz, COL_R, COLS, Math.PI / COLS) < 1.6) {
                 setX(col, TOP + 1, QZ_CHISEL);
                 for (int y = TOP + 2; y <= TOP + 12; y++) setX(col, y, QZ_PILLAR);
                 setX(col, TOP + 13, YELLOW);
@@ -830,7 +822,7 @@ public class WorldGenNests implements IWorldGenerator {
             if (Math.abs(r - RING) < 1.2 && hash(dx, dz) % 3 != 0) setX(col, TOP, hash(dz, dx) % 2 == 0 ? SB_MOSSY : SB_CRACKED);
             else if (r < 21 && Nest.noise(dx, dz, 3, 41 + salt) > 0.75) put(col, TOP, MOSSY, 0);
             // sheltering stones (the golem's boulders crumble them)
-            double cd = ringDist(dx, dz, COVER_R, COVERS, 0);
+            double cd = GenMath.ringDist(dx, dz, COVER_R, COVERS, 0);
             if (cd < 1.6) for (int y = TOP + 1; y <= TOP + 3 + hash(dx, dz + salt) % 2; y++) put(col, y, MOSSY, 0);
             else if (cd < 2.2 && h % 2 == 0) put(col, TOP + 1, MOSSY, 0);
             // springs: pools with lily pads in a mossy brick rim (no pad over the center: you stand in the spring there)
@@ -1142,68 +1134,6 @@ public class WorldGenNests implements IWorldGenerator {
                     new double[][] { { 2, 0, 0, 5, 2, 3.5 } }, 5, 1, k + 30, false, 1);
             }
             return deco = v;
-        }
-    }
-
-    // ---------------------------------------------------------------- Demonic Circle
-
-    static class Circle extends ColumnStructure {
-
-        /** The floor of the circle is in the Mortum cave. */
-        static final int TOP = MORTUM_TOP;
-        /** The hall above the circle: a dome of radius HALL_R and height HALL_H. */
-        static final int HALL_R = CIRCLE_R + 6, HALL_H = 26;
-
-        @Override
-        protected int metaOf(int code, int meta) {
-            return code == GLOW ? TwilightWorld.MORTUM.lampMeta() : meta;
-        }
-
-        @Override
-        protected Block block(int code, int meta) {
-            return palette(TwilightWorld.MORTUM, code);
-        }
-
-        @Override
-        protected boolean lit(Block b) {
-            return isLamp(b);
-        }
-
-        @Override
-        protected Block foundation() {
-            return palette(TwilightWorld.MORTUM, STONE);
-        }
-
-        @Override
-        protected boolean column(int dx, int dz, int[] col) {
-            double r = Math.sqrt(dx * dx + dz * dz), R = CIRCLE_R;
-            if (r > HALL_R + 0.5) return false;
-            // dome hall: higher toward the center, along the edge the cave floor is raised by a stone ledge
-            // cleared above the circle (no vault: Mortum has open caves, a vault would hang like an umbrella); stands on a foundation down to the ground
-            for (int y = TOP + 1; y <= TOP + 14; y++) put(col, y, AIR, 0);
-            put(col, TOP - 5, FOUNDATION, 0);
-            if (r > R + 0.5) {
-                put(col, TOP, STONE, 0);
-                for (int y = TOP - 4; y < TOP; y++) put(col, y, STONE, 0);
-                return true;
-            }
-            bowl(dx, dz, r, R, col, false, TOP);
-            int ri = (int) r;
-            put(col, TOP, ri % 4 == 0 || r < 2.5 ? GEM : STONE, 0);
-            if (r >= R - 1.5 && !gate(dx, dz)) {
-                put(col, TOP + 1, STONE, 0);
-                if (hash(dx, dz) % 3 != 0) put(col, TOP + 2, STONE, 0);
-            }
-            // six obelisks with a light on top
-            double ob = ringDist(dx, dz, 16, 6, 0);
-            if (ob < 1.6) {
-                int h = ob < 0.9 ? 10 : 7;
-                for (int y = TOP + 1; y <= TOP + h; y++) put(col, y, GEM, 0);
-                if (ob < 0.9) put(col, TOP + 11, GLOW, 0);
-            }
-            // inner ring of light
-            if (ringDist(dx, dz, 6, 12, 0) < 0.5) put(col, TOP, GLOW, 0);
-            return true;
         }
     }
 }

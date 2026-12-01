@@ -140,7 +140,7 @@ public class ArcanaChests implements IWorldGenerator {
     }
 
     private static long hash(World w, int x, int y, int z) {
-        long h = w.getSeed() ^ x * 341873128712L ^ z * 132897987541L ^ y * 42317861L ^ 0xC4E57L;
+        long h = GenMath.seed(w.getSeed(), x, z, y * 42317861L ^ 0xC4E57L);
         h ^= h >>> 33;
         h *= 0xff51afd7ed558ccdL;
         h ^= h >>> 33;

@@ -20,7 +20,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * World keys (meta - TwilightWorld dimension number): open the reliquary of their own dimension
  * ({@link com.divinerpgextended.block.BlockLockedChest}). Craft: any Arcana key in the middle and 4 world stones in a cross. The icon is
- * Divine's key, recolored to the dimension's color at startup ({@link com.divinerpgextended.client.ChestTextures#keyPath}).
+ * Divine's key, recolored to the dimension's color at startup ({@link com.divinerpgextended.client.ChestTextures#buildKey}).
  */
 public class ItemWorldKey extends Item {
 

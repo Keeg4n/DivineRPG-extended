@@ -14,6 +14,9 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModItems;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 
 /** Worm Shovel: an iron shovel with which worms are sometimes dug from soil and grass (other shovels give no worms). */
 public class ItemWormShovel extends ItemSpade {
@@ -26,6 +29,7 @@ public class ItemWormShovel extends ItemSpade {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);

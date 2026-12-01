@@ -7,10 +7,10 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
+import com.divinerpgextended.DreUtil;
 
 /**
  * Golden Fish: eat it - permanently +1 heart (+2 health), up to {@link #MAX} in total. The count is stored in the player's persistent data
@@ -46,19 +46,13 @@ public class GoldenHearts {
     public static void eat(EntityPlayer p) {
         int n = hearts(p);
         if (n >= MAX) {
-            say(p, EnumChatFormatting.GRAY, "dre.chat.golden_fish_max", MAX);
+            DreUtil.tell(p, EnumChatFormatting.GRAY, "dre.chat.golden_fish_max", MAX);
             return;
         }
         data(p).setInteger(KEY, n + 1);
         apply(p);
         p.heal(2.0F);
-        say(p, EnumChatFormatting.GOLD, "dre.chat.golden_fish", n + 1, MAX);
-    }
-
-    private static void say(EntityPlayer p, EnumChatFormatting c, String key, Object... args) {
-        ChatComponentTranslation m = new ChatComponentTranslation(key, args);
-        m.getChatStyle().setColor(c);
-        p.addChatMessage(m);
+        DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.chat.golden_fish", n + 1, MAX);
     }
 
     public static void onJoin(EntityJoinWorldEvent e) {

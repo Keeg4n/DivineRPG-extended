@@ -57,7 +57,8 @@ public class LairSummons {
 
     // ---------------------------------------------------------------- lair leash
 
-    private static final String HOME = "dreLairHome";
+    /** The lair leash of a boss: {x, floor, z, radius} (int array). */
+    static final String HOME = "dreLairHome";
 
     /** Home of the boss lair [x, floor, z, radius] or null. */
     public static int[] home(net.minecraft.entity.Entity boss) {

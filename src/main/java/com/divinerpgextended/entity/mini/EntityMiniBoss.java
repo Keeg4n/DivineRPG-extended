@@ -143,20 +143,17 @@ public abstract class EntityMiniBoss extends EntityMob {
     protected int call(Class<? extends EntityLiving> kind, int count) {
         int made = 0;
         for (int i = 0; i < count; i++) {
-            try {
-                EntityLiving m = kind.getConstructor(World.class).newInstance(worldObj);
-                double a = rand.nextDouble() * Math.PI * 2;
-                boolean air = m instanceof net.minecraft.entity.EntityFlying;
-                m.setLocationAndAngles(posX + Math.cos(a) * 4, posY + (air ? 4 : 0.5), posZ + Math.sin(a) * 4, rand.nextFloat() * 360, 0);
-                if (!air && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
-                m.setAttackTarget(getAttackTarget());
-                BossMinions.mark(m, this);
-                worldObj.spawnEntityInWorld(m);
-                if (worldObj instanceof WorldServer) ((WorldServer) worldObj).func_147487_a("portal", m.posX, m.posY + 1, m.posZ, 20, 0.5, 0.8, 0.5, 0.1);
-                made++;
-            } catch (Exception ignored) {
-                // the mob has no (World) constructor
-            }
+            EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+            if (m == null) continue; // the mob has no (World) constructor
+            double a = rand.nextDouble() * Math.PI * 2;
+            boolean air = m instanceof net.minecraft.entity.EntityFlying;
+            m.setLocationAndAngles(posX + Math.cos(a) * 4, posY + (air ? 4 : 0.5), posZ + Math.sin(a) * 4, rand.nextFloat() * 360, 0);
+            if (!air && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
+            m.setAttackTarget(getAttackTarget());
+            BossMinions.mark(m, this);
+            worldObj.spawnEntityInWorld(m);
+            if (worldObj instanceof WorldServer) ((WorldServer) worldObj).func_147487_a("portal", m.posX, m.posY + 1, m.posZ, 20, 0.5, 0.8, 0.5, 0.1);
+            made++;
         }
         return made;
     }

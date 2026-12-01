@@ -12,8 +12,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -33,7 +31,7 @@ import com.divinerpgextended.registry.ModItems;
  * and any fire interrupt the healing for 10 seconds. Teleport behind the back, ice cannon (a volley of icicles), with a wind-up -
  * Howling Blizzard and ice prison, the dead. Bluefire stuns, Snowstorm breaks the wind-up and confuses the dead.
  */
-public class EntityLichKing extends EntityMob implements IBossDisplayData {
+public class EntityLichKing extends EntityDreBoss {
 
     private static final int CAST_BLAST = 1, CAST_PRISON = 2, CAST_TICKS = 30;
 
@@ -62,16 +60,6 @@ public class EntityLichKing extends EntityMob implements IBossDisplayData {
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.32D);
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(160.0D); // sees the whole arena
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.8D);
-    }
-
-    @Override
-    public boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     @Override

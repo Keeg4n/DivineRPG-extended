@@ -365,7 +365,7 @@ public class DebugEvents {
         b.append(" | lvl ").append(p.experienceLevel).append(" | fall ").append(f(p.fallDistance));
         b.append(" | rank ").append(com.divinerpgextended.boss.ProgressSpawns.rank(p)).append(" armor tier ")
             .append(com.divinerpgextended.item.ArmorData.effectiveTier(p));
-        if (p.getEntityData().hasKey("dreCold")) b.append(" | cold ").append(f(p.getEntityData().getFloat("dreCold")));
+        if (p.getEntityData().hasKey(com.divinerpgextended.cold.ColdHandler.KEY)) b.append(" | cold ").append(f(p.getEntityData().getFloat(com.divinerpgextended.cold.ColdHandler.KEY)));
         net.divinerpg.utils.events.ArcanaHelper ar = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
         if (ar != null) b.append(" | arcana ").append(f(ar.getBarValue())).append('/').append(f(com.divinerpgextended.magic.ArcanaReserve.max(p)));
         b.append(" | held ").append(stack(p.getHeldItem())).append(" | armor");

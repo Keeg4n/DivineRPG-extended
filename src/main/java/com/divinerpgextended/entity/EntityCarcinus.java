@@ -13,15 +13,12 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.StatCollector;
@@ -35,7 +32,7 @@ import com.divinerpgextended.registry.ModItems;
  * half health): King Crabs and a retreat into the shell, which a hit with the crab maul splits. Phase 3 (below 20%):
  * pulls players in and blinds with sand.
  */
-public class EntityCarcinus extends EntityMob implements IBossDisplayData {
+public class EntityCarcinus extends EntityDreBoss {
 
     private static final int DW_SHELL = 20, DW_VORTEX = 21;
     private static final int VORTEX_CHARGE = 30;
@@ -127,16 +124,6 @@ public class EntityCarcinus extends EntityMob implements IBossDisplayData {
         double dx = target.posX - posX, dz = target.posZ - posZ, r = REACH + target.width / 2;
         if (dx * dx + dz * dz > r * r) return false; // still far: moves closer
         return super.attackEntityAsMob(target);
-    }
-
-    @Override
-    public boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     @Override
@@ -268,13 +255,6 @@ public class EntityCarcinus extends EntityMob implements IBossDisplayData {
                 (float) Config.carcinusVortexDamage);
             p.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
         }
-    }
-
-    /** A hint to all players near the fight. */
-    private void tell(String key) {
-        @SuppressWarnings("unchecked")
-        List<EntityPlayer> near = worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(24, 12, 24));
-        for (EntityPlayer p : near) p.addChatMessage(new ChatComponentTranslation(key));
     }
 
     @Override

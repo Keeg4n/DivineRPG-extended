@@ -1,6 +1,5 @@
 package com.divinerpgextended.entity;
 
-import java.util.List;
 
 import net.divinerpg.entities.vanilla.EntityFrost;
 import net.divinerpg.entities.vanilla.EntityGlacon;
@@ -17,14 +16,11 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.Vec3;
 import net.minecraft.util.StatCollector;
@@ -40,7 +36,7 @@ import com.divinerpgextended.Config;
  * The Inferno bow hits twice as hard, stuns and ignites. It drops the Snowball - the only
  * way to light the portal to Iceika.
  */
-public class EntitySnowGlacon extends EntityMob implements IBossDisplayData {
+public class EntitySnowGlacon extends EntityDreBoss {
 
     private int throwTimer = 60, summonTimer = 200, frostTimer = 300;
     private int panicLeft, fireCooldown, stunLeft;
@@ -66,16 +62,6 @@ public class EntitySnowGlacon extends EntityMob implements IBossDisplayData {
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.3D);
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(32.0D);
         getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(0.7D);
-    }
-
-    @Override
-    public boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     @Override
@@ -194,12 +180,6 @@ public class EntitySnowGlacon extends EntityMob implements IBossDisplayData {
             worldObj.playSoundAtEntity(this, "random.glass", 1.5F, 0.5F);
         }
         return super.attackEntityFrom(source, amount);
-    }
-
-    private void tell(String key) {
-        @SuppressWarnings("unchecked")
-        List<EntityPlayer> near = worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(24, 12, 24));
-        for (EntityPlayer p : near) p.addChatMessage(new ChatComponentTranslation(key));
     }
 
     private int helpers() {

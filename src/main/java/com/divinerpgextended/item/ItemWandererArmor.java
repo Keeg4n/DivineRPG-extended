@@ -235,6 +235,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
         int tier = ArmorData.tier(stack);

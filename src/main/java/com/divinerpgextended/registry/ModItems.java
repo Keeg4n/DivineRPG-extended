@@ -8,7 +8,6 @@ import com.divinerpgextended.entity.EntityFrostCharge;
 import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 import com.divinerpgextended.item.ItemCadillionCall;
-import com.divinerpgextended.item.ItemDeepShell;
 import com.divinerpgextended.item.ItemIcePick;
 import com.divinerpgextended.item.ItemLairMap;
 import com.divinerpgextended.entity.EntityLairCrab;
@@ -95,7 +94,17 @@ public final class ModItems {
 
     private ModItems() {}
 
+    /** Items, their recipes, the add-on's entities; the Boss Egg stays registered last, as it always was (the item order gives item ids in new worlds). */
     public static void register() {
+        registerItems();
+        addRecipes();
+        registerEntities();
+        bossEgg = new com.divinerpgextended.item.ItemBossEgg();
+        GameRegistry.registerItem(bossEgg, "bossEgg");
+    }
+
+    /** The add-on's items in their registration order (the order gives item ids in new worlds - add new ones at the end). */
+    private static void registerItems() {
         for (int i = 0; i < 4; i++) {
             wanderer[i] = new ItemWandererArmor(i, NAMES[i]);
             GameRegistry.registerItem(wanderer[i], NAMES[i]);
@@ -106,7 +115,8 @@ public final class ModItems {
         GameRegistry.registerItem(timeGear, "timeGear");
         cadillionCall = new ItemCadillionCall();
         GameRegistry.registerItem(cadillionCall, "cadillionCall");
-        deepShell = new ItemDeepShell();
+        // Shell of the Deep: a Carcinus drop, the key to the Snow Glacon altar
+        deepShell = new ItemTrophy("dre.deepShell", "divinerpgextended:deep_shell", "dre.tooltip.deep_shell", true, net.minecraft.util.EnumChatFormatting.GRAY);
         GameRegistry.registerItem(deepShell, "deepShell");
         lairMap = new ItemLairMap();
         GameRegistry.registerItem(lairMap, "lairMap");
@@ -219,7 +229,6 @@ public final class ModItems {
         GameRegistry.registerItem(petWhistle, "petWhistle");
         worldKey = new com.divinerpgextended.item.ItemWorldKey();
         GameRegistry.registerItem(worldKey, "worldKey");
-        com.divinerpgextended.item.ItemWorldKey.recipes(worldKey);
         stormBow = new com.divinerpgextended.item.ItemStormBow();
         GameRegistry.registerItem(stormBow, "stormBow");
         tomahawk = new com.divinerpgextended.item.ItemTomahawk();
@@ -230,19 +239,24 @@ public final class ModItems {
         GameRegistry.registerItem(soulHarvest, "soulHarvest");
         sunLure = new Item().setUnlocalizedName("dre.sunLure").setTextureName("divinerpgextended:sun_lure").setCreativeTab(com.divinerpgextended.DreTab.TAB);
         GameRegistry.registerItem(sunLure, "sunLure");
-        if (net.divinerpg.utils.items.TwilightItemsOther.edenSparkles != null) // 2 Eden sparks and a gold nugget - 2 lures
-            GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(sunLure, 2), net.divinerpg.utils.items.TwilightItemsOther.edenSparkles,
-                net.divinerpg.utils.items.TwilightItemsOther.edenSparkles, net.minecraft.init.Items.gold_nugget);
         cyclopsBait = new Item().setUnlocalizedName("dre.cyclopsBait").setTextureName("divinerpgextended:cyclops_bait").setCreativeTab(com.divinerpgextended.DreTab.TAB);
         GameRegistry.registerItem(cyclopsBait, "cyclopsBait");
-        if (net.divinerpg.utils.items.VanillaItemsOther.cyclopsEyeShards != null) // cyclops eye shard - 2 eye baits
-            GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(cyclopsBait, 2), net.divinerpg.utils.items.VanillaItemsOther.cyclopsEyeShards);
         wanderingSoul = new com.divinerpgextended.fishing.ItemWanderingSoul();
         GameRegistry.registerItem(wanderingSoul, "wanderingSoul");
         tsunami = new com.divinerpgextended.item.ItemTsunamiBow();
         GameRegistry.registerItem(tsunami, "tsunami");
         bloodBait = new ItemTrophy("dre.bloodBait", "divinerpgextended:blood_bait", "dre.tooltip.blood_bait", false);
         GameRegistry.registerItem(bloodBait, "bloodBait");
+    }
+
+    /** Crafting recipes of the items above, in the order they were always added. */
+    private static void addRecipes() {
+        com.divinerpgextended.item.ItemWorldKey.recipes(worldKey);
+        if (net.divinerpg.utils.items.TwilightItemsOther.edenSparkles != null) // 2 Eden sparks and a gold nugget - 2 lures
+            GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(sunLure, 2), net.divinerpg.utils.items.TwilightItemsOther.edenSparkles,
+                net.divinerpg.utils.items.TwilightItemsOther.edenSparkles, net.minecraft.init.Items.gold_nugget);
+        if (net.divinerpg.utils.items.VanillaItemsOther.cyclopsEyeShards != null) // cyclops eye shard - 2 eye baits
+            GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(cyclopsBait, 2), net.divinerpg.utils.items.VanillaItemsOther.cyclopsEyeShards);
         if (net.divinerpg.utils.items.TwilightItemsOther.apalachiaChunk != null) // shark pup, raw beef and an Apalachia piece
             GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(bloodBait), new net.minecraft.item.ItemStack(fish, 1,
                 com.divinerpgextended.fishing.Fish.SHARK_PUP.ordinal()), net.minecraft.init.Items.beef, net.divinerpg.utils.items.TwilightItemsOther.apalachiaChunk);
@@ -252,7 +266,10 @@ public final class ModItems {
         // pumpkin on a hay bale on a stick
         GameRegistry.addRecipe(new net.minecraft.item.ItemStack(trainingDummy), "P", "H", "S", 'P', net.minecraft.init.Blocks.pumpkin, 'H', net.minecraft.init.Blocks.hay_block, 'S',
             net.minecraft.init.Items.stick);
+    }
 
+    /** The add-on's entities (mod entity ids 0-45) and their names for the minimap. */
+    private static void registerEntities() {
         EntityRegistry.registerModEntity(EntityGreatCadillion.class, "GreatCadillion", 0, DivineRPGExtended.instance,
             80, 3, true);
         EntityRegistry.registerModEntity(EntityCarcinus.class, "Carcinus", 1, DivineRPGExtended.instance, 80, 3, true);
@@ -305,8 +322,6 @@ public final class ModItems {
         EntityRegistry.registerModEntity(com.divinerpgextended.magic.EntitySummonFrost.class, "SummonFrost", 44, DivineRPGExtended.instance, 64, 2, true);
         EntityRegistry.registerModEntity(com.divinerpgextended.magic.EntityFrostShard.class, "FrostShard", 45, DivineRPGExtended.instance, 64, 10, true);
         listForMinimap();
-        bossEgg = new com.divinerpgextended.item.ItemBossEgg();
-        GameRegistry.registerItem(bossEgg, "bossEgg");
     }
 
     private static String[] keys(Enum<?>[] v) {

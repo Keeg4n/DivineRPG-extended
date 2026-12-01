@@ -116,7 +116,7 @@ public class EarlyWeapons {
 
     /** After items are registered: recipe and durability of the Serenade of Death, the cyclops wand without ammo (it summons now). */
     public static void postInit() {
-        AquatoothEffects.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
+        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new ItemStack(VanillaItemsWeapons.serenadeOfDeath), " M ", "MSM", " M ", 'M', TwilightItemsOther.mortumGem, 'S',
             new ItemStack(VanillaItemsWeapons.serenadeOfHealth, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         VanillaItemsWeapons.serenadeOfDeath.setMaxDamage(DEATH_USES);
@@ -291,12 +291,6 @@ public class EarlyWeapons {
         long until = d.getLong(NO_HEAL), now = e.entityLiving.worldObj.getTotalWorldTime();
         if (now < until && now >= until - NO_HEAL_TICKS - 1) e.setCanceled(true);
         else d.removeTag(NO_HEAL);
-    }
-
-    /** Whether the target cannot heal right now (Poison Saber). */
-    public static boolean noHeal(EntityLivingBase v) {
-        long until = v.getEntityData().getLong(NO_HEAL), now = v.worldObj.getTotalWorldTime();
-        return v.getEntityData().hasKey(NO_HEAL) && now < until && now >= until - NO_HEAL_TICKS - 1;
     }
 
     // ---------------- healing swords ----------------

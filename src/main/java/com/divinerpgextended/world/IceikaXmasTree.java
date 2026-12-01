@@ -31,7 +31,7 @@ public class IceikaXmasTree implements IWorldGenerator {
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
         if (!Realm.ICEIKA.is(world)) return;
-        Random r = new Random(world.getSeed() ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x0C0FFEEL);
+        Random r = new Random(GenMath.seed(world.getSeed(), chunkX, chunkZ, 0x0C0FFEEL));
         if (r.nextInt(RARITY) != 0) return;
         int x = chunkX * 16 + 16, z = chunkZ * 16 + 16; // the middle of the population area: the tree entirely within loaded chunks
         // clearing around the tree (radius BASE_R+2, height HEIGHT+3) would gnaw out the wall of the Frozen Throne dome

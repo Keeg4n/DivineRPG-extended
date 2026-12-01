@@ -43,6 +43,7 @@ public class BlockBubbleCurtain extends Block {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public int getRenderBlockPass() {
         return 1;
     }

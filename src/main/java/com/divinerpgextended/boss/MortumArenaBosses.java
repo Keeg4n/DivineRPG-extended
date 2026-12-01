@@ -62,7 +62,9 @@ public class MortumArenaBosses {
     public static final float VOLLEY_DMG = 6, DASH_DMG = 10, STEP_DMG = 8;
     /** Archer: runners along the gallery (no more than RUNNERS, reinforcements every RUNNER_EVERY), arrow rain every RAIN ticks. */
     public static final int RUNNERS = 3, RUNNER_EVERY = 300, RAIN = 240, RAIN_WARN = 25, RAIN_ARROWS = 12, PIERCE_BLOCKS = 4;
-    public static final String ARCHER_ADD = "dreArcherAdd", PIERCED = "drePierced", DESECRATED = "dreDesecrated";
+    public static final String ARCHER_ADD = "dreArcherAdd", DESECRATED = "dreDesecrated";
+    /** An arrow of the archer's piercing volley: how many blocks it has broken (int; NetherArsenal's Maelstrom shots count pierced targets in "drePierced"). */
+    public static final String PIERCED_BLOCKS = "drePiercedBlocks";
 
     /** Summoned in his own arena (has a lair home): only then these mechanics work. */
     public static boolean arena(Entity e) {
@@ -143,21 +145,18 @@ public class MortumArenaBosses {
     }
 
     /** A brother raises a brother: near himself, half health, the same arena. */
-    public static EntityLivingBase revive(World w, Class<?> kind, EntityLivingBase b) {
-        try {
-            EntityLivingBase t = (EntityLivingBase) kind.getConstructor(World.class).newInstance(w);
-            t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
-            int[] h = LairSummons.home(b);
-            if (h != null) t.getEntityData().setIntArray("dreLairHome", h);
-            t.getEntityData().setBoolean(REVIVED, true);
-            w.spawnEntityInWorld(t);
-            t.setHealth(t.getMaxHealth() / 2);
-            ((WorldServer) w).func_147487_a("witchMagic", t.posX, t.posY + 1, t.posZ, 40, 0.8, 1.2, 0.8, 0.1);
-            w.playSoundAtEntity(t, "mob.wither.spawn", 1.2F, 1.2F);
-            return t;
-        } catch (Exception ex) {
-            return null;
-        }
+    public static EntityLivingBase revive(World w, Class<? extends EntityLivingBase> kind, EntityLivingBase b) {
+        EntityLivingBase t = com.divinerpgextended.DreUtil.newEntity(kind, w);
+        if (t == null) return null;
+        t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
+        int[] h = LairSummons.home(b);
+        if (h != null) t.getEntityData().setIntArray(LairSummons.HOME, h);
+        t.getEntityData().setBoolean(REVIVED, true);
+        w.spawnEntityInWorld(t);
+        t.setHealth(t.getMaxHealth() / 2);
+        ((WorldServer) w).func_147487_a("witchMagic", t.posX, t.posY + 1, t.posZ, 40, 0.8, 1.2, 0.8, 0.1);
+        w.playSoundAtEntity(t, "mob.wither.spawn", 1.2F, 1.2F);
+        return t;
     }
 
     // ---------------------------------------------------------------- boss turn (server, from the bosses' onLivingUpdate)
@@ -293,7 +292,7 @@ public class MortumArenaBosses {
             r.setLocationAndAngles(x, h[1], z, 180, 0);
             if (!a.worldObj.getCollidingBoundingBoxes(r, r.boundingBox).isEmpty()) continue;
             r.getEntityData().setInteger(ARCHER_ADD, a.getEntityId());
-            r.getEntityData().setBoolean("dreDemonAdd", true); // calming the arena does not carry them away
+            r.getEntityData().setBoolean(ArenaCalm.KEEP, true); // calming the arena does not carry them away
             r.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 20 * 600, 1));
             r.setAttackTarget(p);
             BossMinions.mark(r, a);
@@ -392,7 +391,7 @@ public class MortumArenaBosses {
         for (Iterator<EntityArrow> it = a.piercing.iterator(); it.hasNext();) {
             EntityArrow ar = it.next();
             double sp = ar.motionX * ar.motionX + ar.motionY * ar.motionY + ar.motionZ * ar.motionZ;
-            int done = ar.getEntityData().getInteger(PIERCED);
+            int done = ar.getEntityData().getInteger(PIERCED_BLOCKS);
             int ax = (int) Math.floor(ar.posX), ay = (int) Math.floor(ar.posY), az = (int) Math.floor(ar.posZ);
             if (h == null || ar.worldObj != w || ar.isDead || ar.ticksExisted > 60 || sp < 0.04 || done >= PIERCE_BLOCKS || !w.checkChunksExist(ax - 2, ay - 2, az - 2, ax + 2, ay + 2, az + 2)) {
                 it.remove();
@@ -404,7 +403,7 @@ public class MortumArenaBosses {
             if (hit == null || hit.typeOfHit != net.minecraft.util.MovingObjectPosition.MovingObjectType.BLOCK) continue;
             if (!pierceable(w, hit.blockX, hit.blockY, hit.blockZ, h[0], h[1], h[2])) continue;
             w.func_147480_a(hit.blockX, hit.blockY, hit.blockZ, false);
-            ar.getEntityData().setInteger(PIERCED, done + 1);
+            ar.getEntityData().setInteger(PIERCED_BLOCKS, done + 1);
             broken++;
         }
         return broken;

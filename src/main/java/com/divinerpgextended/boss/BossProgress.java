@@ -9,7 +9,8 @@ import net.minecraft.nbt.NBTTagCompound;
  */
 public final class BossProgress {
 
-    private static final String KEY = "divinerpgextended_bosses";
+    /** Killed bosses: a bit mask in the player's persistent data. */
+    public static final String KEY = "divinerpgextended_bosses";
 
     private BossProgress() {}
 

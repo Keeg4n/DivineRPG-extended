@@ -10,6 +10,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.util.EnumHelper;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Angler set (hat, vest, pants) - Leorna's rewards: each piece adds fishing power. */
 public class ItemAnglerArmor extends ItemArmor {
 
@@ -33,6 +36,7 @@ public class ItemAnglerArmor extends ItemArmor {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.AQUA

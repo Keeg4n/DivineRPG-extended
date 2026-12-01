@@ -16,7 +16,6 @@ import net.minecraft.item.ItemSword;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
@@ -24,6 +23,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.DreUtil;
 
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge
@@ -34,13 +34,6 @@ public class MerikForge {
     private static final int CONFIRM_TICKS = 100;
     private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>(); // time, slot
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
     /** Sneak + right click on Captain Merik (from EntityCaptianMerik.talk, both sides): false - no sword in hand, ordinary trading. */
     public static boolean talk(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
@@ -48,7 +41,7 @@ public class MerikForge {
         if (p.worldObj.isRemote) return true;
         WeaponOrigin origin = WeaponOrigin.of(held);
         if (origin == null) {
-            say(p, EnumChatFormatting.GRAY, "dre.merik.only_divine");
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.merik.only_divine");
             return true;
         }
         long now = p.worldObj.getTotalWorldTime();
@@ -57,13 +50,13 @@ public class MerikForge {
         if (pend == null || now - pend[0] > CONFIRM_TICKS || pend[1] != slot) {
             PENDING.put(p.getUniqueID(), new long[] { now, slot });
             Reforge cur = Reforge.of(held);
-            say(p, EnumChatFormatting.YELLOW, "dre.merik.offer", held.getDisplayName(), String.valueOf(origin.cost),
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.merik.offer", held.getDisplayName(), String.valueOf(origin.cost),
                 cur == null ? new ChatComponentTranslation("dre.merik.none") : new ChatComponentTranslation("dre.reforge." + cur.key()));
             return true;
         }
         PENDING.remove(p.getUniqueID());
         if (!p.capabilities.isCreativeMode && !take(p, origin.cost)) {
-            say(p, EnumChatFormatting.RED, "dre.merik.no_money", String.valueOf(origin.cost));
+            DreUtil.say(p, EnumChatFormatting.RED, "dre.merik.no_money", String.valueOf(origin.cost));
             return true;
         }
         Reforge r = Reforge.roll(p.worldObj.rand, origin);
@@ -73,23 +66,14 @@ public class MerikForge {
         if (r == Reforge.LEGENDARY) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.legendary);
         p.inventoryContainer.detectAndSendChanges();
         p.worldObj.playSoundAtEntity(p, "random.anvil_use", 0.7F, 1.0F + p.worldObj.rand.nextFloat() * 0.3F);
-        say(p, r.bad() ? EnumChatFormatting.GRAY : r == Reforge.LEGENDARY ? EnumChatFormatting.GOLD : EnumChatFormatting.GREEN,
+        DreUtil.say(p, r.bad() ? EnumChatFormatting.GRAY : r == Reforge.LEGENDARY ? EnumChatFormatting.GOLD : EnumChatFormatting.GREEN,
             r.bad() ? "dre.merik.result_bad" : "dre.merik.result", new ChatComponentTranslation("dre.reforge." + r.key()));
         return true;
     }
 
     private static boolean take(EntityPlayer p, int n) {
-        int have = 0;
-        for (ItemStack s : p.inventory.mainInventory) if (s != null && s.getItem() == ArcanaItems.arcanium) have += s.stackSize;
-        if (have < n) return false;
-        for (int i = 0; i < p.inventory.mainInventory.length && n > 0; i++) {
-            ItemStack s = p.inventory.mainInventory[i];
-            if (s == null || s.getItem() != ArcanaItems.arcanium) continue;
-            int t = Math.min(n, s.stackSize);
-            s.stackSize -= t;
-            n -= t;
-            if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
-        }
+        if (DreUtil.count(p, ArcanaItems.arcanium, -1) < n) return false;
+        DreUtil.take(p, ArcanaItems.arcanium, -1, n);
         return true;
     }
 

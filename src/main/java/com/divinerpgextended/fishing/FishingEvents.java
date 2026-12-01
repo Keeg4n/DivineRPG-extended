@@ -10,7 +10,6 @@ import net.divinerpg.entities.vanilla.EntityJackOMan;
 import net.divinerpg.entities.vethea.EntityTheHunger;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.VetheaItems;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.init.Blocks;
@@ -18,7 +17,6 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.village.MerchantRecipe;
@@ -27,6 +25,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.registry.ModItems;
 
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */
@@ -183,12 +182,12 @@ public class FishingEvents {
         String name = StatCollector.translateToLocal("item.dre.fish." + f.key() + ".name");
         String zone = StatCollector.translateToLocal("dre.zone." + f.zone.key());
         if (doneToday) {
-            say(p, EnumChatFormatting.GRAY, "dre.quest.done_today");
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.quest.done_today");
             com.divinerpgextended.debug.Debug.note(p, "Leorna: today's task already handed in (day " + day(w) + ")");
             return true;
         }
         if (!holdsFish || held.getItemDamage() != f.ordinal()) {
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.quest.ask", name, zone);
+            DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.quest.ask", name, zone);
             com.divinerpgextended.debug.Debug.note(p, "Leorna: fish of the day " + f + " (" + f.zone + ")" + (holdsFish ? ", wrong fish in hand" : ""));
             progress(p);
             return true;
@@ -199,22 +198,22 @@ public class FishingEvents {
         int n = tag.getInteger(QUESTS) + 1;
         tag.setInteger(QUESTS, n);
         tag.setLong(QUEST_DAY, day(w));
-        give(p, new ItemStack(ArcanaItems.arcanium, (2 + w.rand.nextInt(3)) * pay));
+        DreUtil.give(p, new ItemStack(ArcanaItems.arcanium, (2 + w.rand.nextInt(3)) * pay));
         Bait b = Bait.randomArcana(w.rand);
-        give(p, new ItemStack(b.item(), (3 + w.rand.nextInt(4)) * pay));
-        if (pay > 1) say(p, EnumChatFormatting.GOLD, "dre.quest.gilded");
-        say(p, EnumChatFormatting.GREEN, "dre.quest.thanks", String.valueOf(n));
+        DreUtil.give(p, new ItemStack(b.item(), (3 + w.rand.nextInt(4)) * pay));
+        if (pay > 1) DreUtil.say(p, EnumChatFormatting.GOLD, "dre.quest.gilded");
+        DreUtil.say(p, EnumChatFormatting.GREEN, "dre.quest.thanks", String.valueOf(n));
         com.divinerpgextended.debug.Debug.note(p, "Leorna: task handed in, total " + n + ", reward arcanium and bait " + b
             + (n % 5 == 0 ? " + crate" : "") + (milestone(n) != null ? " + milestone " + milestone(n).getDisplayName() : ""));
         if (n % 5 == 0) {
             ItemStack crate = new ItemStack(ModItems.crate, 1, f.zone.ordinal());
-            give(p, crate.copy());
-            say(p, EnumChatFormatting.GOLD, "dre.quest.reward", name(crate));
+            DreUtil.give(p, crate.copy());
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.quest.reward", name(crate));
         }
         ItemStack m = milestone(n);
         if (m != null) {
-            give(p, m.copy());
-            say(p, EnumChatFormatting.GOLD, "dre.quest.reward", name(m));
+            DreUtil.give(p, m.copy());
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.quest.reward", name(m));
         }
         progress(p);
         w.playSoundAtEntity(p, "random.levelup", 0.6F, 1.2F);
@@ -247,26 +246,15 @@ public class FishingEvents {
         int n = quests(p);
         for (int m : MILESTONES) {
             if (m > n) {
-                say(p, EnumChatFormatting.YELLOW, "dre.quest.progress", String.valueOf(n), name(milestone(m)), String.valueOf(m));
+                DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.quest.progress", String.valueOf(n), name(milestone(m)), String.valueOf(m));
                 return;
             }
         }
-        say(p, EnumChatFormatting.YELLOW, "dre.quest.progress_all", String.valueOf(n));
+        DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.quest.progress_all", String.valueOf(n));
     }
 
     private static ChatComponentTranslation name(ItemStack s) {
         return new ChatComponentTranslation(s.getUnlocalizedName() + ".name");
     }
 
-    private static void give(EntityPlayer p, ItemStack s) {
-        if (!p.inventory.addItemStackToInventory(s)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5,
-            p.posZ, s));
-    }
-
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
 }

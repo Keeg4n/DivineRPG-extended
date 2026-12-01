@@ -12,6 +12,9 @@ import net.minecraft.world.World;
 import com.divinerpgextended.entity.EntitySkyCart;
 import com.divinerpgextended.registry.ModBlocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Apalachia Cart: placed on an Apalachia rail (right click on it). */
 public class ItemSkyCart extends Item {
 
@@ -34,6 +37,7 @@ public class ItemSkyCart extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.sky_cart"));

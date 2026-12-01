@@ -23,10 +23,15 @@ public class RenderWindLord extends RenderLiving {
         super(new ModelSkythernFiend(), 1.0F);
     }
 
+    /** The blend and the pale tint set in {@link #preRenderCallback} end with the Wind Lord: the next things drawn get the state from before it. */
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        DreBossBar.show(entity);
-        super.doRender(entity, x, y, z, yaw, partial);
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        try {
+            super.doRender(entity, x, y, z, yaw, partial);
+        } finally {
+            GL11.glPopAttrib();
+        }
     }
 
     @Override

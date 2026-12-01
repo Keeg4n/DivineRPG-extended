@@ -4,8 +4,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 
 import org.apache.logging.log4j.LogManager;
@@ -13,6 +11,7 @@ import org.apache.logging.log4j.Logger;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -40,13 +39,6 @@ public class VetheaStash {
         return !Config.vetheaNightmare;
     }
 
-    private static void say(EntityPlayer p, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE));
-        p.addChatMessage(c);
-    }
-
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!e.player.worldObj.isRemote) migrate(e.player);
     }
@@ -72,7 +64,7 @@ public class VetheaStash {
         int n = give(p, locked);
         LOG.info("Vethea: {} - from the separate Divine inventory ({}), {} stacks returned", p.getCommandSenderName(), real, n);
         com.divinerpgextended.debug.Debug.note(p, "Divine inventory: returned " + n + " stacks from " + real);
-        if (n > 0) say(p, "dre.vethea.stash_done");
+        if (n > 0) DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.stash_done");
     }
 
     /**
@@ -96,6 +88,6 @@ public class VetheaStash {
     private static void give(EntityPlayer p, NBTTagCompound ps) {
         NBTTagList stash = ps.getTagList(STASH, 10);
         ps.removeTag(STASH);
-        if (give(p, stash) > 0) say(p, "dre.vethea.stash_done");
+        if (give(p, stash) > 0) DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.stash_done");
     }
 }

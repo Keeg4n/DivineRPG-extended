@@ -137,10 +137,6 @@ public class EntityWindLord extends EntityGroveGuardian {
         }
     }
 
-    public float remoteProgress(int i) {
-        return remote[i];
-    }
-
     /** A player began charging the totem (click on it). A repeated click on the same totem does not reset the countdown. */
     public void startCharge(int x, int y, int z, EntityPlayer p) {
         if (charging() && chargeX == x && chargeY == y && chargeZ == z) {

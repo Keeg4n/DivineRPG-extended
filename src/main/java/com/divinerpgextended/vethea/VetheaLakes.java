@@ -9,6 +9,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -25,23 +26,14 @@ public class VetheaLakes implements IWorldGenerator {
     /** Floor surfaces. */
     public static final int[] FLOORS = { 16, 64, 112, 160 };
 
-    /** For measurements: how many nanoseconds went to lakes and for how many chunks. */
-    public static long nanos, chunks;
-
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World w, IChunkProvider gen, IChunkProvider prov) {
         if (!Realm.VETHEA.is(w) || Config.vetheaLakeRarity <= 0) return;
-        long t0 = System.nanoTime();
-        try {
-            lakes(chunkX, chunkZ, w);
-        } finally {
-            nanos += System.nanoTime() - t0;
-            chunks++;
-        }
+        lakes(chunkX, chunkZ, w);
     }
 
     private void lakes(int chunkX, int chunkZ, World w) {
-        Random r = new Random(w.getSeed() ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x1A4EL);
+        Random r = new Random(GenMath.seed(w.getSeed(), chunkX, chunkZ, 0x1A4EL));
         for (int f : FLOORS) {
             if (r.nextInt(Config.vetheaLakeRarity) != 0) continue;
             lake(w, r, chunkX * 16 + 8 + r.nextInt(4), chunkZ * 16 + 8 + r.nextInt(4), f);

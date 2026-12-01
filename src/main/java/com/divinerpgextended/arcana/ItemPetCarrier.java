@@ -29,6 +29,9 @@ import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.registry.ModItems;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 
 /**
  * Pet Carrier (sold by the Livestock Merchant). Right click your own pet - it folds into the carrier with everything
@@ -63,6 +66,7 @@ public class ItemPetCarrier extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean hasEffect(ItemStack s, int pass) {
         return pet(s) != null;
     }
@@ -90,6 +94,7 @@ public class ItemPetCarrier extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         NBTTagCompound tag = pet(s);
@@ -98,7 +103,7 @@ public class ItemPetCarrier extends Item {
         } else {
             String name = tag.hasKey("CustomName") && tag.getString("CustomName").length() > 0 ? tag.getString("CustomName")
                 : StatCollector.translateToLocal("entity." + tag.getString("id") + ".name");
-            int lvl = tag.getCompoundTag("ForgeData").getInteger("dreLevel");
+            int lvl = tag.getCompoundTag("ForgeData").getInteger(PetTraining.LEVEL);
             list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.carrier_full", name, lvl));
         }
     }

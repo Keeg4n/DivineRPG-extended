@@ -148,7 +148,7 @@ public class SeaWeapons {
     }
 
     /**
-     * Divine attractor ({@link com.divinerpgextended.asm.AttractorTransformer}): pulls toward the thrower as in Divine, but a player - only where
+     * Divine attractor ({@link net.divinerpg.entities.arcana.projectile.EntityAttractor}): pulls toward the thrower as in Divine, but a player - only where
      * PvP is allowed, and the push reaches the player's client (in Divine players were not pulled).
      */
     public static void attract(Entity t, double x, double y, double z, net.minecraft.entity.projectile.EntityThrowable a) {

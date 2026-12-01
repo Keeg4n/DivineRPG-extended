@@ -29,7 +29,6 @@ import net.minecraft.item.ItemTool;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.DamageSource;
@@ -85,12 +84,6 @@ public class Nightmare {
     /** In waking life (outside Vethea) dream items do not work until all Vethea bosses are defeated. */
     public static boolean awake(EntityPlayer p) {
         return Config.vetheaNightmare && !inVethea(p) && !p.capabilities.isCreativeMode && !VetheaFloors.allBosses(p);
-    }
-
-    /** Server operator (or the owner of a single-player game with cheats). */
-    public static boolean op(EntityPlayer p) {
-        MinecraftServer s = MinecraftServer.getServer();
-        return s != null && s.getConfigurationManager().func_152596_g(p.getGameProfile());
     }
 
     private static synchronized Set<Item> vethean() {

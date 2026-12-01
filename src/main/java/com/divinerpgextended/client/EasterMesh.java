@@ -169,10 +169,4 @@ public final class EasterMesh {
         GL11.glCallList(list);
     }
 
-    /** Number of quadrilaterals in the group (for checking). */
-    public int quads(String piece, String bone) {
-        load();
-        Group g = group(piece, bone);
-        return g == null ? 0 : g.quads.length / 23;
-    }
 }

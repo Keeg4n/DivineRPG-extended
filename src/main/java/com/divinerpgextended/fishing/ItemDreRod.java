@@ -66,6 +66,7 @@ public class ItemDreRod extends ItemFishingRod {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.rod_power", rod.power));

@@ -12,18 +12,17 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
-import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 
@@ -163,18 +162,6 @@ public class WarGeneral {
         return Integer.bitCount(data(p).getInteger("statues"));
     }
 
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
-        ChatComponentTranslation c = new ChatComponentTranslation(key, args);
-        c.setChatStyle(new ChatStyle().setColor(color));
-        p.addChatMessage(c);
-    }
-
-    private static void give(EntityPlayer p, ItemStack s) {
-        if (!p.inventory.addItemStackToInventory(s)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5,
-            p.posZ, s));
-    }
-
     /** Sneak + right click on the War General (from EntityWarGeneral.talk, server): a statue for the hall of fame, orders, ranks. */
     public static void talk(EntityPlayer p) {
         NBTTagCompound g = data(p);
@@ -183,7 +170,7 @@ public class WarGeneral {
         if (si >= 0) {
             int mask = g.getInteger("statues");
             if ((mask & 1 << si) != 0) {
-                say(p, EnumChatFormatting.GRAY, "dre.general.statue_known", held.getDisplayName());
+                DreUtil.say(p, EnumChatFormatting.GRAY, "dre.general.statue_known", held.getDisplayName());
                 return;
             }
             g.setInteger("statues", mask | 1 << si);
@@ -191,7 +178,7 @@ public class WarGeneral {
             applyHearts(p);
             p.heal(2.0F);
             p.worldObj.playSoundAtEntity(p, "random.levelup", 0.8F, 0.8F);
-            say(p, EnumChatFormatting.GOLD, "dre.general.statue_taken", held.getDisplayName(), String.valueOf(statueCount(p)),
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.general.statue_taken", held.getDisplayName(), String.valueOf(statueCount(p)),
                 String.valueOf(statues().length));
             return;
         }
@@ -199,19 +186,19 @@ public class WarGeneral {
         if (oi < 0 || oi >= Order.values().length) {
             Order o = pick(p);
             if (o == null) {
-                say(p, EnumChatFormatting.GRAY, "dre.general.no_orders");
+                DreUtil.say(p, EnumChatFormatting.GRAY, "dre.general.no_orders");
                 return;
             }
             g.setInteger("order", o.ordinal());
             g.setInteger("progress", 0);
-            say(p, EnumChatFormatting.YELLOW, "dre.general.order_new", new ChatComponentTranslation("dre.order." + o.key()),
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.general.order_new", new ChatComponentTranslation("dre.order." + o.key()),
                 String.valueOf(o.count));
             return;
         }
         Order o = Order.values()[oi];
         int prog = g.getInteger("progress");
         if (prog < o.count) {
-            say(p, EnumChatFormatting.YELLOW, "dre.general.order_progress", new ChatComponentTranslation("dre.order." + o.key()),
+            DreUtil.say(p, EnumChatFormatting.YELLOW, "dre.general.order_progress", new ChatComponentTranslation("dre.order." + o.key()),
                 String.valueOf(prog), String.valueOf(o.count));
             return;
         }
@@ -221,20 +208,20 @@ public class WarGeneral {
         g.setInteger("done", done);
         g.setInteger("order", -1);
         int tier = 1 + o.ordinal() / 3;
-        give(p, new ItemStack(ArcanaItems.dungeonTokens, 3 + tier + p.worldObj.rand.nextInt(3)));
-        give(p, new ItemStack(ArcanaItems.arcanium, 2 + tier + p.worldObj.rand.nextInt(3)));
+        DreUtil.give(p, new ItemStack(ArcanaItems.dungeonTokens, 3 + tier + p.worldObj.rand.nextInt(3)));
+        DreUtil.give(p, new ItemStack(ArcanaItems.arcanium, 2 + tier + p.worldObj.rand.nextInt(3)));
         p.worldObj.playSoundAtEntity(p, "random.levelup", 0.6F, 1.1F);
-        say(p, EnumChatFormatting.GREEN, "dre.general.order_done", String.valueOf(done));
+        DreUtil.say(p, EnumChatFormatting.GREEN, "dre.general.order_done", String.valueOf(done));
         int after = rank(done);
         if (after > before) {
             ItemStack gift = rankGift(after);
-            if (gift != null) give(p, gift);
-            if (after == 4) give(p, new ItemStack(com.divinerpgextended.registry.ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.VALOR_MEDAL.ordinal()));
-            say(p, EnumChatFormatting.GOLD, "dre.general.promoted", new ChatComponentTranslation("dre.rank." + after),
+            if (gift != null) DreUtil.give(p, gift);
+            if (after == 4) DreUtil.give(p, new ItemStack(com.divinerpgextended.registry.ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.VALOR_MEDAL.ordinal()));
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.general.promoted", new ChatComponentTranslation("dre.rank." + after),
                 gift == null ? "" : gift.getDisplayName());
         }
         if (after + 1 < RANK_AT.length) {
-            say(p, EnumChatFormatting.GRAY, "dre.general.next_rank", new ChatComponentTranslation("dre.rank." + (after + 1)),
+            DreUtil.say(p, EnumChatFormatting.GRAY, "dre.general.next_rank", new ChatComponentTranslation("dre.rank." + (after + 1)),
                 String.valueOf(RANK_AT[after + 1] - done));
         }
     }
@@ -266,8 +253,8 @@ public class WarGeneral {
         int prog = g.getInteger("progress");
         if (prog >= o.count) return;
         g.setInteger("progress", ++prog);
-        if (prog == o.count) say(p, EnumChatFormatting.GREEN, "dre.general.order_ready");
-        else if (prog % 5 == 0) say(p, EnumChatFormatting.GRAY, "dre.general.order_tick", String.valueOf(prog), String.valueOf(o.count));
+        if (prog == o.count) DreUtil.say(p, EnumChatFormatting.GREEN, "dre.general.order_ready");
+        else if (prog % 5 == 0) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.general.order_tick", String.valueOf(prog), String.valueOf(o.count));
     }
 
     // ---------------- Hearts ----------------

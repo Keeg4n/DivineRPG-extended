@@ -16,6 +16,9 @@ import net.minecraft.world.World;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.cold.ColdHandler;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Memory Crystal: given in Arcana, right click - window of met merchants. Cannot be dropped, vanishes outside Arcana. */
 public class ItemMemoryCrystal extends Item {
 
@@ -45,6 +48,7 @@ public class ItemMemoryCrystal extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean hasEffect(ItemStack s, int pass) {
         return true;
     }
@@ -55,6 +59,7 @@ public class ItemMemoryCrystal extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.tooltip.memory_crystal1"));

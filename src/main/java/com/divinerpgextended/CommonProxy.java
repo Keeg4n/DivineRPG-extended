@@ -1,7 +1,5 @@
 package com.divinerpgextended;
 
-import java.util.Iterator;
-
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
@@ -10,8 +8,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.RecipeSorter;
 
@@ -74,7 +70,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(sessions);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldRules()); // worlds and chunks
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.WorldRules.Generation()); // map generators, population
-        com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons: bleeding (living update)
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
 
@@ -243,27 +238,27 @@ public class CommonProxy {
         com.divinerpgextended.world.twilight.TwilightClimate.apply();
         com.divinerpgextended.item.ItemArcanePick.makeBreakable();
         com.divinerpgextended.perk.MiningGuard.guardOres();
-        if (Config.replaceTwilightClock) removeRecipes(TwilightItemsOther.twilightClock);
-        if (Config.snowGlobeOnlyFromBoss) removeRecipes(IceikaItems.snowGlobe);
+        if (Config.replaceTwilightClock) DreUtil.removeRecipes(TwilightItemsOther.twilightClock);
+        if (Config.snowGlobeOnlyFromBoss) DreUtil.removeRecipes(IceikaItems.snowGlobe);
         if (Config.snowflakesInSummons) {
             // Order: first Iceika, then Ancient Entity and Watcher - snowflakes were added to the summoners (bottom corners)
-            removeRecipes(VanillaItemsOther.mysteriousClock);
+            DreUtil.removeRecipes(VanillaItemsOther.mysteriousClock);
             // Mysterious Clock (Ancient Entity summon) - from Frozen Throne Shards: Lich King first
             GameRegistry.addRecipe(new ItemStack(VanillaItemsOther.mysteriousClock), " H ", "SCS", "FSF", 'H',
                 VanillaItemsOther.hellstoneIngot, 'S', VanillaItemsOther.corruptedStone, 'C', Items.clock, 'F',
                 ModItems.throneShard);
-            removeRecipes(VanillaItemsOther.callWatcher);
+            DreUtil.removeRecipes(VanillaItemsOther.callWatcher);
             GameRegistry.addRecipe(new ItemStack(VanillaItemsOther.callWatcher), " H ", "SES", "FSF", 'H',
                 VanillaItemsOther.hellstoneIngot, 'S', VanillaItemsOther.moltenStone, 'E', VanillaItemsOther.watchingEye,
                 'F', IceikaItems.snowflake);
         }
         // Arcana portal frames - only with the Eye of the Watcher (the blue flame stones of the King of Scorchers stay in the recipe)
-        removeRecipes(Item.getItemFromBlock(net.divinerpg.utils.blocks.ArcanaBlocks.arcanaPortalFrame));
+        DreUtil.removeRecipes(Item.getItemFromBlock(net.divinerpg.utils.blocks.ArcanaBlocks.arcanaPortalFrame));
         GameRegistry.addRecipe(new ItemStack(net.divinerpg.utils.blocks.ArcanaBlocks.arcanaPortalFrame, 12), " c ", "iEi",
             " c ", 'c', VanillaItemsOther.bluefireStone, 'i', Blocks.iron_block, 'E', ModItems.watcherEye);
         // altar of doom - with the Eye of the Watcher in the center instead of dark stone: after the Watcher (its 56 levels are just right for a 50 enchant)
         if (Config.corruptAltar) {
-            removeRecipes(Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.altarOfCorruption));
+            DreUtil.removeRecipes(Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.altarOfCorruption));
             GameRegistry.addRecipe(new ItemStack(net.divinerpg.utils.blocks.VanillaBlocks.altarOfCorruption), "sss", "dEd", "ddd", 's',
                 VanillaItemsOther.corruptedStone, 'd', net.divinerpg.utils.blocks.VanillaBlocks.darkStone, 'E', ModItems.watcherEye);
         }
@@ -284,7 +279,7 @@ public class CommonProxy {
         com.divinerpgextended.perk.MeleeRoles.setup();
         com.divinerpgextended.world.ForeignTweaks.apply(); // bedrock armor, Tinkers islands
         // entrance to Vethea - the Nightmare Bed only with the Spirit of the Universe
-        removeRecipes(net.divinerpg.utils.items.VetheaItems.nightmareBed);
+        DreUtil.removeRecipes(net.divinerpg.utils.items.VetheaItems.nightmareBed);
         com.divinerpgextended.halite.HaliteRecipes.register();
         com.divinerpgextended.vethea.DreamPie.register(); // Dazing Dust from Vethea plants, Dream Pie recipe, it fills 8
         com.divinerpgextended.bestiary.Bestiary.build(); // chapters - when all mobs and spawns are already recorded
@@ -295,19 +290,4 @@ public class CommonProxy {
         }
     }
 
-    /** Removes all crafting table recipes that produce this item. */
-    private static void removeRecipes(net.minecraft.item.Item item) {
-        int removed = 0;
-        for (Iterator<?> it = CraftingManager.getInstance()
-            .getRecipeList()
-            .iterator(); it.hasNext();) {
-            IRecipe r = (IRecipe) it.next();
-            ItemStack out = r.getRecipeOutput();
-            if (out != null && out.getItem() == item) {
-                it.remove();
-                removed++;
-            }
-        }
-        DivineRPGExtended.LOG.info("Recipes removed: " + item.getUnlocalizedName() + ": " + removed);
-    }
 }

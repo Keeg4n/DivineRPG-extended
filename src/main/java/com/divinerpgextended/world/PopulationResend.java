@@ -20,9 +20,6 @@ import com.divinerpgextended.realm.Realm;
  */
 public class PopulationResend implements IWorldAccess {
 
-    /** For measurement: how many times a chunk went out whole instead of a batch of blocks. */
-    public static int resends;
-
     private final WorldServer world;
 
     PopulationResend(WorldServer world) {
@@ -58,10 +55,7 @@ public class PopulationResend implements IWorldAccess {
         PlayerManager.PlayerInstance w = world.getPlayerManager().getOrCreateChunkWatcher(x >> 4, z >> 4, false);
         if (w == null) return; // the chunk is not loaded by anyone - nothing to send
         int n = w.numberOfTilesToUpdate;
-        if (n > 0 && n < 64) {
-            w.numberOfTilesToUpdate = 64; // the sections are already marked by Minecraft - they go out whole
-            resends++;
-        }
+        if (n > 0 && n < 64) w.numberOfTilesToUpdate = 64; // the sections are already marked by Minecraft - they go out whole
     }
 
     @Override

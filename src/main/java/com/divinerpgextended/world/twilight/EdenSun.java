@@ -69,8 +69,6 @@ public class EdenSun {
         if (h >= 100) p.setFire(2);
     }
 
-    /** Even without a change, the state goes to the client once in this many ticks (while it is sent at all). */
-    static final int KEEP_ALIVE = 600;
     /** What was last sent to each player entity: {heat bits, phase, dimension, ticksExisted}. Weak keys by identity (a respawned player is new). */
     private static final java.util.concurrent.ConcurrentMap<EntityPlayer, int[]> SENT = new com.google.common.collect.MapMaker().weakKeys().makeMap();
 
@@ -86,7 +84,7 @@ public class EdenSun {
         float heat = heat(p);
         int phase = weather ? WorldWeather.get(p.worldObj).phase : WorldWeather.CALM;
         int[] last = SENT.get(p);
-        if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < KEEP_ALIVE) return;
+        if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < com.divinerpgextended.DreUtil.SYNC_KEEP_ALIVE) return;
         SENT.put(p, new int[] { Float.floatToIntBits(heat), phase, p.dimension, p.ticksExisted });
         ColdHandler.NET.sendTo(new WorldStateMessage(heat, phase), (EntityPlayerMP) p);
     }

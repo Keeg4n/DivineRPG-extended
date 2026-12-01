@@ -26,7 +26,7 @@ public class ArcanaFountain implements IWorldGenerator {
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
         if (!Realm.ARCANA.is(w) || Config.arcanaFountainChance <= 0) return;
-        Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xA3CA4AL);
+        Random r = new Random(GenMath.seed(w.getSeed(), cx, cz, 0xA3CA4AL));
         if (r.nextInt(Config.arcanaFountainChance) != 0) return;
         build(w, cx * 16, floorY(r.nextInt(LEVELS)), cz * 16);
     }

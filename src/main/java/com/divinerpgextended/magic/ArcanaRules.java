@@ -11,7 +11,7 @@ import com.divinerpgextended.trinket.Trinket;
 
 /**
  * The addon's arcana rules. All arcana spends from Divine's code arrive here (via
- * {@link com.divinerpgextended.asm.ArcanaUseTransformer}) with the name of the calling class:
+ * {@link net.divinerpg.utils.events.ArcanaHelper}) with the name of the calling class:
  * <ul>
  * <li>weapon price and cooldown - from the {@link #SPECS} table (Divine weapons without their own pause fired every tick);</li>
  * <li>not enough arcana - nothing is spent and the recovery delay is not reset (in Divine it was reset);</li>
@@ -65,7 +65,8 @@ public final class ArcanaRules {
         SPECS.put("EnderBlink", new Spec(25, 8)); // End armor void step: a short cooldown - step after step while running
     }
 
-    private static final Map<String, Long> LAST_USE = new HashMap<String, Long>();
+    /** Last spend per player and weapon ("c"/"s" + uuid + owner): in single player the client and the server thread both write it. */
+    private static final Map<String, Long> LAST_USE = new java.util.concurrent.ConcurrentHashMap<String, Long>();
 
     private ArcanaRules() {}
 
@@ -211,8 +212,4 @@ public final class ArcanaRules {
         return amount - took;
     }
 
-    /** For the autotest. */
-    public static void resetCooldowns() {
-        LAST_USE.clear();
-    }
 }

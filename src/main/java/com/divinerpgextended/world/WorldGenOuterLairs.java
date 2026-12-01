@@ -130,7 +130,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
     }
 
     private static int[] compute(long seed, int type, int rx, int rz) {
-        Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ SALT[type]);
+        Random r = new Random(GenMath.seedSum(seed, rx, rz, SALT[type]));
         if (type == AYERACO) {
             // diagonally (+-20 degrees): at 850 blocks from zero both the island and the asteroid belt stay within the 900 border
             double a = Math.PI / 4 + r.nextInt(4) * Math.PI / 2 + (r.nextDouble() - 0.5) * Math.toRadians(40);
@@ -265,13 +265,6 @@ public class WorldGenOuterLairs implements IWorldGenerator {
         }
     }
 
-    private static double ringDist(double dx, double dz, double ring, int count, double phase) {
-        double a = Math.atan2(dz, dx) - phase, step = Math.PI * 2 / count;
-        double k = Math.round(a / step);
-        double ca = k * step + phase;
-        return Math.sqrt((dx - Math.cos(ca) * ring) * (dx - Math.cos(ca) * ring) + (dz - Math.sin(ca) * ring) * (dz - Math.sin(ca) * ring));
-    }
-
     // ---------------------------------------------------------------- Nether halls
 
     // ---------------------------------------------------------------- Ayeraco aerie
@@ -287,7 +280,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
             double len = Math.sqrt(cx * cx + cz * cz);
             toX = len < 1 ? 0 : -cx / len;
             toZ = len < 1 ? 0 : -cz / len;
-            Random r = new Random(cx * 341873128712L + cz * 132897987541L ^ 0xA57E401DL);
+            Random r = new Random(GenMath.seedSum(0, cx, cz, 0xA57E401DL));
             rocks = new double[BELT_ROCKS][];
             for (int i = 0; i < BELT_ROCKS; i++) {
                 double a = r.nextDouble() * Math.PI * 2, d = BELT_IN + r.nextDouble() * (BELT_OUT - BELT_IN);
@@ -353,7 +346,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
             if (r < ARENA) {
                 // arena - the nest cup (1.1.3): obsidian rings every 6 blocks, fires in a circle and at the center, toward the rim rare twigs
                 if (((int) r) % 6 == 0 && r > 3) put(col, top, OBSIDIAN, 0);
-                if (r < 1.5 || ringDist(dx, dz, 12, 8, 0) < 0.5 || ringDist(dx, dz, 24, 16, Math.PI / 16) < 0.5) put(col, top, GLOW, 0);
+                if (r < 1.5 || GenMath.ringDist(dx, dz, 12, 8, 0) < 0.5 || GenMath.ringDist(dx, dz, 24, 16, Math.PI / 16) < 0.5) put(col, top, GLOW, 0);
                 if (r > 28 && ((int) (r * 3)) % 2 == 0 && Math.floorMod(dx + dz, 3) == 0) put(col, top + 1, OBSIDIAN, 0);
             }
             // (before 1.1.3 - obsidian teeth along the edge; now the woven rim of the nest, see nest())

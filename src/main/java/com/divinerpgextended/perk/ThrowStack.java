@@ -12,8 +12,8 @@ import net.minecraft.nbt.NBTTagCompound;
  * (two or more); there are no items inside, nothing to dupe.
  * <ul>
  * <li>sneak and right-click - gather into the item in hand all identical ones from the inventory ({@link #gather});</li>
- * <li>a throw spends one of the number ({@link #consume}, called from Divine's throws via
- * {@link com.divinerpgextended.asm.ThrowableTransformer});</li>
+ * <li>a throw spends one of the number ({@link #consume}, called from Divine's throws:
+ * {@link net.divinerpg.items.base.ItemThrowable}, {@link net.divinerpg.items.vanilla.ItemVileStorm});</li>
  * <li>identical ones picked up from the ground add themselves to the gathered stack ({@link #absorb});</li>
  * <li>a gathered stack does not merge with others (stack limit 1), the number is on the icon.</li>
  * </ul>

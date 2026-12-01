@@ -9,6 +9,9 @@ import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.EnumHelper;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Halite tools: pickaxe, axe, shovel slightly faster than Mortum tools; the multitool (pickaxe, axe,
  * shovel and hoe in one: right click tills) - as fast as the separate halite ones. Jungle ore is taken only by the
@@ -33,6 +36,7 @@ public final class HaliteTools {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
         public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
             com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
@@ -67,6 +71,7 @@ public final class HaliteTools {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
         public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
             com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
@@ -101,6 +106,7 @@ public final class HaliteTools {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
         public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
             com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
@@ -161,6 +167,7 @@ public final class HaliteTools {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
         public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
             com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);

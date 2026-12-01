@@ -21,6 +21,8 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
+import com.divinerpgextended.DreUtil;
+
 /**
  * Locked Chest: Arcana chests for Divine keys (slime, ancient brick, soul stone, degraded brick) and twilight world
  * reliquaries. Always indestructible (also after opening): it does not break, explosions do not take it, movers do not shift it (durability
@@ -159,7 +161,7 @@ public class BlockLockedChest extends BlockContainer {
             ItemStack held = p.getHeldItem();
             boolean creative = p.capabilities.isCreativeMode;
             if (!creative && !k.opens(held)) {
-                say(p, EnumChatFormatting.GRAY, "dre.chest.locked", key == null ? new ChatComponentTranslation("dre.chest.no_key") : key.func_151000_E());
+                DreUtil.tell(p, EnumChatFormatting.GRAY, "dre.chest.locked", key == null ? new ChatComponentTranslation("dre.chest.no_key") : key.func_151000_E());
                 return true;
             }
             if (!creative) {
@@ -168,16 +170,10 @@ public class BlockLockedChest extends BlockContainer {
             }
             c.unlock(w.rand);
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "random.door_open", 1.0F, 0.6F);
-            say(p, EnumChatFormatting.GOLD, "dre.chest.unlocked");
+            DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.chest.unlocked");
         }
         p.displayGUIChest(c);
         return true;
-    }
-
-    private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        ChatComponentTranslation m = new ChatComponentTranslation(key, args);
-        m.getChatStyle().setColor(color);
-        p.addChatMessage(m);
     }
 
     /** Chest item: kind by meta, tooltip - which key opens it. */

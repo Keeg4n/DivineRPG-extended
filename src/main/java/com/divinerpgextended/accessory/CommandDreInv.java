@@ -121,7 +121,7 @@ public class CommandDreInv extends CommandBase {
     private static Accessories offline(NBTTagCompound root) {
         NBTTagCompound ps = root.getCompoundTag("ForgeData").getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
         NBTTagList list = ps.getTagList(Accessories.TAG, 10);
-        int mask = ps.getInteger("divinerpgextended_bosses"), unlocked = Accessories.BASE;
+        int mask = ps.getInteger(com.divinerpgextended.boss.BossProgress.KEY), unlocked = Accessories.BASE;
         for (Boss b : Accessories.UNLOCKS) if ((mask & b.bit()) != 0) unlocked++;
         return Accessories.snapshot(list, unlocked);
     }

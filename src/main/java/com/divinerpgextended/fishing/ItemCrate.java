@@ -94,6 +94,7 @@ public class ItemCrate extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         int tier = FishingLoot.crateTier(s.getItemDamage());

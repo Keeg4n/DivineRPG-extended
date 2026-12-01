@@ -46,7 +46,9 @@ public class ColdHandler {
 
     public static final SimpleNetworkWrapper NET = NetworkRegistry.INSTANCE.newSimpleChannel("dre_cold");
 
-    private static final String KEY = "dreCold", WARM = "dreWarm", HEAT = "dreHeat", SENT = "dreColdSent";
+    /** The player's cold, 0..100 (float, in his entity data). */
+    public static final String KEY = "dreCold";
+    private static final String WARM = "dreWarm", HEAT = "dreHeat", SENT = "dreColdSent";
     public static final float RATE = 100F / 240F; // per second
     private static final int WARM_SECONDS = 60, HEAT_SECONDS = 5;
     public static final DamageSource FROSTBITE = new DamageSource("dre.frostbite").setDamageBypassesArmor();

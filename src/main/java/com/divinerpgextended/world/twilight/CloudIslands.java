@@ -9,6 +9,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -20,12 +21,10 @@ import cpw.mods.fml.common.IWorldGenerator;
  */
 public class CloudIslands implements IWorldGenerator {
 
-    public static int built;
-
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
         if (Config.cloudIslandRarity <= 0 || !Realm.SKYTHERN.is(w)) return;
-        Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xC10DL);
+        Random r = new Random(GenMath.seed(w.getSeed(), cx, cz, 0xC10DL));
         if (r.nextInt(Config.cloudIslandRarity) != 0) return;
         int x = cx * 16 + 16, z = cz * 16 + 16, rx = 5 + r.nextInt(3), rz = 4 + r.nextInt(3);
         for (int tries = 0; tries < 4; tries++) {
@@ -61,7 +60,6 @@ public class CloudIslands implements IWorldGenerator {
                 }
             }
         }
-        built++;
         return water;
     }
 }

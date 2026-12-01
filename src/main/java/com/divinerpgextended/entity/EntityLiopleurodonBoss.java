@@ -7,8 +7,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.entity.boss.IBossDisplayData;
-import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -37,7 +35,7 @@ import com.divinerpgextended.registry.ModItems;
  * Loot: skull, teeth, ocean crate; Tsunami bow, Liopleurodon Fins and Liopleurodon Anchor - for everyone who hit it
  * ({@link com.divinerpgextended.boss.BossDrops}).
  */
-public class EntityLiopleurodonBoss extends EntityMob implements IBossDisplayData {
+public class EntityLiopleurodonBoss extends EntityDreBoss {
 
     private static final int DW_RAGE = 20;
     public static final float RAGE = 1.5F, RAM_DAMAGE = 18F, SLAM_DAMAGE = 20F, JET_DAMAGE = 12F;
@@ -71,18 +69,8 @@ public class EntityLiopleurodonBoss extends EntityMob implements IBossDisplayDat
     }
 
     @Override
-    protected boolean isAIEnabled() {
-        return true;
-    }
-
-    @Override
     public boolean canBreatheUnderwater() {
         return true;
-    }
-
-    @Override
-    protected boolean canDespawn() {
-        return false;
     }
 
     public boolean raging() {
