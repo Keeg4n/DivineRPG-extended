@@ -163,6 +163,7 @@ public class WorldGenThrone implements IWorldGenerator {
     private static void buildSlice(World w, int cx, int cz, int x0, int z0) {
         Set<Chunk> touched = new HashSet<Chunk>();
         List<int[]> lights = new ArrayList<int[]>();
+        List<int[]> changed = new ArrayList<int[]>(); // written into chunk storage: players who already have the chunk must be told (as in ColumnStructure)
         int[] col = new int[256 * 2];
         for (int x = x0; x < x0 + 16; x++) {
             for (int z = z0; z < z0 + 16; z++) {
@@ -185,15 +186,18 @@ public class WorldGenThrone implements IWorldGenerator {
                     }
                     s.func_150818_a(x & 15, y & 15, z & 15, b);
                     s.setExtBlockMetadata(x & 15, y & 15, z & 15, meta);
+                    changed.add(new int[] { x, y, z });
                     if (b.getLightValue() > 0 || b == ModBlocks.brazier) lights.add(new int[] { x, y, z });
                 }
             }
         }
         for (Chunk ch : touched) {
             ch.generateSkylightMap();
+            ch.isLightPopulated = false; // the server finishes the light before sending the chunk, as for ColumnStructure pieces
             ch.setChunkModified();
         }
         for (int[] l : lights) relight(w, l[0], l[1], l[2]);
+        com.divinerpgextended.world.twilight.ColumnStructure.resend(w, changed);
         // light of lamps of neighboring, already built pieces: here it was computed from the old blocks (stone where there is now a passage) - again
         for (int x = x0 - 15; x < x0 + 31; x++) {
             for (int z = z0 - 15; z < z0 + 31; z++) {

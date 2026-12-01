@@ -136,7 +136,7 @@ public abstract class ColumnStructure {
      * stays old in pieces (holes and "glass" until the first update nearby). More than 64 blocks in a chunk - the game itself
      * resends the changed sections whole.
      */
-    static void resend(World w, List<int[]> changed) {
+    public static void resend(World w, List<int[]> changed) {
         if (!(w instanceof net.minecraft.world.WorldServer) || changed.isEmpty()) return;
         net.minecraft.server.management.PlayerManager pm = ((net.minecraft.world.WorldServer) w).getPlayerManager();
         if (pm == null) return; // the world is still being created (searching for the spawn point): there are no players, nobody to send to
