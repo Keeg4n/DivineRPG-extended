@@ -118,7 +118,7 @@ public class HiveTimer {
         q.worldObj.playSoundAtEntity(q, "random.levelup", 1.0F, 0.6F);
     }
 
-    static void give(EntityPlayer p, ItemStack s) {
+    public static void give(EntityPlayer p, ItemStack s) {
         if (!p.inventory.addItemStackToInventory(s)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, s));
         p.inventoryContainer.detectAndSendChanges();
     }

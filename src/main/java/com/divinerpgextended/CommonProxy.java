@@ -332,7 +332,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.VetheaCombat());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.DivineSpawns());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemArcanePick.Handler());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.LunaFight());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.vethea.VetheaStash());
@@ -476,7 +475,6 @@ public class CommonProxy {
         HatsCompat.apply();
         com.divinerpgextended.magic.PotionArcane.register(Config.arcanePotionIds); // after all mods: their effects are already in place
         com.divinerpgextended.world.twilight.TwilightClimate.apply();
-        com.divinerpgextended.vethea.LunaFight.buffEverlight();
         com.divinerpgextended.item.ItemArcanePick.makeBreakable();
         com.divinerpgextended.perk.MiningGuard.guardOres();
         if (Config.replaceTwilightClock) removeRecipes(TwilightItemsOther.twilightClock);

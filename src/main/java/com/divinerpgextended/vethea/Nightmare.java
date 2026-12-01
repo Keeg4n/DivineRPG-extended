@@ -182,7 +182,7 @@ public class Nightmare {
         return c != null && !c.isEmpty();
     }
 
-    static void hint(EntityPlayer p, String key) {
+    public static void hint(EntityPlayer p, String key) {
         Set<String> seen = HINTS.get(p.getUniqueID());
         if (seen == null) HINTS.put(p.getUniqueID(), seen = new HashSet<String>());
         if (!seen.add(key)) return;

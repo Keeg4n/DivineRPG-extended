@@ -91,7 +91,6 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EarlyWeaponsTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.ShadowBowMove());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.LunaWings());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EdenWater());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaTooltips());
         com.divinerpgextended.client.WeatherHud weatherHud = new com.divinerpgextended.client.WeatherHud();
