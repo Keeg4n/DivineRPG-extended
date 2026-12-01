@@ -62,15 +62,12 @@ public abstract class EntityGroveGuardian extends EntityGroveBoss {
 
     /** Call a minion to a point (with a marker), null - no room found. */
     public EntityLiving summonAt(Class<? extends EntityLiving> kind, double x, double y, double z) {
-        try {
-            EntityLiving m = kind.getConstructor(World.class).newInstance(worldObj);
-            m.setLocationAndAngles(x, y, z, rand.nextFloat() * 360, 0);
-            if (!worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) return null;
-            addMinion(m, ADD_TAG);
-            return m;
-        } catch (Exception e) {
-            return null;
-        }
+        EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+        if (m == null) return null;
+        m.setLocationAndAngles(x, y, z, rand.nextFloat() * 360, 0);
+        if (!worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) return null;
+        addMinion(m, ADD_TAG);
+        return m;
     }
 
     /** The guardian of the needed dimension for the grove altar and the Call: Eden - Great Cadillion, Wildwood - Ancient Golem, Apalachia - Warrior King, Skythern - Wind Lord. */

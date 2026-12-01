@@ -429,13 +429,10 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
 
     static void spawn(World w, Random r, TwilightWorld tw, int x, int y, int z) {
         Class<? extends EntityLiving>[] mobs = tw.surfaceMobs(); // guards stand under the open sky
-        try {
-            EntityLiving m = mobs[r.nextInt(mobs.length)].getConstructor(World.class).newInstance(w);
-            m.setLocationAndAngles(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
-            m.func_110163_bv(); // guards do not despawn
-            w.spawnEntityInWorld(m);
-        } catch (Exception ignored) {
-            // the mob has no (World) constructor - no guards
-        }
+        EntityLiving m = com.divinerpgextended.DreUtil.newEntity(mobs[r.nextInt(mobs.length)], w);
+        if (m == null) return; // the mob has no (World) constructor - no guards
+        m.setLocationAndAngles(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
+        m.func_110163_bv(); // guards do not despawn
+        w.spawnEntityInWorld(m);
     }
 }

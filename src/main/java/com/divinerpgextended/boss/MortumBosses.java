@@ -355,17 +355,14 @@ public class MortumBosses {
         for (Object o : boss.worldObj.getEntitiesWithinAABB(EntityLiving.class, boss.boundingBox.expand(30, 15, 30)))
             if (((Entity) o).getEntityData().getInteger(DEMON_ADD) == boss.getEntityId()) alive++;
         for (int i = 0; i < 2 && alive + i < max; i++) {
-            try {
-                EntityLiving m = kind.getConstructor(net.minecraft.world.World.class).newInstance(boss.worldObj);
-                double a = boss.worldObj.rand.nextDouble() * Math.PI * 2;
-                m.setLocationAndAngles(boss.posX + Math.cos(a) * 5, boss.posY + 0.5, boss.posZ + Math.sin(a) * 5, 0, 0);
-                if (!boss.worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
-                m.getEntityData().setInteger(DEMON_ADD, boss.getEntityId());
-                BossMinions.mark(m, boss);
-                boss.worldObj.spawnEntityInWorld(m);
-            } catch (Exception ignored) {
-                // no constructor (World)
-            }
+            EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, boss.worldObj);
+            if (m == null) continue; // no constructor (World)
+            double a = boss.worldObj.rand.nextDouble() * Math.PI * 2;
+            m.setLocationAndAngles(boss.posX + Math.cos(a) * 5, boss.posY + 0.5, boss.posZ + Math.sin(a) * 5, 0, 0);
+            if (!boss.worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
+            m.getEntityData().setInteger(DEMON_ADD, boss.getEntityId());
+            BossMinions.mark(m, boss);
+            boss.worldObj.spawnEntityInWorld(m);
         }
     }
 

@@ -81,12 +81,8 @@ public class ItemBossEgg extends Item {
     /** The boss from the egg at a point (null - failed). */
     public static EntityLiving spawn(World w, ItemStack s, double x, double y, double z) {
         Boss b = boss(s);
-        EntityLiving e;
-        try {
-            e = b.cls.getConstructor(World.class).newInstance(w);
-        } catch (Exception ex) {
-            return null;
-        }
+        EntityLiving e = com.divinerpgextended.DreUtil.newEntity(b.cls, w);
+        if (e == null) return null;
         if (b.variant >= 0) ((EntityGreatCadillion) e).setVariant(CadillionWorld.byMeta(b.variant).ordinal());
         e.setLocationAndAngles(x, y, z, w.rand.nextFloat() * 360.0F, 0.0F);
         e.rotationYawHead = e.rotationYaw;

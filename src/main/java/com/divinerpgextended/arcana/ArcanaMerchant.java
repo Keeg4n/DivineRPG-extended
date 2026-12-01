@@ -81,10 +81,6 @@ public enum ArcanaMerchant {
     }
 
     public EntityDivineRPGVillager create(World w) {
-        try {
-            return type.getConstructor(World.class).newInstance(w);
-        } catch (Exception e) {
-            return null;
-        }
+        return com.divinerpgextended.DreUtil.newEntity(type, w);
     }
 }

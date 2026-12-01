@@ -145,21 +145,18 @@ public class MortumArenaBosses {
     }
 
     /** A brother raises a brother: near himself, half health, the same arena. */
-    public static EntityLivingBase revive(World w, Class<?> kind, EntityLivingBase b) {
-        try {
-            EntityLivingBase t = (EntityLivingBase) kind.getConstructor(World.class).newInstance(w);
-            t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
-            int[] h = LairSummons.home(b);
-            if (h != null) t.getEntityData().setIntArray("dreLairHome", h);
-            t.getEntityData().setBoolean(REVIVED, true);
-            w.spawnEntityInWorld(t);
-            t.setHealth(t.getMaxHealth() / 2);
-            ((WorldServer) w).func_147487_a("witchMagic", t.posX, t.posY + 1, t.posZ, 40, 0.8, 1.2, 0.8, 0.1);
-            w.playSoundAtEntity(t, "mob.wither.spawn", 1.2F, 1.2F);
-            return t;
-        } catch (Exception ex) {
-            return null;
-        }
+    public static EntityLivingBase revive(World w, Class<? extends EntityLivingBase> kind, EntityLivingBase b) {
+        EntityLivingBase t = com.divinerpgextended.DreUtil.newEntity(kind, w);
+        if (t == null) return null;
+        t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
+        int[] h = LairSummons.home(b);
+        if (h != null) t.getEntityData().setIntArray("dreLairHome", h);
+        t.getEntityData().setBoolean(REVIVED, true);
+        w.spawnEntityInWorld(t);
+        t.setHealth(t.getMaxHealth() / 2);
+        ((WorldServer) w).func_147487_a("witchMagic", t.posX, t.posY + 1, t.posZ, 40, 0.8, 1.2, 0.8, 0.1);
+        w.playSoundAtEntity(t, "mob.wither.spawn", 1.2F, 1.2F);
+        return t;
     }
 
     // ---------------------------------------------------------------- boss turn (server, from the bosses' onLivingUpdate)

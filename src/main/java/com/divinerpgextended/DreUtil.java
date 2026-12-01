@@ -2,6 +2,7 @@ package com.divinerpgextended;
 
 import java.util.Iterator;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -11,6 +12,7 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
 
 /** Small player helpers the add-on's features share: chat lines, giving and taking items, removing crafting recipes. */
 public final class DreUtil {
@@ -59,6 +61,22 @@ public final class DreUtil {
             s.stackSize -= t;
             n -= t;
             if (s.stackSize <= 0) p.inventory.mainInventory[i] = null;
+        }
+    }
+
+    /** Entity classes that could not be made by {@link #newEntity}: each is logged once. */
+    private static final java.util.Set<Class<?>> UNMADE = java.util.Collections.synchronizedSet(new java.util.HashSet<Class<?>>());
+
+    /**
+     * A new entity of this class in the world through its (World) constructor, not placed or spawned yet; null when the class cannot be made
+     * that way (logged once per class). Only the creation is guarded: placing, marking and spawning are the caller's.
+     */
+    public static <T extends Entity> T newEntity(Class<T> kind, World w) {
+        try {
+            return kind.getConstructor(World.class).newInstance(w);
+        } catch (Exception e) {
+            if (UNMADE.add(kind)) DivineRPGExtended.LOG.warn("Cannot create " + kind.getName() + " with a (World) constructor: " + (e.getCause() != null ? e.getCause() : e));
+            return null;
         }
     }
 

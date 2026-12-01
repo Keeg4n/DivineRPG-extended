@@ -225,18 +225,15 @@ public class EntityGreatCadillion extends EntityGroveBoss {
         int alive = minionsAlive(ADD_TAG);
         int made = 0;
         for (int i = 0; i < 2 && alive + made < MAX_ADDS; i++) {
-            try {
-                Class<? extends net.minecraft.entity.EntityLiving> kind = i == 0 && flyer != null ? flyer : mobs[rand.nextInt(mobs.length)];
-                net.minecraft.entity.EntityLiving m = kind.getConstructor(World.class).newInstance(worldObj);
-                double a = rand.nextDouble() * Math.PI * 2;
-                boolean flies = m instanceof net.minecraft.entity.EntityFlying;
-                m.setLocationAndAngles(posX + Math.cos(a) * 6, posY + (flies ? 6 : 0.5), posZ + Math.sin(a) * 6, rand.nextFloat() * 360, 0);
-                if (!flies && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
-                addMinion(m, ADD_TAG);
-                made++;
-            } catch (Exception ignored) {
-                // the mob has no (World) constructor
-            }
+            Class<? extends net.minecraft.entity.EntityLiving> kind = i == 0 && flyer != null ? flyer : mobs[rand.nextInt(mobs.length)];
+            net.minecraft.entity.EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+            if (m == null) continue; // the mob has no (World) constructor
+            double a = rand.nextDouble() * Math.PI * 2;
+            boolean flies = m instanceof net.minecraft.entity.EntityFlying;
+            m.setLocationAndAngles(posX + Math.cos(a) * 6, posY + (flies ? 6 : 0.5), posZ + Math.sin(a) * 6, rand.nextFloat() * 360, 0);
+            if (!flies && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
+            addMinion(m, ADD_TAG);
+            made++;
         }
         if (made > 0) {
             worldObj.playSoundAtEntity(this, "mob.horse.angry", 2.0F, 0.4F);
