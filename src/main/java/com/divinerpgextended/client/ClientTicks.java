@@ -8,7 +8,6 @@ import com.divinerpgextended.boss.EnderGear;
 import com.divinerpgextended.perk.Satiety;
 import com.divinerpgextended.trinket.DoubleJump;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
@@ -17,8 +16,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class ClientTicks {
 
-    @SubscribeEvent
-    public void playerTick(PlayerTickEvent e) {
+    /** From Ticks.playerTick through the proxy: right after the common steps, as when this was its own listener. */
+    public static void playerTick(PlayerTickEvent e) {
         DreamWaterView.onTick(e);
         TwilightRelight.onTick(e);
     }

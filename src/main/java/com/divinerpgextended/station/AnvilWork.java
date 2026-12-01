@@ -5,7 +5,6 @@ import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
@@ -67,8 +66,7 @@ public class AnvilWork extends InventoryBasic {
          * the items of the old window are handed to the new player, otherwise they disappeared with the old entity. The slots are emptied first -
          * a late close of the old window gives nothing.
          */
-        @SubscribeEvent
-        public void onClone(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {
+        public static void onClone(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {
             EntityPlayer old = e.original, now = e.entityPlayer;
             if (now.worldObj.isRemote || old == null) return;
             AnvilWork w = old.openContainer instanceof ContainerWandererAnvil ? ((ContainerWandererAnvil) old.openContainer).work()

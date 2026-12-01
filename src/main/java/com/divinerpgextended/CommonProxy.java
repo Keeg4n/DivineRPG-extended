@@ -64,13 +64,16 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.combat.Combat()); // all combat rules, in order
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.tick.Ticks()); // all timed rules, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.EntityRules()); // entities in the world, in order
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PlayerActions()); // what players do, in order
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.PlayerSessions()); // logins, logouts, respawns, in order
+        com.divinerpgextended.world.PlayerActions actions = new com.divinerpgextended.world.PlayerActions(); // what players do, in order
+        com.divinerpgextended.core.EventHub.forge(actions);
+        com.divinerpgextended.core.EventHub.fml(actions);
+        com.divinerpgextended.world.PlayerSessions sessions = new com.divinerpgextended.world.PlayerSessions(); // logins, logouts, respawns, in order
+        com.divinerpgextended.core.EventHub.fml(sessions);
+        com.divinerpgextended.core.EventHub.forge(sessions);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldRules()); // worlds and chunks
+        MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.WorldRules.Generation()); // map generators, population
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
-        com.divinerpgextended.perk.EarlyWeapons early = new com.divinerpgextended.perk.EarlyWeapons(); // Overworld weapons: roles, serenades, anvil
-        com.divinerpgextended.core.EventHub.forge(early);
-        com.divinerpgextended.core.EventHub.fml(early);
 
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
@@ -78,11 +81,6 @@ public class CommonProxy {
         com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
         com.divinerpgextended.core.EventHub.forge(skythernWinds);
         com.divinerpgextended.core.EventHub.fml(skythernWinds);
-        com.divinerpgextended.perk.RangedRoles ranged = new com.divinerpgextended.perk.RangedRoles();
-        com.divinerpgextended.core.EventHub.forge(ranged);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.EnderGear());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.TorchWards());
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
         com.divinerpgextended.easter.Easter.registerMessages();
@@ -90,17 +88,8 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(arena);
         com.divinerpgextended.core.EventHub.fml(arena);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.ColorGear());
-        com.divinerpgextended.core.EventHub.fml(ranged);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.BossMinions());
-        com.divinerpgextended.block.BlockSkyRail.Adopt railAdopt = new com.divinerpgextended.block.BlockSkyRail.Adopt();
-        com.divinerpgextended.core.EventHub.forge(railAdopt);
-        com.divinerpgextended.core.EventHub.fml(railAdopt);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PopulationResend.Installer());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.SkyRepair());
-        MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.ScatterGen.Init());
-        MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.VanillaClearance());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockJungleOre.Handler());
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',
             VanillaBlocks.realmiteBlock, 'A', Blocks.anvil, 'I', Items.iron_ingot);
@@ -123,25 +112,10 @@ public class CommonProxy {
 
         com.divinerpgextended.bestiary.Bestiary.registerMessages();
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
-        com.divinerpgextended.station.AnvilWork.Events anvilWork = new com.divinerpgextended.station.AnvilWork.Events();
-        com.divinerpgextended.core.EventHub.forge(anvilWork);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(anvilWork);
-        com.divinerpgextended.accessory.SocketGuard socketGuard = new com.divinerpgextended.accessory.SocketGuard();
-        com.divinerpgextended.core.EventHub.forge(socketGuard);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(socketGuard);
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
         // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)
         fishingRecipes();
         DreAchievements.register();
-        DreAchievements.Handler achievements = new DreAchievements.Handler();
-        com.divinerpgextended.core.EventHub.forge(achievements);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(achievements);
 
         GameRegistry.registerWorldGenerator(new WorldGenLairs(), 50);
 
@@ -253,6 +227,12 @@ public class CommonProxy {
     public net.minecraft.entity.player.EntityPlayer clientPlayer() {
         return null;
     }
+
+    /** Client-only steps of the player's tick (Ticks.playerTick); none on a dedicated server. */
+    public void playerTickClient(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {}
+
+    /** Client-only steps of a click (PlayerActions.interact); none on a dedicated server. */
+    public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {}
 
     public void postInit(FMLPostInitializationEvent event) {
         HatsCompat.apply();

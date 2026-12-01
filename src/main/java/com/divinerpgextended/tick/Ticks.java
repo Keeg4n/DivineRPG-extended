@@ -52,6 +52,7 @@ import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.SkythernWinds;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.WorldWeather;
+import com.divinerpgextended.DivineRPGExtended;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -97,6 +98,7 @@ public class Ticks {
         VetheaFloors.onTick(e);
         VetheaStash.onTick(e);
         DreAchievements.Handler.onTick(e);
+        DivineRPGExtended.proxy.playerTickClient(e); // client-only steps (ClientProxy)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -133,4 +135,6 @@ public class Ticks {
         BlockSkyRail.Adopt.onTick(e);
         HomingArrows.onTick(e);
     }
+
+
 }

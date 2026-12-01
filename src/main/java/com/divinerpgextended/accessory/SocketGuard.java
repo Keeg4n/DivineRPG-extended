@@ -6,7 +6,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
@@ -16,8 +15,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
  */
 public class SocketGuard {
 
-    @SubscribeEvent
-    public void onCraft(PlayerEvent.ItemCraftedEvent e) {
+    public static void onCraft(PlayerEvent.ItemCraftedEvent e) {
         if (e.player == null || e.player.worldObj.isRemote || e.craftMatrix == null || Sockets.count(e.crafting) > 0) return;
         for (int i = 0; i < e.craftMatrix.getSizeInventory(); i++) refund(e.player, e.craftMatrix.getStackInSlot(i), "crafting");
     }
@@ -26,8 +24,7 @@ public class SocketGuard {
      * Forge 1.7.10 mixes up the event fields: output holds the left item, left holds the right one (consumed by the anvil), right holds the result
      * (ForgeHooks.onAnvilRepair passes them to the constructor out of order).
      */
-    @SubscribeEvent
-    public void onAnvil(AnvilRepairEvent e) {
+    public static void onAnvil(AnvilRepairEvent e) {
         ItemStack kept = e.output, eaten = e.left, result = e.right;
         if (e.entityPlayer == null || e.entityPlayer.worldObj.isRemote || Sockets.count(result) > Sockets.count(kept)) return;
         refund(e.entityPlayer, eaten, "anvil");

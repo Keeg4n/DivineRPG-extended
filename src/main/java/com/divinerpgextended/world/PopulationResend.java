@@ -9,7 +9,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.world.WorldEvent;
 
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Eden and Wildwood: when population of a new chunk puts blocks (lakes, flowers, ore, crowns) into a neighboring chunk that the
@@ -46,8 +45,7 @@ public class PopulationResend implements IWorldAccess {
 
     public static class Installer {
 
-        @SubscribeEvent
-        public void onLoad(WorldEvent.Load e) {
+        public static void onLoad(WorldEvent.Load e) {
             if (e.world instanceof WorldServer && applies(e.world.provider.dimensionId))
                 e.world.addWorldAccess(new PopulationResend((WorldServer) e.world));
         }

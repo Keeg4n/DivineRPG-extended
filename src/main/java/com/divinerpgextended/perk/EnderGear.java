@@ -19,8 +19,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Divine ender weapons against ender mobs (the enderman, ender watcher and Divine ender spider are all endermen: they teleport
@@ -96,8 +94,7 @@ public class EnderGear {
             e.setCanceled(true);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onTeleport(EnderTeleportEvent e) {
+    public static void onTeleport(EnderTeleportEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (!v.worldObj.isRemote && v instanceof EntityPlayer && pinned(v)) { // Ender pearl of a pinned player
             e.setCanceled(true);

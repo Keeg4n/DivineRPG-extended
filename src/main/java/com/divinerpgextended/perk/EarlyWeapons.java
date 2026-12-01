@@ -45,7 +45,6 @@ import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -188,8 +187,7 @@ public class EarlyWeapons {
      * the bow in hand visibly pulls again after every shot instead of staying fully drawn. While Shift is held the bow is an ordinary one:
      * draw and release by hand.
      */
-    @SubscribeEvent
-    public void onBowTick(net.minecraftforge.event.entity.player.PlayerUseItemEvent.Tick e) {
+    public static void onBowTick(net.minecraftforge.event.entity.player.PlayerUseItemEvent.Tick e) {
         if (e.item == null || e.entityPlayer.isSneaking()) return;
         int full = e.item.getItem() == VanillaItemsWeapons.shadowBow ? SHADOW_AUTO : autoDraw(e.item);
         if (full <= 0) return;
@@ -537,9 +535,8 @@ public class EarlyWeapons {
      * Infinity only to bows, and Repair only to Thaumcraft items). Enchantments the anvil applies itself, it applies;
      * ones incompatible with those already present (Repair and Durability) - no.
      */
-    @SubscribeEvent
     @SuppressWarnings("unchecked")
-    public void onAnvil(AnvilUpdateEvent e) {
+    public static void onAnvil(AnvilUpdateEvent e) {
         if (e.left == null || e.right == null || e.right.getItem() != Items.enchanted_book || !divineRanged(e.left)) return;
         NBTTagList l = Items.enchanted_book.func_92110_g(e.right);
         if (l == null) return;

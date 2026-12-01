@@ -22,7 +22,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -295,8 +294,7 @@ public class RangedRoles {
     }
 
     /** The weapon broke in hand - the loaded ammo is not lost but spills to the player. */
-    @SubscribeEvent
-    public void onBreak(net.minecraftforge.event.entity.player.PlayerDestroyItemEvent e) {
+    public static void onBreak(net.minecraftforge.event.entity.player.PlayerDestroyItemEvent e) {
         if (!e.entityPlayer.worldObj.isRemote && e.original != null && Ammo.loaded(e.original) > 0) Ammo.spill(e.entityPlayer, e.original);
     }
 

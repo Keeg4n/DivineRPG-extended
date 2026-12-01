@@ -316,8 +316,7 @@ public class BlockSkyRail extends Block {
 
         private static final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<Object[]>();
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onLoad(net.minecraftforge.event.world.ChunkEvent.Load e) {
+        public static void onLoad(net.minecraftforge.event.world.ChunkEvent.Load e) {
             if (e.world.isRemote) return;
             net.minecraft.world.chunk.Chunk c = e.getChunk();
             for (net.minecraft.world.chunk.storage.ExtendedBlockStorage s : c.getBlockStorageArray()) {

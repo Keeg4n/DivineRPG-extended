@@ -26,7 +26,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Torches repel Divine monsters of their own world: within {@link Config#divineTorchRadius} blocks of a torch, Divine monsters do not
@@ -115,8 +114,7 @@ public class TorchWards {
         return false;
     }
 
-    @SubscribeEvent
-    public void onChunkLoad(ChunkEvent.Load e) {
+    public static void onChunkLoad(ChunkEvent.Load e) {
         if (e.world.isRemote) return;
         Chunk c = e.getChunk();
         Set<Long> found = null;
@@ -133,8 +131,7 @@ public class TorchWards {
         else dim(e.world).put(k, found);
     }
 
-    @SubscribeEvent
-    public void onChunkUnload(ChunkEvent.Unload e) {
+    public static void onChunkUnload(ChunkEvent.Unload e) {
         if (!e.world.isRemote) dim(e.world).remove(chunk(e.getChunk().xPosition, e.getChunk().zPosition));
     }
 

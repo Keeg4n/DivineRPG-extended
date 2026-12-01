@@ -5,7 +5,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.event.world.ChunkDataEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Eden and Wildwood chunks saved by version 0.44.0 (it disabled sky light there) are written without sky light
@@ -15,8 +14,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class SkyRepair {
 
-    @SubscribeEvent
-    public void onLoad(ChunkDataEvent.Load e) {
+    public static void onLoad(ChunkDataEvent.Load e) {
         if (e.world.isRemote || e.world.provider.hasNoSky) return;
         int dim = e.world.provider.dimensionId;
         if (dim != ConfigurationHelper.eden && dim != ConfigurationHelper.wildwood) return;

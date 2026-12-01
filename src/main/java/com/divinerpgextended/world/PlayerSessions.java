@@ -84,4 +84,10 @@ public class PlayerSessions {
     public void dimensionLowest(PlayerEvent.PlayerChangedDimensionEvent e) {
         Vatticus.onDimension(e);
     }
+
+    /** On the Forge bus (PlayerSessions is registered on both). */
+    @SubscribeEvent
+    public void clone(net.minecraftforge.event.entity.player.PlayerEvent.Clone e) {
+        AnvilWork.Events.onClone(e);
+    }
 }

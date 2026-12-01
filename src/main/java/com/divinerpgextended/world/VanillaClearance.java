@@ -7,7 +7,6 @@ import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Overworld lairs do not intersect vanilla underground generation: lair sites are known in advance from the seed
@@ -70,13 +69,11 @@ public class VanillaClearance {
         }
     }
 
-    @SubscribeEvent
-    public void onInit(InitMapGenEvent e) {
+    public static void onInit(InitMapGenEvent e) {
         if (e.type == InitMapGenEvent.EventType.MINESHAFT && e.newGen != null && e.newGen.getClass() == MapGenMineshaft.class) e.newGen = new Mineshafts();
     }
 
-    @SubscribeEvent
-    public void onPopulate(PopulateChunkEvent.Populate e) {
+    public static void onPopulate(PopulateChunkEvent.Populate e) {
         if (e.type != PopulateChunkEvent.Populate.EventType.DUNGEON || e.world.provider.dimensionId != 0) return;
         if (nearLair(e.world, e.chunkX * 16 + 16, e.chunkZ * 16 + 16, DUNGEON_REACH)) e.setResult(Event.Result.DENY);
     }

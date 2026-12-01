@@ -11,7 +11,6 @@ import net.minecraftforge.event.world.NoteBlockEvent;
 
 import com.divinerpgextended.cold.ColdHandler;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -66,8 +65,7 @@ public final class NoteInstruments {
         return (float) Math.pow(2.0, (note - 12) / 12.0);
     }
 
-    @SubscribeEvent
-    public void onPlay(NoteBlockEvent.Play e) {
+    public static void onPlay(NoteBlockEvent.Play e) {
         if (e.world.isRemote) return;
         String s = instrument(e.world.getBlock(e.x, e.y - 1, e.z));
         if (s == null) return;

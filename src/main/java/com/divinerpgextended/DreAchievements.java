@@ -33,7 +33,6 @@ import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -195,8 +194,7 @@ public final class DreAchievements {
             }
         }
 
-        @SubscribeEvent
-        public void onCraft(PlayerEvent.ItemCraftedEvent e) {
+        public static void onCraft(PlayerEvent.ItemCraftedEvent e) {
             if (e.crafting != null && e.crafting.getItem() == Item.getItemFromBlock(ModBlocks.wandererAnvil)) give(e.player, anvil);
         }
     }

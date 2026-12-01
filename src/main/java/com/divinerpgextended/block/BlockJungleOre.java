@@ -10,7 +10,6 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Jungle Ore: only in the jungle, deep underground. Only a Halite Pickaxe or Multitool takes it - with others
@@ -50,8 +49,7 @@ public class BlockJungleOre extends Block {
             if (e.block instanceof BlockJungleOre && !HaliteTools.minesJungle(e.entityPlayer.getHeldItem())) e.newSpeed = 0;
         }
 
-        @SubscribeEvent
-        public void onHarvest(PlayerEvent.HarvestCheck e) {
+        public static void onHarvest(PlayerEvent.HarvestCheck e) {
             if (e.block instanceof BlockJungleOre) e.success = HaliteTools.minesJungle(e.entityPlayer.getHeldItem());
         }
     }

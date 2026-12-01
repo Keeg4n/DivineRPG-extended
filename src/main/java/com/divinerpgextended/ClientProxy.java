@@ -67,7 +67,6 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.fml(render); // the frame tick
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
         // DebugClient is on the buses only while the server has /dredebug on for this player (Debug.StateHandler)
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWanderer.class, new com.divinerpgextended.client.RenderWanderer());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.dummy.EntityTrainingDummy.class, new com.divinerpgextended.client.RenderTrainingDummy());
@@ -172,5 +171,15 @@ public class ClientProxy extends CommonProxy {
             new RenderScaledBoss(new ModelCrab(), 1.0F, EntityResourceLocation.crab, 1.0F, 0.85F, 0.65F));
         RenderingRegistry.registerEntityRenderingHandler(EntityLairCrab.King.class,
             new RenderScaledBoss(new ModelCrab(), 2.0F, EntityResourceLocation.crab, 1.0F, 0.85F, 0.65F));
+    }
+
+    @Override
+    public void playerTickClient(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
+        com.divinerpgextended.client.ClientTicks.playerTick(e);
+    }
+
+    @Override
+    public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
+        com.divinerpgextended.client.AmmoLoadKey.onInteract(e);
     }
 }

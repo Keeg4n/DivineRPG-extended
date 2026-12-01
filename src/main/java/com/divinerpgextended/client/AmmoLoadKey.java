@@ -8,7 +8,6 @@ import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.perk.AmmoLoad;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -19,10 +18,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class AmmoLoadKey {
 
-    private long sent = -1;
+    private static long sent = -1;
 
-    @SubscribeEvent
-    public void onInteract(PlayerInteractEvent e) {
+    public static void onInteract(PlayerInteractEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (!p.worldObj.isRemote || e.action == PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         if (p != Minecraft.getMinecraft().thePlayer || !p.isSneaking()) return;
@@ -39,10 +37,10 @@ public class AmmoLoadKey {
         ColdHandler.NET.sendToServer(new AmmoLoad.Load());
     }
 
-    private long noted = -1;
+    private static long noted = -1;
 
     /** One line in the game log per click (a click on a block gives two events). */
-    private void note(EntityPlayer p, String what) {
+    private static void note(EntityPlayer p, String what) {
         long t = p.worldObj.getTotalWorldTime();
         if (t == noted) return;
         noted = t;

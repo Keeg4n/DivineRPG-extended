@@ -12,7 +12,6 @@ import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Overworld pyramids and jungle temples - in Biomes O' Plenty biomes too. The vanilla generator places them only in vanilla
@@ -182,8 +181,7 @@ public class ScatterGen extends MapGenScatteredFeature {
     /** Substitution of the overworld structure generator. */
     public static class Init {
 
-        @SubscribeEvent
-        public void onInit(InitMapGenEvent e) {
+        public static void onInit(InitMapGenEvent e) {
             if (e.type == InitMapGenEvent.EventType.SCATTERED_FEATURE && com.divinerpgextended.Config.scatterInModBiomes) e.newGen = new ScatterGen();
         }
     }

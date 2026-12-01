@@ -11,6 +11,9 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
+import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.ItemPetCarrier;
@@ -50,6 +53,9 @@ import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.accessory.SocketGuard;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -88,6 +94,8 @@ public class PlayerActions {
         AltarLogic.Open.onInteract(e);
         if (e.isCanceled()) return;
         ClockGuard.onInteract(e);
+        if (e.isCanceled()) return;
+        DivineRPGExtended.proxy.interactClient(e); // client-only clicks (ClientProxy)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -98,11 +106,9 @@ public class PlayerActions {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public void attackEntityHighest(AttackEntityEvent e) {
-        EarlyWeapons.onSwing(e);
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void attackEntityHigh(AttackEntityEvent e) {
+        EarlyWeapons.onSwing(e); // also sees cancelled hits
+        if (e.isCanceled()) return;
+        // the next steps were HIGH: nothing else in the pack listens to AttackEntityEvent at HIGHEST or HIGH
         AquatoothEffects.onAttack(e);
         if (e.isCanceled()) return;
         ItemPetWhistle.Events.onAttack(e);
@@ -232,5 +238,37 @@ public class PlayerActions {
     @SubscribeEvent
     public void fillBucket(FillBucketEvent e) {
         ItemLetheBucket.Fill.onFill(e);
+    }
+
+    @SubscribeEvent
+    public void useTick(PlayerUseItemEvent.Tick e) {
+        EarlyWeapons.onBowTick(e);
+    }
+
+    @SubscribeEvent
+    public void itemDestroyed(PlayerDestroyItemEvent e) {
+        RangedRoles.onBreak(e);
+    }
+
+    @SubscribeEvent
+    public void harvestCheck(PlayerEvent.HarvestCheck e) {
+        BlockJungleOre.Handler.onHarvest(e);
+    }
+
+    @SubscribeEvent
+    public void anvilUpdate(AnvilUpdateEvent e) {
+        EarlyWeapons.onAnvil(e);
+    }
+
+    @SubscribeEvent
+    public void anvilRepair(AnvilRepairEvent e) {
+        SocketGuard.onAnvil(e);
+    }
+
+    /** On the FML bus (PlayerActions is registered on both). */
+    @SubscribeEvent
+    public void craft(cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent e) {
+        SocketGuard.onCraft(e);
+        DreAchievements.Handler.onCraft(e);
     }
 }

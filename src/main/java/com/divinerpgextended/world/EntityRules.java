@@ -7,6 +7,7 @@ import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
+import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.PetTraining;
@@ -133,11 +134,8 @@ public class EntityRules {
         ArcanaCombat.onLightning(e);
         if (e.isCanceled()) return;
         Easter.Events.onLightning(e);
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public void lightningLow(EntityStruckByLightningEvent e) {
-        EarlyWeapons.onStruck(e);
+        if (e.isCanceled()) return;
+        EarlyWeapons.onStruck(e); // was LOW: nothing else in the pack listens to lightning
     }
 
     @SubscribeEvent
@@ -147,5 +145,10 @@ public class EntityRules {
         Nightmare.onDetonate(e);
         VetheaFloors.onExplode(e);
         VetheaCombat.onExplode(e);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void teleport(EnderTeleportEvent e) {
+        EnderGear.onTeleport(e);
     }
 }
