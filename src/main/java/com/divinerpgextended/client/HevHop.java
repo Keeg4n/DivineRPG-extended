@@ -5,7 +5,6 @@ import net.minecraft.client.entity.EntityClientPlayerMP;
 
 import com.divinerpgextended.easter.Easter;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -24,12 +23,11 @@ public class HevHop {
     /** How many ticks on the ground are forgiven between jumps of the chain. */
     public static final int CHAIN = 2;
 
-    private double speed;
-    private boolean airborne;
-    private int grounded;
+    private static double speed;
+    private static boolean airborne;
+    private static int grounded;
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent e) {
+    public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getMinecraft();
         EntityClientPlayerMP p = mc.thePlayer;
@@ -62,7 +60,7 @@ public class HevHop {
         p.motionZ = -Math.cos(yaw) * speed;
     }
 
-    private void reset() {
+    private static void reset() {
         speed = 0;
         airborne = false;
         grounded = 0;

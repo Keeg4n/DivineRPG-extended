@@ -166,8 +166,7 @@ public class BlockBurrow extends Block {
             if (p != null) w.setBlock(x, y, z, Block.getBlockFromItem(p.getItem()), p.getItemDamage(), 3);
         }
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
             EntityPlayer p = e.player;
             if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || p.worldObj.isRemote || p.capabilities.isCreativeMode
                 || p.ticksExisted % 10 != 0) return;

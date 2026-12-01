@@ -6,7 +6,6 @@ import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.Config;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -31,8 +30,7 @@ public class BossNoFly {
         return false;
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || !Config.bossNoFly || !p.capabilities.isFlying || p.capabilities.isCreativeMode
             || p.ticksExisted % 10 != 0) return; // boss search within 48 blocks - once every half second

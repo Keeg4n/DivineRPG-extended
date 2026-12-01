@@ -8,7 +8,6 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 
 import com.divinerpgextended.item.ArmorData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
@@ -78,15 +77,14 @@ public class Satiety {
     /** Client: running at hunger 6 or less. For the client tick hunger is 7, for rendering - the real value. */
     public static class Client {
 
-        private int real = -1;
+        private static int real = -1;
 
         private static java.lang.reflect.Field food() {
             if (foodLevel == null) foodLevel = ReflectionHelper.findField(FoodStats.class, "foodLevel", "field_75127_a");
             return foodLevel;
         }
 
-        @SubscribeEvent
-        public void onTick(TickEvent.ClientTickEvent e) {
+        public static void onTick(TickEvent.ClientTickEvent e) {
             EntityPlayer p = net.minecraft.client.Minecraft.getMinecraft().thePlayer;
             try {
                 if (e.phase == TickEvent.Phase.START) {

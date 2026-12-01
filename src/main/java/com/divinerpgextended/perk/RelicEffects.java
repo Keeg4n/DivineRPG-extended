@@ -21,7 +21,6 @@ import com.divinerpgextended.item.ItemSoulHarvest;
 import com.divinerpgextended.item.ItemStormBow;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -112,8 +111,7 @@ public class RelicEffects {
         if (held != null && held.getItem() == ModItems.soulHarvest) ItemSoulHarvest.addSoul(held, p.worldObj.getTotalWorldTime());
     }
 
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
+    public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || ARROWS.isEmpty()) return;
         for (Iterator<WeakReference<EntityArrow>> it = ARROWS.iterator(); it.hasNext();) {
             EntityArrow a = it.next().get();

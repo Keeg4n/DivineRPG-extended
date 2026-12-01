@@ -7,7 +7,6 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.registry.ModBlocks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -17,8 +16,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public class RimeSmelting {
 
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent event) {
+    public static void onWorldTick(TickEvent.WorldTickEvent event) {
         World w = event.world;
         if (event.phase != TickEvent.Phase.END || w.isRemote || w.getTotalWorldTime() % 10 != 0) return;
         Item ore = Item.getItemFromBlock(ModBlocks.rimeOre);

@@ -180,8 +180,7 @@ public class WorldWeather extends WorldSavedData {
 
     public static class Events {
 
-        @SubscribeEvent
-        public void onWorldTick(TickEvent.WorldTickEvent e) {
+        public static void onWorldTick(TickEvent.WorldTickEvent e) {
             World w = e.world;
             if (e.phase != TickEvent.Phase.END || w.isRemote || w.getTotalWorldTime() % 20 != 0 || !(wild(w) || apalachia(w))) return;
             get(w).second(w);

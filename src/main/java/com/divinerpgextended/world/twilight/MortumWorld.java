@@ -158,8 +158,7 @@ public class MortumWorld {
     }
 
     /** The old AI (EntityMob) picks a target without an event - we clean up every half second. */
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 10 == 0 && forgotten(e.player)) forget(e.player);
     }
 

@@ -8,7 +8,6 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -90,8 +89,7 @@ public final class ExplorerMaps {
     /** Puts the marker back on the lair maps in the inventory: the game rebuilds icons and does not save them. */
     public static class Marks {
 
-        @SubscribeEvent
-        public void onTick(TickEvent.PlayerTickEvent e) {
+        public static void onTick(TickEvent.PlayerTickEvent e) {
             if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 10 != 0) return;
             for (ItemStack s : e.player.inventory.mainInventory) {
                 int[] t = target(s);

@@ -128,8 +128,7 @@ public class IceikaCombat {
     }
 
     /** Once a second we process hypothermia. */
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         if (event.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         NBTTagCompound d = p.getEntityData();

@@ -252,8 +252,7 @@ public class WorldGenThrone implements IWorldGenerator {
     /** Once per second - the Throne light queue. */
     public static class Relight {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent e) {
             if (e.phase == cpw.mods.fml.common.gameevent.TickEvent.Phase.END && !e.world.isRemote && e.world.getTotalWorldTime() % 20 == 0) flush(e.world);
         }
     }

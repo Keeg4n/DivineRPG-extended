@@ -83,8 +83,7 @@ public class CameraTilt {
     /** The cart changed plane (floor - wall - ceiling): the rider's look turns together with it. */
     public static class Follow {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent e) {
             if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END) return;
             Minecraft mc = Minecraft.getMinecraft();
             if (mc.thePlayer == null || mc.isGamePaused()) return;

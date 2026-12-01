@@ -151,8 +151,7 @@ public class Vatticus {
         if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(ArcanaReserve.max(p)), (EntityPlayerMP) p);
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 40 == 0) sync(e.player);
     }
 

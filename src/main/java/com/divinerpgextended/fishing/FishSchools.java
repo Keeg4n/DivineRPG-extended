@@ -12,7 +12,6 @@ import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -80,8 +79,7 @@ public class FishSchools {
         return null;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || !Config.fishSchools || p.ticksExisted % 600 != 0) return;
         if (p.worldObj.rand.nextInt(ODDS) != 0 || count(p.worldObj) >= MAX) return;
@@ -89,8 +87,7 @@ public class FishSchools {
         if (s != null) add(p.worldObj, s[0], s[1], s[2]);
     }
 
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
+    public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.world instanceof WorldServer) || e.world.getTotalWorldTime() % 8 != 0) return;
         WorldServer ws = (WorldServer) e.world;
         long now = ws.getTotalWorldTime();

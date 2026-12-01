@@ -26,7 +26,6 @@ import com.divinerpgextended.block.BlockBurrow;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.IWorldGenerator;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -114,8 +113,7 @@ public class WorldGenTomb implements IWorldGenerator {
     /** Every 5 seconds we try to build the waiting tombs. */
     public static class Ticker {
 
-        @SubscribeEvent
-        public void onWorldTick(TickEvent.WorldTickEvent event) {
+        public static void onWorldTick(TickEvent.WorldTickEvent event) {
             World w = event.world;
             if (event.phase != TickEvent.Phase.END || w.isRemote || w.provider.dimensionId != 0
                 || w.getTotalWorldTime() % 100 != 0) return;

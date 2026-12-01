@@ -63,8 +63,7 @@ public class DreamWaterView {
         p.lastTickPosY += d;
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.START || !p.worldObj.isRemote || p != Minecraft.getMinecraft().thePlayer) return;
         if (p instanceof net.minecraft.client.entity.EntityPlayerSP) {

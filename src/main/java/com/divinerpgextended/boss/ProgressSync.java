@@ -51,8 +51,7 @@ public class ProgressSync {
         send(e.player);
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 20 == 0) send(e.player);
     }
 

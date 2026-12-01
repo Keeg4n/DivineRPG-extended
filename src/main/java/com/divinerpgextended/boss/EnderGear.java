@@ -13,7 +13,6 @@ import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.magic.ArcanaRules;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -93,8 +92,7 @@ public class EnderGear {
         }
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         if (!EnderColors.fullSet(p)) return;
@@ -229,8 +227,8 @@ public class EnderGear {
     public static class Client {
 
         static final int DOUBLE_TAP = 7;
-        private boolean wasDown;
-        private int sinceTap = 100;
+        private static boolean wasDown;
+        private static int sinceTap = 100;
 
         /** The line above the hotbar - the place for the record disc caption. */
         static void show(String key) {
@@ -238,8 +236,7 @@ public class EnderGear {
                 + net.minecraft.util.StatCollector.translateToLocal(key), false);
         }
 
-        @SubscribeEvent
-        public void onTick(TickEvent.ClientTickEvent e) {
+        public static void onTick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) return;
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
             EntityPlayer p = mc.thePlayer;

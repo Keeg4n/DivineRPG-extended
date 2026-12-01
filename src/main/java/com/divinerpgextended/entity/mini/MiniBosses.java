@@ -16,7 +16,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.vethea.VetheaFloors;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -106,8 +105,7 @@ public class MiniBosses {
         return m;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % CHECK_EVERY == 0) tick(e.player);
     }
 

@@ -17,7 +17,6 @@ import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.perk.PerkEffects;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -73,8 +72,7 @@ public class EdenSun {
         if (h >= 100) p.setFire(2);
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         float was = heat(p);

@@ -14,7 +14,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -135,8 +134,7 @@ public class Blizzard extends WorldSavedData {
     /** Phase change - once a second in the Iceika world. */
     public static class Ticker {
 
-        @SubscribeEvent
-        public void onWorldTick(TickEvent.WorldTickEvent event) {
+        public static void onWorldTick(TickEvent.WorldTickEvent event) {
             World w = event.world;
             if (event.phase != TickEvent.Phase.END || w.isRemote || w.getTotalWorldTime() % 20 != 0
                 || !ColdHandler.isIceika(w)) return;

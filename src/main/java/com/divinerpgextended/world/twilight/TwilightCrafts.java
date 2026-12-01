@@ -163,8 +163,7 @@ public final class TwilightCrafts {
             return n;
         }
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
             if (e.phase == cpw.mods.fml.common.gameevent.TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 20 == 0) convert(e.player);
         }
 

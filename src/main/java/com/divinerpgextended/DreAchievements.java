@@ -173,8 +173,7 @@ public final class DreAchievements {
             check(e.player);
         }
 
-        @SubscribeEvent
-        public void onTick(TickEvent.PlayerTickEvent e) {
+        public static void onTick(TickEvent.PlayerTickEvent e) {
             if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 100 == 0) check(e.player);
         }
 

@@ -192,8 +192,7 @@ public class TrinketEffects {
         if (p.isPotionActive(potion)) p.removePotionEffect(potion.id);
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         if (p.ticksExisted % 2 == 0 && wears(p, Trinket.POCKET_MAGNET)) magnet(p);

@@ -471,8 +471,7 @@ public class WatcherHunt {
 
     // ---------------------------------------------------------------- old lairs
 
-    @SubscribeEvent
-    public void onTick(TickEvent.WorldTickEvent e) {
+    public static void onTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || e.world.getTotalWorldTime() % 100 != 0
             || e.world.provider.dimensionId != WorldGenOuterLairs.dim(WorldGenOuterLairs.WATCHER)
                 && e.world.provider.dimensionId != WorldGenOuterLairs.dim(WorldGenOuterLairs.SCORCHERS)) return;

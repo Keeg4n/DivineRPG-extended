@@ -14,7 +14,6 @@ import net.minecraft.util.Vec3;
 
 import com.divinerpgextended.perk.Protection;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -102,9 +101,8 @@ public class ArcaneHoming {
         return v != owner && !AnchorSummons.own(owner, v) && !(v instanceof EntityPlayer && Protection.spare(owner, v));
     }
 
-    @SubscribeEvent
     @SuppressWarnings("unchecked")
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
+    public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || LIVE.isEmpty()) return;
         for (Iterator<Object[]> it = LIVE.iterator(); it.hasNext();) {
             Object[] h = it.next();

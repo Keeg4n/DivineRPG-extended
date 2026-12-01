@@ -21,7 +21,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.Protection;
@@ -185,8 +184,7 @@ public class SeaWeapons {
         PULLS.clear();
     }
 
-    @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent e) {
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && !PULLS.isEmpty()) flushPulls();
     }
 }

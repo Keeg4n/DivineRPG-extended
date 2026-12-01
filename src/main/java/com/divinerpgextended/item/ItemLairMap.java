@@ -145,8 +145,7 @@ public class ItemLairMap extends Item {
     /** Finishes the started searches: a shared per-tick budget, in turn. */
     public static class Unfold {
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent e) {
             if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || UNFOLDING.isEmpty()) return;
             long deadline = System.nanoTime() + BUDGET_NS;
             for (java.util.Iterator<java.util.Map.Entry<EntityPlayer, double[]>> it = UNFOLDING.entrySet().iterator(); it.hasNext() && System.nanoTime() < deadline;) {

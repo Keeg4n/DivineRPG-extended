@@ -6,7 +6,6 @@ import net.minecraft.util.Vec3;
 
 import com.divinerpgextended.trinket.Trinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -21,10 +20,9 @@ public class FinsClient {
     public static final float BOOST = 0.025F;
     public static final double DASH = 0.9;
     public static final int DASH_COOLDOWN = 40;
-    private int dashCd;
+    private static int dashCd;
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent e) {
+    public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getMinecraft();
         EntityClientPlayerMP p = mc.thePlayer;

@@ -290,8 +290,7 @@ public class PerkEffects {
      * set - so we run at the lowest priority, right after it. Specifically the walking speed, not an attribute modifier: the field of view
      * does not stretch from it, just like with the Shadow set itself.
      */
-    @SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOWEST)
-    public void onWalkSpeed(TickEvent.PlayerTickEvent event) {
+    public static void onWalkSpeed(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         highStep(p);
         if (ArmorData.equippedTier(p) == 0 || com.divinerpgextended.vethea.Nightmare.inVethea(p)) return;
@@ -317,8 +316,7 @@ public class PerkEffects {
         }
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.worldObj.isRemote) return;
         EntityPlayer player = event.player;
 

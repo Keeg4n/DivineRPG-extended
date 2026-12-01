@@ -43,7 +43,6 @@ import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
-import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -301,8 +300,7 @@ public class VetheaFloors {
         com.divinerpgextended.debug.Debug.note(p, "Floor Guardian: dropped to floor " + floor + " (step needed: " + need + ")");
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         if (!vethea(p.worldObj)) {

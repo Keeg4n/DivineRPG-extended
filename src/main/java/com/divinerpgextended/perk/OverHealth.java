@@ -8,7 +8,6 @@ import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.debug.Debug;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -25,8 +24,7 @@ public class OverHealth {
             && h.getItem() == helmet;
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         float hp = p.getHealth(), max = p.getMaxHealth();

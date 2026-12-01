@@ -53,8 +53,7 @@ public class VetheaStash {
         if (!e.player.worldObj.isRemote) migrate(e.player);
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 40 != 0) return;
         if (e.player.isDead || e.player.getHealth() <= 0) return;
         NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);

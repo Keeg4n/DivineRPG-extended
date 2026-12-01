@@ -22,7 +22,6 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -102,8 +101,7 @@ public class ArcanaMerchants {
         return true;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         boolean inArcana = arcana(p.worldObj);

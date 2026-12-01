@@ -82,8 +82,7 @@ public class ColdHud extends Gui {
     }
 
     /** Snow in the wind around the player and the howl of the wind. */
-    @SubscribeEvent
-    public void onClientTick(TickEvent.ClientTickEvent event) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
         if (event.phase != TickEvent.Phase.END || mc.thePlayer == null || mc.isGamePaused()
             || !ColdHandler.inIceika(mc.thePlayer) || ColdMessage.clientPhase == Blizzard.CALM) return;

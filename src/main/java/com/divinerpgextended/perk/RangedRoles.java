@@ -184,8 +184,7 @@ public class RangedRoles {
     }
 
     /** End of server tick: cartridges of phasers and blitzes are dust again. */
-    @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent e) {
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END) disarm();
     }
 
@@ -220,8 +219,7 @@ public class RangedRoles {
     }
 
     /** End of tick: pellets older than BLITZ_LIFE vanish; pellet knockback - KNOCK_KEEP of what accumulated (zero for bosses). */
-    @SubscribeEvent
-    public void onBlitzTick(TickEvent.WorldTickEvent e) {
+    public static void onBlitzTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
         for (Iterator<Entity> it = BLITZ_SHOTS.iterator(); it.hasNext();) {
             Entity b = it.next();
@@ -322,8 +320,7 @@ public class RangedRoles {
      * Remove marked ammunition (old quiver arrows), remove the tag from a cartridge borrowed before 0.99.67, and tell the
      * client about the quiver and about items in the old accessory slots (the button is visible while something is lying there).
      */
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote) return;
         EntityPlayer p = e.player;
         for (int i = 0; i < p.inventory.mainInventory.length; i++) {
@@ -426,8 +423,7 @@ public class RangedRoles {
         }
     }
 
-    @SubscribeEvent
-    public void onBowTick(TickEvent.PlayerTickEvent e) {
+    public static void onBowTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = e.player;
         for (int i = 0; i < p.inventory.mainInventory.length; i++) {
@@ -604,8 +600,7 @@ public class RangedRoles {
     }
 
     /** Slicers near a Wind Totem recharge it. */
-    @SubscribeEvent
-    public void onTick(TickEvent.WorldTickEvent e) {
+    public static void onTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || TOTEM_SHOTS.isEmpty()) return;
         for (Iterator<Entity> it = TOTEM_SHOTS.iterator(); it.hasNext();) {
             Entity b = it.next();

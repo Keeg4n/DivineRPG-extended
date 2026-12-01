@@ -216,8 +216,7 @@ public class BossArena {
 
     // ---------------------------------------------------------------- holding in the arena
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || !Config.bossArenaHold || ACTIVE.isEmpty()) return;
         hold(e.player);
     }

@@ -47,8 +47,7 @@ public class AltarGuard {
         if (!e.world.isRemote && e.entity instanceof EntityItem && altar(((EntityItem) e.entity).getEntityItem())) e.setCanceled(true);
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         if (!p.capabilities.isCreativeMode) sweep(p);

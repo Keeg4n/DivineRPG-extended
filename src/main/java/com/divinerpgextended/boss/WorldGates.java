@@ -136,8 +136,7 @@ public class WorldGates {
         return m;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         if (event.phase != TickEvent.Phase.START || p.worldObj.isRemote || !(p instanceof EntityPlayerMP) || p.capabilities.isCreativeMode) return;
         Chapter stray = stray(p);

@@ -222,8 +222,7 @@ public class EarlyWeapons {
     }
 
     /** Run-up for the Shadow Bow: running builds it, a step resets it twice as fast. */
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote) return;
         EntityPlayer p = e.player;
         NBTTagCompound d = p.getEntityData();
@@ -366,8 +365,7 @@ public class EarlyWeapons {
     // ---------------- Sneaky Hurricane ----------------
 
     /** The hurricane landed - a poison cloud appears in its place; clouds poison mobs in a radius. */
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
+    public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
         long now = e.world.getTotalWorldTime();
         for (Iterator<EntityThrowable> it = STORMS.iterator(); it.hasNext();) {

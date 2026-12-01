@@ -314,7 +314,7 @@ public class BlockSkyRail extends Block {
      */
     public static class Adopt {
 
-        private final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<Object[]>();
+        private static final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<Object[]>();
 
         @cpw.mods.fml.common.eventhandler.SubscribeEvent
         public void onLoad(net.minecraftforge.event.world.ChunkEvent.Load e) {
@@ -328,8 +328,7 @@ public class BlockSkyRail extends Block {
             }
         }
 
-        @cpw.mods.fml.common.eventhandler.SubscribeEvent
-        public void onTick(cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent e) {
+        public static void onTick(cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent e) {
             if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END) return;
             for (int n = 0; n < 256 && !queue.isEmpty(); n++) {
                 Object[] q = queue.poll();

@@ -24,7 +24,6 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -392,8 +391,7 @@ public class ArcanaCombat {
     }
 
     /** Deferred arcane sword hits. */
-    @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent e) {
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END) flushEdges();
     }
 
@@ -459,8 +457,7 @@ public class ArcanaCombat {
 
     // ---------------- bar recovery and saving ----------------
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         ArcanaHelper h = ArcanaHelper.getProperties(p);

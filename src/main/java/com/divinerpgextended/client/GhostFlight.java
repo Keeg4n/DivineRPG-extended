@@ -6,7 +6,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import com.divinerpgextended.item.ArmorCrown;
 import com.divinerpgextended.item.ArmorData;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -20,10 +19,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class GhostFlight {
 
     public static final float BASE = 0.05F, GHOST = 0.1F;
-    private boolean ours;
+    private static boolean ours;
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent e) {
+    public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = Minecraft.getMinecraft().thePlayer;
         if (p == null) {

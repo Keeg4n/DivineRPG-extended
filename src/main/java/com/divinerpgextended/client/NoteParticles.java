@@ -4,14 +4,12 @@ import net.minecraft.client.Minecraft;
 
 import com.divinerpgextended.world.NoteInstruments;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /** Note particles of the note blocks with our instruments (world/NoteInstruments): the same colored note as vanilla, by the step. */
 public final class NoteParticles {
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent e) {
+    public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getMinecraft();
         int[] n;

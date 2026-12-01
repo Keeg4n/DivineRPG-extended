@@ -18,7 +18,6 @@ import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.vethea.Nightmare;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -81,8 +80,7 @@ public class SkythernWinds {
         p.velocityChanged = true;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent e) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         if (e.player.worldObj.isRemote) floatStep(e.player);
         else if (!PENDING.isEmpty()) flush(e.player);

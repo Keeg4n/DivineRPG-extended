@@ -26,7 +26,7 @@ public class ArrowCleanup {
     /** Tracked arrows: true - shot by a player (then "never picked up" (0) counts too, otherwise only "infinite" (2)). */
     private static final Map<Entity, Boolean> ARROWS = new WeakHashMap<Entity, Boolean>();
     private static Field vanillaGround;
-    private int tick;
+    private static int tick;
 
     @SubscribeEvent
     public void onJoin(EntityJoinWorldEvent e) {
@@ -35,8 +35,7 @@ public class ArrowCleanup {
         else if (e.entity instanceof EntityDivineArrow) ARROWS.put(e.entity, ((EntityDivineArrow) e.entity).shootingEntity instanceof EntityPlayer);
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ServerTickEvent e) {
+    public static void onTick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END && ++tick % EVERY == 0) sweep();
     }
 

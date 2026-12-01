@@ -27,9 +27,9 @@ import cpw.mods.fml.relauncher.ReflectionHelper;
 public class HomingArrows {
 
     private static final double RANGE = 24, CONE = Math.cos(Math.toRadians(40)), TURN = 0.25;
-    private final Set<EntityDivineArrow> arrows = Collections.newSetFromMap(new WeakHashMap<EntityDivineArrow, Boolean>());
+    private static final Set<EntityDivineArrow> arrows = Collections.newSetFromMap(new WeakHashMap<EntityDivineArrow, Boolean>());
     /** Arrows from a tempered bow: stronger turn, longer range. */
-    private final Set<EntityDivineArrow> strong = Collections.newSetFromMap(new WeakHashMap<EntityDivineArrow, Boolean>());
+    private static final Set<EntityDivineArrow> strong = Collections.newSetFromMap(new WeakHashMap<EntityDivineArrow, Boolean>());
 
     static boolean twilightBow(ItemStack s) {
         if (s == null) return false;
@@ -49,8 +49,7 @@ public class HomingArrows {
         }
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ServerTickEvent e) {
+    public static void onTick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || arrows.isEmpty()) return;
         for (EntityDivineArrow a : new ArrayList<EntityDivineArrow>(arrows)) {
             if (a.isDead || a.ticksExisted > 120 || inGround(a) || !a.worldObj.blockExists((int) Math.floor(a.posX), (int) Math.floor(a.posY), (int) Math.floor(a.posZ))) {

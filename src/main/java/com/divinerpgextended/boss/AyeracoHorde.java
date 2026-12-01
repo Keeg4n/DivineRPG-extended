@@ -583,8 +583,7 @@ public class AyeracoHorde {
         return new int[] { cx + (int) Math.round(Math.cos(a) * PILLAR_RING), cy + PILLAR_LIFT + 1, cz + (int) Math.round(Math.sin(a) * PILLAR_RING) };
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.WorldTickEvent e) {
+    public static void onTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || PACKS.isEmpty()
             || e.world.provider.dimensionId != WorldGenOuterLairs.dim(WorldGenOuterLairs.AYERACO)) return;
         long now = e.world.getTotalWorldTime();

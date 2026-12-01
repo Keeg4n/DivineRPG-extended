@@ -52,6 +52,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.ClientTicks()); // the client's timed rules, in order
         com.divinerpgextended.client.EasterClient.init();
         com.divinerpgextended.client.DivineSoundCategories.register(); // Divine mob voices under the creature volume sliders
         com.divinerpgextended.client.RenderWandererAnvil.register();
@@ -59,13 +60,8 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.client.MaulSwingClient maulSwing = new com.divinerpgextended.client.MaulSwingClient(); // maul cooldown
         com.divinerpgextended.core.EventHub.forge(maulSwing); // mouse
         com.divinerpgextended.core.EventHub.fml(maulSwing); // keyboard
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.GhostFlight()); // Wraith flight
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.HevHop()); // bunny hop in H.E.V.
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.NoteParticles()); // note blocks with our instruments
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.CameraTilt.Follow()); // view following the Apalachia Cart
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.tsunami, new com.divinerpgextended.client.BowRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.stormBow, new com.divinerpgextended.client.BowRender());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.FinsClient()); // fins
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ModelWandererArmor.Events()); // Wanderer armor looks
         com.divinerpgextended.DreTab.sort(); // creative tabs - client only
         ClientCommandHandler.instance.registerCommand(new CommandFlySpeed());
@@ -76,7 +72,6 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.fml(dreamView);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryWear()); // accessories from armor sockets on the body
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.EnderGear.Client());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipShift());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipWrap());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TemperTooltip());
@@ -86,11 +81,9 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EnchantTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.InfusionTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.SocketTooltip());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.perk.Satiety.Client()); // running while hungry with the Satiety perk
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EarlyWeaponsTooltip());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.ShadowBowMove());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EdenWater());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaTooltips());
         com.divinerpgextended.client.WeatherHud weatherHud = new com.divinerpgextended.client.WeatherHud();
@@ -109,9 +102,6 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.client.ArcanaText());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.client.TwilightRelight());
         com.divinerpgextended.debug.DebugClient debugClient = new com.divinerpgextended.debug.DebugClient();
         com.divinerpgextended.core.EventHub.forge(debugClient);
         FMLCommonHandler.instance()

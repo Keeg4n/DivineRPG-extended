@@ -100,8 +100,7 @@ public class ColdHandler {
         return false;
     }
 
-    @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         if (event.phase != TickEvent.Phase.END || p.worldObj.isRemote) return;
         Blizzard storm = inIceika(p) ? Blizzard.get(p.worldObj) : null;

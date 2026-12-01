@@ -15,7 +15,6 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.RecipeSorter;
 
-import com.divinerpgextended.cold.Blizzard;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.boss.ProgressSpawns;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
@@ -68,9 +67,9 @@ public class CommonProxy {
         com.divinerpgextended.magic.ArcanaPrices.init();
         com.divinerpgextended.magic.ArcanaCombat arcanaCombat = new com.divinerpgextended.magic.ArcanaCombat();
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.combat.Combat()); // all combat rules, in order
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.tick.Ticks()); // all timed rules, in order
         com.divinerpgextended.core.EventHub.forge(arcanaCombat);
         com.divinerpgextended.core.EventHub.fml(arcanaCombat);
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.magic.ArcaneHoming());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcaneSummons());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
@@ -84,7 +83,6 @@ public class CommonProxy {
         com.divinerpgextended.boss.AyeracoHorde horde = new com.divinerpgextended.boss.AyeracoHorde();
         com.divinerpgextended.core.EventHub.forge(horde);
         com.divinerpgextended.core.EventHub.fml(horde);
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.EnderGear());
         com.divinerpgextended.boss.AltarGuard altarGuard = new com.divinerpgextended.boss.AltarGuard();
         com.divinerpgextended.core.EventHub.forge(altarGuard);
         com.divinerpgextended.core.EventHub.fml(altarGuard);
@@ -110,11 +108,9 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.fml(skythernWinds);
         com.divinerpgextended.entity.mini.MiniBosses miniBosses = new com.divinerpgextended.entity.mini.MiniBosses();
         com.divinerpgextended.core.EventHub.forge(miniBosses);
-        com.divinerpgextended.core.EventHub.fml(miniBosses);
         com.divinerpgextended.world.twilight.WorldWeather.Events worldWeather = new com.divinerpgextended.world.twilight.WorldWeather.Events();
         com.divinerpgextended.core.EventHub.forge(worldWeather);
         com.divinerpgextended.core.EventHub.fml(worldWeather);
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.twilight.EdenSun());
         com.divinerpgextended.world.twilight.SeaWeapons seaWeapons = new com.divinerpgextended.world.twilight.SeaWeapons();
         com.divinerpgextended.core.EventHub.forge(seaWeapons);
         com.divinerpgextended.core.EventHub.fml(seaWeapons);
@@ -142,9 +138,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemLetheBucket.Fill());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.RecipeWandererDye.Wash());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.TorchWards());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.item.ItemLairMap.Unfold());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.item.ExplorerMaps.Marks());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.BossNoFly());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.dummy.EntityTrainingDummy.Pickup());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemPetWhistle.Events());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.LairDomes.NoSpawns());
@@ -169,8 +162,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(railAdopt);
         com.divinerpgextended.core.EventHub.fml(railAdopt);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockDreamWater.Loose());
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockBurrow.Convert());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.DreamCrops.Planting());
         com.divinerpgextended.perk.HomingArrows homing = new com.divinerpgextended.perk.HomingArrows();
         com.divinerpgextended.core.EventHub.forge(homing);
@@ -192,14 +183,8 @@ public class CommonProxy {
             .register(worldGates);
         com.divinerpgextended.perk.OverHealth overHealth = new com.divinerpgextended.perk.OverHealth();
         com.divinerpgextended.core.EventHub.forge(overHealth);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(overHealth);
         IceikaCombat iceikaCombat = new IceikaCombat();
         com.divinerpgextended.core.EventHub.forge(iceikaCombat);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.world.RimeSmelting());
         FMLCommonHandler.instance()
             .bus()
             .register(iceikaCombat);
@@ -209,9 +194,6 @@ public class CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(cold);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new Blizzard.Ticker());
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',
             VanillaBlocks.realmiteBlock, 'A', Blocks.anvil, 'I', Items.iron_ingot);
@@ -247,9 +229,7 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(trinkets);
         com.divinerpgextended.perk.RelicEffects relics = new com.divinerpgextended.perk.RelicEffects(); // items from the world reliquaries
         com.divinerpgextended.core.EventHub.forge(relics);
-        com.divinerpgextended.core.EventHub.fml(relics);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.GoldenHearts()); // golden fish: +1 heart permanently
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.fishing.FishSchools()); // schools of fish
         FMLCommonHandler.instance()
             .bus()
             .register(trinkets);
@@ -339,7 +319,6 @@ public class CommonProxy {
         GameRegistry.registerWorldGenerator(new WorldGenThrone(), 60);
         GameRegistry.registerWorldGenerator(new WorldGenThrone.Seal(), 100000); // last, after the generators of other mods
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.LairDomes(), 99000); // log domes - on top of chunk population
-        com.divinerpgextended.core.EventHub.fml(new WorldGenThrone.Relight());
         com.divinerpgextended.core.EventHub.forge(new WorldGenThrone.NoSpawns());
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenNests(), 62);
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenTwilightFeatures(), 64);
@@ -350,9 +329,6 @@ public class CommonProxy {
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.CloudIslands(), 67); // cloud islands with a pond (fishing in the clouds)
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenTomb(), 55);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.ClockGuard());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.world.WorldGenTomb.Ticker());
 
         // Lair maps: paper surrounded by the biome's materials
         GameRegistry.addRecipe(new ItemStack(ModItems.lairMap, 1, 0), "CCC", "CPC", "CCC", 'C',

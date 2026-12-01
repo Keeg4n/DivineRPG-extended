@@ -13,7 +13,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.Side;
@@ -37,16 +36,15 @@ public class TwilightRelight {
     private static final int RADIUS = 8;
     private static final long BUDGET_NS = 2000000L;
 
-    private Field queued, gaps;
+    private static Field queued, gaps;
     /** Chunk -> re-check position: Minecraft's step (0..4095) * 16 + the block in the step's column (0..15). */
-    private final java.util.Map<Chunk, Integer> pending = new java.util.WeakHashMap<Chunk, Integer>();
+    private static final java.util.Map<Chunk, Integer> pending = new java.util.WeakHashMap<Chunk, Integer>();
 
     /**
      * Tick of the own player: it goes after packet reception (new chunks are already reset by Minecraft) but before the world tick, where
      * Minecraft would check them in a batch - we intercept exactly between them.
      */
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !e.player.worldObj.isRemote) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (e.player != mc.thePlayer || mc.theWorld == null) return;

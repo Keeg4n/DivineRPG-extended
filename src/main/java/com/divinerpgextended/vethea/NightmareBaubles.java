@@ -83,8 +83,7 @@ public class NightmareBaubles {
     }
 
     /** Take off on entering the nightmare, put on when leaving. */
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.START || e.player.worldObj.isRemote) return;
         sync(e.player);
     }

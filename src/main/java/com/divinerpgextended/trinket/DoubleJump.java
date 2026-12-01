@@ -165,8 +165,7 @@ public class DoubleJump {
         return s;
     }
 
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
+    public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         State s = state(p);
@@ -357,10 +356,10 @@ public class DoubleJump {
     @SideOnly(Side.CLIENT)
     public static class Client {
 
-        private int used, carpetLeft, wingLeft;
-        private boolean wasDown, airborne;
+        private static int used, carpetLeft, wingLeft;
+        private static boolean wasDown, airborne;
         /** In this flight the player already stood on the carpet (for Wind Master: after that the carpet can also rise). */
-        private boolean carpetOn;
+        private static boolean carpetOn;
         /** Who is currently standing on the carpet (by the last frame) - they do not move their legs. */
         private final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<Integer>();
 
@@ -373,7 +372,7 @@ public class DoubleJump {
         }
 
         /** The tick when the own player last stayed on the carpet (the own carpet is drawn at once, without waiting for the server). */
-        private int selfCarpet = -100;
+        private static int selfCarpet = -100;
 
         /**
          * The carpet underfoot: red wool with a golden border, rotated with the player's body and gently waving. Own - by
@@ -466,8 +465,7 @@ public class DoubleJump {
             t.addVertexWithUV(x0, y1 + h, z1, u0, v1);
         }
 
-        @SubscribeEvent
-        public void onTick(TickEvent.ClientTickEvent e) {
+        public static void onTick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) return;
             Minecraft mc = Minecraft.getMinecraft();
             EntityClientPlayerMP p = mc.thePlayer;
@@ -530,7 +528,7 @@ public class DoubleJump {
             }
         }
 
-        private void jump(EntityClientPlayerMP p) {
+        private static void jump(EntityClientPlayerMP p) {
             used++;
             p.motionY = 0.48;
             if (p.isPotionActive(Potion.jump)) p.motionY += (p.getActivePotionEffect(Potion.jump).getAmplifier() + 1) * 0.1F;

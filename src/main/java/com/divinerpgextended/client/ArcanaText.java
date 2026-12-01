@@ -24,11 +24,10 @@ public class ArcanaText {
      * The Divine client adds +1 ahead on its own every tick, while the server sends the exact value - the number jumps by
      * one. We show the largest over the last ticks (spending is visible with a delay of a couple of ticks), not above the maximum.
      */
-    private final float[] last = new float[4];
-    private int at;
+    private static final float[] last = new float[4];
+    private static int at;
 
-    @SubscribeEvent
-    public void onTick(TickEvent.ClientTickEvent e) {
+    public static void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         last[at = (at + 1) % last.length] = Math.min(ArcanaRenderer.value, ArcanaReserve.clientMax());
     }

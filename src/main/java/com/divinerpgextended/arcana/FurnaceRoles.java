@@ -217,8 +217,7 @@ public class FurnaceRoles {
     /** Snapshot of the furnace from the previous tick: what the input and the output were and how much (the output - after our bonus). */
     private static final Map<TileEntity, ItemStack> LAST_IN = new WeakHashMap<TileEntity, ItemStack>(), LAST_OUT = new WeakHashMap<TileEntity, ItemStack>();
 
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent e) {
+    public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
         Modules mods = null;
         for (Iterator<?> it = e.world.loadedTileEntityList.iterator(); it.hasNext();) {

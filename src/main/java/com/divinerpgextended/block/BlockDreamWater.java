@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -110,14 +109,12 @@ public class BlockDreamWater extends BlockFluidClassic {
 
     public static class Loose {
 
-        @SubscribeEvent
-        public void onWorld(cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent ev) {
+        public static void onWorld(cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent ev) {
             if (ev.phase == cpw.mods.fml.common.gameevent.TickEvent.Phase.START) sinkLoose(ev.world);
         }
 
-        @SubscribeEvent
         @SideOnly(Side.CLIENT)
-        public void onClient(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent ev) {
+        public static void onClient(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent ev) {
             if (ev.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.START) return;
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
             if (mc.isGamePaused()) return;
