@@ -14,6 +14,7 @@ import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcanaCombat;
 import com.divinerpgextended.perk.DreEnchants;
 import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.station.AnvilWork;
 import com.divinerpgextended.trinket.DoubleJump;
 import com.divinerpgextended.vethea.Nightmare;
@@ -36,6 +37,7 @@ public class PlayerSessions {
     public void login(PlayerEvent.PlayerLoggedInEvent e) {
         MeleeRoles.onLogin(e);
         DreEnchants.onLogin(e);
+        PerkEffects.onLogin(e);
         Easter.Events.onLogin(e);
         ProgressSync.onLogin(e);
         WarGeneral.onLogin(e);
