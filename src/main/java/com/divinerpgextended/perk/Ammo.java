@@ -304,7 +304,7 @@ public final class Ammo {
      * so they do not turn into Wildwood arrows. Server only.
      */
     static void refundOldStorm(EntityPlayer p, ItemStack w) {
-        if (w == null || !(w.getItem() instanceof com.divinerpgextended.item.ItemStormBow) || loaded(w) <= 0 || w.getTagCompound().getBoolean(STORM_AMMO)) return;
+        if (!oldStorm(w)) return;
         int n = loaded(w);
         setLoaded(w, 0);
         Item a = Items.arrow;
@@ -314,11 +314,25 @@ public final class Ammo {
         for (int rest = n - in; rest > 0; rest -= max) p.dropPlayerItemWithRandomChoice(new ItemStack(a, Math.min(rest, max)), false);
     }
 
-    /** End of tick: for a cartridge borrowed for a shot before 0.99.67 and left after a failure - remove the tag; the old 0.86 stash - return it. */
-    public static void settle(EntityPlayer p) {
-        if (!p.worldObj.isRemote) for (ItemStack s : p.inventory.mainInventory) refundOldStorm(p, s);
-        for (ItemStack s : p.inventory.mainInventory) {
-            if (s == null || !s.hasTagCompound() || !s.getTagCompound().getBoolean(TAG)) continue;
+    /** A Storm Bow loaded before 0.99.133 ({@link #refundOldStorm} returns its arrows). */
+    static boolean oldStorm(ItemStack w) {
+        return w != null && w.getItem() instanceof com.divinerpgextended.item.ItemStormBow && loaded(w) > 0 && !w.getTagCompound().getBoolean(STORM_AMMO);
+    }
+
+    /** A cartridge borrowed for a shot before 0.99.67 and left after a failure (marked with {@link #TAG}). */
+    static boolean borrowed(ItemStack s) {
+        return s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(TAG);
+    }
+
+    /**
+     * End of tick: for a cartridge borrowed for a shot before 0.99.67 and left after a failure - remove the tag; the old 0.86 stash - return it.
+     * storm, borrowed - whether the inventory holds an old Storm Bow ({@link #oldStorm}) or a borrowed cartridge ({@link #borrowed}), as the
+     * caller's pass over it found: the passes here run only then.
+     */
+    public static void settle(EntityPlayer p, boolean storm, boolean borrowed) {
+        if (storm && !p.worldObj.isRemote) for (ItemStack s : p.inventory.mainInventory) refundOldStorm(p, s);
+        if (borrowed) for (ItemStack s : p.inventory.mainInventory) {
+            if (!borrowed(s)) continue;
             s.getTagCompound().removeTag(TAG);
             if (s.getTagCompound().hasNoTags()) s.setTagCompound(null);
         }
