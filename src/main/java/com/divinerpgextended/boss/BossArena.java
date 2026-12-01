@@ -24,6 +24,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -192,7 +193,7 @@ public class BossArena {
         }
         boss.worldObj.playSoundEffect(boss.posX, boss.posY, boss.posZ, "mob.endermen.portal", 2.0F, 0.5F);
         if (a != null) tell(a, boss, new ChatComponentTranslation("dre.chat.arena_gone", a.name));
-        com.divinerpgextended.debug.Debug.note(boss, "No fighters left on the arena - the boss left");
+        Trace.note(boss, "No fighters left on the arena - the boss left");
         boss.setDead();
         ACTIVE.remove(boss.getEntityId());
     }

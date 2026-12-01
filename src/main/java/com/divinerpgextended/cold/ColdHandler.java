@@ -26,6 +26,7 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.perk.PerkEffects;
@@ -208,7 +209,7 @@ public class ColdHandler {
             .startsWith("net.divinerpg.entities.iceika")) return;
         if (PerkEffects.wears((EntityPlayer) event.entityLiving, FROZEN)) {
             event.ammount *= 0.9F;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Frozen set: x0.9 from Iceika mobs");
+            Trace.note(event.entityLiving, "Frozen set: x0.9 from Iceika mobs");
         }
     }
 }

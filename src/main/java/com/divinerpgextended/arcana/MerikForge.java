@@ -24,6 +24,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.core.Trace;
+
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge
  * for arcanium. The property is written into the item and works in combat (see {@link Reforge}).
@@ -143,7 +145,7 @@ public class MerikForge {
             default:
         }
         e.ammount *= mult;
-        com.divinerpgextended.debug.Debug.note(p, "Reforging " + r.name() + ": x" + mult);
+        if (Trace.on(p)) Trace.note(p, "Reforging " + r.name() + ": x" + mult);
         if (r == Reforge.BLOODTHIRSTY) p.heal(Math.max(0.5F, e.ammount * 0.04F));
     }
 

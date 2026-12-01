@@ -20,6 +20,7 @@ import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.Trace;
 
 
 /**
@@ -178,7 +179,7 @@ public class VetheaCombat {
             int[] set = vetheanSet((EntityPlayer) target);
             if (set != null) {
                 e.ammount *= 1 - blastGuard(set[0]);
-                com.divinerpgextended.debug.Debug.note(target, "Vethea set " + set[0] + ": explosion x" + String.format("%.2f", 1 - blastGuard(set[0])));
+                if (Trace.on(target)) Trace.note(target, "Vethea set " + set[0] + ": explosion x" + String.format("%.2f", 1 - blastGuard(set[0])));
             }
         }
         if (!(e.source.getEntity() instanceof EntityPlayer)) return;
@@ -197,7 +198,7 @@ public class VetheaCombat {
         }
         if (k != 1) {
             e.ammount *= k;
-            com.divinerpgextended.debug.Debug.note(p, "Vethea: " + (kind == null ? "foreign weapon/no weapon" : kind.key()) + " x" + String.format("%.2f", k)
+            if (Trace.on(p)) Trace.note(p, "Vethea: " + (kind == null ? "foreign weapon/no weapon" : kind.key()) + " x" + String.format("%.2f", k)
                 + (w != null ? " (weakness " + w + ")" : "") + ", rhythm " + rhythmStacks(p));
         }
     }
@@ -217,7 +218,7 @@ public class VetheaCombat {
             EntityItem it = e.drops.get(i);
             e.drops.add(new EntityItem(it.worldObj, it.posX, it.posY, it.posZ, it.getEntityItem().copy()));
         }
-        com.divinerpgextended.debug.Debug.note(e.source.getEntity(), "Vethea: finished with its own kind (" + kind.key() + ") - loot x2");
+        if (Trace.on(e.source.getEntity())) Trace.note(e.source.getEntity(), "Vethea: finished with its own kind (" + kind.key() + ") - loot x2");
     }
 
     /** In Vethea an explosion does not destroy lying items. */

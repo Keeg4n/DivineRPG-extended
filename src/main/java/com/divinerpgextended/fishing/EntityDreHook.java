@@ -1,5 +1,7 @@
 package com.divinerpgextended.fishing;
 
+import com.divinerpgextended.core.Trace;
+
 import io.netty.buffer.ByteBuf;
 
 import java.util.List;
@@ -302,7 +304,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
                 ws.func_147487_a(lava ? "smoke" : "wake", posX, fy + 1.0F, posZ, (int) (1.0F + width * 20.0F), width, 0.0,
                     width, 0.2F);
                 ticksCatchable = MathHelper.getRandomIntegerInRange(rand, 10, 30);
-                com.divinerpgextended.debug.Debug.note(field_146042_b, "Fishing: bite, strike within " + ticksCatchable + " ticks");
+                if (Trace.on(field_146042_b)) Trace.note(field_146042_b, "Fishing: bite, strike within " + ticksCatchable + " ticks");
             } else {
                 fishApproachAngle = (float) (fishApproachAngle + rand.nextGaussian() * 4.0);
                 float a = fishApproachAngle * ((float) Math.PI / 180F);
@@ -339,7 +341,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             ticksCaughtDelay = (int) (MathHelper.getRandomIntegerInRange(rand, 100, 900) * mult);
             ticksCaughtDelay -= EnchantmentHelper.func_151387_h(field_146042_b) * 20 * 5;
             ticksCaughtDelay = Math.max(20, ticksCaughtDelay);
-            com.divinerpgextended.debug.Debug.note(field_146042_b, "Fishing: waiting ~" + ticksCaughtDelay / 20 + " s | zone " + zone + ", rod " + rod + ", bait "
+            if (Trace.on(field_146042_b)) Trace.note(field_146042_b, "Fishing: waiting ~" + ticksCaughtDelay / 20 + " s | zone " + zone + ", rod " + rod + ", bait "
                 + (bait == null ? "none" : bait) + ", power " + p + (lava ? ", lava" : ""));
         }
         if (ticksCatchable > 0) motionY -= rand.nextFloat() * rand.nextFloat() * rand.nextFloat() * 0.2;
@@ -387,7 +389,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
                 if (loot != null) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.fishFirst);
             }
             ItemStack relic = bait == null ? null : FishingLoot.relic(rand, zone, power);
-            com.divinerpgextended.debug.Debug.note(p, "Fishing: catch " + caught + (relic != null ? " + RELIC " + relic.getDisplayName() : "") + " | zone " + zone
+            if (Trace.on(p)) Trace.note(p, "Fishing: catch " + caught + (relic != null ? " + RELIC " + relic.getDisplayName() : "") + " | zone " + zone
                 + (zone == Zone.CAVE ? " (tier " + FishingLoot.caveTier(posY, power) + ", height " + MathHelper.floor_double(posY) + ")" : "")
                 + ", rod " + rod + ", bait " + (bait == null ? "none" : bait) + ", power " + power + ", crate bonus " + crate
                 + (count > 1 ? ", double catch" : ""));
@@ -401,13 +403,13 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
                 && !(FishingGear.hasBaitBag(p) && rand.nextFloat() < FishingGear.BAG_SAVE)) {
                 p.inventory.decrStackSize(slot, 1);
                 p.inventoryContainer.detectAndSendChanges();
-                com.divinerpgextended.debug.Debug.note(p, "Fishing: bait " + bait + " used up");
+                if (Trace.on(p)) Trace.note(p, "Fishing: bait " + bait + " used up");
             } else if (bait != null) {
-                com.divinerpgextended.debug.Debug.note(p, "Fishing: bait " + bait + " kept" + (p.capabilities.isCreativeMode ? " (creative)" : ""));
+                if (Trace.on(p)) Trace.note(p, "Fishing: bait " + bait + " kept" + (p.capabilities.isCreativeMode ? " (creative)" : ""));
             }
             dmg = 1;
         }
-        else if (!inGround) com.divinerpgextended.debug.Debug.note(p, "Fishing: strike missed - there was no bite");
+        else if (!inGround) Trace.note(p, "Fishing: strike missed - there was no bite");
         if (inGround) dmg = 2;
         setDead();
         return dmg;

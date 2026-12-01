@@ -5,6 +5,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.item.ArmorData;
 
 
@@ -51,6 +52,6 @@ public class BossDamage {
         int have = ArmorData.effectiveTier((EntityPlayer) event.entityLiving);
         if (have >= req) return;
         event.ammount *= (float) Math.pow(Config.underTierMultiplier, req - have);
-        com.divinerpgextended.debug.Debug.note(event.entityLiving, "Armor of tier " + have + " is below the required " + req + ": boss damage x" + Math.pow(Config.underTierMultiplier, req - have));
+        if (Trace.on(event.entityLiving)) Trace.note(event.entityLiving, "Armor of tier " + have + " is below the required " + req + ": boss damage x" + Math.pow(Config.underTierMultiplier, req - have));
     }
 }

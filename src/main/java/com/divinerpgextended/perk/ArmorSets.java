@@ -14,6 +14,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.vethea.Nightmare;
 
 
@@ -27,7 +28,7 @@ import com.divinerpgextended.vethea.Nightmare;
 public class ArmorSets {
 
     private static void note(Entity e, String s) {
-        com.divinerpgextended.debug.Debug.note(e, s);
+        Trace.note(e, s);
     }
 
     /** Player's armor: [boots, leggings, chestplate, helmet]. */
@@ -200,7 +201,7 @@ public class ArmorSets {
                 VanillaItemsArmor.divineHelmet)) {
             float bonus = PerkEffects.divineMelee(e.entityLiving);
             e.ammount += bonus;
-            note(p, "Divine set: +" + bonus);
+            if (Trace.on(p)) note(p, "Divine set: +" + bonus);
         }
             if (s.isProjectile() && set(a, VanillaItemsArmor.corruptedBoots, VanillaItemsArmor.corruptedLegs,
                 VanillaItemsArmor.corruptedBody, VanillaItemsArmor.corruptedHelmet)) {

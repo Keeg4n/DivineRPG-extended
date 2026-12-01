@@ -44,6 +44,8 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.core.Trace;
+
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -237,7 +239,7 @@ public class EarlyWeapons {
             float m = cannonDepth(((EntityThrowable) src).getThrower());
             if (m > 1F) {
                 e.ammount *= m;
-                com.divinerpgextended.debug.Debug.note(v, String.format("Damaged cannon at depth: x%.2f", m));
+                if (Trace.on(v)) Trace.note(v, String.format("Damaged cannon at depth: x%.2f", m));
             }
             return;
         }
@@ -247,17 +249,17 @@ public class EarlyWeapons {
             double dx = v.posX - d.getDouble(SX), dy = v.posY + v.height / 2 - d.getDouble(SY), dz = v.posZ - d.getDouble(SZ);
             float m = snipeMult(Math.sqrt(dx * dx + dy * dy + dz * dz));
             e.ammount *= m;
-            if (m > 1F) com.divinerpgextended.debug.Debug.note(v, String.format("Hunting bow from afar: x%.2f", m));
+            if (m > 1F && Trace.on(v)) Trace.note(v, String.format("Hunting bow from afar: x%.2f", m));
         } else if ("run".equals(k)) {
             float m = src.getEntityData().getFloat(RUN_MULT);
             if (m > 1F) {
                 e.ammount *= m;
-                com.divinerpgextended.debug.Debug.note(v, String.format("Shadow bow at a run: x%.2f", m));
+                if (Trace.on(v)) Trace.note(v, String.format("Shadow bow at a run: x%.2f", m));
             }
         } else if ("shuriken".equals(k) && atk instanceof EntityPlayer) {
             float m = series((EntityPlayer) atk, v.worldObj.getTotalWorldTime());
             e.ammount *= m;
-            if (m > 1F) com.divinerpgextended.debug.Debug.note(v, String.format("Shuriken, streak: x%.2f", m));
+            if (m > 1F && Trace.on(v)) Trace.note(v, String.format("Shuriken, streak: x%.2f", m));
         }
         // Poison Saber: a poisoned target cannot heal
         if (atk instanceof EntityPlayer && src == atk) {
@@ -279,7 +281,7 @@ public class EarlyWeapons {
         float rate = p.getHealth() < p.getMaxHealth() / 3F ? VAMP_LOW : VAMP;
         float dealt = Math.min(e.ammount, e.entityLiving.getHealth() + e.entityLiving.getAbsorptionAmount());
         p.heal(dealt * rate);
-        com.divinerpgextended.debug.Debug.note(p, String.format("Stone-blood sword: +%.1f health (%.0f%%)", dealt * rate, rate * 100));
+        if (Trace.on(p)) Trace.note(p, String.format("Stone-blood sword: +%.1f health (%.0f%%)", dealt * rate, rate * 100));
     }
 
     /** A target poisoned by the Poison Saber cannot heal. */
@@ -340,7 +342,7 @@ public class EarlyWeapons {
         if (p.getHeldItem() != null && p.getHeldItem().stackSize <= 0) p.destroyCurrentEquippedItem();
         p.worldObj.playSoundAtEntity(t, net.divinerpg.libs.Sounds.heal.getPrefixedName(), 0.7F, 1.2F);
         if (p.worldObj instanceof WorldServer) ((WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height + 0.3, t.posZ, 3, 0.3, 0.1, 0.3, 0);
-        com.divinerpgextended.debug.Debug.note(t, String.format("Healing sword: +%.1f health", heal));
+        if (Trace.on(t)) Trace.note(t, String.format("Healing sword: +%.1f health", heal));
     }
 
     // ---------------- Golden Fury ----------------
@@ -453,7 +455,7 @@ public class EarlyWeapons {
             ChatComponentTranslation c = new ChatComponentTranslation("dre.chat.serenade_death");
             c.getChatStyle().setColor(EnumChatFormatting.GOLD);
             p.addChatMessage(c);
-            com.divinerpgextended.debug.Debug.note(p, "Death Serenade: saved from death and broke");
+            Trace.note(p, "Death Serenade: saved from death and broke");
             return;
         }
     }

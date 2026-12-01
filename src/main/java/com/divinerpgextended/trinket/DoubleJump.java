@@ -21,6 +21,7 @@ import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -179,7 +180,7 @@ public class DoubleJump {
             rising = true;
             if (moved) s.wingLeft = Math.min(s.wingLeft, wing) - 1;
             resetFloating(p);
-            if (s.wingLeft == 0) com.divinerpgextended.debug.Debug.note(p, "Dream Wings: flight reserve ran out at y " + (int) p.posY);
+            if (s.wingLeft == 0 && Trace.on(p)) Trace.note(p, "Dream Wings: flight reserve ran out at y " + (int) p.posY);
         } else if (carpet != 0 && (carpet == UNLIMITED || s.carpetLeft > 0)
             && (skyMaster(p) ? dy < SKY_SPEED + 0.05 && dy > -SKY_SPEED - 0.05 : dy < 0.05 && dy > -0.1)) {
             // hovering on the carpet: the server must not take this for forbidden flight; fall height is counted from the carpet,
@@ -191,7 +192,7 @@ public class DoubleJump {
             if (p.ticksExisted % 4 == 0) {
                 ((WorldServer) p.worldObj).func_147487_a("cloud", p.posX, p.boundingBox.minY, p.posZ, 2, 0.3, 0.02, 0.3, 0.01);
             }
-            if (s.carpetLeft == 0 && carpet != UNLIMITED) com.divinerpgextended.debug.Debug.note(p, "Carpet: reserve ran out, gliding from now on");
+            if (s.carpetLeft == 0 && carpet != UNLIMITED) Trace.note(p, "Carpet: reserve ran out, gliding from now on");
         } else if (carpet != 0 && dy <= -0.03 && dy >= -0.2) {
             // the carpet slowly lowers (about 2 blocks per second) - the fall does not accumulate. The remaining reserve is not checked:
             // after freezes the client may have spent the reserve before the server, and gliding would then not count
@@ -208,9 +209,9 @@ public class DoubleJump {
         // debug: start of hovering (5 ticks in a row, so as not to confuse with the top of a jump) and takeoff
         s.hoverRun = hovering ? s.hoverRun + 1 : 0;
         s.wingRun = rising ? s.wingRun + 1 : 0;
-        if (s.hoverRun == 5) com.divinerpgextended.debug.Debug.note(p, "Carpet: hovering, reserve "
+        if (s.hoverRun == 5 && Trace.on(p)) Trace.note(p, "Carpet: hovering, reserve "
             + (carpet == UNLIMITED ? "unlimited" : s.carpetLeft / 20.0 + " s of " + carpet / 20.0));
-        if (s.wingRun == 3) com.divinerpgextended.debug.Debug.note(p, "Dream Wings: takeoff from y " + (int) p.posY + ", reserve " + (s.wingLeft + 3) + " ticks");
+        if (s.wingRun == 3 && Trace.on(p)) Trace.note(p, "Dream Wings: takeoff from y " + (int) p.posY + ", reserve " + (s.wingLeft + 3) + " ticks");
         if (p.ticksExisted % 10 != 0) return;
         int a = allowed(p);
         if (a != s.sentJumps || carpet != s.sentCarpet || wing != s.sentWing || p.ticksExisted % 100 == 0) {
@@ -320,11 +321,11 @@ public class DoubleJump {
             EntityPlayerMP p = ctx.getServerHandler().playerEntity;
             State s = state(p);
             if (s.used >= allowed(p)) {
-                com.divinerpgextended.debug.Debug.note(p, "Air jump rejected by the server: " + s.used + "/" + allowed(p));
+                if (Trace.on(p)) Trace.note(p, "Air jump rejected by the server: " + s.used + "/" + allowed(p));
                 return null; // no wing or jumps are used up - the fall is counted as usual
             }
             s.used++;
-            com.divinerpgextended.debug.Debug.note(p, "Ayeraco Wing: air jump " + s.used + "/" + allowed(p));
+            if (Trace.on(p)) Trace.note(p, "Ayeraco Wing: air jump " + s.used + "/" + allowed(p));
             p.fallDistance = 0;
             p.worldObj.playSoundAtEntity(p, "mob.enderdragon.wings", 0.35F, 1.6F);
             return null;

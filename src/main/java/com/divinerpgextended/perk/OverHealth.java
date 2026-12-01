@@ -6,7 +6,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.debug.Debug;
+import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -31,11 +31,11 @@ public class OverHealth {
         if (hp < 20.0F || hp >= max || hp <= 0) return;
         if (wears(p, ArcanaItems.vemosBoots, ArcanaItems.vemosLegs, ArcanaItems.vemosBody, ArcanaItems.vemosHelmet)) {
             p.setHealth(Math.min(hp + 0.1F, max));
-            if (p.ticksExisted % 20 == 0) Debug.note(p, "Vemos set: healing above 20 (up to " + max + ")");
+            if (p.ticksExisted % 20 == 0 && Trace.on(p)) Trace.note(p, "Vemos set: healing above 20 (up to " + max + ")");
         } else if (p.isInsideOfMaterial(Material.water) && wears(p, TwilightItemsArmor.wildwoodBoots, TwilightItemsArmor.wildwoodLeggings,
             TwilightItemsArmor.wildwoodChestplate, TwilightItemsArmor.wildwoodHelmet)) {
             p.heal(0.25F);
-            if (p.ticksExisted % 20 == 0) Debug.note(p, "Wildwood set in water: healing above 20 (up to " + max + ")");
+            if (p.ticksExisted % 20 == 0 && Trace.on(p)) Trace.note(p, "Wildwood set in water: healing above 20 (up to " + max + ")");
         }
     }
 

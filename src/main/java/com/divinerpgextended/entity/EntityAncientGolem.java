@@ -17,6 +17,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.world.CadillionWorld;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -206,7 +207,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
             p.addChatMessage(m);
         }
         String[] names = { "right arm", "left arm", "legs" };
-        com.divinerpgextended.debug.Debug.noteNear(this, 40, "Golem: knocked off " + names[part] + ", health " + (int) getHealth() + (coreOpen() ? ", core open" : ""));
+        if (Trace.on(this)) Trace.noteNear(this, 40, "Golem: knocked off " + names[part] + ", health " + (int) getHealth() + (coreOpen() ? ", core open" : ""));
     }
 
     // ---------------- attacks ----------------
@@ -389,7 +390,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         lashWindup = 0;
         worldObj.playSoundAtEntity(this, "mob.sheep.shear", 2.0F, 0.8F);
         ((WorldServer) worldObj).func_147487_a("slime", posX, posY + height * 0.6, posZ, 20, 1, 0.5, 1, 0.1);
-        com.divinerpgextended.debug.Debug.noteNear(this, 40, "Golem: vine cut");
+        Trace.noteNear(this, 40, "Golem: vine cut");
     }
 
     public boolean lashing() {

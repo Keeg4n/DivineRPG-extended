@@ -27,6 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */
@@ -184,12 +185,12 @@ public class FishingEvents {
         String zone = StatCollector.translateToLocal("dre.zone." + f.zone.key());
         if (doneToday) {
             say(p, EnumChatFormatting.GRAY, "dre.quest.done_today");
-            com.divinerpgextended.debug.Debug.note(p, "Leorna: today's task already handed in (day " + day(w) + ")");
+            if (Trace.on(p)) Trace.note(p, "Leorna: today's task already handed in (day " + day(w) + ")");
             return true;
         }
         if (!holdsFish || held.getItemDamage() != f.ordinal()) {
             say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.quest.ask", name, zone);
-            com.divinerpgextended.debug.Debug.note(p, "Leorna: fish of the day " + f + " (" + f.zone + ")" + (holdsFish ? ", wrong fish in hand" : ""));
+            if (Trace.on(p)) Trace.note(p, "Leorna: fish of the day " + f + " (" + f.zone + ")" + (holdsFish ? ", wrong fish in hand" : ""));
             progress(p);
             return true;
         }
@@ -204,7 +205,7 @@ public class FishingEvents {
         give(p, new ItemStack(b.item(), (3 + w.rand.nextInt(4)) * pay));
         if (pay > 1) say(p, EnumChatFormatting.GOLD, "dre.quest.gilded");
         say(p, EnumChatFormatting.GREEN, "dre.quest.thanks", String.valueOf(n));
-        com.divinerpgextended.debug.Debug.note(p, "Leorna: task handed in, total " + n + ", reward arcanium and bait " + b
+        if (Trace.on(p)) Trace.note(p, "Leorna: task handed in, total " + n + ", reward arcanium and bait " + b
             + (n % 5 == 0 ? " + crate" : "") + (milestone(n) != null ? " + milestone " + milestone(n).getDisplayName() : ""));
         if (n % 5 == 0) {
             ItemStack crate = new ItemStack(ModItems.crate, 1, f.zone.ordinal());

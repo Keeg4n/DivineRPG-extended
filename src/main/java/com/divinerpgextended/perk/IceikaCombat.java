@@ -13,6 +13,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.FrostPowers;
 import com.divinerpgextended.entity.ThroneCombat;
 
@@ -45,7 +46,7 @@ public class IceikaCombat {
             EntityPlayer p = (EntityPlayer) event.entityLiving;
             if (attacker != null && attacker != p && ColdHandler.inIceika(p) && PerkEffects.wears(p, SANTA)) {
                 event.ammount *= 0.6F;
-                com.divinerpgextended.debug.Debug.note(p, "Santa in Iceika, addon bonus on top of Divine: x0.6");
+                Trace.note(p, "Santa in Iceika, addon bonus on top of Divine: x0.6");
             }
             return;
         }
@@ -54,14 +55,14 @@ public class IceikaCombat {
         Item melee = ThroneCombat.melee(event.source);
         if (melee == IceikaItems.snowSlash) {
             event.ammount *= 3.0F;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Snowslash on a throne minion: x3");
+            Trace.note(event.entityLiving, "Snowslash on a throne minion: x3");
         } else if (ThroneCombat.vsMinion(melee) > 1.0F) {
             event.ammount *= ThroneCombat.vsMinion(melee);
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Throne ice weapon on a minion: x2");
+            Trace.note(event.entityLiving, "Throne ice weapon on a minion: x2");
         }
         if (ThroneCombat.iceCannon(event.source)) {
             event.ammount *= 4.0F;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Ice cannon on a throne minion: x4");
+            Trace.note(event.entityLiving, "Ice cannon on a throne minion: x4");
             FrostPowers.particles(event.entityLiving.worldObj, "snowshovel", event.entityLiving.posX,
                 event.entityLiving.posY + 1, event.entityLiving.posZ, 20, 0.4, 0.1);
         }
@@ -82,7 +83,7 @@ public class IceikaCombat {
         long now = p.worldObj.getTotalWorldTime();
         if (now - d.getLong(HEAL_TICK) < COOLDOWN) {
             event.useItem = cpw.mods.fml.common.eventhandler.Event.Result.DENY;
-            com.divinerpgextended.debug.Debug.note(p, "Frossivence on cooldown: no healing");
+            Trace.note(p, "Frossivence on cooldown: no healing");
             return;
         }
         if (p.getHealth() <= 0 || p.getHealth() >= 20) return; // Divine heals only below 20 - we do not spend the cooldown
@@ -90,7 +91,7 @@ public class IceikaCombat {
         boolean santa = PerkEffects.wears(p, SANTA), frozen = PerkEffects.wears(p, FROZEN);
         if ((santa || frozen) && p.getHealth() < p.getMaxHealth()) {
             p.heal(p.getMaxHealth() / 2);
-            com.divinerpgextended.debug.Debug.note(p, "Frossivence with the ice set: heals half health");
+            Trace.note(p, "Frossivence with the ice set: heals half health");
         }
         float chill = d.getFloat(CHILL) + 3.0F * (santa ? 0.4F : frozen ? 0.6F : 1.0F);
         if (d.getFloat(CHILL) < 7 && chill >= 7) p.addChatMessage(new ChatComponentTranslation("dre.chat.frossivence_chill"));

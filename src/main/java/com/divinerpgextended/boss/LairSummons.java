@@ -10,6 +10,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockBossAltar;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 
@@ -128,7 +129,7 @@ public class LairSummons {
         m.fallDistance = 0;
         m.motionX = m.motionY = m.motionZ = 0;
         m.setPositionAndUpdate(h[0] + 0.5, h[1] + 0.5, h[2] + 0.5);
-        com.divinerpgextended.debug.Debug.note(m, "The boss left the lair edge - returned to the center");
+        Trace.note(m, "The boss left the lair edge - returned to the center");
     }
 
     /** The summon with an item takes place in its lair (the Demonic Circle and Mortum arenas, Nether and End lairs). */

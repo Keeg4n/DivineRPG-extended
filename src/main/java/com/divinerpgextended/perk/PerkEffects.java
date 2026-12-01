@@ -29,6 +29,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.item.ArmorCore;
@@ -116,10 +117,10 @@ public class PerkEffects {
         if (event.source.isFireDamage() && ArmorData.hasEquippedPerk(player, Perk.FIRE_PROTECTION)) {
             player.extinguish();
             event.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(player, "Fire Protection perk: fire does not hurt");
+            Trace.note(player, "Fire Protection perk: fire does not hurt");
         } else if (event.source.isExplosion() && ArmorData.hasEquippedPerk(player, Perk.EXPLOSION_PROTECTION)) {
             event.setCanceled(true);
-            com.divinerpgextended.debug.Debug.note(player, "Explosion Protection perk: explosion does not hurt");
+            Trace.note(player, "Explosion Protection perk: explosion does not hurt");
         }
     }
 
@@ -164,21 +165,21 @@ public class PerkEffects {
         if (attacker instanceof EntityPlayer && !attacker.worldObj.isDaytime()
             && ArmorData.hasEquippedPerk((EntityPlayer) attacker, Perk.NIGHT_REAPER)) {
             event.ammount *= 1.2F;
-            com.divinerpgextended.debug.Debug.note(attacker, "Night Reaper perk: at night x1.2");
+            Trace.note(attacker, "Night Reaper perk: at night x1.2");
         }
         if (attacker instanceof EntityCarcinus && "mob".equals(event.source.damageType)
             && event.entityLiving instanceof EntityPlayer
             && wearsWaterArmor((EntityPlayer) event.entityLiving)) {
             event.ammount *= (float) Config.carcinusWaterArmorFactor;
-            com.divinerpgextended.debug.Debug.note(event.entityLiving, "Water armor against Carcinus claws: x" + Config.carcinusWaterArmorFactor);
+            if (Trace.on(event.entityLiving)) Trace.note(event.entityLiving, "Water armor against Carcinus claws: x" + Config.carcinusWaterArmorFactor);
         }
         if (attacker instanceof EntityPlayer && isAquatic(event.entityLiving) && wears((EntityPlayer) attacker, KRAKEN)) {
             event.ammount *= 1.5F;
-            com.divinerpgextended.debug.Debug.note(attacker, "Kraken armor: against water mobs x1.5");
+            Trace.note(attacker, "Kraken armor: against water mobs x1.5");
         } else if (event.entityLiving instanceof EntityPlayer && isAquatic(attacker)
             && wears((EntityPlayer) event.entityLiving, KRAKEN)) {
                 event.ammount *= 0.7F;
-                com.divinerpgextended.debug.Debug.note(event.entityLiving, "Kraken armor: from water mobs x0.7");
+                Trace.note(event.entityLiving, "Kraken armor: from water mobs x0.7");
             }
     }
 

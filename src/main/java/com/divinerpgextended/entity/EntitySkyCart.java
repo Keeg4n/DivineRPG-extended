@@ -12,6 +12,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.block.SkyTrack;
+import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
 /**
@@ -196,7 +197,7 @@ public class EntitySkyCart extends Entity {
             start();
         }
         if (!rail(cx, cy, cz)) { // the rail was removed - the cart drops as an item
-            com.divinerpgextended.debug.Debug.noteNear(this, 32, "Apalachia Cart: no rail below (" + cx + " " + cy + " " + cz + ") - dropped as an item");
+            if (Trace.on(this)) Trace.noteNear(this, 32, "Apalachia Cart: no rail below (" + cx + " " + cy + " " + cz + ") - dropped as an item");
             dropAsItem();
             return;
         }
@@ -249,7 +250,7 @@ public class EntitySkyCart extends Entity {
                     cy = ny;
                     cz = nz;
                     if (!pickNext(px, py, pz)) {
-                        com.divinerpgextended.debug.Debug.noteNear(this, 32, "Apalachia Cart: end of track at " + cx + " " + cy + " " + cz + ", turning back");
+                        if (Trace.on(this)) Trace.noteNear(this, 32, "Apalachia Cart: end of track at " + cx + " " + cy + " " + cz + ", turning back");
                         if (nx == cx && ny == cy && nz == cz) t = 0;
                         if (!driven) momentum *= 0.5; // bounce off a dead end
                     }
@@ -399,7 +400,7 @@ public class EntitySkyCart extends Entity {
         if (riddenByEntity != null && riddenByEntity != p) return true;
         if (!worldObj.isRemote) {
             p.mountEntity(riddenByEntity == p ? null : this);
-            com.divinerpgextended.debug.Debug.note(p, "Apalachia Cart: " + (riddenByEntity == p ? "boarded" : "got off") + " at " + cx + " " + cy + " " + cz
+            if (Trace.on(p)) Trace.note(p, "Apalachia Cart: " + (riddenByEntity == p ? "boarded" : "got off") + " at " + cx + " " + cy + " " + cz
                 + ", next " + nx + " " + ny + " " + nz + ", exits " + SkyTrack.exits(worldObj, cx, cy, cz).size());
         }
         return true;

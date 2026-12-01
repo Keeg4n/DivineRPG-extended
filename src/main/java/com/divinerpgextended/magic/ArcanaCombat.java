@@ -25,6 +25,8 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 
+import com.divinerpgextended.core.Trace;
+
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -293,7 +295,7 @@ public class ArcanaCombat {
         if (t != null && t.hasKey(DMG)) {
             e.ammount = t.getFloat(DMG) * (mage ? MAGE_RESIST : 1F);
             if (!(e.entityLiving instanceof EntityPlayer)) pierce(e.source);
-            com.divinerpgextended.debug.Debug.note(e.source.getEntity(), "Arcane damage: " + e.ammount + (mage ? " (mage holds x0.5)" : ""));
+            if (Trace.on(e.source.getEntity())) Trace.note(e.source.getEntity(), "Arcane damage: " + e.ammount + (mage ? " (mage holds x0.5)" : ""));
             return;
         }
         if (t != null && t.getBoolean(EVERNIGHT)) e.ammount *= EVERNIGHT_K;
@@ -435,7 +437,7 @@ public class ArcanaCombat {
             p.posY + p.height * 0.6, p.posZ, 12, p.width * 0.4, p.height * 0.3, p.width * 0.4, 0.05);
         float before = e.ammount;
         e.ammount = ArcanaRules.absorb(p, e.ammount);
-        if (e.ammount < before) com.divinerpgextended.debug.Debug.note(p, String.format("Arcana absorbed %.1f of %.1f arcane damage", before - e.ammount, before));
+        if (e.ammount < before && Trace.on(p)) Trace.note(p, String.format("Arcana absorbed %.1f of %.1f arcane damage", before - e.ammount, before));
     }
 
     /** Storm Sword lightning hits around the owner, not the owner himself. */
