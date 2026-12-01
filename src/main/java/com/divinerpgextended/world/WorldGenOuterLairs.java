@@ -1,5 +1,7 @@
 package com.divinerpgextended.world;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 import net.divinerpg.utils.config.ConfigurationHelper;
@@ -57,7 +59,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
     /** A point in the quiet zone of the Ayeraco aerie. */
     public static boolean nearAerie(World w, double x, double z) {
         if (!enabled(AYERACO) || w.provider.dimensionId != dim(AYERACO)) return false;
-        int[] c = nearest(w.getSeed(), AYERACO, x, z);
+        int[] c = nearestSite(w.getSeed(), AYERACO, x, z);
         double dx = x - c[0] - 0.5, dz = z - c[2] - 0.5;
         return dx * dx + dz * dz <= AYERACO_CALM * AYERACO_CALM;
     }
@@ -93,6 +95,41 @@ public class WorldGenOuterLairs implements IWorldGenerator {
 
     /** Lair center in region (rx, rz); for Ayeraco there is a single region. */
     public static int[] center(long seed, int type, int rx, int rz) {
+        return site(seed, type, rx, rz).clone();
+    }
+
+    /**
+     * Lair centers already computed: [type] region -> center, for one seed and spacing (the center depends only on them, and every spawn
+     * check in the Nether asks for up to hundreds of them). Shared arrays - not to be changed; outside this class callers get copies.
+     */
+    @SuppressWarnings("unchecked")
+    private static final Map<Long, int[]>[] SITES = new Map[] { new HashMap<Long, int[]>(), new HashMap<Long, int[]>(), new HashMap<Long, int[]>() };
+    private static long sitesSeed;
+    private static int sitesSpacing = Integer.MIN_VALUE;
+
+    private static int[] site(long seed, int type, int rx, int rz) {
+        int g = Config.netherLairSpacing;
+        long key = (long) rx << 32 | rz & 0xFFFFFFFFL;
+        synchronized (SITES) {
+            if (seed != sitesSeed || g != sitesSpacing) {
+                for (Map<Long, int[]> m : SITES) m.clear();
+                sitesSeed = seed;
+                sitesSpacing = g;
+            }
+            int[] c = SITES[type].get(key);
+            if (c != null) return c;
+        }
+        int[] c = compute(seed, type, rx, rz);
+        synchronized (SITES) {
+            if (seed == sitesSeed && g == sitesSpacing) {
+                if (SITES[type].size() > 20000) SITES[type].clear();
+                SITES[type].put(key, c);
+            }
+        }
+        return c;
+    }
+
+    private static int[] compute(long seed, int type, int rx, int rz) {
         Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ SALT[type]);
         if (type == AYERACO) {
             // diagonally (+-20 degrees): at 850 blocks from zero both the island and the asteroid belt stay within the 900 border
@@ -114,21 +151,27 @@ public class WorldGenOuterLairs implements IWorldGenerator {
         int g = Config.netherLairSpacing, rx = Math.floorDiv(c[0], g), rz = Math.floorDiv(c[2], g);
         int west = WatcherVault.R + 8, east = WatcherVault.tunnelEnd() + 12, side = WatcherVault.R + 8;
         for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
-            int[] w = center(seed, WATCHER, rx + i, rz + k);
+            int[] w = site(seed, WATCHER, rx + i, rz + k);
             if (c[0] - west <= w[0] + east && c[0] + east >= w[0] - west && Math.abs(c[2] - w[2]) <= side * 2) return true;
         }
         return false;
     }
 
     public static int[] nearest(long seed, int type, double x, double z) {
+        int[] c = nearestSite(seed, type, x, z);
+        return c == null ? null : c.clone();
+    }
+
+    /** {@link #nearest} without the copy (a shared array: not to be changed). */
+    private static int[] nearestSite(long seed, int type, double x, double z) {
         if (!enabled(type)) return null;
-        if (type == AYERACO) return center(seed, type, 0, 0);
+        if (type == AYERACO) return site(seed, type, 0, 0);
         int g = Config.netherLairSpacing;
         int rx = (int) Math.floor(x / g), rz = (int) Math.floor(z / g);
         int[] best = null;
         double bestD = Double.MAX_VALUE;
         for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
-            int[] c = center(seed, type, rx + i, rz + k);
+            int[] c = site(seed, type, rx + i, rz + k);
             double d = (c[0] - x) * (c[0] - x) + (c[2] - z) * (c[2] - z);
             if (d < bestD) {
                 bestD = d;
@@ -141,14 +184,22 @@ public class WorldGenOuterLairs implements IWorldGenerator {
     /** A point inside a lair of this type (the summoning item works there). */
     public static boolean inside(World w, int type, double x, double y, double z) {
         if (w.provider.dimensionId != dim(type)) return false;
-        int[] c = nearest(w.getSeed(), type, x, z);
-        if (c == null) return false;
-        double dx = x - c[0] - 0.5, dz = z - c[2] - 0.5, R = RADIUS[type] - 2;
-        if (type == SCORCHERS && ScorcherPit.isOld(w, c[0], c[2])) { // the old kind of chamber - a sphere in the sky (before 0.99.51)
-            R = OLD_SCORCHER_R - 2;
-            return dx * dx + dz * dz <= R * R && y >= ScorcherPit.OLD_FLOOR - 2 && y <= ScorcherPit.OLD_FLOOR + 24;
-        }
-        return dx * dx + dz * dz <= R * R && y >= FLOOR[type] - 2 && y <= FLOOR[type] + 24;
+        int[] c = nearestSite(w.getSeed(), type, x, z);
+        return c != null && inside(w, type, c, x, y, z);
+    }
+
+    /** The same for the nearest lair center c already known ({@link #nearest}). */
+    public static boolean inside(World w, int type, int[] c, double x, double y, double z) {
+        double dx = x - c[0] - 0.5, dz = z - c[2] - 0.5, d2 = dx * dx + dz * dz, R = RADIUS[type] - 2;
+        boolean hall = d2 <= R * R && y >= FLOOR[type] - 2 && y <= FLOOR[type] + 24;
+        if (type != SCORCHERS) return hall;
+        // the old kind of chamber - a sphere in the sky (before 0.99.51) - has its own bounds. The center blocks are read only where the
+        // answer depends on them (before, every spawn check read a block at a center up to ~500 blocks away and loaded its chunk), and
+        // not in an unloaded chunk: there the new kind is assumed
+        double oldR = OLD_SCORCHER_R - 2;
+        boolean sphere = d2 <= oldR * oldR && y >= ScorcherPit.OLD_FLOOR - 2 && y <= ScorcherPit.OLD_FLOOR + 24;
+        if (hall == sphere || !w.blockExists(c[0], ScorcherPit.OLD_FLOOR, c[2])) return hall;
+        return ScorcherPit.isOld(w, c[0], c[2]) ? sphere : hall;
     }
 
     @Override
@@ -156,7 +207,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
         int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8;
         for (int type = 0; type < 3; type++) {
             if (!enabled(type) || world.provider.dimensionId != dim(type)) continue;
-            int[] c = nearest(world.getSeed(), type, x0 + 8, z0 + 8);
+            int[] c = nearestSite(world.getSeed(), type, x0 + 8, z0 + 8);
             int reach = type == AYERACO ? AYERACO_DIST + 16 : WatcherVault.tunnelEnd() + 12 + 16;
             if (c == null || Math.abs(c[0] - (x0 + 8)) > reach || Math.abs(c[2] - (z0 + 8)) > reach) continue;
             ColumnStructure s = shape(type, c);

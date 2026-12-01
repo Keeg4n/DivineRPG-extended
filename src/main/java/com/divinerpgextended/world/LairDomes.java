@@ -87,20 +87,52 @@ public class LairDomes implements IWorldGenerator {
     }
 
     private static final Map<World, Boolean> JUNGLES = new WeakHashMap<World, Boolean>();
+    /**
+     * Per world: temple grid region -> the city center under its jungle temple, or {@link #NO_CITY}. Pure in the world (seed, biomes, the
+     * jungle measure), and asked by every cave spawn check of a monster: the spot, the biome and the gap check are done once per region.
+     */
+    private static final Map<World, Map<Long, int[]>> CITIES = new WeakHashMap<World, Map<Long, int[]>>();
+    private static final int[] NO_CITY = new int[0];
 
-    /** City centers under jungle temples in regions of the vanilla grid around the point. */
+    /** City centers under jungle temples in regions of the vanilla grid around the point (shared arrays: not to be changed). */
     static List<int[]> jungleCenters(World w, int x, int z) {
         List<int[]> out = new ArrayList<int[]>();
-        Boolean has = JUNGLES.get(w);
-        if (has == null) JUNGLES.put(w, has = !com.divinerpgextended.Config.scatterInModBiomes || ScatterGen.hasJungles(w));
         int span = ScatterGen.MAX * 16;
         int rx = Math.floorDiv(x, span), rz = Math.floorDiv(z, span);
         for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
-            int[] s = ScatterGen.spot(w, rx + i, rz + k);
-            if (ScatterGen.kind(w.getWorldChunkManager().getBiomeGenAt(s[0] * 16 + 8, s[1] * 16 + 8), has) == ScatterGen.JUNGLE && ScatterGen.allowed(w, rx + i, rz + k))
-                out.add(jungleCenter(s[0], s[1]));
+            int[] c = city(w, rx + i, rz + k);
+            if (c != NO_CITY) out.add(c);
         }
         return out;
+    }
+
+    private static int[] city(World w, int rx, int rz) {
+        long key = (long) rx << 32 | rz & 0xFFFFFFFFL;
+        synchronized (CITIES) {
+            Map<Long, int[]> m = CITIES.get(w);
+            int[] c = m == null ? null : m.get(key);
+            if (c != null) return c;
+        }
+        Boolean has;
+        synchronized (JUNGLES) {
+            has = JUNGLES.get(w);
+        }
+        if (has == null) {
+            has = !com.divinerpgextended.Config.scatterInModBiomes || ScatterGen.hasJungles(w);
+            synchronized (JUNGLES) {
+                JUNGLES.put(w, has);
+            }
+        }
+        int[] s = ScatterGen.spot(w, rx, rz);
+        int[] c = ScatterGen.kind(w.getWorldChunkManager().getBiomeGenAt(s[0] * 16 + 8, s[1] * 16 + 8), has) == ScatterGen.JUNGLE
+            && ScatterGen.allowed(w, rx, rz) ? jungleCenter(s[0], s[1]) : NO_CITY;
+        synchronized (CITIES) {
+            Map<Long, int[]> m = CITIES.get(w);
+            if (m == null) CITIES.put(w, m = new java.util.HashMap<Long, int[]>());
+            if (m.size() > 20000) m.clear();
+            m.put(key, c);
+        }
+        return c;
     }
 
     @Override

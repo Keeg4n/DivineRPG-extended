@@ -64,9 +64,10 @@ public class KingRace {
 
     /** Center of the new chamber at this point (or null - outside it or the chamber is of the old kind). */
     public static int[] pit(World w, double x, double y, double z) {
-        if (!WorldGenOuterLairs.inside(w, WorldGenOuterLairs.SCORCHERS, x, y, z)) return null;
-        int[] c = WorldGenOuterLairs.nearest(w.getSeed(), WorldGenOuterLairs.SCORCHERS, x, z);
-        return c == null || !ScorcherPit.isNew(w, c[0], c[2]) ? null : c;
+        if (w.provider.dimensionId != WorldGenOuterLairs.dim(WorldGenOuterLairs.SCORCHERS)) return null;
+        int[] c = WorldGenOuterLairs.nearest(w.getSeed(), WorldGenOuterLairs.SCORCHERS, x, z); // once: inside() would look it up again
+        if (c == null || !WorldGenOuterLairs.inside(w, WorldGenOuterLairs.SCORCHERS, c, x, y, z)) return null;
+        return ScorcherPit.isNew(w, c[0], c[2]) ? c : null;
     }
 
     /** He stands in the pits: the flame shield is down. */
@@ -244,9 +245,9 @@ public class KingRace {
         double bd = 48 * 48;
         for (Object o : w.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
-            if (!p.isEntityAlive() || p.capabilities.disableDamage || pit(w, p.posX, p.posY + 1, p.posZ) == null) continue;
+            if (!p.isEntityAlive() || p.capabilities.disableDamage) continue;
             double d = p.getDistanceSqToEntity(king);
-            if (d < bd) {
+            if (d < bd && pit(w, p.posX, p.posY + 1, p.posZ) != null) { // the chamber check only for the near ones
                 bd = d;
                 best = p;
             }
