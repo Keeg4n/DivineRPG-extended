@@ -17,7 +17,6 @@ import net.minecraft.world.World;
 public class EntityArcaneWraith extends EntityWraith {
 
     public static final float BASE_DAMAGE = 10F, UPKEEP = AnchorSummons.UPKEEP; // like all summons
-    public static final int HIT_EVERY = 15;
     private static java.lang.reflect.Field age;
     private int cooldown, life;
     private final AnchorSummons.Aim aim = new AnchorSummons.Aim();
@@ -68,7 +67,7 @@ public class EntityArcaneWraith extends EntityWraith {
             tz = t.posZ;
             speed = 0.55;
             if (--cooldown <= 0 && getDistanceSqToEntity(t) < 2.2 * 2.2 && t instanceof EntityLivingBase) {
-                cooldown = HIT_EVERY;
+                cooldown = AnchorSummons.HIT_EVERY;
                 ((EntityLivingBase) t).hurtResistantTime = 0;
                 t.attackEntityFrom(ArcanaCombat.arcaneSource(o, t), BASE_DAMAGE * ArcanaRules.stage(o));
                 swingItem();

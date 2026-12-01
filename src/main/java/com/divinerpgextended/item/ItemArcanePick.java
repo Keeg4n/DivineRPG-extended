@@ -22,6 +22,9 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 
 /**
  * Arcanite Pickaxe: the only thing that breaks the blocks and spawners of Arcana dungeons (in Divine they are unbreakable), and it only destroys them:
@@ -156,6 +159,7 @@ public class ItemArcanePick extends ItemPickaxe {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.tooltip.arcane_pick"));

@@ -15,7 +15,6 @@ import net.minecraft.world.World;
  */
 public class EntitySummonCrab extends EntityCreature implements AnchorSummons.Summon {
 
-    public static final int HIT_EVERY = 15;
     private EntityPlayer master;
     private int cooldown, life;
     private final AnchorSummons.Aim aim = new AnchorSummons.Aim();
@@ -67,7 +66,7 @@ public class EntitySummonCrab extends EntityCreature implements AnchorSummons.Su
         if (t != null) {
             getNavigator().tryMoveToEntityLiving(t, 1.3D);
             if (--cooldown <= 0 && getDistanceSqToEntity(t) < 2.0 * 2.0 && t instanceof EntityLivingBase) {
-                cooldown = HIT_EVERY;
+                cooldown = AnchorSummons.HIT_EVERY;
                 ((EntityLivingBase) t).hurtResistantTime = 0;
                 if (t.attackEntityFrom(ArcanaCombat.arcaneSource(o, t), AnchorSummons.damage(o, kind()))) onHit((EntityLivingBase) t, o);
                 swingItem();

@@ -10,7 +10,7 @@ import com.divinerpgextended.item.ItemTomahawk;
 /**
  * Vethea disks are thrown like a tomahawk ({@link EntityTomahawk}): not consumed, hit up to three targets in a row and return to
  * the hand themselves; while in flight, a second one cannot be thrown. In Divine the disk left the stack and flew back and forth until caught.
- * The Divine disk's right-click goes entirely here ({@link com.divinerpgextended.asm.DiskTransformer}), on the client too - the stack does not shrink.
+ * The Divine disk's right-click goes entirely here ({@link net.divinerpg.items.vethea.ItemVetheanDisk#onItemRightClick}), on the client too - the stack does not shrink.
  */
 public final class DiskThrow {
 

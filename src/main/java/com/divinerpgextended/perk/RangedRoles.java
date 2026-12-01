@@ -472,8 +472,8 @@ public class RangedRoles {
     /** Boss minion (by summon tags). */
     public static boolean bossAdd(Entity e) {
         NBTTagCompound d = e.getEntityData();
-        return d.hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || d.hasKey("dreCadillionAdd") || d.hasKey("dreDemonAdd")
-            || d.hasKey(com.divinerpgextended.entity.EntityLairCrab.CARCINUS_ADD);
+        return d.hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || d.hasKey("dreCadillionAdd") || d.hasKey(com.divinerpgextended.boss.MortumBosses.DEMON_ADD)
+            || d.hasKey(com.divinerpgextended.boss.ArenaCalm.KEEP) || d.hasKey(com.divinerpgextended.entity.EntityLairCrab.CARCINUS_ADD);
     }
 
     public static void onJoin(EntityJoinWorldEvent e) {

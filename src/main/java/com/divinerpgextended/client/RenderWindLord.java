@@ -4,6 +4,7 @@ import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelSkythernFiend;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -20,6 +21,17 @@ public class RenderWindLord extends RenderLiving {
 
     public RenderWindLord() {
         super(new ModelSkythernFiend(), 1.0F);
+    }
+
+    /** The blend and the pale tint set in {@link #preRenderCallback} end with the Wind Lord: the next things drawn get the state from before it. */
+    @Override
+    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT);
+        try {
+            super.doRender(entity, x, y, z, yaw, partial);
+        } finally {
+            GL11.glPopAttrib();
+        }
     }
 
     @Override

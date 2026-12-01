@@ -42,6 +42,8 @@ import com.google.common.collect.Multimap;
  */
 public class MortumBosses {
 
+    /** The Twilight Demon's minions: the Demon's entity id (int). The archer's runners and the Dramcryx's adds saved by older builds carry it as a boolean ({@link ArenaCalm#KEEP} now). */
+    public static final String DEMON_ADD = "dreDemonAdd";
     public static final String PHASE = "drePhase", OFFER_LEFT = "dreOffer", MIRROR_W = "dreMirrorW", MIRROR_A = "dreMirrorA",
         MAX_POWER = "dreMirrorMax", STAGE = "dreStage", SPIRE = "dreSpire", FOCUS_OUT = "dreFocusOut", HINT = "dreHint";
     /**
@@ -351,14 +353,14 @@ public class MortumBosses {
     private static void summon(EntityLivingBase boss, Class<? extends EntityLiving> kind, int max) {
         int alive = 0;
         for (Object o : boss.worldObj.getEntitiesWithinAABB(EntityLiving.class, boss.boundingBox.expand(30, 15, 30)))
-            if (((Entity) o).getEntityData().getInteger("dreDemonAdd") == boss.getEntityId()) alive++;
+            if (((Entity) o).getEntityData().getInteger(DEMON_ADD) == boss.getEntityId()) alive++;
         for (int i = 0; i < 2 && alive + i < max; i++) {
             try {
                 EntityLiving m = kind.getConstructor(net.minecraft.world.World.class).newInstance(boss.worldObj);
                 double a = boss.worldObj.rand.nextDouble() * Math.PI * 2;
                 m.setLocationAndAngles(boss.posX + Math.cos(a) * 5, boss.posY + 0.5, boss.posZ + Math.sin(a) * 5, 0, 0);
                 if (!boss.worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
-                m.getEntityData().setInteger("dreDemonAdd", boss.getEntityId());
+                m.getEntityData().setInteger(DEMON_ADD, boss.getEntityId());
                 BossMinions.mark(m, boss);
                 boss.worldObj.spawnEntityInWorld(m);
             } catch (Exception ignored) {

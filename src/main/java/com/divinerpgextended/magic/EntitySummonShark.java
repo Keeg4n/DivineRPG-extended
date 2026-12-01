@@ -14,7 +14,6 @@ import net.minecraft.world.World;
  */
 public class EntitySummonShark extends EntityLiving implements AnchorSummons.Summon {
 
-    public static final int HIT_EVERY = 15;
     private EntityPlayer master;
     private int cooldown, life;
     private final AnchorSummons.Aim aim = new AnchorSummons.Aim();
@@ -91,7 +90,7 @@ public class EntitySummonShark extends EntityLiving implements AnchorSummons.Sum
             tz = t.posZ;
             speed = 0.6;
             if (--cooldown <= 0 && getDistanceSqToEntity(t) < 2.2 * 2.2 && t instanceof EntityLivingBase) {
-                cooldown = HIT_EVERY;
+                cooldown = AnchorSummons.HIT_EVERY;
                 ((EntityLivingBase) t).hurtResistantTime = 0;
                 if (t.attackEntityFrom(ArcanaCombat.arcaneSource(o, t), AnchorSummons.damage(o, kind()))) onHit((EntityLivingBase) t, o);
                 swingItem();

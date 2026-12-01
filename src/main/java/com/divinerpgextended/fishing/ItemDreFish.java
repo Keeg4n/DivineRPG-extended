@@ -107,6 +107,7 @@ public class ItemDreFish extends ItemFood {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         Fish f = fish(s);

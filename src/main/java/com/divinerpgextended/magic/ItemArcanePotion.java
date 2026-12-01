@@ -81,6 +81,7 @@ public class ItemArcanePotion extends Item {
 
     /** "Effect II (4:00)" - visible at once; what it does - under Shift. */
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         int m = s.getItemDamage();

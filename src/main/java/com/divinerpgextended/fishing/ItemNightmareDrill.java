@@ -19,6 +19,9 @@ import net.minecraftforge.common.util.EnumHelper;
 
 import com.divinerpgextended.Config;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Nightmare Drill - a fishing relic in Vethea. A pickaxe, shovel and axe at once, does not break, digs very fast and
  * 3x3 across the plane of the strike (sneaking - one block; 3x3 is disabled in the config).
@@ -113,6 +116,7 @@ public class ItemNightmareDrill extends ItemPickaxe {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);

@@ -71,6 +71,7 @@ public class PotionArcane extends Potion {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean hasStatusIcon() {
         return false; // the vanilla icon sheet is not ours - we draw our own in renderInventoryEffect
     }

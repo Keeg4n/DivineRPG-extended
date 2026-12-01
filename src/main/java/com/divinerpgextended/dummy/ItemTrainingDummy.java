@@ -9,6 +9,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Training Dummy: right-click on the top of a block - place your copy (on the server - no more than {@link DummyLimit#MAX}). */
 public class ItemTrainingDummy extends Item {
 
@@ -41,6 +44,7 @@ public class ItemTrainingDummy extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         for (String l : StatCollector.translateToLocal("dre.dummy.tooltip").split("\\\\n")) list.add(EnumChatFormatting.GRAY + l);

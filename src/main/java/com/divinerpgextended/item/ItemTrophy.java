@@ -9,6 +9,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** A simple boss trophy with a tooltip (Frozen Heart, Throne Shard, Shell of the Deep). */
 public class ItemTrophy extends Item {
 
@@ -31,11 +34,13 @@ public class ItemTrophy extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean hasEffect(ItemStack stack, int pass) {
         return glow;
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
         list.add(color + StatCollector.translateToLocal(tooltip));

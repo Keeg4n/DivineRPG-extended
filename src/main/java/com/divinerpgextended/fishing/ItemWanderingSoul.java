@@ -13,6 +13,9 @@ import net.minecraft.world.World;
 import com.divinerpgextended.item.ItemSoulHarvest;
 import com.divinerpgextended.registry.ModItems;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Wandering Soul - caught in Mortum (in Lethe and dark water). Right click: gives {@link #SOULS} souls to a Soul Harvest from the inventory (up to the full
  * supply) and melts away. No Soul Harvest - nothing is spent.
@@ -54,6 +57,7 @@ public class ItemWanderingSoul extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List l, boolean adv) {
         l.add(EnumChatFormatting.RED + StatCollector.translateToLocalFormatted("dre.tooltip.wandering_soul", SOULS));

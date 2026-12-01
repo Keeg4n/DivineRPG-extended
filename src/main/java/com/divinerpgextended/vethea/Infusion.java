@@ -18,7 +18,7 @@ import com.divinerpgextended.trinket.Trinket;
 
 /**
  * Vethea Infusion Altar. In Divine, boulders go into the upper left slot, a template into the lower, and the recipe worked only with
- * the exact number of boulders. Here (via {@link com.divinerpgextended.asm.VetheaTransformer}): more boulders can be placed -
+ * the exact number of boulders. Here (Divine's altar calls in: {@link net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable}): more boulders can be placed -
  * exactly as many as needed are consumed; plus addon recipes: three tiers of Dream Wings and moon weapons (Arksiane weapon +
  * Lunar Shards from Lady Luna).
  */
@@ -153,7 +153,7 @@ public final class Infusion {
 
     /**
      * What lies in the result slot: computed from the inputs on every altar tick and right after every change of the inputs
-     * ({@link com.divinerpgextended.asm.hooks.VetheaHooks}) - so the result never lags behind the inputs even within one tick.
+     * ({@link net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable}) - so the result never lags behind the inputs even within one tick.
      */
     public static void update(ItemStack[] inv) {
         if (inv == null || inv.length < 3) return;

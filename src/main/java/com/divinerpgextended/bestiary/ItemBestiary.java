@@ -9,6 +9,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Bestiary: right click - open the book (progress comes from the server). Sold by the Livestock Merchant. */
 public class ItemBestiary extends Item {
 
@@ -26,6 +29,7 @@ public class ItemBestiary extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.bestiary.desc"));

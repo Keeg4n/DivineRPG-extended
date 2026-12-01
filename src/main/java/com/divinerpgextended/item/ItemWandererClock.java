@@ -15,6 +15,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Wanderer's Clock I-V: light the portals of the twilight dimensions, like Divine's twilight clock, but only up to their own level.
  * I - Eden, II - Wildwood, III - Apalachia, IV - Skythern, V - Mortum. The level grows with time gears.
@@ -116,12 +119,14 @@ public class ItemWandererClock extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         for (int t = 1; t <= MAX_TIER; t++) list.add(withTier(item, t));
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
         int t = tier(stack);

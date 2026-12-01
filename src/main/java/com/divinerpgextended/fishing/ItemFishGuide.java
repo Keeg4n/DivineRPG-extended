@@ -11,6 +11,9 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.DreUtil;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Fisherman's Guide (Leorna's reward): right click - the zone underfoot, tackle power, fish of the day and task progress. */
 public class ItemFishGuide extends Item {
 
@@ -48,6 +51,7 @@ public class ItemFishGuide extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.tooltip.fish_guide"));

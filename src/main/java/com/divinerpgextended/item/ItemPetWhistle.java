@@ -25,6 +25,9 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Pet Whistle (pets of Divine, of the addon, ghosts from the ghost bone and summons on arcana: slime, crab, eye, shark).
  * <ul>
@@ -201,6 +204,7 @@ public class ItemPetWhistle extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.whistle"));

@@ -15,6 +15,9 @@ import net.minecraft.util.EnumChatFormatting;
 /** Small player helpers the add-on's features share: chat lines, giving and taking items, removing crafting recipes. */
 public final class DreUtil {
 
+    /** A value synced to a player's client is sent again after this many ticks even without a change. */
+    public static final int SYNC_KEEP_ALIVE = 600;
+
     private DreUtil() {}
 
     /** A colored chat line to the player; the audit log records it too if the key is one of its actions ({@link com.divinerpgextended.audit.Audit#say}). */

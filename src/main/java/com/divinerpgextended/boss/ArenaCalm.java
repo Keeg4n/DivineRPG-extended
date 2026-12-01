@@ -27,6 +27,8 @@ public class ArenaCalm {
     private static final Map<Integer, long[]> ARENAS = new ConcurrentHashMap<Integer, long[]>();
     /** Margin around the arena where it is quiet too. */
     public static final int MARGIN = 8;
+    /** A boss's helper without a minion tag of its own (the archer's runners, the Dramcryx's adds): the calm does not carry it away (boolean). */
+    public static final String KEEP = "dreArenaKeep";
 
     /** A boss with a leash is alive and fighting: mark the arena (called from the leash once per second). */
     public static void mark(Entity boss, int[] home) {
@@ -70,7 +72,7 @@ public class ArenaCalm {
         for (EntityLiving m : list) {
             if (!(m instanceof IMob) || m instanceof IBossDisplayData || m instanceof net.divinerpg.entities.base.EntityDivineRPGBoss) continue;
             if (m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey("dreCadillionAdd")
-                || m.getEntityData().hasKey("dreDemonAdd") || m.getEntityData().hasKey(AyeracoHorde.ADD)) continue;
+                || m.getEntityData().hasKey(MortumBosses.DEMON_ADD) || m.getEntityData().hasKey(KEEP) || m.getEntityData().hasKey(AyeracoHorde.ADD)) continue;
             ((WorldServer) w).func_147487_a("largesmoke", m.posX, m.posY + m.height / 2, m.posZ, 10, 0.3, 0.5, 0.3, 0.02);
             m.setDead();
             n++;

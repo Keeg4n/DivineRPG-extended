@@ -126,6 +126,8 @@ public class AnchorSummons {
     public static final double EYE_PUSH = 0.9, EYE_PUSH_BOSS = 0.25;
 
     public static final int MEMORY = 200, LEASH = 48;
+    /** Ticks between two hits of a summon (the ghost's too). */
+    public static final int HIT_EVERY = 15;
     /** The owners' anchor summons and their targets. */
     static final SummonRoster<EntityLiving> ROSTER = new SummonRoster<EntityLiving>(MEMORY);
 

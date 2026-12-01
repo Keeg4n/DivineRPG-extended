@@ -14,6 +14,9 @@ import net.minecraft.world.World;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.registry.ModBlocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Apalachia Rails: on the floor they are placed as regular bending rails ({@link com.divinerpgextended.block.BlockApalachiaRail}: turns,
  * slopes, any minecarts), on a wall and ceiling - as hanging ones ({@link BlockSkyRail}); at the foot of a wall with a rail - an arc.
@@ -50,6 +53,7 @@ public class ItemApalachiaRails extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal(arcana ? "dre.tooltip.arcana_rails" : "dre.tooltip.apalachia_rails"));

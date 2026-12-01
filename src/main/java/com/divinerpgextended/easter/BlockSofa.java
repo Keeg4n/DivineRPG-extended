@@ -170,6 +170,7 @@ public class BlockSofa extends BlockContainer {
         }
 
         @Override
+        @SideOnly(Side.CLIENT)
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public void addInformation(net.minecraft.item.ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
             list.add(net.minecraft.util.EnumChatFormatting.GRAY + net.minecraft.util.StatCollector.translateToLocal("dre.tooltip.sofa"));

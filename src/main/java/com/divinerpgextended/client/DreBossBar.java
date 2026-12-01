@@ -71,14 +71,19 @@ public class DreBossBar {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.theWorld == null || theme == null || mc.theWorld.getTotalWorldTime() - shownAt > 20) return;
         int x = event.resolution.getScaledWidth() / 2 - 91, y = 12, len = 183;
-        GL11.glColor4f(1, 1, 1, 1);
-        GL11.glEnable(GL11.GL_BLEND);
-        ResourceLocation tex = TEX.get(theme);
-        if (tex == null) TEX.put(theme, tex = new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
-        mc.getTextureManager().bindTexture(tex);
-        GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
-        int fill = (int) (Math.max(0, Math.min(1, health)) * len);
-        if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
-        GL11.glColor4f(1, 1, 1, 1);
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT); // the blend stays with the bar
+        try {
+            GL11.glColor4f(1, 1, 1, 1);
+            GL11.glEnable(GL11.GL_BLEND);
+            ResourceLocation tex = TEX.get(theme);
+            if (tex == null) TEX.put(theme, tex = new ResourceLocation("divinerpgextended", "textures/gui/bossbar_" + theme + ".png"));
+            mc.getTextureManager().bindTexture(tex);
+            GUI.drawTexturedModalRect(x, y, 0, 10, len, 10); // gray strip (lost health)
+            int fill = (int) (Math.max(0, Math.min(1, health)) * len);
+            if (fill > 0) GUI.drawTexturedModalRect(x, y, 0, 0, fill, 10); // colored by health, the name is written into the texture
+            GL11.glColor4f(1, 1, 1, 1);
+        } finally {
+            GL11.glPopAttrib();
+        }
     }
 }

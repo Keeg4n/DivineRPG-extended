@@ -45,6 +45,7 @@ public class NetherArsenal {
     /** A note lives this many ticks: without gravity one shot into the sky would otherwise fly forever. */
     public static final int NOTE_LIFE = 100;
     public static final float MINION_MULT = 2F, ICE_MULT = 1.5F;
+    /** PIERCED: a Maelstrom shot - how many targets it has pierced (int). */
     static final String PIERCED = "drePierced", BOUNCED = "dreBounced", LAST_NOTE = "dreLastNote";
 
     // ---------------------------------------------------------------- what shot with what

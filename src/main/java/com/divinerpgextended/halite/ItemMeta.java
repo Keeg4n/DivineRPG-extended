@@ -46,6 +46,7 @@ public class ItemMeta extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public boolean hasEffect(ItemStack s, int pass) {
         return glow;
     }
@@ -71,6 +72,7 @@ public class ItemMeta extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         String k = "dre.tooltip." + name + "." + key(s.getItemDamage());

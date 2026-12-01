@@ -285,7 +285,7 @@ public class EntityAncientDramcryx extends EntityDreBoss {
             a.setLocationAndAngles(posX + Math.cos(ang) * 4, posY + 0.5, posZ + Math.sin(ang) * 4, 0, 0);
             if (!worldObj.getCollidingBoundingBoxes(a, a.boundingBox).isEmpty()) a.setLocationAndAngles(posX, posY + 0.5, posZ, 0, 0);
             a.getEntityData().setInteger(ADD, getEntityId());
-            a.getEntityData().setBoolean("dreDemonAdd", true); // calming the arena and the bestiary do not affect them
+            a.getEntityData().setBoolean(com.divinerpgextended.boss.ArenaCalm.KEEP, true); // calming the arena and the bestiary do not affect them
             if (getAttackTarget() != null) a.setAttackTarget(getAttackTarget());
             com.divinerpgextended.boss.BossMinions.mark(a, this);
             if (worldObj.spawnEntityInWorld(a)) n++;

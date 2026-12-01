@@ -46,6 +46,7 @@ public class ItemTimeGear extends Item {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int meta) {
         return icons[CadillionWorld.byMeta(meta)
             .ordinal()];
@@ -85,6 +86,7 @@ public class ItemTimeGear extends Item {
     private static final String[] WORLDS = { "eden", "wildwood", "apalachia", "skythern", "mortum" };
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.time_gear",

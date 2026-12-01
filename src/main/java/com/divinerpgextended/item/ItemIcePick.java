@@ -19,6 +19,9 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.registry.ModBlocks;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 
 /**
  * Iceika pickaxes. The Snow Pickaxe (from the Frosts' ice stones) digs frozen rock (stone, dirt, snow, ice)
@@ -125,6 +128,7 @@ public class ItemIcePick extends ItemPickaxe {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
         com.divinerpgextended.item.ToolInfo.add(list, stack, efficiencyOnProperMaterial);

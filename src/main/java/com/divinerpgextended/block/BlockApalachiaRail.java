@@ -8,6 +8,9 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.registry.ModItems;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Apalachia Rail on the floor: an ordinary vanilla rail (turns, slopes, any minecarts) with the Apalachia texture. Divine's Apalachia
  * Rails are made on a golden basis and so do not turn. Placed by the Apalachia Rails item
@@ -28,6 +31,7 @@ public class BlockApalachiaRail extends BlockRail {
     }
 
     @Override
+    @SideOnly(Side.CLIENT)
     public Item getItem(World w, int x, int y, int z) {
         return ModItems.apalachiaRails;
     }
