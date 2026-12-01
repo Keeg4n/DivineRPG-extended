@@ -225,7 +225,8 @@ public final class Bestiary {
     /** Boss minions and mobs raised by bosses do not count (otherwise the bestiary is farmed at the arena). */
     static boolean summoned(Entity e) {
         NBTTagCompound d = e.getEntityData();
-        return com.divinerpgextended.perk.RangedRoles.bossAdd(e) || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.ARCHER_ADD)
+        return com.divinerpgextended.boss.BossMinions.isMinion(e) || com.divinerpgextended.perk.RangedRoles.bossAdd(e)
+            || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.ARCHER_ADD)
             || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.SOUL) || d.getBoolean(com.divinerpgextended.boss.MortumArenaBosses.REVIVED);
     }
 
