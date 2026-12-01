@@ -431,6 +431,8 @@ public class RangedRoles {
     public static void onBowTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = e.player;
+        // on a client only its own player lends Infinity (the server returns it within the same tick, others never get it)
+        if (p.worldObj.isRemote && p != com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer()) return;
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             ItemStack s = inv[i];

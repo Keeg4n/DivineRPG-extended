@@ -288,6 +288,8 @@ public class PerkEffects {
      */
     public static void onWalkSpeed(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
+        // on a client only its own player walks by these values: other players are moved by positions from the server
+        if (p.worldObj.isRemote && p != com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer()) return;
         highStep(p);
         if (ArmorData.equippedTier(p) == 0 || com.divinerpgextended.vethea.Nightmare.inVethea(p)) return;
         float mult = 1F;
