@@ -28,8 +28,6 @@ public class BaublesTransformer implements IClassTransformer, Opcodes {
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
     private static final String TICK = "baubles.common.event.EventHandlerEntity", API = "baubles.api.BaublesApi";
     private static final String HOOKS = "com/divinerpgextended/vethea/NightmareBaubles";
-    /** How many patches are in place (2 - both): checked by the selftest. */
-    public static int patched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -70,7 +68,6 @@ public class BaublesTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched++;
             LOG.info("Accessories in sleep: {} - {} places", transformedName, n);
             return w.toByteArray();
         } catch (Throwable t) {

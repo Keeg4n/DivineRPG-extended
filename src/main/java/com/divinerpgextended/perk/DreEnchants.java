@@ -95,8 +95,6 @@ public final class DreEnchants {
     public static int spiteSeconds = 5;
 
     private static final Ench[] ENCH = new Ench[Kind.values().length];
-    /** The loader state at registration (AVAILABLE - after every mod's init and postInit); for the selftest. */
-    public static String registeredIn = "never";
 
     /** 1.1.6 defaults (SWEEP 120 ... SPITE 124); 120 is the Morph enchantment in the RedServer client build. */
     private static final int OLD_FIRST_ID = 120;
@@ -154,7 +152,6 @@ public final class DreEnchants {
      * from 255 down.
      */
     public static void register() {
-        registeredIn = cpw.mods.fml.common.Loader.instance().getLoaderState().name();
         for (Kind k : Kind.values()) {
             ENCH[k.ordinal()] = null;
             if (!k.enabled) continue;
@@ -298,12 +295,6 @@ public final class DreEnchants {
     public static long sinceHurt(EntityPlayer p) {
         Long t = HURT.get(p.getUniqueID());
         return t == null ? Long.MAX_VALUE / 2 : p.worldObj.getTotalWorldTime() - t;
-    }
-
-    /** For the self-test: as if the player took damage this many ticks ago (negative - never). */
-    public static void testHurtAgo(EntityPlayer p, long ticks) {
-        if (ticks < 0) HURT.remove(p.getUniqueID());
-        else HURT.put(p.getUniqueID(), p.worldObj.getTotalWorldTime() - ticks);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

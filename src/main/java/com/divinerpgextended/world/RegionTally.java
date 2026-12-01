@@ -84,11 +84,6 @@ public class RegionTally extends WorldSavedData {
         return lucky ? 1 : 2;
     }
 
-    /** For the selftest: forget the region. */
-    public void forget(long key) {
-        if (regions.remove(key) != null) markDirty();
-    }
-
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         regions.clear();

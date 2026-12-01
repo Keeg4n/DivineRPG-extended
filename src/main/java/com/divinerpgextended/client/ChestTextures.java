@@ -17,7 +17,7 @@ import com.divinerpgextended.block.BlockLockedChest.Kind;
  * stone darker, the lock is a muted key color with a keyhole;</li>
  * <li>world reliquaries: chest wood in the world color, the face trim and lock in the world color.</li>
  * </ul>
- * {@link DerivedTexturePack} serves them at the address {@link #path}. No client classes: selftest builds them on the server too.
+ * {@link DerivedTexturePack} serves them at the address {@link #path}. No client classes.
  */
 public final class ChestTextures {
 

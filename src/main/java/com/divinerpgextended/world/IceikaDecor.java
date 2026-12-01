@@ -262,11 +262,6 @@ public class IceikaDecor implements IWorldGenerator {
             return at.contains(key(x, y, z));
         }
 
-        /** For the selftest: forget the place (the test world is reused between runs). */
-        public void forget(int x, int y, int z) {
-            if (at.remove(key(x, y, z))) markDirty();
-        }
-
         @Override
         public void readFromNBT(net.minecraft.nbt.NBTTagCompound tag) {
             int[] a = tag.getIntArray("at");

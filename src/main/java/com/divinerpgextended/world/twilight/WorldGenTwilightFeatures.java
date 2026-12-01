@@ -31,9 +31,6 @@ import cpw.mods.fml.common.IWorldGenerator;
  */
 public class WorldGenTwilightFeatures implements IWorldGenerator {
 
-    /** For measurements and selftest: how much has been built since launch. */
-    public static int ruins, dungeons, bridges, camps, ponds;
-
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
         TwilightWorld tw = TwilightWorld.of(world.provider.dimensionId);
@@ -57,20 +54,20 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
         int boost = tw == TwilightWorld.APALACHIA ? Math.max(1, Config.apalachiaStructureBoost) : 1;
         if (Config.twilightRuinsRarity > 0 && r.nextInt(Math.max(1, Config.twilightRuinsRarity / boost)) == 0) {
             if (mortum) for (int[] o : spots) built = built || MortumWorld.crypt(world, r, tw, x0 + o[0], z0 + o[1]);
-            else for (int[] o : spots) if (!built && (built = ruin(world, r, tw, x0 + o[0], z0 + o[1]))) ruins++;
+            else for (int[] o : spots) if (!built) built = ruin(world, r, tw, x0 + o[0], z0 + o[1]);
         } else if (Config.twilightCampRarity > 0 && r.nextInt(Math.max(1, Config.twilightCampRarity / boost)) == 0) {
-            for (int[] o : spots) if (!built && (built = camp(world, r, tw, x0 + o[0], z0 + o[1]))) camps++;
+            for (int[] o : spots) if (!built) built = camp(world, r, tw, x0 + o[0], z0 + o[1]);
         } else if (Config.twilightDungeonRarity > 0 && r.nextInt(Math.max(1, Config.twilightDungeonRarity / boost)) == 0) {
-            for (int[] o : spots) if (!built && (built = dungeon(world, r, tw, x0 + o[0], z0 + o[1], x0 + 23))) dungeons++;
+            for (int[] o : spots) if (!built) built = dungeon(world, r, tw, x0 + o[0], z0 + o[1], x0 + 23);
         }
         // fishing pond: a pier, a willow, lily pads (in Mortum Lethe with piers is there instead of them)
         if (!built && !mortum && Config.twilightPondRarity > 0 && r.nextInt(Math.max(1, Config.twilightPondRarity / boost)) == 0) {
-            for (int[] o : new int[][] { { 0, 0 }, { 8, 0 }, { 0, 8 }, { 8, 8 } }) if (!built && (built = pond(world, r, tw, x0 + o[0], z0 + o[1]))) ponds++;
+            for (int[] o : new int[][] { { 0, 0 }, { 8, 0 }, { 0, 8 }, { 8, 8 } }) if (!built) built = pond(world, r, tw, x0 + o[0], z0 + o[1]);
         }
         // bridges: near structures - we always try (a bridge hints from afar that something is nearby), elsewhere rarely
         // there are no bridges in Mortum: a cave of the dead, a wooden bridge is foreign there
         if (tw != TwilightWorld.MORTUM && Config.twilightBridgeRarity > 0 && (built || r.nextInt(Config.twilightBridgeRarity) == 0)) {
-            if (bridge(world, r, tw, x0, z0)) bridges++;
+            bridge(world, r, tw, x0, z0);
         }
     }
 

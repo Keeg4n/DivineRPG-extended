@@ -85,16 +85,4 @@ public class ArrowCleanup {
         }
     }
 
-    /** For the selftest: put the arrow into the stuck state for the given number of ticks. */
-    public static void setGroundTicks(Entity a, int ticks) {
-        try {
-            if (a instanceof EntityArrow) {
-                groundTicks(a);
-                vanillaGround.setInt(a, ticks);
-            } else {
-                groundTicks(a);
-                divineGround.setInt(a, ticks);
-            }
-        } catch (Throwable ignored) {}
-    }
 }

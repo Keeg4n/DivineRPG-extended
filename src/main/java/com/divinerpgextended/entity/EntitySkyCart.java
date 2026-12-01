@@ -388,11 +388,6 @@ public class EntitySkyCart extends Entity {
         momentum = Math.max(momentum, PUSH);
     }
 
-    /** Acceleration from pushes (for measurements and the selftest). */
-    public double momentum() {
-        return momentum;
-    }
-
     /** Middle button in creative - the cart item. */
     @Override
     public ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {

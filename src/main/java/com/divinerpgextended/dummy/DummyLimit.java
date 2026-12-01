@@ -53,14 +53,6 @@ public class DummyLimit extends WorldSavedData {
         if (placed.remove(id)) markDirty();
     }
 
-    /** Forget all records (for selftest); restore with {@link #add}. */
-    public Set<UUID> clear() {
-        Set<UUID> was = new LinkedHashSet<UUID>(placed);
-        placed.clear();
-        markDirty();
-        return was;
-    }
-
     @Override
     public void readFromNBT(NBTTagCompound t) {
         placed.clear();

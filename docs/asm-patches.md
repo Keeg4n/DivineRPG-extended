@@ -6,7 +6,9 @@ The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 33 c
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
 obfuscated). If the target is not found or does not look as expected, the class is left untouched and the fix is silently
 off: the game does not crash, but the patch does not work either. A rebuilt or renamed copy of a target mod therefore needs
-the patch checked again.
+the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the jars given with
+`-PtestJars` and fails on a target that is not patched, on patched bytecode that does not verify and on a call to a
+missing hook.
 
 To see what the coremod did to a class, start the game with `-Ddre.asm.dump=true`: every class the add-on's transformers
 changed is written to `asm-dump/` of the game directory as `<class>.orig.class` (as it came) and `<class>.class` (after the

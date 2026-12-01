@@ -45,8 +45,6 @@ public class EntityLiopleurodonBoss extends EntityMob implements IBossDisplayDat
     public static final double WHIRL_R = 10, SLAM_R = 6;
     private int ramTimer = 60, ramLeft, whirlTimer = 120, whirlLeft, leapTimer = 80, jetTimer = 40, biteCd, dryTicks;
     private boolean leaping;
-    /** For the selftest: how many times it was hurt from outside the ocean (the hit did not land). */
-    public int shoreBlocked;
 
     public EntityLiopleurodonBoss(World w) {
         super(w);
@@ -295,7 +293,6 @@ public class EntityLiopleurodonBoss extends EntityMob implements IBossDisplayDat
     public boolean attackEntityFrom(DamageSource s, float a) {
         Entity by = s.getEntity();
         if (by instanceof EntityPlayer && !((EntityPlayer) by).capabilities.isCreativeMode && !atSea(by)) {
-            shoreBlocked++;
             EntityPlayer p = (EntityPlayer) by;
             if (!worldObj.isRemote && (!p.getEntityData().hasKey("dreLioShore") || p.getEntityData().getLong("dreLioShore") + 100 < worldObj.getTotalWorldTime())) {
                 p.getEntityData().setLong("dreLioShore", worldObj.getTotalWorldTime());

@@ -143,13 +143,6 @@ public class LairDomes implements IWorldGenerator {
         }
     }
 
-    /** Build the whole dome in the world at once (for the selftest): glacon - the Glacon dome, otherwise the city. */
-    public static void buildAll(World w, int cx, int cz, boolean glacon) {
-        ColumnStructure s = glacon ? GLACON : JUNGLE;
-        int r = glacon ? G_R + G_DX + 8 : J_R + 8;
-        for (int x0 = cx - r; x0 < cx + r; x0 += 16) for (int z0 = cz - r; z0 < cz + r; z0 += 16) s.buildSlice(w, cx, cz, x0, z0);
-    }
-
     /** A point inside a dome: inside, foreign mobs do not appear. */
     public static boolean inside(World w, double x, double y, double z) {
         if (w.provider.dimensionId != 0 || y > J_FL + J_H + 2) return false;

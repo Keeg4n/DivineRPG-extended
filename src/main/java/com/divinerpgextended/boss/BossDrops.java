@@ -22,8 +22,6 @@ public final class BossDrops {
 
     public static final float CRAB_ANCHOR = 0.25F, TSUNAMI = 0.3F, LIO_ANCHOR = 0.3F;
     private static final String GOT = "dreBossItems";
-    /** For selftest: a forced roll instead of a random one (below zero - normal). */
-    public static float testRoll = -1F;
 
     private BossDrops() {}
 
@@ -38,7 +36,7 @@ public final class BossDrops {
     }
 
     private static float roll(EntityPlayer p) {
-        return testRoll >= 0 ? testRoll : p.worldObj.rand.nextFloat();
+        return p.worldObj.rand.nextFloat();
     }
 
     /** Give an item: first victory - guaranteed (if first), otherwise with a chance. Returns what dropped or null. */

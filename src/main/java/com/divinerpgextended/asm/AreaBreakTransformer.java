@@ -41,8 +41,6 @@ public class AreaBreakTransformer implements IClassTransformer, Opcodes {
         "WayofTime.alchemicalWizardry.common.items.BoundAxe", "WayofTime.alchemicalWizardry.common.items.BoundShovel"));
     private static final String BOTANIA = "vazkii.botania.common.item.equipment.tool.ToolCommons", THAUM = "thaumcraft.common.lib.utils.BlockUtils",
         TREECAP = "bspkrs.treecapitator.Treecapitator";
-    /** The patches are in place: checked by the selftest. */
-    public static final Set<String> patched = new HashSet<String>();
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -119,7 +117,6 @@ public class AreaBreakTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched.add(transformedName);
             LOG.info("Area break: {} asks the break event ({} places)", transformedName, n);
             return w.toByteArray();
         } catch (Throwable t) {

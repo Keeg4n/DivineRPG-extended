@@ -14,8 +14,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 /**
  * Translation of Divine item descriptions hardcoded in English in the code ("Shoots Lightning", "Fills 3.0 Hunger Bars"): they can't be translated
  * by a language file. The tooltip line is compared with patterns and replaced with the Russian one from ru_RU.lang; the color at the start of the line
- * is kept. The keys exist only in the Russian file - nothing changes in other languages. Subscribed only on the client; the class itself
- * is common, so that the server selftest can check the patterns.
+ * is kept. The keys exist only in the Russian file - nothing changes in other languages. Subscribed only on the client.
  */
 public class TooltipRu {
 
@@ -55,7 +54,7 @@ public class TooltipRu {
         return null;
     }
 
-    /** All translation keys (for selftest: each must be in ru_RU.lang). */
+    /** All translation keys (each must be in ru_RU.lang). */
     public static String[] keys() {
         String[] k = new String[RULES.length];
         for (int i = 0; i < RULES.length; i++) k[i] = (String) RULES[i][1];

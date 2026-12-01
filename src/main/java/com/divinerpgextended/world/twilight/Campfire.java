@@ -93,9 +93,4 @@ public class Campfire {
         return true;
     }
 
-    /** For selftest: the remembered campfire or null. */
-    public static int[] get(EntityPlayer p) {
-        int[] c = persisted(p).getIntArray(KEY);
-        return c.length == 4 ? c : null;
-    }
 }

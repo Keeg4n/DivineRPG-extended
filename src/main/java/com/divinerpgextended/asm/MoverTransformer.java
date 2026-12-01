@@ -35,8 +35,6 @@ public class MoverTransformer implements IClassTransformer, Opcodes {
     private static final String GUARD = "com/divinerpgextended/perk/MiningGuard";
     private static final String RENAMED = "dre$update";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    /** The patches are in place: checked by the selftest. */
-    public static boolean focusPatched, teleposerPatched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -49,8 +47,6 @@ public class MoverTransformer implements IClassTransformer, Opcodes {
             if (!(focus ? focus(node) : teleposer(node))) return bytes;
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            if (focus) focusPatched = true;
-            else teleposerPatched = true;
             LOG.info("Spawner moving: {} fixed", transformedName);
             return w.toByteArray();
         } catch (Throwable t) {

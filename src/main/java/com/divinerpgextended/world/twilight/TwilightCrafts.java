@@ -250,20 +250,6 @@ public final class TwilightCrafts {
         }
     }
 
-    /** Whether there is an ordinary sticks recipe accepting these planks (for selftest). */
-    public static boolean vanillaSticksFrom(net.minecraft.world.World w, Block planks) {
-        net.minecraft.inventory.InventoryCrafting g = new net.minecraft.inventory.InventoryCrafting(new net.minecraft.inventory.Container() {
-            @Override
-            public boolean canInteractWith(net.minecraft.entity.player.EntityPlayer p) {
-                return false;
-            }
-        }, 3, 3);
-        g.setInventorySlotContents(0, new ItemStack(planks));
-        g.setInventorySlotContents(3, new ItemStack(planks));
-        for (IRecipe r : recipes()) if (r.getRecipeOutput() != null && r.getRecipeOutput().getItem() == Items.stick && r.matches(g, w)) return true;
-        return false;
-    }
-
     private static void world(TwilightWorld w) {
         Item c = chunk(w);
         ItemStack s = stick(WorldWood.of(w)), am = mat(w, ARMOR_MAT), wm = mat(w, WEAPON_MAT), tm = mat(w, TOOL_MAT);

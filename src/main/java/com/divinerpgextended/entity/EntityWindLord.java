@@ -305,11 +305,6 @@ public class EntityWindLord extends EntityGroveGuardian {
         }
     }
 
-    /** How many players will hear the victory sound (for the selftest). */
-    public int fighterCount() {
-        return fighters.size();
-    }
-
     @Override
     protected void fall(float d) {}
 

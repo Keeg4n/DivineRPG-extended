@@ -117,12 +117,4 @@ public final class ForeignTweaks {
         }
     }
 
-    /** Whether Tinkers islands are allowed in this dimension (null - no Tinkers). For the selftest. */
-    public static Boolean tinkersIslandsAllowed(int dim) {
-        try {
-            return (Boolean) Class.forName("tconstruct.util.config.DimensionBlacklist").getMethod("isDimInBlacklist", int.class).invoke(null, dim);
-        } catch (Throwable t) {
-            return null;
-        }
-    }
 }

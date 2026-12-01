@@ -52,7 +52,7 @@ public class FishSchools {
         return false;
     }
 
-    /** Place a school (also for the selftest). */
+    /** Place a school . */
     public static synchronized void add(World w, double x, double y, double z) {
         ACTIVE.add(new School(w.provider.dimensionId, x, y, z, w.getTotalWorldTime() + LIFE));
     }

@@ -33,8 +33,6 @@ public class RelicEffects {
 
     private static final List<WeakReference<EntityArrow>> ARROWS = new ArrayList<WeakReference<EntityArrow>>();
     private static java.lang.reflect.Field inGround;
-    /** For the selftest: how many lightning strikes and soul explosions there were. */
-    public static int bolts, blasts;
 
     /** Track a storm arrow: stuck in the ground - lightning goes there. */
     public static void track(EntityArrow a) {
@@ -64,7 +62,6 @@ public class RelicEffects {
 
     public static void bolt(World w, double x, double y, double z, Entity by) {
         w.addWeatherEffect(new com.divinerpgextended.entity.EntitySafeLightning(w, x, y, z, by instanceof net.minecraft.entity.player.EntityPlayer ? (net.minecraft.entity.player.EntityPlayer) by : null)); // does not burn loot and does not ignite
-        bolts++;
     }
 
     private static boolean storm(Entity e) {
@@ -108,7 +105,6 @@ public class RelicEffects {
         }
         if (w instanceof WorldServer) ((WorldServer) w).func_147487_a("witchMagic", center.posX, center.posY + center.height / 2, center.posZ, 40, r / 2, 0.5, r / 2, 0.05);
         w.playSoundAtEntity(center, "mob.wither.hurt", 0.8F, 0.6F);
-        blasts++;
     }
 
     @SubscribeEvent

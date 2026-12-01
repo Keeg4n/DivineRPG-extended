@@ -43,9 +43,6 @@ public final class DerivedTextures {
         }
     }
 
-    /** How the last texture was built: exactly, by recoloring the main source or a fallback (for the selftest). */
-    public static String lastWay = "";
-
     private static Map<String, Recipe> recipes;
 
     private DerivedTextures() {}
@@ -117,18 +114,15 @@ public final class DerivedTextures {
     public static BufferedImage build(Recipe r) throws IOException {
         BufferedImage main = source(r.src[0]);
         if (main != null && md5(main).equals(r.srcMd5)) {
-            lastWay = "exact";
             return exact(main, r);
         }
         for (int k = 1; k < r.src.length; k++) {
             BufferedImage alt = source(r.src[k]);
             if (alt != null) {
-                lastWay = "fallback source";
                 return recolor(alt, r);
             }
         }
         if (main == null) return null;
-        lastWay = "recolor";
         return recolor(main, r);
     }
 

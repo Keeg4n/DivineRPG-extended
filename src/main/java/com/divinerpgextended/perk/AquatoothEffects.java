@@ -43,8 +43,6 @@ public class AquatoothEffects {
     private static final String BLEED = "dreBleed", BLEED_BY = "dreBleedBy";
     /** Tick of the last maul hit (player data). */
     public static final String SWING = "dreMaulSwing";
-    /** For the selftest: no cooldown (other checks hit with a maul several times per tick). */
-    public static boolean testNoCooldown;
     public static final DamageSource BLEEDING = new DamageSource("dre.bleed").setDamageBypassesArmor();
     private static boolean inWave;
 
@@ -65,7 +63,7 @@ public class AquatoothEffects {
         }
     }
 
-    /** Damage of the base sword (for the selftest). */
+    /** Damage of the base sword. */
     public static float damage(Item i) {
         return i instanceof ItemSword ? (Float) ReflectionHelper.getPrivateValue(ItemSword.class, (ItemSword) i, "field_150934_a") : -1F;
     }
@@ -87,7 +85,7 @@ public class AquatoothEffects {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onAttack(AttackEntityEvent e) {
         EntityPlayer p = e.entityPlayer;
-        if (p.worldObj.isRemote || testNoCooldown || !maul(p.getHeldItem())) return;
+        if (p.worldObj.isRemote || !maul(p.getHeldItem())) return;
         long now = p.worldObj.getTotalWorldTime(), last = p.getEntityData().getLong(SWING);
         if (p.getEntityData().hasKey(SWING) && now - last < MAUL_COOLDOWN - 2 && now >= last) {
             e.setCanceled(true);
@@ -166,8 +164,4 @@ public class AquatoothEffects {
         return p != null && !Protection.spare(p, v);
     }
 
-    /** Whether it is bleeding (for the selftest). */
-    public static boolean bleeding(EntityLivingBase v) {
-        return v.getEntityData().getLong(BLEED) > v.worldObj.getTotalWorldTime();
-    }
 }

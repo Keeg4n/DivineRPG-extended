@@ -184,7 +184,7 @@ public class MiniBosses {
         return d.getInteger(STREAK);
     }
 
-    /** One more kill by the player (for the selftest - also directly). */
+    /** One more kill by the player. */
     public static void countKill(EntityPlayer p) {
         int s = streak(p) + 1;
         NBTTagCompound d = p.getEntityData();

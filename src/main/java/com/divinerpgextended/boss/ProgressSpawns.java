@@ -96,9 +96,6 @@ public class ProgressSpawns {
     /** Radius in chunks in which the game spawns mobs around the player (SpawnerAnimals: 8). */
     public static final int SPAWN_CHUNKS = 8;
 
-    /** Remove the forbidden ones from the kind selection (turned off only by selftest - for comparison with the old way). */
-    public static boolean filterCandidates = true;
-
     private static boolean gated(World w) {
         int d = w.provider.dimensionId;
         return Config.progressSpawns && (d == 0 || d == -1 || d == 1);
@@ -142,7 +139,7 @@ public class ProgressSpawns {
      * list is not changed - if there is nothing to remove, it is returned as is, otherwise a copy.
      */
     public static List<BiomeGenBase.SpawnListEntry> candidates(World w, int x, int z, List<BiomeGenBase.SpawnListEntry> list) {
-        if (list == null || list.isEmpty() || !filterCandidates || w.isRemote || !gated(w)) return list;
+        if (list == null || list.isEmpty() || w.isRemote || !gated(w)) return list;
         int top = 0;
         for (BiomeGenBase.SpawnListEntry e : list) top = Math.max(top, tierOf(e.entityClass));
         if (top == 0) return list;

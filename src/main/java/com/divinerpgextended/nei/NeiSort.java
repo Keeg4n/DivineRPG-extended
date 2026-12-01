@@ -79,8 +79,4 @@ final class NeiSort {
         ItemSorter.list = l;
     }
 
-    /** Position of the tier in the NEI sort list (for the selftest): its index and the index of the "by mod" tier. */
-    static int[] position() {
-        return new int[] { ItemSorter.list.indexOf(ItemSorter.find(NAME)), ItemSorter.list.indexOf(ItemSorter.find("nei.itemsort.mod")) };
-    }
 }

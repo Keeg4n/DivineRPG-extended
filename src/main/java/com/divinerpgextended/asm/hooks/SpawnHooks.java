@@ -12,13 +12,9 @@ public final class SpawnHooks {
 
     private SpawnHooks() {}
 
-    /** How many times the game chose a mob kind through the hook (for the selftest: the substitution in WorldServer works). */
-    public static long calls;
-
     /** Like ForgeEventFactory.getPotentialSpawns, but without kinds above the rank of nearby players. */
     public static List<BiomeGenBase.SpawnListEntry> potentialSpawns(WorldServer w, EnumCreatureType type, int x, int y, int z,
         List<BiomeGenBase.SpawnListEntry> list) {
-        calls++;
         List<BiomeGenBase.SpawnListEntry> l = ForgeEventFactory.getPotentialSpawns(w, type, x, y, z, list);
         return com.divinerpgextended.boss.ProgressSpawns.candidates(w, x, z, l);
     }

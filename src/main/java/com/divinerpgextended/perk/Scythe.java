@@ -56,12 +56,10 @@ public class Scythe {
         FEAR_Z = "dreFearZ", FEAR_BY = "dreFearBy", FIGHT_UNTIL = "dreFightUntil", FIGHT_TARGET = "dreFightTarget", CHARM_BY = "dreCharmBy",
         CHARM_IMM = "dreCharmImmune", LAST_HIT = "dreFightHit";
 
-    /** For the selftest: chance roll (null - random). */
-    public static Float testRoll;
     private static final Random RAND = new Random();
 
     private static float roll() {
-        return testRoll != null ? testRoll : RAND.nextFloat();
+        return RAND.nextFloat();
     }
 
     // ---------------- sets ----------------
@@ -255,8 +253,8 @@ public class Scythe {
         tick(m);
     }
 
-    /** Step of fear and the imposed fight (open for the selftest). */
-    public static void tick(EntityLiving m) {
+    /** Step of fear and the imposed fight. */
+    private static void tick(EntityLiving m) {
         NBTTagCompound d = m.getEntityData();
         long now = now(m);
         if (d.hasKey(FEAR_UNTIL)) {

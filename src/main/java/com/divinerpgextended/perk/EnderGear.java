@@ -99,9 +99,6 @@ public class EnderGear {
             e.setCanceled(true);
     }
 
-    /** Ender bow arrow hits (for the selftest). */
-    public static int hits;
-
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onTeleport(EnderTeleportEvent e) {
         EntityLivingBase v = e.entityLiving;
@@ -162,7 +159,6 @@ public class EnderGear {
         if (a.getIsCritical()) dmg += a.worldObj.rand.nextInt(dmg / 3 + 2);
         Entity shooter = a.shootingEntity != null ? a.shootingEntity : a;
         a.setDead();
-        hits++;
         // pins in place like an ender sword hit (also suppresses up to 64 teleport attempts during this hit)
         long pin = v.worldObj.getTotalWorldTime() + PIN_TICKS;
         if (v.getEntityData().getLong(PIN) < pin) v.getEntityData().setLong(PIN, pin);

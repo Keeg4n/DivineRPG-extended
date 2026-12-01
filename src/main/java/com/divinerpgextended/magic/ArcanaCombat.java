@@ -406,7 +406,7 @@ public class ArcanaCombat {
         if (e.phase == TickEvent.Phase.END) flushEdges();
     }
 
-    /** Deal the deferred arcane hits (end of the server tick; the selftest calls it itself). */
+    /** Deal the deferred arcane hits (at the end of the server tick). */
     public static void flushEdges() {
         if (PENDING.isEmpty()) return;
         java.util.List<Object[]> now = new java.util.ArrayList<Object[]>(PENDING);

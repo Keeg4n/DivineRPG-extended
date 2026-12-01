@@ -231,12 +231,6 @@ public class WorldGenThrone implements IWorldGenerator {
         w.updateLightByType(net.minecraft.world.EnumSkyBlock.Block, x, y, z);
     }
 
-    /** How many lamps are waiting for a light recalculation (for measurements and selftest). */
-    public static int pending(World w) {
-        Set<Long> q = PENDING.get(w);
-        return q == null ? 0 : q.size();
-    }
-
     /** Finish the light of queued lamps around which the chunks already exist. */
     public static int flush(World w) {
         Set<Long> q = PENDING.get(w);
@@ -362,34 +356,6 @@ public class WorldGenThrone implements IWorldGenerator {
     private static double hourglass(int y, int lo, int hi, double rMid, double rEnd) {
         double t = (y - lo) / (double) Math.max(1, hi - lo);
         return rMid + (rEnd - rMid) * Math.abs(t - 0.5) * 2;
-    }
-
-    /**
-     * Compare the built Throne with the blueprint (for selftest): {extra blocks where the blueprint has air; holes - air where
-     * the blueprint has a wall or vault; replacements - a natural block or liquid instead of a wall}; out gets the first examples.
-     * Only columns in loaded chunks.
-     */
-    public static int[] audit(World w, int cx, int cz, StringBuilder out) {
-        int[] col = new int[256 * 2], n = new int[3];
-        for (int dx = -R; dx <= R; dx++) for (int dz = -R; dz <= R; dz++) {
-            int x = cx + dx, z = cz + dz;
-            if (!w.getChunkProvider().chunkExists(x >> 4, z >> 4) || !column(dx, dz, col)) continue;
-            for (int y = FLOOR; y < 250; y++) {
-                int code = col[y * 2];
-                if (code == KEEP) continue;
-                boolean air = w.isAirBlock(x, y, z);
-                if (code == AIR && !air) {
-                    if (n[0]++ < 4) out.append("extra ").append(dx).append(",").append(y).append(",").append(dz).append(" ")
-                        .append(Block.blockRegistry.getNameForObject(w.getBlock(x, y, z))).append("; ");
-                } else if (code != AIR && air && code != LAMP && code != BRAZIER) {
-                    if (n[1]++ < 4) out.append("hole ").append(dx).append(",").append(y).append(",").append(dz).append(" code ").append(code).append("; ");
-                } else if (code != AIR && code != LAMP && code != BRAZIER && !air && w.getBlock(x, y, z) != block(code) && Seal.natural(w.getBlock(x, y, z))) {
-                    if (n[2]++ < 4) out.append("substitution ").append(dx).append(",").append(y).append(",").append(dz).append(" ")
-                        .append(Block.blockRegistry.getNameForObject(w.getBlock(x, y, z))).append("; ");
-                }
-            }
-        }
-        return n;
     }
 
     /** Fills col[y] = {block code, meta} for the column (dx, dz) from the center. false - the column is not touched. */

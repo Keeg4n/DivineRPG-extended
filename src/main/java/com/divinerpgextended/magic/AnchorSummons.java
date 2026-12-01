@@ -213,11 +213,6 @@ public class AnchorSummons {
         return e;
     }
 
-    /** The owner's current target for the summons (selftest). */
-    public static Entity foeOf(EntityPlayer p) {
-        return target(p);
-    }
-
     /** A summon or ghost of this owner. */
     public static boolean own(EntityPlayer p, Entity t) {
         return t instanceof Summon && ((Summon) t).owner() == p || t instanceof EntityArcaneWraith && ((EntityArcaneWraith) t).owner() == p;

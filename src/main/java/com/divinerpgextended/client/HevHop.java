@@ -68,8 +68,4 @@ public class HevHop {
         grounded = 0;
     }
 
-    /** The current chain speed (for selftest and debugging). */
-    public double speed() {
-        return speed;
-    }
 }

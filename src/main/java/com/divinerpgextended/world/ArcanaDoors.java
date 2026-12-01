@@ -61,16 +61,6 @@ public class ArcanaDoors implements IWorldGenerator {
         }
     }
 
-    /** Whether the joint is open (the 2x2 section is free on both sides of the border) - for the selftest. */
-    public static boolean open(World w, int x, int y0, int z, int ax, int az) {
-        return free(w, x, y0, z, ax, az) && free(w, x + ax, y0, z + az, ax, az);
-    }
-
-    /** An opening on only one side of the joint (a door into a wall) - for the selftest. */
-    public static boolean blind(World w, int x, int y0, int z, int ax, int az) {
-        return free(w, x, y0, z, ax, az) != free(w, x + ax, y0, z + az, ax, az);
-    }
-
     private static boolean blocks(World w, int x, int y, int z) {
         return w.getBlock(x, y, z)
             .getMaterial()

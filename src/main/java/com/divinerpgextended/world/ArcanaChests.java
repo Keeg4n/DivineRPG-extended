@@ -42,10 +42,6 @@ public class ArcanaChests implements IWorldGenerator {
     private static final int LEVELS = 4, H = 8;
     /** Corners of the octagon at the center of a ruined-door room (offsets within the room). */
     private static final int[][] DEGRADED_SPOTS = { { 5, 5 }, { 10, 5 }, { 5, 10 }, { 10, 10 } };
-    /** For the selftest: how many chests were placed and how many by the guarantee. */
-    public static int placed, forced;
-    /** For the selftest: the latest placed (x, y, z, kind). */
-    public static final java.util.ArrayDeque<int[]> recent = new java.util.ArrayDeque<int[]>();
 
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
@@ -169,10 +165,6 @@ public class ArcanaChests implements IWorldGenerator {
         if (how == 0) return false;
         boolean pity = how == 2;
         place(w, v[0], v[1], v[2], k, v[4]);
-        placed++;
-        recent.addLast(new int[] { v[0], v[1], v[2], k.ordinal() });
-        if (recent.size() > 32) recent.removeFirst();
-        if (pity) forced++;
         return true;
     }
 

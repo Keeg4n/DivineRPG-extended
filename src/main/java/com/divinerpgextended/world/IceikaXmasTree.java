@@ -24,8 +24,6 @@ import cpw.mods.fml.common.IWorldGenerator;
 public class IceikaXmasTree implements IWorldGenerator {
 
     public static final int RARITY = 400, HEIGHT = 15, BASE_R = 6, PRESENTS = 4;
-    /** For the selftest and measurements. */
-    public static int trees;
     private static final Block[] LIGHTS = { IceikaBlocks.redXmasLights, IceikaBlocks.greenXmasLights, IceikaBlocks.blueXmasLights,
         IceikaBlocks.yellowXmasLights, IceikaBlocks.purpleXmasLights };
 
@@ -37,7 +35,7 @@ public class IceikaXmasTree implements IWorldGenerator {
         int x = chunkX * 16 + 16, z = chunkZ * 16 + 16; // the middle of the population area: the tree entirely within loaded chunks
         // clearing around the tree (radius BASE_R+2, height HEIGHT+3) would gnaw out the wall of the Frozen Throne dome
         if (WorldGenThrone.near(world, x, z, BASE_R + 4)) return;
-        if (build(world, r, x, z)) trees++;
+        build(world, r, x, z);
     }
 
     /** Top of the snowy ground (frozen grass/dirt, snow on top is not counted) or -1. */

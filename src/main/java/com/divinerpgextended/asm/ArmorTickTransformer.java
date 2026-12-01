@@ -24,8 +24,6 @@ public class ArmorTickTransformer implements IClassTransformer, Opcodes {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
     private static final String TARGET = "net.minecraft.entity.player.InventoryPlayer";
-    /** The patch is in place: checked by the selftest. */
-    public static boolean patched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -51,7 +49,6 @@ public class ArmorTickTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched = true;
             LOG.info("Armor tick in sleep: foreign armor in Vethea does not tick until progression");
             return w.toByteArray();
         } catch (Throwable t) {

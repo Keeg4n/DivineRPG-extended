@@ -416,17 +416,6 @@ public class EarlyWeapons {
         return n;
     }
 
-    /** For the selftest: a cloud at a point and one wave of poison. @return how many were poisoned */
-    public static int testCloud(World w, double x, double y, double z) {
-        return poisonCloud(new Cloud(w, x, y, z, w.getTotalWorldTime() + CLOUD_TICKS, null));
-    }
-
-    /** Whether a cloud hangs at the point (for the selftest). */
-    public static boolean cloudAt(World w, double x, double y, double z) {
-        for (Cloud c : CLOUDS) if (c.w == w && Math.abs(c.x - x) < 1.5 && Math.abs(c.y - y) < 1.5 && Math.abs(c.z - z) < 1.5) return true;
-        return false;
-    }
-
     // ---------------- serenades ----------------
 
     /**

@@ -46,19 +46,6 @@ public final class LairSites {
         return (w.getSeed() * 31 + type) * 0x9E3779B97F4A7C15L ^ ((long) rx << 32 | (rz & 0xFFFFFFFFL));
     }
 
-    /** For the selftest: forget the counted sites. */
-    public static void clearCache() {
-        synchronized (CACHE) {
-            CACHE.clear();
-        }
-        synchronized (PROGRESS) {
-            PROGRESS.clear();
-        }
-        synchronized (RAW) {
-            RAW.clear();
-        }
-    }
-
     /** The site of a lair of type type in region (rx, rz) or null. */
     public static int[] site(World w, int type, int rx, int rz) {
         return site(w, type, rx, rz, Long.MAX_VALUE);

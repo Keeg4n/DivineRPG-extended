@@ -33,8 +33,6 @@ import cpw.mods.fml.common.IWorldGenerator;
 public final class Reliquaries {
 
     public static final String TALLY = "divinerpgextended_reliquaries";
-    /** For selftest: how many were placed and how many by the guarantee. */
-    public static int placed, forced;
 
     private Reliquaries() {}
 
@@ -58,8 +56,6 @@ public final class Reliquaries {
         int how = RegionTally.get(w, TALLY).decide(key, new Random(hash(w, x, y, z)), chance, pity);
         if (how == 0) return false;
         ArcanaChests.place(w, x, y, z, k, facing);
-        placed++;
-        if (how == 2) forced++;
         return true;
     }
 

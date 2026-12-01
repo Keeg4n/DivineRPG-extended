@@ -35,9 +35,10 @@ DivineRPG with the bug fixes made in its own source (instead of the add-on's loa
 
 ## Tests
 
-- Unit tests (`src/test`, JUnit 4) cover logic that runs without the game; `./gradlew test`, also part of `./gradlew build`.
-- In-game scenarios (`selftest`) need a running server with DivineRPG: start it with `-Ddre.selftest=true`
-  (`-Ddre.selftest.only=part of a name,...` to pick tests); the report goes to `logs/dre-selftest.txt`.
+- Unit tests (`src/test`, JUnit 4) run without the game: `./gradlew test`, also part of `./gradlew build`.
+- `TransformerTargetsTest` runs every coremod patch over the real mod jars and fails when a target no longer matches
+  (a rebuilt DivineRPG, a new version of another mod). It checks the jars of `-PtestJars=<jars or folders>` (separated by the
+  path separator; by default `libs`), for example the mods folder of the modpack client.
 
 ## Versions
 

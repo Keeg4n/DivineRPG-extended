@@ -21,8 +21,6 @@ public class MiningGuardTransformer implements IClassTransformer, Opcodes {
 
     private static final String TARGET = "net.minecraftforge.common.ForgeHooks";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    /** The patch is in place: checked by the selftest. */
-    public static boolean patched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -50,7 +48,6 @@ public class MiningGuardTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched = true;
             LOG.info("Block protection: breaking by a player takes the real strength");
             return w.toByteArray();
         } catch (Throwable t) {

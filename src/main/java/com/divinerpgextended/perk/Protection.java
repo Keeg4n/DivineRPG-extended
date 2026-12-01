@@ -20,10 +20,6 @@ import net.minecraft.server.MinecraftServer;
  */
 public final class Protection {
 
-    /** For the selftest: true - assume the target is in a region without PvP. */
-    public static boolean testNoPvp;
-    /** For the selftest: true - assume building here is not allowed (someone else's region). */
-    public static boolean testNoBuild;
     private static boolean placeChecked;
     private static java.lang.reflect.Constructor<?> placeEvent;
     private static Method getBlockAt, getState, getRelative, itemInHand;
@@ -50,7 +46,6 @@ public final class Protection {
      */
     public static boolean canBuild(EntityPlayer p, int x, int y, int z) {
         if (p == null || !vanillaEdit(p, x, y, z)) return false;
-        if (testNoBuild) return false;
         if (p.worldObj.isRemote) return true;
         if (!bukkit()) {
             net.minecraftforge.event.world.BlockEvent.PlaceEvent ev = new net.minecraftforge.event.world.BlockEvent.PlaceEvent(
@@ -89,7 +84,6 @@ public final class Protection {
      */
     public static boolean canBreak(EntityPlayer p, int x, int y, int z) {
         if (p == null || !vanillaEdit(p, x, y, z)) return false;
-        if (testNoBuild) return false;
         if (p.worldObj.isRemote) return true;
         if (p.worldObj.isAirBlock(x, y, z)) return canBuild(p, x, y, z);
         if (!bukkit()) {
@@ -118,7 +112,6 @@ public final class Protection {
 
     /** {@link #canBuild} remembered for 2 seconds: for checks every tick (a magnet, a pet collecting items). */
     public static boolean canBuildCached(EntityPlayer p, int x, int y, int z) {
-        if (testNoBuild) return false; // the selftest's imitation is not remembered
         MinecraftServer s = MinecraftServer.getServer();
         int now = s == null ? 0 : s.getTickCounter();
         String key = p.getEntityId() + ":" + p.dimension + ":" + x + "," + y + "," + z;
@@ -202,7 +195,6 @@ public final class Protection {
      */
     public static boolean spare(Entity attacker, Entity victim) {
         if (victim == null || victim.worldObj.isRemote || victim == attacker || !shielded(victim)) return false;
-        if (testNoPvp) return true;
         MinecraftServer s = MinecraftServer.getServer();
         if (victim instanceof EntityPlayer && s != null && !s.isPVPEnabled()) return true;
         if (!bukkit()) return false;

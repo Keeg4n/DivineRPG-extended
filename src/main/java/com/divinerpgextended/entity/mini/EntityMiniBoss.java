@@ -59,7 +59,7 @@ public abstract class EntityMiniBoss extends EntityMob {
         return 0.28D;
     }
 
-    /** Loot: always on the ground. Public for the selftest. */
+    /** Loot: always on the ground. */
     public abstract void loot(int looting);
 
     /** Model color: can be darkened to show a state. */

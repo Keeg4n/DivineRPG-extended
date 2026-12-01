@@ -441,8 +441,4 @@ public class EntityTrainingDummy extends EntityLiving {
         ghost = null;
     }
 
-    /** For snapshot checking (selftest). */
-    NBTTagList snapshotArmor() {
-        return snap.getTagList("Armor", 10);
-    }
 }

@@ -76,11 +76,6 @@ public class MortumArenaBosses {
     /** Waiting for resurrection: {world, class, living brother, world tick}. */
     private static final List<Object[]> REVIVES = new ArrayList<Object[]>();
 
-    /** How many twins are waiting for resurrection (for selftest). */
-    public static int pending() {
-        return REVIVES.size();
-    }
-
     static boolean arena(Entity e) {
         return LairSummons.home(e) != null;
     }

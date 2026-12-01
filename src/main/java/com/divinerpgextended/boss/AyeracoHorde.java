@@ -818,40 +818,4 @@ public class AyeracoHorde {
         p.aliveAt = -1;
     }
 
-    /** For the selftest. */
-    public static void reset() {
-        PACKS.clear();
-    }
-
-    /** For the selftest: projectiles in flight and burning spots of the pack. */
-    public static int[] fireCount(EntityLiving e) {
-        Pack p = pack(e);
-        return new int[] { p.mortars.size(), p.fires.size() };
-    }
-
-    /** For the selftest: where the last spot burns. */
-    public static double[] lastFire(EntityLiving e) {
-        Pack p = pack(e);
-        return p.fires.isEmpty() ? null : p.fires.get(p.fires.size() - 1);
-    }
-
-    /** For the selftest: advance the pack's projectiles and fire by a tick. */
-    public static void tickFireFor(EntityLiving e) {
-        tickFire(e.worldObj, pack(e));
-    }
-
-    /** For the selftest: fire a projectile at the target. */
-    public static void launchAt(EntityLiving e, EntityPlayer t) {
-        launch(e, pack(e), t);
-    }
-
-    /** For the selftest: call reinforcements to the target. */
-    public static EntityLiving callAddFor(EntityLiving e, EntityPlayer t) {
-        return callAdd(e.worldObj, pack(e), t);
-    }
-
-    /** For the selftest: breath tick. */
-    public static void breatheAt(EntityLiving e, EntityPlayer t, long now) {
-        breathe(e, pack(e), t, now);
-    }
 }

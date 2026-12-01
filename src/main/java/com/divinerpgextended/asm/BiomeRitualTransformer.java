@@ -25,8 +25,6 @@ public class BiomeRitualTransformer implements IClassTransformer, Opcodes {
     static final String CLS = "WayofTime.alchemicalWizardry.common.rituals.RitualEffectBiomeChanger";
     private static final String BIOME = "net/minecraft/world/biome/BiomeGenBase";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    /** Fixed on load (for the selftest). */
-    public static boolean patched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -65,7 +63,6 @@ public class BiomeRitualTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched = true;
             LOG.info("Gaia ritual: the real biome ID is written to the chunk");
             return w.toByteArray();
         } catch (Throwable t) {

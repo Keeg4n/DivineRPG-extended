@@ -22,8 +22,6 @@ import cpw.mods.fml.common.IWorldGenerator;
 public class ArcanaFountain implements IWorldGenerator {
 
     public static final int LEVELS = 4, H = 8, IN0 = 2, IN1 = 13;
-    /** For the selftest: how many halls were built. */
-    public static int built;
 
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
@@ -70,7 +68,6 @@ public class ArcanaFountain implements IWorldGenerator {
         }
         // fires in the corners of the hall
         for (int[] c : new int[][] { { IN0, IN0 }, { IN0, IN1 }, { IN1, IN0 }, { IN1, IN1 } }) w.setBlock(x0 + c[0], y0 + 1, z0 + c[1], lamp, 0, 2);
-        built++;
         return true;
     }
 }

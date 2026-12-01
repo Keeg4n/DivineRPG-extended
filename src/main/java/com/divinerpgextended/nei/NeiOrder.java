@@ -1,8 +1,7 @@
 package com.divinerpgextended.nei;
 
 /**
- * Order of addon items inside a creative tab in the NEI list (used by {@link NeiSort}; no NEI classes here, so the selftest checks it on the
- * server). Before 1.1.21 a tab went by registry name, alphabetically, and related things ended up apart (the eight boss altars among maps,
+ * Order of addon items inside a creative tab in the NEI list (used by {@link NeiSort}; no NEI classes here, so unit tests check it). Before 1.1.21 a tab went by registry name, alphabetically, and related things ended up apart (the eight boss altars among maps,
  * materials and summons). Now by meaning: in the main tab - the Wanderer basics, world crafting, light, blocks, liquids and crops,
  * transport, weapons, baits; in the bosses tab - the altars in the order of the path, summons, lairs, then materials from the bosses.
  * Armor and fish keep their own order (sets, meta).

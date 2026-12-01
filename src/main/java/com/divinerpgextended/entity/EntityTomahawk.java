@@ -43,8 +43,8 @@ public class EntityTomahawk extends Entity {
     private final Set<Integer> hit = new HashSet<Integer>();
     private boolean back;
     private double flown;
-    /** For the selftest: how many targets were hit, whether the first was stunned. */
-    public int hits;
+    /** How many targets were hit: the first is stunned, after {@link #TARGETS} the tomahawk drops. */
+    private int hits;
     public boolean stunned;
 
     public EntityTomahawk(World w) {

@@ -441,7 +441,6 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
         b.setLocationAndAngles(posX, posY - 2.5, posZ, rand.nextFloat() * 360F, 0F);
         b.setAttackTarget(p);
         worldObj.spawnEntityInWorld(b);
-        lioSummoned++;
         if (worldObj instanceof WorldServer) ((WorldServer) worldObj).func_147487_a("splash", posX, posY + 0.5, posZ, 120, 2.5, 0.5, 2.5, 0.4);
         worldObj.playSoundAtEntity(b, "divinerpg:liopleurodon", 4.0F, 0.5F);
         for (Object o : worldObj.playerEntities) {
@@ -453,9 +452,6 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
         }
         return true;
     }
-
-    /** For the selftest: how many Liopleurodons were summoned. */
-    public static int lioSummoned;
 
     /** Chance that in Mortum a drowned one (a Mortum mob) surfaces instead of a catch. */
     public static final float DROWNED_CHANCE = 0.03F;

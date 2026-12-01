@@ -93,7 +93,7 @@ public final class Ammo {
         return w != null && w.hasTagCompound() ? Math.max(0, w.getTagCompound().getInteger(LOADED)) : 0;
     }
 
-    /** Write the loaded amount (server: loading, shot, unloading; the selftest sets it directly). */
+    /** Write the loaded amount (server: loading, shot, unloading). */
     public static void setLoaded(ItemStack w, int n) {
         if (n > 0) {
             if (!w.hasTagCompound()) w.setTagCompound(new NBTTagCompound());

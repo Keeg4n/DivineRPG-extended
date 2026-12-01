@@ -4,7 +4,7 @@ package com.divinerpgextended.entity;
  * The view from the Apalachia Cart on a wall and ceiling: the picture tilts around the view axis - the cart's "up" is at the top of the screen.
  * The mouse then turns by the same angle: up on the screen is up on the screen, not in the world. When the cart changes plane
  * (floor - wall - ceiling), the view turns together with it ({@link #follow}): you looked along the path - and you keep looking along the
- * path. Only the calculation is here (without the client - checked by the selftest).
+ * path. Only the calculation is here, without client classes.
  */
 public final class SkyCartView {
 

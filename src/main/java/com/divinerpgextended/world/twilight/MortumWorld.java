@@ -44,8 +44,6 @@ public class MortumWorld {
     public static final int BOAT_ROT = 60;
     public static final net.minecraft.util.DamageSource LETHE = new net.minecraft.util.DamageSource("dre.lethe").setDamageBypassesArmor().setMagicDamage();
     static final String LAST = "dreLethe", FORGOT = "dreForgot";
-    /** For selftest and measurements: river columns since launch. */
-    public static int letheColumns, crypts, skulls, docks;
 
     /** A player in Lethe (called every tick while touching the river). In Charon's Barge Lethe does not touch them. */
     public static void inLethe(EntityPlayer p) {
@@ -229,7 +227,6 @@ public class MortumWorld {
             if (w.getBlock(x, SEA, z) == ModBlocks.lethe && soft(w, x, SEA + 1, z)) w.setBlock(x, SEA + 1, z, net.minecraft.init.Blocks.air, 0, 2);
         }
         if (fall != null && new Random(seed ^ x0 * 31L ^ z0 * 17L).nextInt(3) == 0) waterfall(w, fall[0], fall[1]);
-        letheColumns += n;
         return n;
     }
 
@@ -483,7 +480,6 @@ public class MortumWorld {
             s.func_152107_a(r.nextInt(8) == 0 ? 1 : 0); // occasionally a Wither skull
             s.func_145903_a(r.nextInt(16));
         }
-        skulls++;
         return true;
     }
 
@@ -550,7 +546,6 @@ public class MortumWorld {
             String name = (String) net.minecraft.entity.EntityList.classToStringMapping.get(mobs[r.nextInt(mobs.length)]);
             if (name != null) ((net.minecraft.tileentity.TileEntityMobSpawner) w.getTileEntity(x + 1, base + 1, z + 1)).func_145881_a().setEntityName(name);
         }
-        crypts++;
         return true;
     }
 
@@ -582,7 +577,6 @@ public class MortumWorld {
             com.divinerpgextended.entity.EntityCharon c = new com.divinerpgextended.entity.EntityCharon(w);
             c.setLocationAndAngles(x + 0.5, y + 1, z + 0.5, r.nextFloat() * 360, 0);
             w.spawnEntityInWorld(c);
-            docks++;
             return true;
         }
         return false;

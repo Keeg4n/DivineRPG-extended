@@ -23,8 +23,6 @@ public class MorphModelTransformer implements IClassTransformer, Opcodes {
     static final String CLS = "morph.client.model.ModelHelper";
     private static final String GL = "net/minecraft/client/renderer/GLAllocation";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
-    /** Fixed on load (for the selftest). */
-    public static boolean patched;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
@@ -49,7 +47,6 @@ public class MorphModelTransformer implements IClassTransformer, Opcodes {
             }
             ClassWriter w = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             node.accept(w);
-            patched = true;
             LOG.info("Morph: model list removal without a crash ({})", n);
             return w.toByteArray();
         } catch (Throwable t) {
