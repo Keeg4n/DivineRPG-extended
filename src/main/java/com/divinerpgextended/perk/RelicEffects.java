@@ -84,7 +84,8 @@ public class RelicEffects {
         float r = ItemSoulHarvest.BLAST_RADIUS;
         for (Object o : w.getEntitiesWithinAABB(EntityLivingBase.class, center.boundingBox.expand(r, r / 2, r))) {
             EntityLivingBase t = (EntityLivingBase) o;
-            if (t == center || t == p || t instanceof EntityPlayer || t instanceof EntityTameable && ((EntityTameable) t).isTamed() || t.getDistanceToEntity(center) > r) continue;
+            if (t == center || t == p || t instanceof EntityPlayer || t instanceof EntityTameable && ((EntityTameable) t).isTamed() || t.getDistanceToEntity(center) > r
+                || Protection.spare(p, t)) continue; // villagers and animals in someone's claim
             t.hurtResistantTime = 0;
             t.attackEntityFrom(DamageSource.causePlayerDamage(p).setDamageBypassesArmor().setMagicDamage(), dmg); // souls pass through armor
         }
