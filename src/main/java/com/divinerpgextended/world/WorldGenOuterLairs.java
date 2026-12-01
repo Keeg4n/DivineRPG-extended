@@ -81,17 +81,9 @@ public class WorldGenOuterLairs implements IWorldGenerator {
      * Divine 1.4.2 - in 1.4.1.5 there are none, the worlds are hardwired: the Watcher and scorchers - Nether, the Ayeraco horde - End.
      */
     public static int dim(int type) {
-        return type == WATCHER ? option("theWatcherDim", -1) : type == SCORCHERS ? option("kingOfScorchersDim", -1)
-            : option("ayeracoHordeDim", 1);
+        return type == AYERACO ? 1 : -1; // the Watcher and the King of Scorchers in the Nether, the Ayeraco horde in the End
     }
 
-    private static int option(String name, int fallback) {
-        try {
-            return ConfigurationHelper.class.getField(name).getInt(null);
-        } catch (Throwable t) {
-            return fallback;
-        }
-    }
 
     /** A lair exists: this type's world is the Nether (for the Watcher and scorchers) or the End (for Ayeraco), and lairs are enabled. */
     public static boolean enabled(int type) {

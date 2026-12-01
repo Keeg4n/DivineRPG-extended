@@ -25,7 +25,7 @@ public class ArrowCleanup {
     public static final int GROUND_TICKS = 100, EVERY = 5;
     /** Tracked arrows: true - shot by a player (then "never picked up" (0) counts too, otherwise only "infinite" (2)). */
     private static final Map<Entity, Boolean> ARROWS = new WeakHashMap<Entity, Boolean>();
-    private static Field vanillaGround, divinePickup, divineGround;
+    private static Field vanillaGround;
     private int tick;
 
     @SubscribeEvent
@@ -63,12 +63,7 @@ public class ArrowCleanup {
     /** Pickup mode: 0 - never, 1 - by anyone, 2 - only in creative (Infinity). */
     public static int pickup(Entity a) {
         if (a instanceof EntityArrow) return ((EntityArrow) a).canBePickedUp;
-        try {
-            if (divinePickup == null) divinePickup = ReflectionHelper.findField(EntityDivineArrow.class, "field_70251_a", "canBePickedUp");
-            return divinePickup.getInt(a);
-        } catch (Throwable t) {
-            return 1;
-        }
+        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).canBePickedUp : 1;
     }
 
     /** How many ticks the arrow has been stuck in a block. */
@@ -78,8 +73,7 @@ public class ArrowCleanup {
                 if (vanillaGround == null) vanillaGround = ReflectionHelper.findField(EntityArrow.class, "field_70252_j", "ticksInGround");
                 return vanillaGround.getInt(a);
             }
-            if (divineGround == null) divineGround = ReflectionHelper.findField(EntityDivineArrow.class, "field_70252_j", "ticksInGround");
-            return divineGround.getInt(a);
+            return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).getTicksInGround() : 0;
         } catch (Throwable t) {
             return 0;
         }

@@ -110,73 +110,40 @@ public class RangedRoles {
     /** Weapons whose cartridge is set for a player for this tick (at the end of the tick - dust again). */
     private static final java.util.Set<Item> ARMED = new java.util.HashSet<Item>();
     static final String SHOOT_TIME = "CanShootTime";
-    private static java.lang.reflect.Field ammoField;
-
-    private static java.lang.reflect.Field ammoField() throws Exception {
-        if (ammoField == null) {
-            ammoField = net.divinerpg.items.base.ItemProjectileShooter.class.getDeclaredField("ammo");
-            ammoField.setAccessible(true);
-        }
-        return ammoField;
-    }
-
     /**
      * At startup (server and client): phasers and blitzes shoot the dust of their own world. Divine checks and spends a cartridge only
      * if one is set on the weapon - so we set phasers the dust of the blitz of the same world. @return how many weapons use dust
      */
     public static int setupDust() {
         DUST.clear();
-        try {
-            java.lang.reflect.Field f = ammoField();
-            for (TwilightWorld w : TwilightWorld.values()) {
-                Item[] wp = TwilightCrafts.weapons(w);
-                Object d = f.get(wp[3]);
-                if (!(d instanceof Item)) continue;
-                DUST.put(wp[3], (Item) d);
-                DUST.put(wp[2], (Item) d);
-            }
-            Object hd = f.get(TwilightItemsWeapons.haliteBlitz);
-            if (hd instanceof Item) {
-                DUST.put(TwilightItemsWeapons.haliteBlitz, (Item) hd);
-                DUST.put(TwilightItemsWeapons.halitePhaser, (Item) hd);
-            }
-            for (java.util.Map.Entry<Item, Item> en : DUST.entrySet()) f.set(en.getKey(), en.getValue());
-        } catch (Exception ex) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Phaser and blitz dust: could not set Divine ammo - " + ex);
+        for (TwilightWorld w : TwilightWorld.values()) {
+            Item[] wp = TwilightCrafts.weapons(w);
+            Item d = shooter(wp[3]).getAmmo();
+            if (d == null) continue;
+            DUST.put(wp[3], d);
+            DUST.put(wp[2], d);
         }
+        Item hd = shooter(TwilightItemsWeapons.haliteBlitz).getAmmo();
+        if (hd != null) {
+            DUST.put(TwilightItemsWeapons.haliteBlitz, hd);
+            DUST.put(TwilightItemsWeapons.halitePhaser, hd);
+        }
+        for (java.util.Map.Entry<Item, Item> en : DUST.entrySet()) shooter(en.getKey()).setAmmo(en.getValue());
         tune();
         return DUST.size();
     }
 
-    private static java.lang.reflect.Field shooterField(String name) throws Exception {
-        java.lang.reflect.Field f = net.divinerpg.items.base.ItemProjectileShooter.class.getDeclaredField(name);
-        f.setAccessible(true);
-        return f;
+    private static net.divinerpg.items.base.ItemProjectileShooter shooter(Item i) {
+        return (net.divinerpg.items.base.ItemProjectileShooter) i;
     }
 
     /** Phasers and blitzes do not break (uses = -1, like Divine blitzes); the blitz fires once per second and without Divine's sound - our own comes from {@link #onJoin}. */
     private static void tune() {
         for (Item i : DUST.keySet()) {
             boolean blitz = kind(new ItemStack(i)) == BLITZ;
-            try {
-                shooterField("uses").setInt(i, -1);
-                i.setMaxDamage(0);
-                if (blitz) {
-                    shooterField("delay").setInt(i, BLITZ_DELAY);
-                    shooterField("soundName").set(i, null);
-                }
-            } catch (Exception ex) {
-                com.divinerpgextended.DivineRPGExtended.LOG.warn("Phasers and blitzes: could not configure " + i.getUnlocalizedName() + " - " + ex);
-            }
-        }
-    }
-
-    /** Divine's tick counter (the weapon cooldown is based on it; null - there is none). */
-    static java.lang.reflect.Field tickerField() {
-        try {
-            return Class.forName("net.divinerpg.utils.events.Ticker").getField("tick");
-        } catch (Exception ex) {
-            return null;
+            shooter(i).setUses(-1);
+            i.setMaxDamage(0);
+            if (blitz) shooter(i).setDelay(BLITZ_DELAY).setSoundName(null); // the blitz sound is our own (onJoin)
         }
     }
 
@@ -186,12 +153,7 @@ public class RangedRoles {
      */
     static void fixCooldown(ItemStack held) {
         if (!held.hasTagCompound()) return;
-        java.lang.reflect.Field t = tickerField();
-        try {
-            if (t != null && held.getTagCompound().getLong(SHOOT_TIME) - t.getInt(null) > BLITZ_COOLDOWN) held.getTagCompound().setLong(SHOOT_TIME, 0);
-        } catch (Exception ignored) {
-            // no counter - as in Divine
-        }
+        if (held.getTagCompound().getLong(SHOOT_TIME) - net.divinerpg.utils.events.Ticker.tick > BLITZ_COOLDOWN) held.getTagCompound().setLong(SHOOT_TIME, 0);
     }
 
     /** Dust cartridge of this phaser or blitz (null - not one of them). */
@@ -217,12 +179,8 @@ public class RangedRoles {
         fixCooldown(held);
         boolean inf = infiniteDust(p, held);
         // DivineRPG's shooters take dust from the weapon's loaded ammo themselves (Ammo.canShoot / spendShot)
-        try {
-            ammoField().set(held.getItem(), inf ? null : d);
-            ARMED.add(held.getItem());
-        } catch (Exception ignored) {
-            // field unavailable - Divine shoots as usual
-        }
+        shooter(held.getItem()).setAmmo(inf ? null : d);
+        ARMED.add(held.getItem());
     }
 
     /** End of server tick: cartridges of phasers and blitzes are dust again. */
@@ -234,11 +192,7 @@ public class RangedRoles {
     /** Return dust to phasers and blitzes whose cartridge was set for a player. */
     public static void disarm() {
         if (ARMED.isEmpty()) return;
-        for (Item i : ARMED) try {
-            ammoField().set(i, DUST.get(i));
-        } catch (Exception ignored) {
-            // see arm
-        }
+        for (Item i : ARMED) shooter(i).setAmmo(DUST.get(i));
         ARMED.clear();
     }
 

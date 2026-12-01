@@ -120,13 +120,7 @@ public class EarlyWeapons {
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new ItemStack(VanillaItemsWeapons.serenadeOfDeath), " M ", "MSM", " M ", 'M', TwilightItemsOther.mortumGem, 'S',
             new ItemStack(VanillaItemsWeapons.serenadeOfHealth, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
         VanillaItemsWeapons.serenadeOfDeath.setMaxDamage(DEATH_USES);
-        try {
-            java.lang.reflect.Field f = net.divinerpg.items.base.ItemProjectileShooter.class.getDeclaredField("ammo");
-            f.setAccessible(true);
-            f.set(VanillaItemsWeapons.cyclopsianStaff, null);
-        } catch (Exception ex) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Cyclops wand: Divine ammo not removed - " + ex);
-        }
+        ((net.divinerpg.items.base.ItemProjectileShooter) VanillaItemsWeapons.cyclopsianStaff).setAmmo(null);
     }
 
     // ---------------- Corrupted Cannon ----------------

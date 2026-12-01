@@ -61,15 +61,9 @@ public class HomingArrows {
         }
     }
 
-    private static java.lang.reflect.Field inGround;
 
     private static boolean inGround(EntityDivineArrow a) {
-        try {
-            if (inGround == null) inGround = ReflectionHelper.findField(EntityDivineArrow.class, "field_70254_i", "inGround");
-            return inGround.getBoolean(a);
-        } catch (Throwable t) {
-            return false;
-        }
+        return a.isInGround();
     }
 
     public static boolean steer(EntityDivineArrow a) {

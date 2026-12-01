@@ -1,5 +1,6 @@
 package com.divinerpgextended.vethea;
 
+import net.divinerpg.utils.recipes.RecipesInfusionTable;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -121,27 +122,15 @@ public final class Infusion {
         return own = Collections.unmodifiableList(l);
     }
 
-    /** Divine recipes (from its table: boulders, template, how many boulders). */
-    @SuppressWarnings("unchecked")
+    /** DivineRPG's recipes (its table: boulders, template, how many boulders). */
     static List<Recipe> divine() {
+        // the altar filled DivineRPG's table on every tick, and its tick is the add-on's now
+        if (RecipesInfusionTable.recipes.isEmpty()) RecipesInfusionTable.addRecipes();
         List<Recipe> l = new ArrayList<Recipe>();
-        try {
-            Class<?> rc = Class.forName("net.divinerpg.utils.recipes.RecipesInfusionTable");
-            Map<Object, Item> map = (Map<Object, Item>) rc.getField("recipes").get(null);
-            // the altar itself filled Divine's table on every tick (and its tick is now ours)
-            if (map.isEmpty()) rc.getMethod("addRecipes").invoke(null);
-            Class<?> kc = Class.forName("net.divinerpg.utils.recipes.RecipesInfusionTable$InfusionRecipe");
-            Field a = kc.getDeclaredField("lump"), b = kc.getDeclaredField("template"), n = kc.getDeclaredField("lumpCount");
-            a.setAccessible(true);
-            b.setAccessible(true);
-            n.setAccessible(true);
-            for (Map.Entry<Object, Item> e : map.entrySet()) {
-                Item lump = (Item) a.get(e.getKey()), template = (Item) b.get(e.getKey());
-                if (lump == null || template == null || e.getValue() == null) continue;
-                l.add(new Recipe(new ItemStack(lump), n.getInt(e.getKey()), new ItemStack(template), new ItemStack(e.getValue()), null));
-            }
-        } catch (Throwable t) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Infusion Altar: Divine recipes not read - " + t);
+        for (Map.Entry<RecipesInfusionTable.InfusionRecipe, Item> e : RecipesInfusionTable.recipes.entrySet()) {
+            RecipesInfusionTable.InfusionRecipe r = e.getKey();
+            if (r.lump == null || r.template == null || e.getValue() == null) continue;
+            l.add(new Recipe(new ItemStack(r.lump), r.lumpCount, new ItemStack(r.template), new ItemStack(e.getValue()), null));
         }
         return l;
     }

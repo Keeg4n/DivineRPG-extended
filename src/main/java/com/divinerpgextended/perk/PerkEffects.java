@@ -261,19 +261,11 @@ public class PerkEffects {
         }
     }
 
-    private static java.lang.reflect.Method arcanaProps, arcanaRegen;
 
-    /** Divine arcana (ArcanaHelper) - via reflection. */
+    /** DivineRPG arcana regeneration. */
     private static void arcana(EntityPlayer p, float amount) {
-        try {
-            if (arcanaProps == null) {
-                Class<?> c = Class.forName("net.divinerpg.utils.events.ArcanaHelper");
-                arcanaProps = c.getMethod("getProperties", EntityPlayer.class);
-                arcanaRegen = c.getMethod("regen", float.class);
-            }
-            Object h = arcanaProps.invoke(null, p);
-            if (h != null) arcanaRegen.invoke(h, amount);
-        } catch (Throwable ignored) {}
+        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+        if (h != null) h.regen(amount);
     }
 
     /** "Soft landing" (donor - elite realmite): no fall damage; foreign armor does not save you. */

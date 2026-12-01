@@ -14,18 +14,12 @@ import com.divinerpgextended.item.ItemTomahawk;
  */
 public final class DiskThrow {
 
-    private static java.lang.reflect.Field damage;
 
     private DiskThrow() {}
 
-    /** Disk damage from Divine (damage field); no field - the damage of the weakest. */
+    /** Disk damage from DivineRPG; not a disk - the damage of the weakest. */
     public static float damage(ItemStack s) {
-        try {
-            if (damage == null) damage = cpw.mods.fml.relauncher.ReflectionHelper.findField(net.divinerpg.items.vethea.ItemVetheanDisk.class, "damage");
-            return damage.getInt(s.getItem());
-        } catch (Throwable t) {
-            return 4F;
-        }
+        return s.getItem() instanceof net.divinerpg.items.vethea.ItemVetheanDisk ? ((net.divinerpg.items.vethea.ItemVetheanDisk) s.getItem()).damage : 4F;
     }
 
     public static ItemStack use(ItemStack s, World w, EntityPlayer p) {

@@ -69,17 +69,11 @@ public final class ArcanaRules {
     }
 
     private static final Map<String, Long> LAST_USE = new HashMap<String, Long>();
-    private static java.lang.reflect.Field playerField;
 
     private ArcanaRules() {}
 
     public static EntityPlayer player(ArcanaHelper h) {
-        try {
-            if (playerField == null) playerField = cpw.mods.fml.relauncher.ReflectionHelper.findField(ArcanaHelper.class, "player");
-            return (EntityPlayer) playerField.get(h);
-        } catch (Throwable t) {
-            return null;
-        }
+        return h.getPlayer();
     }
 
     static String simple(String owner) {

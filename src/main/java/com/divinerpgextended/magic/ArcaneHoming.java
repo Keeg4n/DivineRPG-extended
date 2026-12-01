@@ -39,7 +39,6 @@ public class ArcaneHoming {
 
     /** {projectile, owner, target, kind}. */
     private static final List<Object[]> LIVE = new ArrayList<Object[]>();
-    private static java.lang.reflect.Field seekTarget;
 
     static void track(EntityThrowable t, EntityPlayer owner, Entity target, int kind) {
         LIVE.add(new Object[] { new WeakReference<EntityThrowable>(t), owner, target, kind });
@@ -91,10 +90,7 @@ public class ArcaneHoming {
 
     static void setDivineTarget(EntityThrowable t, Entity target) {
         if (target == null || !(t instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return;
-        try {
-            if (seekTarget == null) seekTarget = cpw.mods.fml.relauncher.ReflectionHelper.findField(net.divinerpg.entities.base.EntityHeatSeekingProjectile.class, "target");
-            seekTarget.set(t, target);
-        } catch (Throwable ignored) {}
+        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) t).setTarget(target);
     }
 
     private static boolean alive(Entity e) {

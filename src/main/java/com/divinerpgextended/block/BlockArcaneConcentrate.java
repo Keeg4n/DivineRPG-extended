@@ -24,7 +24,6 @@ public class BlockArcaneConcentrate extends BlockFluidClassic {
 
     /** How much arcana per tick is restored to someone standing in the concentrate. */
     public static final float REGEN = 2.0F;
-    private static java.lang.reflect.Method props, regen;
 
     @SideOnly(Side.CLIENT)
     private IIcon still, flow;
@@ -45,15 +44,8 @@ public class BlockArcaneConcentrate extends BlockFluidClassic {
     @Override
     public void onEntityCollidedWithBlock(World w, int x, int y, int z, Entity e) {
         if (w.isRemote || !(e instanceof EntityPlayer)) return;
-        try {
-            if (props == null) {
-                Class<?> c = Class.forName("net.divinerpg.utils.events.ArcanaHelper");
-                props = c.getMethod("getProperties", EntityPlayer.class);
-                regen = c.getMethod("regen", float.class);
-            }
-            Object h = props.invoke(null, e);
-            if (h != null) regen.invoke(h, REGEN);
-        } catch (Throwable ignored) {}
+        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties((EntityPlayer) e);
+        if (h != null) h.regen(REGEN);
     }
 
     @Override

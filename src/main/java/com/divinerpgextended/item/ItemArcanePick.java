@@ -1,5 +1,6 @@
 package com.divinerpgextended.item;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import java.util.List;
 
 import net.minecraft.block.Block;
@@ -42,8 +43,6 @@ public class ItemArcanePick extends ItemPickaxe {
     public static final Boss[] DIVINE = { Boss.ANCIENT_ENTITY, Boss.WATCHER, Boss.KING_OF_SCORCHERS, Boss.TWILIGHT_DEMON, Boss.KAROT, Boss.ETERNAL_ARCHER,
         Boss.TWINS, Boss.SOUL_FIEND, Boss.VAMACHERON, Boss.DRAMIX, Boss.PARASECTA, Boss.WRECK, Boss.RAGLOK, Boss.LADY_LUNA };
     /** Arcana spawners (ArcanaBlocks fields). */
-    private static final String[] SPAWNERS = { "dungenSpawnerPrisoner", "razorbackSpawner", "deathHoundSpawner", "deathcryxSpawner",
-        "livingStatueSpawner", "roamerSpawner" };
     private static java.util.Set<Block> spawners;
 
     /** Charged: digs 3x3. */
@@ -69,15 +68,9 @@ public class ItemArcanePick extends ItemPickaxe {
     }
 
     public static synchronized java.util.Set<Block> spawners() {
-        if (spawners != null) return spawners;
-        java.util.Set<Block> s = new java.util.HashSet<Block>();
-        for (String n : SPAWNERS) {
-            try {
-                Object o = net.divinerpg.utils.blocks.ArcanaBlocks.class.getField(n).get(null);
-                if (o instanceof Block) s.add((Block) o);
-            } catch (Throwable ignored) {}
-        }
-        return spawners = s;
+        if (spawners == null) spawners = new java.util.HashSet<Block>(java.util.Arrays.asList(ArcanaBlocks.dungenSpawnerPrisoner, ArcanaBlocks.razorbackSpawner,
+            ArcanaBlocks.deathHoundSpawner, ArcanaBlocks.deathcryxSpawner, ArcanaBlocks.livingStatueSpawner, ArcanaBlocks.roamerSpawner));
+        return spawners;
     }
 
     private static java.util.Set<Block> locked;

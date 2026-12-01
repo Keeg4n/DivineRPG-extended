@@ -46,11 +46,9 @@ public class DummyGhost extends FakePlayer {
         public void sendPacket(net.minecraft.network.Packet p) {}
     }
 
-    /** The copy's arcana - straight into the field (Divine's setBarValue sends a packet over its own network, and the copy has no connection). */
+    /** The copy's arcana (the copy has no connection, so nothing is sent). */
     public static void setBar(net.divinerpg.utils.events.ArcanaHelper h, float v) {
-        try {
-            ReflectionHelper.setPrivateValue(net.divinerpg.utils.events.ArcanaHelper.class, h, v, "barValue");
-        } catch (Throwable ignored) {}
+        h.setBarValue(v);
     }
 
     @Override

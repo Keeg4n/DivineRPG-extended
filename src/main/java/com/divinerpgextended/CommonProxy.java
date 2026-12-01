@@ -519,12 +519,6 @@ public class CommonProxy {
         com.divinerpgextended.perk.ColorGear.setup();
         com.divinerpgextended.perk.MeleeRoles.setup();
         com.divinerpgextended.world.ForeignTweaks.apply(); // bedrock armor, Tinkers islands
-        // Divine checks for updates with a network request in the server thread without a timeout when a player joins: no answer - the server hangs
-        try {
-            net.divinerpg.utils.config.ConfigurationHelper.class.getField("updateChecker").setBoolean(null, false);
-        } catch (Exception ignored) {
-            // no such setting - nothing to disable
-        }
         // entrance to Vethea - the Nightmare Bed only with the Spirit of the Universe
         removeRecipes(net.divinerpg.utils.items.VetheaItems.nightmareBed);
         com.divinerpgextended.halite.HaliteRecipes.register();

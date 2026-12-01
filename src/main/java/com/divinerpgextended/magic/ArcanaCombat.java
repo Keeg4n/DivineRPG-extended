@@ -239,11 +239,10 @@ public class ArcanaCombat {
         b.motionZ = dz / len * v;
     }
 
-    private static java.lang.reflect.Field seekTarget;
 
     /**
      * Merik's missile near an Arcana boss immediately targets it (Divine takes the nearest living one and does not change the target while it is alive:
-     * a minion or a partner nearby led the missile away). Dramix's invisibility does not hinder homing. Public for the autotest.
+     * a minion or a partner nearby led the missile away). Dramix's invisibility does not hinder homing.
      */
     public static net.minecraft.entity.Entity aimAtArcanaBoss(EntityThrowable missile) {
         net.minecraft.entity.Entity best = null;
@@ -257,14 +256,9 @@ public class ArcanaCombat {
                 best = b;
             }
         }
-        if (best == null) return null;
-        try {
-            if (seekTarget == null) seekTarget = cpw.mods.fml.relauncher.ReflectionHelper.findField(net.divinerpg.entities.base.EntityHeatSeekingProjectile.class, "target");
-            seekTarget.set(missile, best);
-            return best;
-        } catch (Throwable ex) {
-            return null; // no field - homes in as in Divine
-        }
+        if (best == null || !(missile instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return null;
+        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) missile).setTarget(best);
+        return best;
     }
 
     /** A mage shoots once every 1-1.5 s and only when seeing the target. */

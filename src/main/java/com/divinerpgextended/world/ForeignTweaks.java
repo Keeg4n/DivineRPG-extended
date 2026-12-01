@@ -39,21 +39,10 @@ public final class ForeignTweaks {
      */
     public static int bedrockUnbreakable() {
         int n = 0;
-        java.lang.reflect.Field flag = null;
-        try {
-            flag = net.divinerpg.items.base.ItemDivineArmor.class.getDeclaredField("unbreakable");
-            flag.setAccessible(true);
-        } catch (Exception ex) {
-            DivineRPGExtended.LOG.warn("Bedrock armor: Divine has no unbreakable flag, adjusting durability only - " + ex);
-        }
         for (Item i : new Item[] { VanillaItemsArmor.bedrockHelmet, VanillaItemsArmor.bedrockBody, VanillaItemsArmor.bedrockLegs, VanillaItemsArmor.bedrockBoots }) {
             if (i == null) continue;
             i.setMaxDamage(0);
-            try {
-                if (flag != null && flag.getDeclaringClass().isInstance(i)) flag.setBoolean(i, true);
-            } catch (Exception ignored) {
-                // the tooltip stays the same, there is no wear anyway
-            }
+            if (i instanceof net.divinerpg.items.base.ItemDivineArmor) ((net.divinerpg.items.base.ItemDivineArmor) i).setUnbreakable(true);
             n++;
         }
         return n;
@@ -69,10 +58,6 @@ public final class ForeignTweaks {
     public static int jackSetsArmor() {
         int n = 0;
         try {
-            java.lang.reflect.Field full = net.divinerpg.items.base.ItemDivineArmor.class.getDeclaredField("fullReduction");
-            java.lang.reflect.Field part = net.divinerpg.items.base.ItemDivineArmor.class.getDeclaredField("damageReduction");
-            full.setAccessible(true);
-            part.setAccessible(true);
             Object[][] sets = {
                 { Config.skelemanArmor, VanillaItemsArmor.skelemanHelmet, VanillaItemsArmor.skelemanBody, VanillaItemsArmor.skelemanLegs, VanillaItemsArmor.skelemanBoots },
                 { Config.jackOManArmor, VanillaItemsArmor.jackOManHelmet, VanillaItemsArmor.jackOManBody, VanillaItemsArmor.jackOManLegs, VanillaItemsArmor.jackOManBoots },
@@ -83,9 +68,8 @@ public final class ForeignTweaks {
                 if (pct <= 0) continue;
                 for (int i = 1; i < set.length; i++) {
                     if (!(set[i] instanceof net.divinerpg.items.base.ItemDivineArmor)) continue;
-                    net.minecraft.item.ItemArmor a = (net.minecraft.item.ItemArmor) set[i];
-                    full.setInt(a, pct);
-                    part.setDouble(a, pct / 100.0 * SHARE[a.armorType] / 24.0);
+                    net.divinerpg.items.base.ItemDivineArmor a = (net.divinerpg.items.base.ItemDivineArmor) set[i];
+                    a.setReduction(pct, pct / 100.0 * SHARE[a.armorType] / 24.0);
                     n++;
                 }
             }

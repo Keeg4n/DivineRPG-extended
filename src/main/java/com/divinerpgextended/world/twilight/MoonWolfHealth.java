@@ -17,11 +17,7 @@ public class MoonWolfHealth {
 
     static double wild() {
         if (wild < 0) {
-            try {
-                wild = net.divinerpg.entities.base.EntityStats.class.getField("moonWolfHealth").getDouble(null);
-            } catch (Throwable t) {
-                wild = 0;
-            }
+            wild = net.divinerpg.entities.base.EntityStats.moonWolfHealth;
             if (wild <= 0) wild = 200;
         }
         return wild;
