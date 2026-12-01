@@ -17,7 +17,6 @@ import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -166,8 +165,7 @@ public class MeleeRoles {
         ColdHandler.NET.registerMessage(SyncHandler.class, Sync.class, 21, Side.CLIENT);
     }
 
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(Config.meleeRoles, Config.meleeRolesPvp), (EntityPlayerMP) e.player);
     }
 

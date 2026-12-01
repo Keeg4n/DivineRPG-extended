@@ -45,7 +45,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.trinket.Trinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -347,8 +346,7 @@ public class VetheaFloors {
         }
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         STATE.remove(e.player.getUniqueID());
     }
 

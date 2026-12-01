@@ -12,7 +12,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.registry.ModBlocks;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
@@ -59,8 +58,7 @@ public class Campfire {
     }
 
     /** Respawn: if a campfire is remembered, stands and burns - move to it. */
-    @SubscribeEvent
-    public void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.player instanceof EntityPlayerMP) || e.player.worldObj.isRemote) return;
         respawn((EntityPlayerMP) e.player);
     }

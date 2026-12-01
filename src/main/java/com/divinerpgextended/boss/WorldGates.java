@@ -30,7 +30,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
 import com.divinerpgextended.registry.ModItems;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -171,8 +170,7 @@ public class WorldGates {
         }
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         SAFE.remove(e.player.getUniqueID());
         SCANS.remove(e.player.getUniqueID());
     }

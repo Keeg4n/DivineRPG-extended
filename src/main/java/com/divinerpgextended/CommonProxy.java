@@ -67,6 +67,7 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.tick.Ticks()); // all timed rules, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.EntityRules()); // entities in the world, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PlayerActions()); // what players do, in order
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.PlayerSessions()); // logins, logouts, respawns, in order
         com.divinerpgextended.core.EventHub.forge(arcanaCombat);
         com.divinerpgextended.core.EventHub.fml(arcanaCombat);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark
@@ -87,12 +88,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(miniBosses);
         com.divinerpgextended.perk.RangedRoles ranged = new com.divinerpgextended.perk.RangedRoles();
         com.divinerpgextended.core.EventHub.forge(ranged);
-        com.divinerpgextended.perk.MeleeRoles meleeRoles = new com.divinerpgextended.perk.MeleeRoles();
-        com.divinerpgextended.core.EventHub.forge(meleeRoles);
-        com.divinerpgextended.core.EventHub.fml(meleeRoles);
-        com.divinerpgextended.perk.DreEnchants enchants = new com.divinerpgextended.perk.DreEnchants();
-        com.divinerpgextended.core.EventHub.forge(enchants);
-        com.divinerpgextended.core.EventHub.fml(enchants);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.EnderGear());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.TorchWards());
@@ -113,20 +108,12 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(railAdopt);
         com.divinerpgextended.core.EventHub.fml(railAdopt);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
-        com.divinerpgextended.world.twilight.Campfire campfire = new com.divinerpgextended.world.twilight.Campfire();
-        com.divinerpgextended.core.EventHub.forge(campfire);
-        com.divinerpgextended.core.EventHub.fml(campfire);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PopulationResend.Installer());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.SkyRepair());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.ScatterGen.Init());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.VanillaClearance());
-        com.divinerpgextended.boss.WorldGates worldGates = new com.divinerpgextended.boss.WorldGates();
-        com.divinerpgextended.core.EventHub.forge(worldGates);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.halite.HaliteDrops());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockJungleOre.Handler());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(worldGates);
         com.divinerpgextended.perk.OverHealth overHealth = new com.divinerpgextended.perk.OverHealth();
         com.divinerpgextended.core.EventHub.forge(overHealth);
         IceikaCombat iceikaCombat = new IceikaCombat();
@@ -158,12 +145,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.FishingEvents());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.arcana.MerikForge());
         com.divinerpgextended.bestiary.Bestiary.registerMessages();
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.boss.ProgressSync());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.trinket.DoubleJump());
         com.divinerpgextended.perk.RelicEffects relics = new com.divinerpgextended.perk.RelicEffects(); // items from the world reliquaries
         com.divinerpgextended.core.EventHub.forge(relics);
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
@@ -177,38 +158,8 @@ public class CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(socketGuard);
-        com.divinerpgextended.arcana.Vatticus vatticus = new com.divinerpgextended.arcana.Vatticus();
-        com.divinerpgextended.core.EventHub.forge(vatticus);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(vatticus);
-        com.divinerpgextended.arcana.WarGeneral general = new com.divinerpgextended.arcana.WarGeneral();
-        com.divinerpgextended.core.EventHub.forge(general);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(general);
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
-        com.divinerpgextended.core.EventHub.forge(nightmare);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(nightmare);
-        com.divinerpgextended.vethea.NightmareHands hands = new com.divinerpgextended.vethea.NightmareHands(); // other people's stuff on right click and area effects during sleep
-        com.divinerpgextended.core.EventHub.forge(hands);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(hands);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.vethea.NightmareBaubles()); // other people's accessories during sleep
-        com.divinerpgextended.vethea.VetheaFloors floors = new com.divinerpgextended.vethea.VetheaFloors();
-        com.divinerpgextended.core.EventHub.forge(floors);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(floors);
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.VetheaCombat());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new com.divinerpgextended.vethea.VetheaStash());
         com.divinerpgextended.debug.DebugEvents debug = new com.divinerpgextended.debug.DebugEvents();
         com.divinerpgextended.core.EventHub.forge(debug);
         com.divinerpgextended.debug.DebugWatch watch = new com.divinerpgextended.debug.DebugWatch();

@@ -207,8 +207,7 @@ public final class Easter {
             }
         }
 
-        @SubscribeEvent
-        public void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
+        public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
             if (e.player instanceof net.minecraft.entity.player.EntityPlayerMP)
                 com.divinerpgextended.cold.ColdHandler.NET.sendTo(new Toggle(com.divinerpgextended.Config.easterEggs), (net.minecraft.entity.player.EntityPlayerMP) e.player);
         }

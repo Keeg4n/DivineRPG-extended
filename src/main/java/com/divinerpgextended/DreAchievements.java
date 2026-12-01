@@ -168,8 +168,7 @@ public final class DreAchievements {
             }
         }
 
-        @SubscribeEvent
-        public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
             check(e.player);
         }
 

@@ -7,7 +7,6 @@ import net.minecraft.entity.player.EntityPlayerMP;
 
 import com.divinerpgextended.cold.ColdHandler;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -46,8 +45,7 @@ public class ProgressSync {
         if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Mask(BossProgress.mask(p), com.divinerpgextended.vethea.VetheaFloors.dreamMask(p)), (EntityPlayerMP) p);
     }
 
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         send(e.player);
     }
 

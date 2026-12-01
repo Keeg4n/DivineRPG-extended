@@ -14,7 +14,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
@@ -113,8 +112,7 @@ public class NightmareHands {
         Nightmare.hint(p, "area");
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         DIGGING.remove(e.player.getUniqueID());
     }
 }

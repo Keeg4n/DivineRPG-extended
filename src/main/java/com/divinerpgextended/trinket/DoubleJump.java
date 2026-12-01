@@ -240,8 +240,7 @@ public class DoubleJump {
         }
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         STATE.remove(e.player.getUniqueID());
     }
 

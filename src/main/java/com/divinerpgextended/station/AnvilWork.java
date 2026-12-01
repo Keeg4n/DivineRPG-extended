@@ -50,8 +50,7 @@ public class AnvilWork extends InventoryBasic {
     /** Leaving the server and death with an open anvil or corruption altar - close the window while the player's items are still in place. */
     public static class Events {
 
-        @SubscribeEvent
-        public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
             close(e.player);
         }
 

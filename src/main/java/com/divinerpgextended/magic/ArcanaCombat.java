@@ -25,8 +25,6 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -475,8 +473,7 @@ public class ArcanaCombat {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         ArcanaHelper h = ArcanaHelper.getProperties(e.player);
         if (h == null) return;
         NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
@@ -484,8 +481,7 @@ public class ArcanaCombat {
         e.player.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, ps);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
         if (ps.hasKey(SAVED)) e.player.getEntityData().setFloat(SAVED, ps.getFloat(SAVED));
     }

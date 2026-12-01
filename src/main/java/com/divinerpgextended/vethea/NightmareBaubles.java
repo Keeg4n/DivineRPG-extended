@@ -11,7 +11,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -120,8 +119,7 @@ public class NightmareBaubles {
     }
 
     /** Leaving the server: put back on what the nightmare took off, so that the save goes out as it was. */
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         ItemStack[] m = MASKED.remove(e.player.getUniqueID());
         if (m == null) return;
         IInventory inv = real(e.player);

@@ -14,7 +14,6 @@ import org.apache.logging.log4j.Logger;
 
 import com.divinerpgextended.Config;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -48,8 +47,7 @@ public class VetheaStash {
         p.addChatMessage(c);
     }
 
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!e.player.worldObj.isRemote) migrate(e.player);
     }
 

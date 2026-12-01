@@ -30,7 +30,6 @@ import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.station.AltarEnchant;
 import com.divinerpgextended.vethea.WeaponKind;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -301,13 +300,11 @@ public final class DreEnchants {
             HURT.put(e.entityLiving.getUniqueID(), e.entityLiving.worldObj.getTotalWorldTime());
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         HURT.remove(e.player.getUniqueID());
     }
 
-    @SubscribeEvent
-    public void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new Sync(true), (EntityPlayerMP) e.player);
     }
 

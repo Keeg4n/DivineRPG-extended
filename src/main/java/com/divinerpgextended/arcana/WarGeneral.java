@@ -27,7 +27,6 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -307,25 +306,21 @@ public class WarGeneral {
     }
 
     /** The modifier is not saved to the player file: on leaving we remember the health, otherwise on join it will be cut to 20. */
-    @SubscribeEvent
-    public void onLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent e) {
         e.player.getEntityData().setFloat(SAVED_HP, e.player.getHealth());
     }
 
-    @SubscribeEvent
-    public void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
+    public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
         if (e.player.worldObj.isRemote) return;
         applyHearts(e.player, true);
         if (e.player.getEntityData().hasKey(SAVED_HP)) e.player.getEntityData().setFloat(RESTORE_HP, e.player.getEntityData().getFloat(SAVED_HP));
     }
 
-    @SubscribeEvent
-    public void onRespawn(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent e) {
+    public static void onRespawn(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent e) {
         if (!e.player.worldObj.isRemote) applyHearts(e.player, true);
     }
 
-    @SubscribeEvent
-    public void onDimension(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent e) {
+    public static void onDimension(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!e.player.worldObj.isRemote) applyHearts(e.player, true);
     }
 }

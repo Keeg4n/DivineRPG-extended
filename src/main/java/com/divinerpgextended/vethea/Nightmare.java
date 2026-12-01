@@ -46,7 +46,6 @@ import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.registry.GameData;
 
@@ -190,13 +189,11 @@ public class Nightmare {
         p.addChatMessage(c);
     }
 
-    @SubscribeEvent
-    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         HINTS.remove(e.player.getUniqueID());
     }
 
-    @SubscribeEvent
-    public void onEnter(PlayerEvent.PlayerChangedDimensionEvent e) {
+    public static void onEnter(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (e.toDim == ConfigurationHelper.vethea && Config.vetheaNightmare) {
             Set<String> seen = HINTS.get(e.player.getUniqueID());
             if (seen != null) seen.remove("enter");
