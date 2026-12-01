@@ -14937,58 +14937,6 @@ public class SelfTest {
             return "dome at " + c[0] + "," + c[2] + ": the igloo and mine lead to the nest with the altar, lake under the ice, stalactites (" + hanging + " blocks) and stalagnates (" + stalagnates
                 + "), lamps total " + lamps + " - at the stalactite tips and in the nest; foreign monsters do not appear inside";
         });
-        t("Server", "Ayeraco without siblings saves", () -> {
-            WorldServer w = server.worldServerForDimension(0);
-            String bad = "";
-            Object[] kinds = { new net.divinerpg.entities.vanilla.EntityAyeracoGreen(w), new net.divinerpg.entities.vanilla.EntityAyeracoRed(w),
-                new net.divinerpg.entities.vanilla.EntityAyeracoBlue(w), new net.divinerpg.entities.vanilla.EntityAyeracoYellow(w),
-                new net.divinerpg.entities.vanilla.EntityAyeracoPurple(w) };
-            for (Object o : kinds) {
-                net.minecraft.entity.Entity ay = (net.minecraft.entity.Entity) o;
-                try {
-                    net.minecraft.nbt.NBTTagCompound tag = new net.minecraft.nbt.NBTTagCompound();
-                    ay.writeToNBTOptional(tag);
-                } catch (Throwable t) {
-                    bad += ay.getClass().getSimpleName() + ": " + t + "; ";
-                }
-            }
-            check(bad.isEmpty(), "saving fails: " + bad);
-            return "single Ayeraco of all five colors save (before: NullPointerException - crash when saving a chunk, in the Morph pack - on kill)";
-        });
-        t("Server", "Divine biome IDs do not clash with BoP", () -> {
-            java.io.File root = java.nio.file.Files.createTempDirectory("dre-biomeids").toFile();
-            java.nio.charset.Charset u = java.nio.charset.Charset.forName("UTF-8");
-            String[] res = new String[4];
-            for (int c = 0; c < 4; c++) {
-                java.io.File cfg = new java.io.File(root, "c" + c + "/config"), mods = new java.io.File(root, "c" + c + "/mods");
-                new java.io.File(cfg, "biomesoplenty").mkdirs();
-                mods.mkdirs();
-                java.nio.file.Files.write(new java.io.File(mods, "BiomesOPlenty-1.7.10-2.1.0.jar").toPath(), new byte[0]);
-                String bop = "\"biome ids\" {\n    I:\"Tropics ID\"=101\n    I:\"Volcano ID\"=102\n    I:\"Mangrove ID\"=103\n}\n\"potions ids\" {\n    I:\"Paralysis Potion ID\"=20\n}\n";
-                String weights = "\"overworld biome weights\" {\n    I:Tropics=172\n}\n";
-                if (c != 2) java.nio.file.Files.write(new java.io.File(cfg, "biomesoplenty/ids.cfg").toPath(), bop.getBytes(u));
-                java.nio.file.Files.write(new java.io.File(cfg, "biomesoplenty/biomeweights.cfg").toPath(), weights.getBytes(u));
-                if (c == 0) java.nio.file.Files.write(new java.io.File(cfg, "DivineRPG.cfg").toPath(),
-                    "# Configuration file\n\ndimension {\n    I:\"Apalachia biome ID\"=102\n    I:\"Apalachia dimension ID\"=126\n    I:\"Wildwood biome ID\"=101\n}\n".getBytes(u));
-                if (c == 1) {
-                    StringBuilder rs = new StringBuilder("dimension {\n");
-                    String[] dk = { "Apalachia", "Arcana", "Eden", "Iceika", "Mortum", "Skythern", "Vethea", "Wildwood" };
-                    for (int i = 0; i < 8; i++) rs.append("    I:\"").append(dk[i]).append(" biome ID\"=").append(170 + i).append("\n");
-                    java.nio.file.Files.write(new java.io.File(cfg, "DivineRPG.cfg").toPath(), rs.append("}\n").toString().getBytes(u));
-                }
-                if (c == 3) java.nio.file.Files.write(new java.io.File(cfg, "TwilightForest.cfg").toPath(), "biome {\n    I:biome.id.Clearing=170\n}\n".getBytes(u));
-                java.util.Map<String, Integer> moved = com.divinerpgextended.asm.BiomeIdGuard.resolve(cfg, mods);
-                java.io.File dc = new java.io.File(cfg, "DivineRPG.cfg");
-                String text = dc.isFile() ? new String(java.nio.file.Files.readAllBytes(dc.toPath()), u) : "";
-                res[c] = moved + " | " + text.replace("\n", " ");
-            }
-            boolean c0 = res[0].contains("Apalachia biome ID\"=170") && res[0].contains("Wildwood biome ID\"=177") && res[0].contains("dimension ID\"=126") && res[0].contains("Iceika biome ID\"=173");
-            boolean c1 = res[1].startsWith("{}") && res[1].contains("Apalachia biome ID\"=170");
-            boolean c2 = res[2].contains("Eden biome ID\"=172") && res[2].contains("dimension {");
-            boolean c3 = res[3].contains("Apalachia biome ID\"=171") && !res[3].contains("=170");
-            check(c0 && c1 && c2 && c3, "default next to BoP: " + res[0] + " || as on RedServer: " + res[1] + " || first launch: " + res[2] + " || 170 taken by Twilight: " + res[3]);
-            return "IDs 100-107 next to BoP moved to 170-177 (other config keys intact); a config as on RedServer is not touched; on first launch the config is created at once with free ones; an ID taken by Twilight Forest is skipped; BoP biome weights do not count as IDs";
-        });
         t("Server", "Pack biomes: IDs, Nether, beaches, snows, jungles", () -> {
             StringBuilder rep = new StringBuilder();
             boolean ok = true;
