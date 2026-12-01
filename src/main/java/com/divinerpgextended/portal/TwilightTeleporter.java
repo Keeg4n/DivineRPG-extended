@@ -26,6 +26,11 @@ public class TwilightTeleporter extends DivineTeleporter {
 
     /** How far to look for an island for a new portal in island worlds. */
     static final int ISLAND_SEARCH = 112;
+    /**
+     * Chunks the island search may generate: the target chunk and its neighbors within this many chunks (the arriving player loads them
+     * anyway). Farther it reads only chunks that already exist: over the void of Skythern it used to generate up to 15 x 15 chunks.
+     */
+    static final int ISLAND_GENERATE = 1;
 
     /**
      * A new portal on this side: its frame (and platform) is marked - when mined, it drops nothing ({@link PortalFrames}).
@@ -56,6 +61,8 @@ public class TwilightTeleporter extends DivineTeleporter {
     /**
      * The nearest flat area of an island (5 x 5, height difference no more than 1, at least 3 blocks of ground under it) within the radius
      * {@link #ISLAND_SEARCH}: {x, ground y, z}; null - none (then as in Divine). Under the entry point itself there is an island - that is it.
+     * Only areas in chunks that may be read ({@link #readable}): islands within 12 blocks are always seen, farther ones in the target chunk
+     * and its neighbors or in chunks generated before.
      */
     int[] island(com.divinerpgextended.world.twilight.TwilightWorld tw, int x0, int z0) {
         return island(tw, x0, z0, null);
@@ -63,23 +70,41 @@ public class TwilightTeleporter extends DivineTeleporter {
 
     /** The same, only where the player may build (null - anywhere). */
     int[] island(com.divinerpgextended.world.twilight.TwilightWorld tw, int x0, int z0, net.minecraft.entity.player.EntityPlayer pl) {
+        int cx0 = (x0 - ISLAND_SEARCH - 2) >> 4, cz0 = (z0 - ISLAND_SEARCH - 2) >> 4;
+        boolean[][] ok = readable(x0, z0, cx0, cz0);
         for (int r = 0; r <= ISLAND_SEARCH; r += 4) {
-            int[] best = null;
-            double bd = Double.MAX_VALUE;
+            java.util.List<int[]> flats = new java.util.ArrayList<int[]>();
             for (int dx = -r; dx <= r; dx += 4) for (int dz = -r; dz <= r; dz += 4) {
                 if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue; // only the ring of radius r
                 int x = x0 + dx, z = z0 + dz;
+                if (!ok[((x - 2) >> 4) - cx0][((z - 2) >> 4) - cz0] || !ok[((x + 2) >> 4) - cx0][((z - 2) >> 4) - cz0]
+                    || !ok[((x - 2) >> 4) - cx0][((z + 2) >> 4) - cz0] || !ok[((x + 2) >> 4) - cx0][((z + 2) >> 4) - cz0]) continue;
                 int y = flat(tw, x, z);
-                if (y < 0 || pl != null && !free(pl, x, y + 1, z)) continue;
-                double d = dx * dx + dz * dz;
-                if (d < bd) {
-                    bd = d;
-                    best = new int[] { x, y, z };
-                }
+                if (y >= 0) flats.add(new int[] { x, y, z, dx * dx + dz * dz });
             }
-            if (best != null) return best;
+            // the nearest first, equal ones in scan order (a stable sort) - as before; the build check reads 16 blocks around a point, so it
+            // is made in that order only until the first point that passes
+            flats.sort((a, b) -> Integer.compare(a[3], b[3]));
+            for (int[] f : flats) if (pl == null || free(pl, f[0], f[1] + 1, f[2])) return new int[] { f[0], f[1], f[2] };
         }
         return null;
+    }
+
+    /**
+     * Which chunks the island search may read, [cx - cx0][cz - cz0]: those that already exist (loaded or saved - Divine's portal search has
+     * just loaded them) and the target chunk with its neighbors within {@link #ISLAND_GENERATE}. Reading any other would generate it.
+     */
+    private boolean[][] readable(int x0, int z0, int cx0, int cz0) {
+        ChunkProviderServer cps = worldServerInstance.theChunkProviderServer;
+        IChunkLoader loader = cps.currentChunkLoader;
+        int n = ((x0 + ISLAND_SEARCH + 2) >> 4) - cx0 + 1, m = ((z0 + ISLAND_SEARCH + 2) >> 4) - cz0 + 1;
+        boolean[][] ok = new boolean[n][m];
+        for (int i = 0; i < n; i++) for (int k = 0; k < m; k++) {
+            int cx = cx0 + i, cz = cz0 + k;
+            ok[i][k] = Math.abs(cx - (x0 >> 4)) <= ISLAND_GENERATE && Math.abs(cz - (z0 >> 4)) <= ISLAND_GENERATE || cps.chunkExists(cx, cz)
+                || loader instanceof AnvilChunkLoader && ((AnvilChunkLoader) loader).chunkExists(worldServerInstance, cx, cz);
+        }
+        return ok;
     }
 
     /** Divine builds within 16 blocks of the point: the player may build at the point and 16 blocks around it (spawn protection, regions). */
