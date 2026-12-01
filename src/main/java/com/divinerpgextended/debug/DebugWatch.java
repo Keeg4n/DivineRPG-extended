@@ -42,6 +42,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * <li>inventory changes every tick with a window open - trades, rewards, spending;</li>
  * <li>accessory changes, achievements, the appearance of bosses and merchants nearby.</li>
  * </ul>
+ * On the buses only while someone has debugging on ({@link Debug#start}).
  */
 public class DebugWatch {
 
@@ -109,6 +110,13 @@ public class DebugWatch {
         LIVE.remove(e.player.getUniqueID());
         INV.remove(e.player.getUniqueID());
         ACC.remove(e.player.getUniqueID());
+    }
+
+    /** Debugging is off for the last one: nobody's records are kept (onLogout, which dropped them, is off the bus now). */
+    static void cleanup() {
+        LIVE.clear();
+        INV.clear();
+        ACC.clear();
     }
 
     // ---------------- Inventory and accessories ----------------

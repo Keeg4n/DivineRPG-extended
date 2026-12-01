@@ -23,7 +23,6 @@ import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.client.ClientCommandHandler;
 import net.minecraftforge.common.MinecraftForge;
@@ -69,11 +68,7 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
-        com.divinerpgextended.debug.DebugClient debugClient = new com.divinerpgextended.debug.DebugClient();
-        com.divinerpgextended.core.EventHub.forge(debugClient);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(debugClient);
+        // DebugClient is on the buses only while the server has /dredebug on for this player (Debug.StateHandler)
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWanderer.class, new com.divinerpgextended.client.RenderWanderer());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.dummy.EntityTrainingDummy.class, new com.divinerpgextended.client.RenderTrainingDummy());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityCharon.class, new com.divinerpgextended.client.RenderCharon());

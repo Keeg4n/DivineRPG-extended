@@ -16,6 +16,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.EventHub;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -26,7 +27,8 @@ import cpw.mods.fml.relauncher.Side;
  * Debugging for the modpack: /dredebug. For the player who turned it on, details of damage, healing, effects and addon mechanics go to
  * chat, and everything (plus actions, keys and state snapshots) goes to a CSV in logs/dre-debug.
  * <p>
- * Addon mechanics report themselves through {@link #note}: this is cheap while nobody has turned debugging on.
+ * Addon mechanics report themselves through {@link #note}: this is cheap while nobody has turned debugging on. The debug listeners
+ * ({@link DebugEvents}, {@link DebugWatch}, on the client {@link DebugClient}) are on the event buses only while debugging is on.
  */
 public final class Debug {
 
@@ -48,6 +50,49 @@ public final class Debug {
 
     public static boolean any() {
         return !ON.isEmpty();
+    }
+
+    /** Debugging on for the player (his flags stay if it already was on); the first one puts the debug listeners on the buses. */
+    static Flags start(EntityPlayerMP p) {
+        Flags f = ON.get(p.getUniqueID());
+        if (f == null) ON.put(p.getUniqueID(), f = new Flags());
+        listen();
+        return f;
+    }
+
+    /** Debugging off for the player; after the last one the debug listeners leave the buses. */
+    static void stop(EntityPlayerMP p) {
+        ON.remove(p.getUniqueID());
+        listen();
+    }
+
+    /** The server's debug listeners: made once, on the buses only while someone has debugging on. */
+    private static DebugEvents events;
+    private static DebugWatch watch;
+    private static boolean listening;
+
+    /**
+     * Puts the server's debug listeners on the buses or takes them off. They go on in the same order as they did at init, after the
+     * add-on's rules: DebugEvents catches a hit first (HIGHEST) and reports it last (LOWEST, cancelled hits too), around the combat
+     * pipeline.
+     */
+    private static void listen() {
+        boolean on = any();
+        if (on == listening) return;
+        listening = on;
+        if (events == null) {
+            events = new DebugEvents();
+            watch = new DebugWatch();
+        }
+        if (on) {
+            EventHub.forge(events);
+            EventHub.forge(watch);
+            EventHub.fml(watch);
+            EventHub.fml(events);
+        } else {
+            EventHub.off(events);
+            EventHub.off(watch);
+        }
     }
 
     static Flags flags(Entity e) {
@@ -123,6 +168,7 @@ public final class Debug {
         @Override
         public IMessage onMessage(State msg, MessageContext ctx) {
             clientOn = msg.on;
+            DebugClient.sync(); // the client's debug listeners follow it
             return null;
         }
     }

@@ -9,17 +9,55 @@ import net.minecraftforge.client.event.GuiOpenEvent;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
+import com.divinerpgextended.core.EventHub;
+
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Client part of debugging: keys, mouse buttons and windows go to logs/dre-debug/...-client.csv while the server has debugging on. */
+/**
+ * Client part of debugging: keys, mouse buttons and windows go to logs/dre-debug/...-client.csv while the server has debugging on. Only
+ * then are its listeners on the buses ({@link #sync}).
+ */
 @SideOnly(Side.CLIENT)
 public class DebugClient {
 
+    /** The one instance; it is on the buses only while {@link Debug#clientOn}. */
+    private static final DebugClient INSTANCE = new DebugClient();
+    private static boolean listening;
+
+    /**
+     * Puts the listeners on the buses or takes them off (and closes the file) to match {@link Debug#clientOn}. On the game thread: the
+     * server's message comes on the network thread, then this runs with the next tick.
+     */
+    static void sync() {
+        Minecraft.getMinecraft().func_152344_a(new Runnable() {
+
+            @Override
+            public void run() {
+                boolean on = Debug.clientOn;
+                if (on == listening) return;
+                listening = on;
+                if (on) {
+                    EventHub.forge(INSTANCE);
+                    EventHub.fml(INSTANCE);
+                } else {
+                    EventHub.off(INSTANCE);
+                    INSTANCE.closeLog();
+                }
+            }
+        });
+    }
+
     private DebugLog log;
+
+    private void closeLog() {
+        if (log == null) return;
+        log.close();
+        log = null;
+    }
 
     private DebugLog log() {
         if (log == null) log = new DebugLog(Minecraft.getMinecraft().mcDataDir, "client");
@@ -190,16 +228,13 @@ public class DebugClient {
         return b.toString();
     }
 
-    /** Once a second - to disk; debugging turned off - close the file. */
+    /** Once a second - to disk; left the world or debugging turned off - close the file and leave the buses. */
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         if (Minecraft.getMinecraft().thePlayer == null) Debug.clientOn = false;
         if (!Debug.clientOn) {
-            if (log != null) {
-                log.close();
-                log = null;
-            }
+            sync(); // on the game thread already: right away
             return;
         }
         if (Minecraft.getMinecraft().thePlayer.ticksExisted % 20 == 0 && log != null) log.flush();

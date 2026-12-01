@@ -38,7 +38,7 @@ public class CommandDreDebug extends CommandBase {
         String op = args.length == 0 ? "status" : args[0].toLowerCase();
         Debug.Flags f = Debug.ON.get(p.getUniqueID());
         if (op.equals("on")) {
-            if (f == null) Debug.ON.put(p.getUniqueID(), f = new Debug.Flags());
+            f = Debug.start(p);
             Debug.sendState(p, f.file);
             DebugWatch.tap(p);
             Debug.file(p, "debug", "on", "");
@@ -47,7 +47,7 @@ public class CommandDreDebug extends CommandBase {
         }
         if (op.equals("off")) {
             if (f != null) Debug.file(p, "debug", "off", "");
-            Debug.ON.remove(p.getUniqueID());
+            Debug.stop(p);
             Debug.sendState(p, false);
             DebugEvents.cleanup();
             Debug.chat(p, EnumChatFormatting.GRAY, "Debug is off.");
@@ -58,7 +58,7 @@ public class CommandDreDebug extends CommandBase {
             return;
         }
         if (args.length < 2) throw new WrongUsageException(getCommandUsage(sender));
-        if (f == null) Debug.ON.put(p.getUniqueID(), f = new Debug.Flags());
+        f = Debug.start(p);
         boolean v = flag(args[1]);
         if (op.equals("chat")) f.chat = v;
         else if (op.equals("file")) f.file = v;

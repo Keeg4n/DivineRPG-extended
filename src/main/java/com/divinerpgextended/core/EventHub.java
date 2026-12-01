@@ -12,7 +12,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 /**
  * The only place where the add-on's event handlers are registered. {@link #forge} and {@link #fml} put the object on the same bus as
  * before; on top of that the object's methods marked {@link OnLivingUpdate} go to {@link LivingUpdates} (once per object, whichever bus
- * it is registered on).
+ * it is registered on). {@link #off} takes a handler that listens only for a while (/dredebug) off the buses again.
  */
 public final class EventHub {
 
@@ -34,7 +34,17 @@ public final class EventHub {
         return handler;
     }
 
-    private static void scan(Object handler) {
+    /**
+     * Take the handler off both buses (a bus it is not on is skipped). Its {@link OnLivingUpdate} methods stay: such a handler must not
+     * have them.
+     */
+    public static void off(Object handler) {
+        MinecraftForge.EVENT_BUS.unregister(handler);
+        FMLCommonHandler.instance().bus().unregister(handler);
+    }
+
+    /** Synchronized: the debug handlers are put on at run time, by the server thread and the client thread of one game. */
+    private static synchronized void scan(Object handler) {
         if (!SCANNED.add(handler)) return;
         for (Method m : handler.getClass().getMethods()) {
             OnLivingUpdate a = m.getAnnotation(OnLivingUpdate.class);

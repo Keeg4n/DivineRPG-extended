@@ -152,16 +152,7 @@ public class CommonProxy {
             .register(socketGuard);
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.VetheaCombat());
-        com.divinerpgextended.debug.DebugEvents debug = new com.divinerpgextended.debug.DebugEvents();
-        com.divinerpgextended.core.EventHub.forge(debug);
-        com.divinerpgextended.debug.DebugWatch watch = new com.divinerpgextended.debug.DebugWatch();
-        com.divinerpgextended.core.EventHub.forge(watch);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(watch);
-        FMLCommonHandler.instance()
-            .bus()
-            .register(debug);
+        // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)
         fishingRecipes();
         DreAchievements.register();
         DreAchievements.Handler achievements = new DreAchievements.Handler();

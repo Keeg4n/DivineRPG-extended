@@ -53,7 +53,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * Server part of debugging. A hit goes through steps: the attack event (can be cancelled), the damage event (perks, sets,
  * accessories change the number), then Minecraft armor, resistance and absorption. The first number is caught at the start, the second at the
  * end of the events, the result - by health at the end of the tick. Mechanic notes ({@link Debug#note}) attach to the hit during
- * which they fired.
+ * which they fired. On the buses only while someone has debugging on ({@link Debug#start}).
  */
 public class DebugEvents {
 
@@ -530,11 +530,18 @@ public class DebugEvents {
         if (Debug.any()) Debug.log().flush();
     }
 
-    /** Debugging is off for the last one - close the file. */
+    /**
+     * Debugging is off for the last one - close the file. The per-player records are dropped too: the logout listener that dropped them
+     * is off the bus now.
+     */
     static void cleanup() {
         if (Debug.ON.isEmpty()) {
             STACK.clear();
             PENDING.clear();
+            EFFECTS.clear();
+            HEALS.clear();
+            CONTAINER.clear();
+            DebugWatch.cleanup();
             Debug.closeLog();
         }
     }
