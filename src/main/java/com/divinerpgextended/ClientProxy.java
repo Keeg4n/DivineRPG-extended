@@ -179,4 +179,11 @@ public class ClientProxy extends CommonProxy {
     public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
         com.divinerpgextended.client.AmmoLoadKey.onInteract(e);
     }
+
+    @Override
+    public void worldUnloadClient(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        com.divinerpgextended.perk.FrostBite.CLIENT.clear(); // entity IDs start over: an old one would put ice on another mob
+        com.divinerpgextended.trinket.DoubleJump.forgetCarpets();
+        com.divinerpgextended.client.GuiBestiary.forgetModels();
+    }
 }

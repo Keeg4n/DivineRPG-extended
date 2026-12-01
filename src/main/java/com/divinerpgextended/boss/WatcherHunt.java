@@ -77,8 +77,19 @@ public class WatcherHunt {
         final List<EntityWatcherEye> eyes = new ArrayList<EntityWatcherEye>();
     }
 
-    /** Lairs that are already of the new kind (during this server run): center x and z. */
-    static final Set<Long> TIDY = new HashSet<Long>();
+    /** Lairs that are already of the new kind (while their world is loaded): dimension -> center x and z. */
+    static final java.util.Map<Integer, Set<Long>> TIDY = new java.util.HashMap<Integer, Set<Long>>();
+
+    static Set<Long> tidied(World w) {
+        Set<Long> s = TIDY.get(w.provider.dimensionId);
+        if (s == null) TIDY.put(w.provider.dimensionId, s = new HashSet<Long>());
+        return s;
+    }
+
+    /** A world unloads: its lairs are checked again when it is back (another save in single player has other lairs). A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        TIDY.remove(e.world.provider.dimensionId);
+    }
 
     static State state(EntityTheWatcher w) {
         return w.hunt;
@@ -484,11 +495,11 @@ public class WatcherHunt {
             if (WorldGenOuterLairs.enabled(WorldGenOuterLairs.SCORCHERS) && world.provider.dimensionId == WorldGenOuterLairs.dim(WorldGenOuterLairs.SCORCHERS)
                 && WorldGenOuterLairs.inside(world, WorldGenOuterLairs.SCORCHERS, p.posX, p.posY + 1, p.posZ)) {
                 int[] k = WorldGenOuterLairs.nearest(world.getSeed(), WorldGenOuterLairs.SCORCHERS, p.posX, p.posZ);
-                if (k != null && com.divinerpgextended.world.ScorcherPit.isNew(world, k[0], k[2]) && TIDY.add(key(k)))
+                if (k != null && com.divinerpgextended.world.ScorcherPit.isNew(world, k[0], k[2]) && tidied(world).add(key(k)))
                     changed += WatcherVault.seal(world, k[0], k[2]); // Scorcher chamber before 0.99.56 - patch the windows
             }
             int[] c = vault(world, p.posX, p.posY + 1, p.posZ);
-            if (c == null || TIDY.contains(key(c)) || bossIn(world, c)) continue;
+            if (c == null || tidied(world).contains(key(c)) || bossIn(world, c)) continue;
             changed += upgrade(world, c);
         }
         return changed;
@@ -496,7 +507,7 @@ public class WatcherHunt {
 
     /** Rebuild the lair if it is of the old kind (pockets for fighters); remember that it is already new. */
     public static int upgrade(World world, int[] c) {
-        TIDY.add(key(c));
+        tidied(world).add(key(c));
         if (!WatcherVault.old(world, c[0], c[2])) return WatcherVault.seal(world, c[0], c[2]);
         List<EntityPlayer> ps = new ArrayList<EntityPlayer>();
         for (Object q : world.playerEntities) {

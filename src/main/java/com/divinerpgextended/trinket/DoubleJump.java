@@ -305,6 +305,11 @@ public class DoubleJump {
     /** Client: ids of players on the carpet -> when it arrived (no update for 2 s - no carpet). */
     static final Map<Integer, Long> CARPETS = new java.util.concurrent.ConcurrentHashMap<Integer, Long>();
 
+    /** Client: the world changed - entity IDs start over, the carpet marks of the old one go. */
+    public static void forgetCarpets() {
+        CARPETS.clear();
+    }
+
     public static class Jump implements IMessage {
 
         @Override

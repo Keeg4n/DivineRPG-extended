@@ -101,6 +101,15 @@ public class ArcaneHoming {
         return v != owner && !AnchorSummons.own(owner, v) && !(v instanceof EntityPlayer && Protection.spare(owner, v));
     }
 
+    /** A world unloads: projectiles in it and ones homing on a target in it leave the list. A step of WorldRules. */
+    @SuppressWarnings("unchecked")
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        LIVE.removeIf(h -> {
+            EntityThrowable t = ((WeakReference<EntityThrowable>) h[0]).get();
+            return t == null || t.worldObj == e.world || h[2] != null && ((Entity) h[2]).worldObj == e.world;
+        });
+    }
+
     @SuppressWarnings("unchecked")
     public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote || LIVE.isEmpty()) return;

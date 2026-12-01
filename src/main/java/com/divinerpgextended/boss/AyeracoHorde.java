@@ -109,7 +109,8 @@ public class AyeracoHorde {
     /** Lobbed projectile in flight. */
     static final class Mortar {
         double x, y, z, vx, vy, vz;
-        final EntityLiving owner;
+        /** null - its world unloaded while it flew (it burns like one from a fallen Ayeraco). */
+        EntityLiving owner;
         int age;
 
         Mortar(EntityLiving owner) {
@@ -523,7 +524,7 @@ public class AyeracoHorde {
             double dist = pl.getDistance(s.x, s.y, s.z);
             if (dist > 4) continue;
             float dmg = (float) (MORTAR_DMG * (1 - dist / 5.5));
-            if (pl.attackEntityFrom(s.owner.isEntityAlive() ? fire(s.owner) : voidFire(), dmg)) {
+            if (pl.attackEntityFrom(s.owner != null && s.owner.isEntityAlive() ? fire(s.owner) : voidFire(), dmg)) {
                 burn(pl, BURN_TICKS);
                 if (aura(p, w, Hue.YELLOW) && !EnderColors.wears(pl, Hue.YELLOW)) pl.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
             }
@@ -579,6 +580,18 @@ public class AyeracoHorde {
     public static int[] pillarAt(int cx, int cy, int cz, Hue h) {
         double a = h.ordinal() * Math.PI * 2 / 5 + Math.PI / 10;
         return new int[] { cx + (int) Math.round(Math.cos(a) * PILLAR_RING), cy + PILLAR_LIFT + 1, cz + (int) Math.round(Math.sin(a) * PILLAR_RING) };
+    }
+
+    /**
+     * A world unloads: the packs forget its Ayeraco (the living list is read again on the next tick; fires and projectiles keep burning and
+     * flying, from then on as from a fallen Ayeraco). The pack itself stays: the fight goes on when the world is back. A step of WorldRules.
+     */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        for (Pack p : PACKS.values()) {
+            if (p.alive.removeIf(a -> a.worldObj == e.world)) p.aliveAt = -1;
+            for (int i = 0; i < p.fireOwners.size(); i++) if (p.fireOwners.get(i) != null && p.fireOwners.get(i).worldObj == e.world) p.fireOwners.set(i, null);
+            for (Mortar m : p.mortars) if (m.owner != null && m.owner.worldObj == e.world) m.owner = null;
+        }
     }
 
     public static void onTick(TickEvent.WorldTickEvent e) {

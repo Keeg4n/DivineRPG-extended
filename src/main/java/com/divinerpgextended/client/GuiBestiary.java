@@ -26,6 +26,11 @@ public class GuiBestiary extends GuiScreen {
 
     private static final int W = 360, H = 232, TAB_W = 104, CARD_W = 80, CARD_H = 84, COLS = 3, ROWS = 2, PER = COLS * ROWS;
     private static final Map<String, EntityLivingBase> MODELS = new HashMap<String, EntityLivingBase>();
+
+    /** The world changed: the models live in the old one (they would keep it in memory), the next book makes new ones. */
+    public static void forgetModels() {
+        MODELS.clear();
+    }
     private static Chapter last = Chapter.OVERWORLD;
 
     private final NBTTagCompound kills;

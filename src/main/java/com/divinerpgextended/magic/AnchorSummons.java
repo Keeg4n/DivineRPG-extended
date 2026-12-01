@@ -163,6 +163,15 @@ public class AnchorSummons {
         return o == null ? 0 : Math.max(0, of(o).indexOf(e));
     }
 
+    /**
+     * A world unloads: its summons and ghosts leave their owners' lists (owners stay on the lists, as with {@link #present}). A step of
+     * WorldRules.
+     */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        for (List<EntityLiving> l : LIVE.values()) l.removeIf(m -> m.worldObj == e.world);
+        for (List<EntityArcaneWraith> l : ArcaneSummons.LIVE.values()) l.removeIf(m -> m.worldObj == e.world);
+    }
+
     public static void dismissAll(EntityPlayer p) {
         for (EntityLiving e : new ArrayList<EntityLiving>(of(p))) dismiss(e);
         LIVE.remove(p.getUniqueID());

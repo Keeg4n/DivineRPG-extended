@@ -358,6 +358,13 @@ public class EarlyWeapons {
 
     // ---------------- Sneaky Hurricane ----------------
 
+    /** A world unloads: its hurricanes and poison clouds leave the lists. A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        World w = e.world;
+        STORMS.removeIf(s -> s.worldObj == w);
+        CLOUDS.removeIf(c -> c.w == w);
+    }
+
     /** The hurricane landed - a poison cloud appears in its place; clouds poison mobs in a radius. */
     public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;

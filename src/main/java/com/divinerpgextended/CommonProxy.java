@@ -211,6 +211,9 @@ public class CommonProxy {
     /** Client-only steps of a click (PlayerActions.interact); none on a dedicated server. */
     public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {}
 
+    /** Client-only steps when the client's world unloads: disconnect, world change (WorldRules.worldUnload); none on a dedicated server. */
+    public void worldUnloadClient(net.minecraftforge.event.world.WorldEvent.Unload e) {}
+
     public void postInit(FMLPostInitializationEvent event) {
         HatsCompat.apply();
         com.divinerpgextended.magic.PotionArcane.register(Config.arcanePotionIds); // after all mods: their effects are already in place

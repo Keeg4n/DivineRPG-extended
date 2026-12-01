@@ -23,6 +23,26 @@ public class WorldRules {
         PopulationResend.Installer.onLoad(e);
     }
 
+    /**
+     * A world unloads: the rules forget what they keep about its entities and places, otherwise they would hold it in memory (and its
+     * dimension's next world would find stale entries). A client world - the client's own caches (ClientProxy).
+     */
+    @SubscribeEvent
+    public void worldUnload(WorldEvent.Unload e) {
+        if (e.world.isRemote) {
+            com.divinerpgextended.DivineRPGExtended.proxy.worldUnloadClient(e);
+            return;
+        }
+        com.divinerpgextended.perk.RangedRoles.onWorldUnload(e);
+        com.divinerpgextended.perk.EarlyWeapons.onWorldUnload(e);
+        com.divinerpgextended.perk.EnderGear.onWorldUnload(e);
+        com.divinerpgextended.perk.MeleeRoles.onWorldUnload(e);
+        com.divinerpgextended.magic.ArcaneHoming.onWorldUnload(e);
+        com.divinerpgextended.magic.AnchorSummons.onWorldUnload(e);
+        com.divinerpgextended.boss.AyeracoHorde.onWorldUnload(e);
+        com.divinerpgextended.boss.WatcherHunt.onWorldUnload(e);
+    }
+
     @SubscribeEvent
     public void chunkLoad(ChunkEvent.Load e) {
         ChunkScan.onLoad(e); // one pass: torches (TorchWards), old Apalachia rails (BlockSkyRail.Adopt), Dream Water (DreamWaterWorlds)

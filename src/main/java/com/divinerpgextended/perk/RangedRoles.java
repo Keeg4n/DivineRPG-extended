@@ -217,6 +217,14 @@ public class RangedRoles {
         return e instanceof net.minecraft.entity.boss.IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss;
     }
 
+    /** A world unloads: its pellets, slicers and knockback marks leave the lists (that world ticks no more). A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        World w = e.world;
+        BLITZ_SHOTS.removeIf(b -> b.worldObj == w);
+        TOTEM_SHOTS.removeIf(b -> b.worldObj == w);
+        KNOCK.keySet().removeIf(v -> v.worldObj == w);
+    }
+
     /** End of tick: pellets older than BLITZ_LIFE vanish; pellet knockback - KNOCK_KEEP of what accumulated (zero for bosses). */
     public static void onBlitzTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;

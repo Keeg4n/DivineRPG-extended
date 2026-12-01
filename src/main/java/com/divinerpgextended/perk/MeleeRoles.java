@@ -141,6 +141,14 @@ public class MeleeRoles {
             && !com.divinerpgextended.vethea.Nightmare.active(p);
     }
 
+    /** A world unloads: a swing mark left in it (a swing that dealt no damage) is dropped. A step of WorldRules. */
+    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+        if (striker != null && striker.worldObj == e.world || struck != null && struck.worldObj == e.world) {
+            striker = null;
+            struck = null;
+        }
+    }
+
     /** A hit cancelled by others does not arrive here. */
     public static void onSwing(AttackEntityEvent e) {
         if (e.entityPlayer.worldObj.isRemote) return;

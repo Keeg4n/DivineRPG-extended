@@ -55,6 +55,11 @@ public class ArcanaMerchants {
     private static final Map<String, Long> LAST_BEACON = new HashMap<String, Long>();
     private static final java.util.Set<UUID> FULL = new java.util.HashSet<UUID>();
 
+    /** A cooldown that ran out counts as none: such entries are dropped when a new one is set, so the maps hold only running ones. */
+    private static <K> void expire(Map<K, Long> m, long now, long cooldown) {
+        m.values().removeIf(last -> now - last >= cooldown);
+    }
+
     private static boolean arcana(World w) {
         return w.provider.dimensionId == ConfigurationHelper.arcana;
     }
@@ -154,6 +159,7 @@ public class ArcanaMerchants {
             v.func_110163_bv(); // does not vanish until he is met
             v.getEntityData().setLong(BEACON, now);
             w.spawnEntityInWorld(v);
+            expire(LAST_BEACON, now, BEACON_COOLDOWN);
             LAST_BEACON.put(key, now);
             say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_voice", name(m),
                 new ChatComponentTranslation("dre.dir." + direction(spot[0] - p.posX, spot[2] - p.posZ)));
@@ -225,6 +231,7 @@ public class ArcanaMerchants {
         v.getEntityData().setLong(LAST, now);
         w.spawnEntityInWorld(v);
         ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<Entity>(v));
+        expire(LAST_SUMMON, now, SUMMON_COOLDOWN);
         LAST_SUMMON.put(p.getUniqueID(), now);
         if (w instanceof WorldServer) ((WorldServer) w).func_147487_a("portal", s[0], s[1] + 1, s[2], 60, 0.4, 0.8, 0.4, 0.5);
         w.playSoundEffect(s[0], s[1], s[2], "mob.endermen.portal", 0.8F, 1.2F);
