@@ -15,37 +15,15 @@ import net.minecraft.world.gen.ChunkProviderServer;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
- * Teleport of Divine portals (twilight worlds and exit from them). Divine looks for the paired portal by brute force over 257x257 blocks across the whole
- * world height (about 17 million world accesses) and creates the teleporter anew on every entry - the cache is empty, brute force every time,
- * and along the way it generates all 289 chunks around. Here is the same search (nearest portal block, the lowest in the column, the same
- * radius), but over chunk arrays skipping empty sections and only in already existing chunks: there cannot be a
- * portal in an ungenerated one. The found spot is put into Divine's cache and handed to its own code - the player is placed as before.
- * Substituted in BlockModPortal ({@link PortalTransformer}).
+ * The teleporter of DivineRPG's portals (twilight worlds and the way back), created by BlockModPortal. DivineRPG finds the paired portal
+ * itself (DivineTeleporter.findPortal); this class decides where a new portal goes: in island worlds onto the nearest flat ground of an
+ * island instead of a platform in the sky, never into a region where the player may not build, and its frame is marked so that mining it
+ * drops nothing ({@link PortalFrames}).
  */
-public class FastTeleporter extends DivineTeleporter {
+public class TwilightTeleporter extends DivineTeleporter {
 
-    private static final int RADIUS = 128;
-
-    public FastTeleporter(WorldServer world, int dimensionID, Block portal, Block frameBlock) {
+    public TwilightTeleporter(WorldServer world, int dimensionID, Block portal, Block frameBlock) {
         super(world, dimensionID, portal, frameBlock);
-    }
-
-    @Override
-    public boolean placeInExistingPortal(Entity entity, double x, double y, double z, float rotation) {
-        int ex = MathHelper.floor_double(entity.posX), ez = MathHelper.floor_double(entity.posZ);
-        long key = ChunkCoordIntPair.chunkXZ2Int(ex, ez);
-        if (!destinationCoordinateCache.containsItem(key)) {
-            int[] found;
-            try {
-                found = find(entity, ex, ez);
-            } catch (Throwable t) {
-                return super.placeInExistingPortal(entity, x, y, z, rotation); // something is wrong - Divine's search
-            }
-            if (found == null) return false;
-            destinationCoordinateCache.add(key, this.new PortalPosition(found[0], found[1], found[2], worldServerInstance.getTotalWorldTime()));
-            destinationCoordinateKeys.add(key);
-        }
-        return super.placeInExistingPortal(entity, x, y, z, rotation);
     }
 
     /** How far to look for an island for a new portal in island worlds. */
@@ -142,42 +120,4 @@ public class FastTeleporter extends DivineTeleporter {
         return hi;
     }
 
-    /** The nearest portal block (the lowest in its column) in a square of radius 128, as in Divine; null - none. */
-    int[] find(Entity entity, int ex, int ez) {
-        ChunkProviderServer cps = worldServerInstance.theChunkProviderServer;
-        IChunkLoader loader = ReflectionHelper.getPrivateValue(ChunkProviderServer.class, cps, "currentChunkLoader", "field_73247_e");
-        double best = -1;
-        int[] at = null;
-        for (int cx = (ex - RADIUS) >> 4; cx <= (ex + RADIUS) >> 4; cx++) {
-            for (int cz = (ez - RADIUS) >> 4; cz <= (ez + RADIUS) >> 4; cz++) {
-                if (!cps.chunkExists(cx, cz)
-                    && !(loader instanceof AnvilChunkLoader && ((AnvilChunkLoader) loader).chunkExists(worldServerInstance, cx, cz))) continue;
-                Chunk c = worldServerInstance.getChunkFromChunkCoords(cx, cz);
-                ExtendedBlockStorage[] secs = c.getBlockStorageArray();
-                for (int si = 0; si < secs.length; si++) {
-                    ExtendedBlockStorage s = secs[si];
-                    if (s == null || s.isEmpty()) continue;
-                    for (int ly = 0; ly < 16; ly++) {
-                        for (int lx = 0; lx < 16; lx++) {
-                            int bx = (cx << 4) + lx;
-                            if (Math.abs(bx - ex) > RADIUS) continue;
-                            for (int lz = 0; lz < 16; lz++) {
-                                if (s.getBlockByExtId(lx, ly, lz) != portal) continue;
-                                int bz = (cz << 4) + lz, by = s.getYLocation() + ly;
-                                if (Math.abs(bz - ez) > RADIUS) continue;
-                                if (by > 0 && c.getBlock(lx, by - 1, lz) == portal) continue; // not the lowest in the column
-                                double dx = bx + 0.5 - entity.posX, dy = by + 0.5 - entity.posY, dz = bz + 0.5 - entity.posZ;
-                                double d = dx * dx + dy * dy + dz * dz;
-                                if (best < 0 || d < best) {
-                                    best = d;
-                                    at = new int[] { bx, by, bz };
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return at;
-    }
 }

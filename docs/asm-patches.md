@@ -39,7 +39,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 
 | Transformer | Target | What it does |
 |---|---|---|
-| PortalTransformer | `BlockModPortal` | swaps in `portal/FastTeleporter` (islands under new portals, frame marks) |
 | TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | marks the time of population (chunks are resent whole) |
 
 ## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes

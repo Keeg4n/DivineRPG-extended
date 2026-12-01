@@ -52,7 +52,6 @@ public class TransformerTargetsTest {
 
     static {
         // DivineRPG
-        need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
             "net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern", "net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
@@ -207,7 +206,7 @@ public class TransformerTargetsTest {
             if ("<init>".equals(name)) return false; // constructors are not inherited
             o = n.superName;
         }
-        // inherited from a class outside the add-on (FastTeleporter extends DivineTeleporter): taken on trust
+        // inherited from a class outside the add-on (TwilightTeleporter extends DivineTeleporter): taken on trust
         return !"java/lang/Object".equals(o);
     }
 
