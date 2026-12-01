@@ -1,8 +1,5 @@
 package com.divinerpgextended.magic;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.potion.Potion;
@@ -63,20 +60,9 @@ public class PotionArcane extends Potion {
     /** The Minecraft effects array - at least n (other mods do the same; an already extended one is left alone). */
     private static void widen(int n) {
         if (Potion.potionTypes.length >= n) return;
-        try {
-            Field f = null;
-            for (Field x : Potion.class.getDeclaredFields())
-                if (x.getType() == Potion[].class && Modifier.isStatic(x.getModifiers())) f = x;
-            f.setAccessible(true);
-            Field mods = Field.class.getDeclaredField("modifiers");
-            mods.setAccessible(true);
-            mods.setInt(f, f.getModifiers() & ~Modifier.FINAL);
-            Potion[] wider = new Potion[n];
-            System.arraycopy(Potion.potionTypes, 0, wider, 0, Potion.potionTypes.length);
-            f.set(null, wider);
-        } catch (Throwable t) {
-            DivineRPGExtended.LOG.error("Could not widen the potion array", t);
-        }
+        Potion[] wider = new Potion[n];
+        System.arraycopy(Potion.potionTypes, 0, wider, 0, Potion.potionTypes.length);
+        Potion.potionTypes = wider;
     }
 
     @Override

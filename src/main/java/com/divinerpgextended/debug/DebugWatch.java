@@ -30,7 +30,6 @@ import net.minecraftforge.event.entity.player.AchievementEvent;
 
 import com.divinerpgextended.accessory.Accessories;
 
-import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -66,7 +65,7 @@ public class DebugWatch {
         public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
             try {
                 if (msg instanceof S02PacketChat && Debug.ON.containsKey(id)) {
-                    IChatComponent c = ObfuscationReflectionHelper.getPrivateValue(S02PacketChat.class, (S02PacketChat) msg, 0);
+                    IChatComponent c = ((S02PacketChat) msg).field_148919_a; // the getter is client only
                     EntityPlayerMP p = LIVE.get(id);
                     Debug.Flags f = Debug.ON.get(id);
                     if (c != null && !(c instanceof Debug.DebugText) && p != null && f != null && f.file) {

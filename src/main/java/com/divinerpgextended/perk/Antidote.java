@@ -22,7 +22,6 @@ public final class Antidote {
 
     /** Once per this many ticks we cut off the accumulated time (and send the client the new time). */
     public static final int PERIOD = 20;
-    private static java.lang.reflect.Field duration;
 
     private Antidote() {}
 
@@ -55,20 +54,13 @@ public final class Antidote {
             if (po == null || po.isInstant() || id == Potion.poison.id || !com.divinerpgextended.vethea.Nightmare.bad(po)) continue;
             int left = pe.getDuration() - extra;
             if (left <= 0) p.removePotionEffect(id);
-            else if (setDuration(pe, left) && p instanceof EntityPlayerMP)
-                ((EntityPlayerMP) p).playerNetServerHandler.sendPacket(new net.minecraft.network.play.server.S1DPacketEntityEffect(p.getEntityId(), pe));
+            else {
+                pe.duration = left;
+                if (p instanceof EntityPlayerMP)
+                    ((EntityPlayerMP) p).playerNetServerHandler.sendPacket(new net.minecraft.network.play.server.S1DPacketEntityEffect(p.getEntityId(), pe));
+            }
             n++;
         }
         return n;
-    }
-
-    private static boolean setDuration(PotionEffect pe, int ticks) {
-        try {
-            if (duration == null) duration = cpw.mods.fml.relauncher.ReflectionHelper.findField(PotionEffect.class, "duration", "field_76460_b");
-            duration.setInt(pe, ticks);
-            return true;
-        } catch (Throwable t) {
-            return false;
-        }
     }
 }

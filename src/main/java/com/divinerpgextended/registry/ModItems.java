@@ -325,17 +325,12 @@ public final class ModItems {
      */
     @SuppressWarnings("unchecked")
     static void listForMinimap() {
-        try {
-            java.util.Map<String, Integer> ids = cpw.mods.fml.relauncher.ReflectionHelper.getPrivateValue(net.minecraft.entity.EntityList.class, null, "stringToIDMapping",
-                "field_75622_f");
-            int n = 0;
-            for (Object o : net.minecraft.entity.EntityList.classToStringMapping.entrySet()) {
-                java.util.Map.Entry<Class<?>, String> e = (java.util.Map.Entry<Class<?>, String>) o;
-                if (!e.getKey().getName().startsWith("com.divinerpgextended.") || !net.minecraft.entity.EntityLiving.class.isAssignableFrom(e.getKey())) continue;
-                if (!ids.containsKey(e.getValue())) ids.put(e.getValue(), MINIMAP_ID_BASE + n++);
-            }
-        } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Minimap: addon mobs not added to the name list - " + t);
+        java.util.Map<String, Integer> ids = net.minecraft.entity.EntityList.stringToIDMapping;
+        int n = 0;
+        for (Object o : net.minecraft.entity.EntityList.classToStringMapping.entrySet()) {
+            java.util.Map.Entry<Class<?>, String> e = (java.util.Map.Entry<Class<?>, String>) o;
+            if (!e.getKey().getName().startsWith("com.divinerpgextended.") || !net.minecraft.entity.EntityLiving.class.isAssignableFrom(e.getKey())) continue;
+            if (!ids.containsKey(e.getValue())) ids.put(e.getValue(), MINIMAP_ID_BASE + n++);
         }
     }
 }

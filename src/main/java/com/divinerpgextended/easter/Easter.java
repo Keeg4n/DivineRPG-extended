@@ -200,7 +200,7 @@ public final class Easter {
             ItemStack s = it.getEntityItem();
             if (!enabled || s == null || s.getItem() != ArcanaItems.stormSword) return;
             e.setCanceled(true);
-            cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.entity.Entity.class, it, true, "isImmuneToFire", "field_70178_ae");
+            it.isImmuneToFire = true;
             it.extinguish();
             if (awaken(s)) {
                 it.setEntityItemStack(s);

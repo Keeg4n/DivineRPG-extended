@@ -165,10 +165,9 @@ public class EntityTrainingDummy extends EntityLiving {
             if (p.isDead) return;
             p.setHealth(health);
             p.setAbsorptionAmount(absorb);
-            try { // FoodStats has no server setters
-                cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.util.FoodStats.class, p.getFoodStats(), food, "foodLevel", "field_75127_a");
-                cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.util.FoodStats.class, p.getFoodStats(), sat, "foodSaturationLevel", "field_75125_b");
-            } catch (Throwable ignored) {}
+            // FoodStats has no server setters
+            p.getFoodStats().foodLevel = food;
+            p.getFoodStats().foodSaturationLevel = sat;
             net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
             if (h != null && h.getBarValue() > arcana) h.setBarValue(arcana); // the arcana spent on a shot stays spent, the gain does not
         }

@@ -227,17 +227,9 @@ public class Scythe {
     }
 
     /** Experience and loot from the target go to the player (as if they had hit it). */
-    private static java.lang.reflect.Field attackingPlayer, recentlyHit;
-
     static void credit(EntityLivingBase t, EntityPlayer owner) {
-        try {
-            if (attackingPlayer == null) {
-                attackingPlayer = cpw.mods.fml.relauncher.ReflectionHelper.findField(EntityLivingBase.class, "attackingPlayer", "field_70717_bb");
-                recentlyHit = cpw.mods.fml.relauncher.ReflectionHelper.findField(EntityLivingBase.class, "recentlyHit", "field_70718_bc");
-            }
-            attackingPlayer.set(t, owner);
-            recentlyHit.setInt(t, 100);
-        } catch (Throwable ignored) {}
+        t.attackingPlayer = owner;
+        t.recentlyHit = 100;
     }
 
     // ---------------- mob step ----------------
@@ -318,7 +310,10 @@ public class Scythe {
 
     private static java.lang.reflect.Method aiEnabled;
 
-    /** Whether the mob has the new AI (isAIEnabled is protected); if we could not find out, assume new. */
+    /**
+     * Whether the mob has the new AI; if we could not find out, assume new. isAIEnabled is protected and stays reflective: the access
+     * transformer cannot make it public, mobs override it as protected (Divine and add-on mobs), which then does not compile.
+     */
     static boolean newAi(EntityLiving m) {
         try {
             if (aiEnabled == null) aiEnabled = cpw.mods.fml.relauncher.ReflectionHelper.findMethod(EntityLivingBase.class, m,

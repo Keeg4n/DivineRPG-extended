@@ -12,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import com.divinerpgextended.DivineRPGExtended;
 
 import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Dream Pie (1.1.19, the tester's proposal). In Divine it is only sold by the Hunger and fills 4; here it is crafted from a dream carrot, a
@@ -43,13 +42,12 @@ public final class DreamPie {
      * Both are set once at load, the item is the same for everyone.
      */
     static void setFood(Item item, int food) {
-        try {
-            Field heal = ReflectionHelper.findField(ItemFood.class, "healAmount", "field_77853_b");
-            heal.setInt(item, food);
-        } catch (Exception e) {
-            DivineRPGExtended.LOG.warn("Dream Pie: could not change how much it fills ({})", e.toString());
+        if (!(item instanceof ItemFood)) {
+            DivineRPGExtended.LOG.warn("Dream Pie: could not change how much it fills (not a food item: {})", item);
             return;
         }
+        ((ItemFood) item).healAmount = food;
+        // Divine's own copy is a field of a Divine class (not public): by name
         for (Class<?> c = item.getClass(); c != null && c != ItemFood.class; c = c.getSuperclass()) {
             try {
                 Field own = c.getDeclaredField("food");

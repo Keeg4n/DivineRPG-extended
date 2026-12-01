@@ -284,14 +284,9 @@ public class ArcanaCombat {
         if (t != null && t.hasKey(DMG) && (!(e.entityLiving instanceof EntityPlayer) || t.getBoolean(VOLLEY))) e.entityLiving.hurtResistantTime = 0;
     }
 
-    private static java.lang.reflect.Field unblockable;
-
     /** Damage through armor (the source's isUnblockable field; the projectile's source is new every time). */
     static void pierce(DamageSource s) {
-        try {
-            if (unblockable == null) unblockable = cpw.mods.fml.relauncher.ReflectionHelper.findField(DamageSource.class, "isUnblockable", "field_76374_o");
-            unblockable.setBoolean(s, true);
-        } catch (Throwable ignored) {}
+        s.isUnblockable = true;
     }
 
     /** Attack: arcane damage of Arcana projectiles and swords. */

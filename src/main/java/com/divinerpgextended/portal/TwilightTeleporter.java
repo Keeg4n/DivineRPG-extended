@@ -12,8 +12,6 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraft.world.chunk.storage.IChunkLoader;
 import net.minecraft.world.gen.ChunkProviderServer;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-
 /**
  * The teleporter of DivineRPG's portals (twilight worlds and the way back), created by BlockModPortal. DivineRPG finds the paired portal
  * itself (DivineTeleporter.findPortal); this class decides where a new portal goes: in island worlds onto the nearest flat ground of an

@@ -298,7 +298,7 @@ public class PerkEffects {
         float mult = 1F;
         if (ArmorCore.worn(p) == ArmorCore.SHADOW) mult = (float) Config.coreShadowSpeed;
         if (ArmorData.hasEquippedPerk(p, Perk.SWIFTNESS)) mult = Math.max(mult, SWIFT_SPEED);
-        if (mult != 1F) cpw.mods.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.entity.player.PlayerCapabilities.class, p.capabilities, 0.1F * mult, "walkSpeed", "field_75097_g");
+        if (mult != 1F) p.capabilities.walkSpeed = 0.1F * mult;
     }
 
     /**

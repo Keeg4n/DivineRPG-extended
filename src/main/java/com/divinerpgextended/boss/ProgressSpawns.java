@@ -23,7 +23,6 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import com.divinerpgextended.Config;
 
-import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -200,7 +199,7 @@ public class ProgressSpawns {
     /** No drop and no experience (the drop is removed by {@link #onDrops} last). */
     public static void markNoDrops(EntityLivingBase e) {
         e.getEntityData().setBoolean(NO_DROPS, true);
-        if (e instanceof EntityLiving) ObfuscationReflectionHelper.setPrivateValue(EntityLiving.class, (EntityLiving) e, 0, "experienceValue", "field_70728_aV");
+        if (e instanceof EntityLiving) ((EntityLiving) e).experienceValue = 0;
     }
 
     public static boolean noDrops(Entity e) {

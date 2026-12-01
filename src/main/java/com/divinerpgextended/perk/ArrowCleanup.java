@@ -1,6 +1,5 @@
 package com.divinerpgextended.perk;
 
-import java.lang.reflect.Field;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -13,7 +12,6 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Arrows that cannot be picked up - shot with Infinity, from the Endless Quiver, from bows that need no arrows, extra arrows of
@@ -25,7 +23,6 @@ public class ArrowCleanup {
     public static final int GROUND_TICKS = 100, EVERY = 5;
     /** Tracked arrows: true - shot by a player (then "never picked up" (0) counts too, otherwise only "infinite" (2)). */
     private static final Map<Entity, Boolean> ARROWS = new WeakHashMap<Entity, Boolean>();
-    private static Field vanillaGround;
     private int tick;
 
     @SubscribeEvent
@@ -68,15 +65,8 @@ public class ArrowCleanup {
 
     /** How many ticks the arrow has been stuck in a block. */
     public static int groundTicks(Entity a) {
-        try {
-            if (a instanceof EntityArrow) {
-                if (vanillaGround == null) vanillaGround = ReflectionHelper.findField(EntityArrow.class, "field_70252_j", "ticksInGround");
-                return vanillaGround.getInt(a);
-            }
-            return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).getTicksInGround() : 0;
-        } catch (Throwable t) {
-            return 0;
-        }
+        if (a instanceof EntityArrow) return ((EntityArrow) a).ticksInGround;
+        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).getTicksInGround() : 0;
     }
 
 }

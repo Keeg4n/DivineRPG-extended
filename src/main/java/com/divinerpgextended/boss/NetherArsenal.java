@@ -25,8 +25,6 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-
 /**
  * Nether ranged weapons - each has its own role.
  * <ul>
@@ -196,16 +194,12 @@ public class NetherArsenal {
         }
     }
 
-    /** Who crafts: the player at the result slot of the crafting table (or inventory). */
+    /** Who crafts: the player at the result slot of the crafting table (or inventory); null - someone else's container (autocrafting). */
     static EntityPlayer crafter(InventoryCrafting inv) {
-        try {
-            Container c = ReflectionHelper.getPrivateValue(InventoryCrafting.class, inv, "eventHandler", "field_70465_c");
-            if (c == null) return null;
-            for (Object o : c.inventorySlots)
-                if (o instanceof SlotCrafting) return ReflectionHelper.getPrivateValue(SlotCrafting.class, (SlotCrafting) o, "thePlayer", "field_75238_b");
-        } catch (Throwable t) {
-            // someone else's container (autocrafting) - we don't know the player
-        }
+        Container c = inv.eventHandler;
+        if (c == null) return null;
+        for (Object o : c.inventorySlots)
+            if (o instanceof SlotCrafting) return ((SlotCrafting) o).thePlayer;
         return null;
     }
 

@@ -14,8 +14,6 @@ import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.entity.EntityLostSoul;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-
 /**
  * Mortum afterlife: a mob killed by a player leaves a soul ({@link EntityLostSoul}) with chance {@link Config#mortumSoulChance}. The loot
  * of the first death drops as usual, the risen mob gives no loot or experience and does not rise a second time. Bosses, their minions and Soul Fiend
@@ -34,9 +32,7 @@ public class MortumAfterlife {
         if (v.worldObj.isRemote || v.dimension != ConfigurationHelper.mortum) return;
         if (risen(v)) {
             // experience drops while a player hit recently - remove the hit mark
-            try {
-                ReflectionHelper.setPrivateValue(EntityLivingBase.class, v, 0, "recentlyHit", "field_70718_bc");
-            } catch (Throwable ignored) {}
+            v.recentlyHit = 0;
             return;
         }
         if (!(v instanceof EntityLiving) || !(v instanceof IMob) || v instanceof IBossDisplayData || v instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(v) != null || BossMinions.isMinion(v) || v.getEntityData().hasKey(MortumArenaBosses.SOUL)) return;

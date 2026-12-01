@@ -1,6 +1,5 @@
 package com.divinerpgextended.perk;
 
-import java.lang.reflect.Field;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -15,8 +14,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-
 /**
  * Blocks with mining rules (ores by pickaxe tiers, Arcana blocks) are unbreakable for everyone, the real hardness is used only for
  * breaking by a player: {@link com.divinerpgextended.asm.MiningGuardTransformer} points at it in ForgeHooks.blockStrength, and
@@ -28,7 +25,6 @@ public final class MiningGuard {
 
     private static final Map<Block, Float> REAL = new IdentityHashMap<Block, Float>();
     private static final Set<Block> MOVABLE = Collections.newSetFromMap(new IdentityHashMap<Block, Boolean>());
-    private static Field hardness;
     private static boolean moving;
 
     private MiningGuard() {}
@@ -68,24 +64,15 @@ public final class MiningGuard {
         World w = te.getWorldObj();
         if (w == null || w.isRemote || moving == on) return;
         moving = on;
-        try {
-            if (hardness == null) hardness = ReflectionHelper.findField(Block.class, "blockHardness", "field_149782_v");
-            for (Block b : MOVABLE) hardness.setFloat(b, on ? REAL.get(b) : -1F);
-        } catch (IllegalAccessException ex) {
-            throw new RuntimeException(ex);
-        }
-    }
-
-    private static float field(Block b) {
-        return (Float) ReflectionHelper.getPrivateValue(Block.class, b, "blockHardness", "field_149782_v");
+        for (Block b : MOVABLE) b.blockHardness = on ? REAL.get(b) : -1F;
     }
 
     /** Ores and stone with addon rules: the native hardness is removed. Arcana blocks are added by {@link com.divinerpgextended.item.ItemArcanePick}. */
     public static void guardOres() {
-        guard(ModBlocks.jungleOre, field(ModBlocks.jungleOre));
+        guard(ModBlocks.jungleOre, ModBlocks.jungleOre.blockHardness);
         if (!Config.miningTiers) return;
-        for (TwilightWorld w : TwilightWorld.values()) if (w.ore() != null) guard(w.ore(), field(w.ore()));
-        guard(TwilightBlocks.twilightStone, field(TwilightBlocks.twilightStone));
+        for (TwilightWorld w : TwilightWorld.values()) if (w.ore() != null) guard(w.ore(), w.ore().blockHardness);
+        guard(TwilightBlocks.twilightStone, TwilightBlocks.twilightStone.blockHardness);
     }
 
     /**
@@ -93,6 +80,6 @@ public final class MiningGuard {
      * the hardness stays native, so the Waila tooltip in multiplayer does not call the ore "unbreakable".
      */
     public static void apply() {
-        for (Block b : REAL.keySet()) ReflectionHelper.setPrivateValue(Block.class, b, -1F, "blockHardness", "field_149782_v");
+        for (Block b : REAL.keySet()) b.blockHardness = -1F;
     }
 }
