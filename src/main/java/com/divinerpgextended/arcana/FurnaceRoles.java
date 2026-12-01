@@ -1,7 +1,10 @@
 package com.divinerpgextended.arcana;
 
+import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace;
@@ -141,8 +144,37 @@ public class FurnaceRoles {
         void set(int x, int y, int z, int[] a) {
             if (a[0] == 0 && a[1] == 0) data.removeTag(key(x, y, z));
             else data.setIntArray(key(x, y, z), a);
+            if (byPos != null) {
+                if (a[0] == 0 && a[1] == 0) byPos.remove(pos(x, y, z));
+                else byPos.put(pos(x, y, z), a.clone());
+            }
             markDirty();
         }
+
+        /** The same records by a numeric position, for the furnace tick (built on first use, kept in step by {@link #set}). */
+        private Map<Long, int[]> byPos;
+
+        private static long pos(int x, int y, int z) {
+            return ((long) x & 0x3FFFFFF) << 38 | ((long) z & 0x3FFFFFF) << 12 | y & 0xFFF;
+        }
+
+        /** [doubling, speed] for reading only: the same as {@link #at}, without building a key string. */
+        int[] peek(int x, int y, int z) {
+            if (byPos == null) {
+                byPos = new java.util.HashMap<Long, int[]>();
+                for (Object k : data.func_150296_c()) {
+                    int[] a = data.getIntArray((String) k);
+                    if (a.length != 2) continue;
+                    String[] xyz = ((String) k).split(",");
+                    byPos.put(pos(Integer.parseInt(xyz[0]), Integer.parseInt(xyz[1]), Integer.parseInt(xyz[2])), a.clone());
+                }
+            }
+            if (byPos.isEmpty()) return NONE;
+            int[] a = byPos.get(pos(x, y, z));
+            return a == null ? NONE : a;
+        }
+
+        private static final int[] NONE = new int[2];
     }
 
     private static boolean isFurnace(TileEntity te) {
@@ -213,37 +245,63 @@ public class FurnaceRoles {
     /** Snapshot of the furnace from the previous tick: what the input and the output were and how much (the output - after our bonus). */
     private static final Map<TileEntity, ItemStack> LAST_IN = new WeakHashMap<TileEntity, ItemStack>(), LAST_OUT = new WeakHashMap<TileEntity, ItemStack>();
 
+    /**
+     * Divine furnaces that ticked in the current tick of their world, in tick order (the order of the world's tile entity list), by
+     * dimension. Filled by {@link #ticked}, emptied at the end of the world tick: the world's whole tile entity list is not walked.
+     */
+    private static final Map<Integer, Set<TileEntity>> TICKED = new HashMap<Integer, Set<TileEntity>>();
+
+    /** From updateEntity of the Divine furnaces (TileEntityModFurnace, TileEntityInfiniteFurnace, TileEntityExtractor), both sides. */
+    public static void ticked(TileEntity te) {
+        World w = te.getWorldObj();
+        if (w == null || w.isRemote) return;
+        Set<TileEntity> s = TICKED.get(w.provider.dimensionId);
+        if (s == null) TICKED.put(w.provider.dimensionId, s = new LinkedHashSet<TileEntity>());
+        s.add(te);
+    }
+
     public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
-        Modules mods = null;
-        for (Iterator<?> it = e.world.loadedTileEntityList.iterator(); it.hasNext();) {
-            TileEntity te = (TileEntity) it.next();
-            if (!isFurnace(te) || te.isInvalid()) continue;
-            if (mods == null) mods = Modules.get(e.world);
-            int[] a = mods.at(te.xCoord, te.yCoord, te.zCoord);
-            if (a[1] > 0) speedUp(te, a[1]);
-            IInventory inv = (IInventory) te;
-            ItemStack in = inv.getStackInSlot(0);
-            ItemStack last = LAST_IN.get(te);
-            if (last != null && LAST_OUT.containsKey(te)) {
-                int used = in == null ? last.stackSize : in.isItemEqual(last) ? last.stackSize - in.stackSize : 0;
-                int smelted = Math.min(used, made(last, LAST_OUT.get(te), inv.getStackInSlot(outSlot(te))));
-                for (int i = 0; i < smelted; i++) bonus(te, inv, last, a[0]);
+        Set<TileEntity> ticked = TICKED.remove(e.world.provider.dimensionId);
+        if (ticked != null) {
+            Modules mods = null;
+            for (TileEntity te : ticked) {
+                if (te.getWorldObj() != e.world || !isFurnace(te) || te.isInvalid()) continue;
+                if (mods == null) mods = Modules.get(e.world);
+                int[] a = mods.peek(te.xCoord, te.yCoord, te.zCoord);
+                if (a[1] > 0) speedUp(te, a[1]);
+                IInventory inv = (IInventory) te;
+                ItemStack in = inv.getStackInSlot(0);
+                ItemStack last = LAST_IN.get(te);
+                if (last != null && LAST_OUT.containsKey(te)) {
+                    int used = in == null ? last.stackSize : in.isItemEqual(last) ? last.stackSize - in.stackSize : 0;
+                    if (used > 0) { // otherwise nothing smelted (made() is never negative): no recipe lookup
+                        ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(last);
+                        int smelted = Math.min(used, made(result, LAST_OUT.get(te), inv.getStackInSlot(outSlot(te))));
+                        for (int i = 0; i < smelted; i++) bonus(te, inv, last, result, a[0]);
+                    }
+                }
+                remember(LAST_IN, te, in);
+                remember(LAST_OUT, te, inv.getStackInSlot(outSlot(te)));
             }
-            LAST_IN.put(te, in == null ? null : in.copy());
-            ItemStack out = inv.getStackInSlot(outSlot(te));
-            LAST_OUT.put(te, out == null ? null : out.copy());
         }
         if (e.world.getTotalWorldTime() % 200 == 0) cleanup(e.world);
+    }
+
+    /** Snapshot of a slot: a copy, unless the one from the last tick is the same (no new copy every tick of an idle furnace). */
+    private static void remember(Map<TileEntity, ItemStack> m, TileEntity te, ItemStack now) {
+        ItemStack prev = m.get(te);
+        if (prev != null ? ItemStack.areItemStacksEqual(prev, now) : now == null && m.containsKey(te)) return;
+        m.put(te, now == null ? null : now.copy());
     }
 
     /**
      * How many smelts the output shows: it grew by the recipe result. The input alone proves nothing - a hand, a hopper or a pipe taking
      * the ore out also lowers it, and counting that as smelting doubled ore taken back out (64 diamond ore in a Demon furnace - 64 free diamonds).
-     * If the output was taken out in the same tick as a smelt, that bonus is lost - better than a dupe.
+     * If the output was taken out in the same tick as a smelt, that bonus is lost - better than a dupe. result - the recipe result of the
+     * input (looked up once by the caller and passed to {@link #bonus} too).
      */
-    static int made(ItemStack input, ItemStack lastOut, ItemStack out) {
-        ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(input);
+    static int made(ItemStack result, ItemStack lastOut, ItemStack out) {
         if (result == null || result.stackSize <= 0 || out == null || !out.isItemEqual(result)) return 0;
         int before = lastOut != null && lastOut.isItemEqual(result) ? lastOut.stackSize : 0;
         return Math.max(0, out.stackSize - before) / result.stackSize;
@@ -280,9 +338,8 @@ public class FurnaceRoles {
         return b != null && b != Blocks.air && b.getClass().getSimpleName().toLowerCase().contains("ore");
     }
 
-    /** One smelt happened: maybe put one more result. */
-    private static void bonus(TileEntity te, IInventory inv, ItemStack input, int modules) {
-        ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(input);
+    /** One smelt happened: maybe put one more result (result - the recipe result of the input, as in {@link #made}). */
+    private static void bonus(TileEntity te, IInventory inv, ItemStack input, ItemStack result, int modules) {
         Role role = Role.of(te);
         if (result == null || role == null) return;
         boolean sig = role.signature(input, result);
