@@ -5,6 +5,8 @@ import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
@@ -104,32 +106,82 @@ public class ColdHud extends Gui {
         return ((int) (Math.max(0, Math.min(1, a)) * 255) << 24) | rgb;
     }
 
-    /** Frost: light blue stripes along the edges, fading out toward the center, and snowflakes. */
+    /**
+     * Frost: light blue stripes along the edges, fading out toward the center, and snowflakes. Up to ~900 rectangles: each run of one
+     * color (the four stripes of a step, all the snowflakes) is one draw call with the state Gui.drawRect sets for each of them.
+     */
     private static void frost(int w, int h, float k) {
         int steps = 10, bandX = w / 5, bandY = h / 5;
         for (int s = 0; s < steps; s++) {
             float a = k * 0.6F * (1 - s / (float) steps);
             int c = argb(a, 0xDDF2FF);
             int dx = bandX * s / steps, dx2 = bandX * (s + 1) / steps, dy = bandY * s / steps, dy2 = bandY * (s + 1) / steps;
-            drawRect(dx, 0, dx2, h, c);
-            drawRect(w - dx2, 0, w - dx, h, c);
-            drawRect(dx2, dy, w - dx2, dy2, c);
-            drawRect(dx2, h - dy2, w - dx2, h - dy, c);
+            beginRects(c);
+            rect(dx, 0, dx2, h);
+            rect(w - dx2, 0, w - dx, h);
+            rect(dx2, dy, w - dx2, dy2);
+            rect(dx2, h - dy2, w - dx2, h - dy);
+            endRects();
         }
         float cold = k * 85 + 15;
+        boolean open = false;
         for (float[] f : flakes) {
             if (cold < f[3]) continue;
             int x = (int) (f[0] * w), y = (int) (f[1] * h), s = (int) f[2];
-            int c = argb(0.85F, 0xFFFFFF);
-            drawRect(x - 2 * s, y, x + 2 * s + 1, y + 1, c); // horizontal
-            drawRect(x, y - 2 * s, x + 1, y + 2 * s + 1, c); // vertical
+            if (!open) {
+                beginRects(argb(0.85F, 0xFFFFFF));
+                open = true;
+            }
+            rect(x - 2 * s, y, x + 2 * s + 1, y + 1); // horizontal
+            rect(x, y - 2 * s, x + 1, y + 2 * s + 1); // vertical
             for (int d = 1; d <= s; d++) { // diagonals
-                drawRect(x - d, y - d, x - d + 1, y - d + 1, c);
-                drawRect(x + d, y - d, x + d + 1, y - d + 1, c);
-                drawRect(x - d, y + d, x - d + 1, y + d + 1, c);
-                drawRect(x + d, y + d, x + d + 1, y + d + 1, c);
+                rect(x - d, y - d, x - d + 1, y - d + 1);
+                rect(x + d, y - d, x + d + 1, y - d + 1);
+                rect(x - d, y + d, x - d + 1, y + d + 1);
+                rect(x + d, y + d, x + d + 1, y + d + 1);
             }
         }
+        if (open) endRects();
+    }
+
+    /** Gui.drawRect split in three: its state and color once for a run of rectangles of one color... */
+    static void beginRects(int color) {
+        float f3 = (float) (color >> 24 & 255) / 255.0F;
+        float f = (float) (color >> 16 & 255) / 255.0F;
+        float f1 = (float) (color >> 8 & 255) / 255.0F;
+        float f2 = (float) (color & 255) / 255.0F;
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glDisable(GL11.GL_TEXTURE_2D);
+        OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+        GL11.glColor4f(f, f1, f2, f3);
+        Tessellator.instance.startDrawingQuads();
+    }
+
+    /** ...its four vertices for each of them, in its order (the same quads blend the same in one draw call as in many)... */
+    static void rect(int left, int top, int right, int bottom) {
+        int j1;
+        if (left < right) {
+            j1 = left;
+            left = right;
+            right = j1;
+        }
+        if (top < bottom) {
+            j1 = top;
+            top = bottom;
+            bottom = j1;
+        }
+        Tessellator t = Tessellator.instance;
+        t.addVertex((double) left, (double) bottom, 0.0D);
+        t.addVertex((double) right, (double) bottom, 0.0D);
+        t.addVertex((double) right, (double) top, 0.0D);
+        t.addVertex((double) left, (double) top, 0.0D);
+    }
+
+    /** ...and the state it leaves behind. */
+    static void endRects() {
+        Tessellator.instance.draw();
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        GL11.glDisable(GL11.GL_BLEND);
     }
 
     /** Thermometer on the right above the food bar (higher than the air bubbles underwater). */
