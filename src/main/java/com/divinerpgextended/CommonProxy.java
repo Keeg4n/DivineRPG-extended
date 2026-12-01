@@ -531,11 +531,9 @@ public class CommonProxy {
         com.divinerpgextended.vethea.DreamPie.register(); // Dazing Dust from Vethea plants, Dream Pie recipe, it fills 8
         com.divinerpgextended.bestiary.Bestiary.build(); // chapters - when all mobs and spawns are already recorded
 
-        com.divinerpgextended.vethea.VetheaStash.disableDivineSwap();
         if (Config.warnVetheaInventory && com.divinerpgextended.vethea.VetheaStash.divineSwap()) {
-            DivineRPGExtended.LOG.warn(
-                "Divine config has the separate Vethea inventory enabled (Vethea Inventory = true). "
-                    + "It must be turned off for DivineRPG Extended progression.");
+            DivineRPGExtended.LOG.warn("The Vethea nightmare is turned off (vetheaNightmare = false): DivineRPG's separate Vethea inventory "
+                + "is used, the DivineRPG Extended progression expects it off.");
         }
     }
 

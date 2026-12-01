@@ -33,37 +33,12 @@ public class VetheaStash {
     private static final Logger LOG = LogManager.getLogger("divinerpgextended");
     private static final String STASH = "dre_stash";
 
-    /** The vetheaInventory setting exists only since Divine 1.4.2: in 1.4.1.5 the inventory swap is always on. */
-    private static final java.lang.reflect.Field SWAP_OPTION = swapOption();
-
-    private static java.lang.reflect.Field swapOption() {
-        try {
-            return ConfigurationHelper.class.getField("vetheaInventory");
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
-    /** Whether Divine will swap the inventory on entering and leaving Vethea. */
+    /**
+     * Whether DivineRPG's separate Vethea inventory is in use (the Nightmare Bed and the Vethea portal swap the inventory into a saved
+     * copy): only when the nightmare of DivineRPG Extended is turned off.
+     */
     public static boolean divineSwap() {
-        if (com.divinerpgextended.asm.hooks.VetheaSwapHooks.blocked) return false;
-        try {
-            return SWAP_OPTION == null || SWAP_OPTION.getBoolean(null);
-        } catch (Throwable t) {
-            return true;
-        }
-    }
-
-    public static void disableDivineSwap() {
-        if (!Config.vetheaNightmare) return;
-        com.divinerpgextended.asm.hooks.VetheaSwapHooks.blocked = true;
-        try {
-            if (SWAP_OPTION != null) SWAP_OPTION.setBoolean(null, false);
-        } catch (Throwable t) {
-            LOG.warn("Vethea: could not turn off the vetheaInventory setting", t);
-        }
-        LOG.info("Vethea: separate Divine inventory turned off{} - during the nightmare foreign items work in reverse",
-            SWAP_OPTION == null ? " (Divine without the vetheaInventory setting, swap turned off by the patch)" : "");
+        return !Config.vetheaNightmare;
     }
 
     private static void say(EntityPlayer p, String key, Object... args) {

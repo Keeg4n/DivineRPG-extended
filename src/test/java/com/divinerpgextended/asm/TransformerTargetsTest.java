@@ -65,7 +65,6 @@ public class TransformerTargetsTest {
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
             "net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern", "net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
-        need("VetheaSwapTransformer", "net.divinerpg.blocks.vethea.BlockNightmareBed", "net.divinerpg.blocks.vethea.BlockVetheaPortal");
         need("VetheaTransformer", "net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable",
             "net.divinerpg.blocks.vethea.container.SlotInfusion", "net.divinerpg.entities.vethea.EntityLheiva",
             "net.divinerpg.utils.events.EventArmorTick");
