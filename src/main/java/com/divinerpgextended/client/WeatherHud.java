@@ -22,6 +22,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class WeatherHud extends Gui {
 
+    /** Colors of the heat thermometer's fill: below 50, from 50, from 75, at 100. */
+    private static final int[] HEAT_FILL = { 0xFFE8C040, 0xFFFF9020, 0xFFFF5020, 0xFFFFFFFF };
+
     public static void onOverlay(RenderGameOverlayEvent.Post event) {
         if (event.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
         Minecraft mc = Minecraft.getMinecraft();
@@ -31,12 +34,7 @@ public class WeatherHud extends Gui {
         int w = res.getScaledWidth(), h = res.getScaledHeight();
         GL11.glEnable(GL11.GL_BLEND);
         if (heat > 25) haze(w, h, (heat - 25) / 75F);
-        int x = w / 2 + 10, y = h - (mc.thePlayer.isInWater() ? 59 : 49), len = 81;
-        drawRect(x - 1, y - 1, x + len + 1, y + 4, 0xFF302010);
-        drawRect(x, y, x + len, y + 3, 0xFF504030);
-        int color = heat >= 100 ? 0xFFFFFFFF : heat >= 75 ? 0xFFFF5020 : heat >= 50 ? 0xFFFF9020 : 0xFFE8C040;
-        drawRect(x, y, x + (int) (len * heat / 100F), y + 3, color);
-        for (int t = 2; t < 4; t++) drawRect(x + len * t / 4, y, x + len * t / 4 + 1, y + 3, 0x80000000); // marks 50 and 75
+        ColdHud.thermometer(mc, w, h, heat, 0xFF302010, 0xFF504030, HEAT_FILL, 2); // marks 50 and 75
         GL11.glColor4f(1, 1, 1, 1);
     }
 

@@ -3,9 +3,7 @@ package com.divinerpgextended.client;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
@@ -43,12 +41,6 @@ public class RenderScaledBoss extends RenderLiving {
     protected void renderModel(EntityLivingBase e, float f, float f1, float f2, float f3, float f4, float scale) {
         super.renderModel(e, f, f1, f2, f3, f4, scale);
         if (crown != null && !e.isInvisible()) crown.render(mainModel, scale);
-    }
-
-    @Override
-    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        if (entity instanceof IBossDisplayData) DreBossBar.show(entity); // bar in the Divine style
-        super.doRender(entity, x, y, z, yaw, partial);
     }
 
     @Override

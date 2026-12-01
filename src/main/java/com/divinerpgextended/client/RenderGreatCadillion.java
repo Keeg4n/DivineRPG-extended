@@ -4,7 +4,6 @@ import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelCadillion;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -26,12 +25,6 @@ public class RenderGreatCadillion extends RenderLiving {
 
     public RenderGreatCadillion() {
         super(new ModelCadillion(), 1.5F);
-    }
-
-    @Override
-    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        DreBossBar.show((EntityGreatCadillion) entity); // bar in the Divine style
-        super.doRender(entity, x, y, z, yaw, partial);
     }
 
     @Override

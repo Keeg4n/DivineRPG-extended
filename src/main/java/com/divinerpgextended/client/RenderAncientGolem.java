@@ -52,7 +52,6 @@ public class RenderAncientGolem extends RenderLiving {
     @Override
     public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
         EntityAncientGolem g = (EntityAncientGolem) entity;
-        DreBossBar.show(g);
         for (int i = 0; i < parts.length; i++) for (ModelRenderer r : parts[i]) if (r != null) r.showModel = !g.broken(i);
         super.doRender(entity, x, y, z, yaw, partial);
         for (ModelRenderer[] ps : parts) for (ModelRenderer r : ps) if (r != null) r.showModel = true;

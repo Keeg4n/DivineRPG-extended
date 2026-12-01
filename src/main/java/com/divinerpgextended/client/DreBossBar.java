@@ -5,6 +5,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.event.RenderLivingEvent;
 
 import org.lwjgl.opengl.GL11;
 
@@ -33,8 +34,15 @@ public class DreBossBar {
     /** The strip texture by theme, made once instead of every frame. */
     private static final java.util.Map<String, ResourceLocation> TEX = new java.util.HashMap<String, ResourceLocation>();
 
-    /** Called by the boss renderer every frame while the boss is visible. */
-    public static void show(EntityLiving e) {
+    /**
+     * Every frame a living entity is drawn (its renderer's doRender, cancelled draws too): one of our bosses shows its bar, so the bar is up while
+     * the boss is on screen and for a second after.
+     */
+    public static void onRender(RenderLivingEvent.Pre e) {
+        if (e.entity instanceof EntityLiving) show((EntityLiving) e.entity);
+    }
+
+    private static void show(EntityLiving e) {
         String t = themeOf(e);
         if (t == null) return;
         health = e.getHealth() / e.getMaxHealth();

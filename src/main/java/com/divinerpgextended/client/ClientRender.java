@@ -66,6 +66,11 @@ public class ClientRender {
         AccessoryWear.onRender(e);
     }
 
+    @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
+    public void livingPreHighest(RenderLivingEvent.Pre e) {
+        DreBossBar.onRender(e); // first and for cancelled draws too: the bar follows every doRender of the boss
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void livingPreLowest(RenderLivingEvent.Pre e) {
         RenderSkyCart.Rider.onMobPre(e);

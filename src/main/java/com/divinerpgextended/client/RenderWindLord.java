@@ -4,7 +4,6 @@ import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelSkythernFiend;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -21,12 +20,6 @@ public class RenderWindLord extends RenderLiving {
 
     public RenderWindLord() {
         super(new ModelSkythernFiend(), 1.0F);
-    }
-
-    @Override
-    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        DreBossBar.show(entity);
-        super.doRender(entity, x, y, z, yaw, partial);
     }
 
     @Override

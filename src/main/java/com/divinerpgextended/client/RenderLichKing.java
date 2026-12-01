@@ -3,9 +3,7 @@ package com.divinerpgextended.client;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
@@ -19,12 +17,6 @@ public class RenderLichKing extends RenderBiped {
 
     public RenderLichKing() {
         super(new ModelBiped(), 0.6F);
-    }
-
-    @Override
-    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        if (entity instanceof IBossDisplayData) DreBossBar.show(entity); // bar in the Divine style
-        super.doRender(entity, x, y, z, yaw, partial);
     }
 
     @Override

@@ -4,7 +4,6 @@ import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelEnchantedWarrior;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
@@ -21,12 +20,6 @@ public class RenderWarriorKing extends RenderBiped {
 
     public RenderWarriorKing() {
         super(new ModelEnchantedWarrior(), 1.0F);
-    }
-
-    @Override
-    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partial) {
-        DreBossBar.show(entity);
-        super.doRender(entity, x, y, z, yaw, partial);
     }
 
     @Override
