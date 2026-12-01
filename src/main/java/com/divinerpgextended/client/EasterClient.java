@@ -32,7 +32,6 @@ import com.divinerpgextended.easter.Easter;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /** Look of the Easter eggs ({@link Easter}): icons and models of renamed items, the H.E.V. suit (helmet or goggles), the crowbar, the PG-7 grenade, the sofa with an RPG. */
 public final class EasterClient {
@@ -100,17 +99,12 @@ public final class EasterClient {
     /** After Divine: wrappers over its renderers (ordinary items and projectiles are drawn as before). */
     @SuppressWarnings("unchecked")
     public static void postInit() {
-        Map<Item, IItemRenderer> custom;
-        try {
-            custom = ReflectionHelper.getPrivateValue(MinecraftForgeClient.class, null, "customItemRenderers");
-        } catch (Throwable t) {
-            custom = null;
-        }
+        Map<Item, IItemRenderer> custom = MinecraftForgeClient.customItemRenderers;
         for (Item i : new Item[] { net.divinerpg.utils.items.VanillaItemsWeapons.realmiteSword, net.divinerpg.utils.items.ArcanaItems.meriksMissile,
             net.divinerpg.utils.items.ArcanaItems.stormSword,
             net.divinerpg.utils.items.VanillaItemsArmor.realmiteHelmet, net.divinerpg.utils.items.VanillaItemsArmor.realmiteBody,
             net.divinerpg.utils.items.VanillaItemsArmor.realmiteLegs, net.divinerpg.utils.items.VanillaItemsArmor.realmiteBoots }) {
-            IItemRenderer prev = custom == null ? null : custom.get(i);
+            IItemRenderer prev = custom.get(i);
             MinecraftForgeClient.registerItemRenderer(i, new ItemIcons(prev));
         }
         Render prev = (Render) RenderManager.instance.entityRenderMap.get(net.divinerpg.entities.arcana.projectile.EntityMerikMissile.class);

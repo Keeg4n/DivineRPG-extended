@@ -19,7 +19,6 @@ import net.minecraft.client.audio.ISoundEventAccessor;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.audio.SoundEventAccessorComposite;
-import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.client.audio.SoundPoolEntry;
 import net.minecraft.client.audio.SoundRegistry;
 import net.minecraft.client.resources.IReloadableResourceManager;
@@ -44,7 +43,6 @@ import com.divinerpgextended.easter.HalfLifeMount;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Half-Life sounds for the Easter eggs - straight from the player's installed Half-Life and Half-Life 2 ({@link HalfLifeMount}): its own
@@ -104,12 +102,7 @@ public final class HevSounds {
         } catch (Throwable t) {
             LOG.warn("H.E.V.: WAV codec not hooked: " + t);
         }
-        try {
-            List<IResourcePack> packs = ReflectionHelper.getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "defaultResourcePacks", "field_110449_ao");
-            packs.add(new Pack());
-        } catch (Throwable t) {
-            LOG.warn("H.E.V.: sound set not hooked: " + t);
-        }
+        ((List<IResourcePack>) Minecraft.getMinecraft().defaultResourcePacks).add(new Pack());
     }
 
     public static void init() {
@@ -190,13 +183,7 @@ public final class HevSounds {
         @Override
         public void onResourceManagerReload(IResourceManager m) {
             READY.clear();
-            SoundRegistry reg;
-            try {
-                reg = ReflectionHelper.getPrivateValue(SoundHandler.class, Minecraft.getMinecraft().getSoundHandler(), "sndRegistry", "field_147697_e");
-            } catch (Throwable t) {
-                LOG.warn("H.E.V.: sound registry unavailable: " + t);
-                return;
-            }
+            SoundRegistry reg = Minecraft.getMinecraft().getSoundHandler().sndRegistry;
             int files = 0;
             for (Map.Entry<String, String[][]> e : HalfLifeMount.EVENTS.entrySet()) {
                 SoundEventAccessorComposite c = new SoundEventAccessorComposite(new ResourceLocation(DOMAIN, e.getKey()), 1.0, 1.0, SoundCategory.PLAYERS);

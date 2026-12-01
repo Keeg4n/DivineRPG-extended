@@ -204,7 +204,6 @@ public class ModelWandererArmor extends ModelBiped {
 
         /** An empty skin: the body is not drawn, while everything held on its bones (the item in hand, accessories) stays in place. */
         private static final ResourceLocation CLEAR = new ResourceLocation(D, "textures/entity/clear_skin.png");
-        private static java.lang.reflect.Field skin;
         private net.minecraft.client.entity.AbstractClientPlayer hidden;
         private ResourceLocation saved;
 
@@ -224,22 +223,15 @@ public class ModelWandererArmor extends ModelBiped {
         @SubscribeEvent
         public void onPre(RenderPlayerEvent.Pre e) {
             if (!(e.entityPlayer instanceof net.minecraft.client.entity.AbstractClientPlayer) || !ghost(e.entityPlayer)) return;
-            try {
-                if (skin == null) skin = cpw.mods.fml.relauncher.ReflectionHelper.findField(net.minecraft.client.entity.AbstractClientPlayer.class, "locationSkin", "field_110312_d");
-                hidden = (net.minecraft.client.entity.AbstractClientPlayer) e.entityPlayer;
-                saved = (ResourceLocation) skin.get(hidden);
-                skin.set(hidden, CLEAR);
-            } catch (Throwable t) {
-                hidden = null;
-            }
+            hidden = (net.minecraft.client.entity.AbstractClientPlayer) e.entityPlayer;
+            saved = hidden.locationSkin;
+            hidden.locationSkin = CLEAR;
         }
 
         @SubscribeEvent(receiveCanceled = true)
         public void onPost(RenderPlayerEvent.Post e) {
             if (hidden == null || e.entityPlayer != hidden) return;
-            try {
-                skin.set(hidden, saved);
-            } catch (Throwable ignored) {}
+            hidden.locationSkin = saved;
             hidden = null;
             saved = null;
         }

@@ -77,10 +77,7 @@ public class AccessoryButton {
             return;
         }
         net.minecraft.client.gui.inventory.GuiContainer c = (net.minecraft.client.gui.inventory.GuiContainer) gui;
-        int left = cpw.mods.fml.relauncher.ReflectionHelper.getPrivateValue(net.minecraft.client.gui.inventory.GuiContainer.class,
-            c, "guiLeft", "field_147003_i");
-        int top = cpw.mods.fml.relauncher.ReflectionHelper.getPrivateValue(net.minecraft.client.gui.inventory.GuiContainer.class,
-            c, "guiTop", "field_147009_r");
+        int left = c.guiLeft, top = c.guiTop;
         // lower right corner of the frame with the model: in the regular inventory the frame is 26..77 x 8..78, in creative 27..61 x 5..50
         if (gui instanceof GuiInventory) {
             button.visible = true;
