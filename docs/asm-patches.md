@@ -52,7 +52,6 @@ Patches on DivineRPG classes that remain (to be moved into the source the same w
 | AyeracoTransformer | `EntityAyeraco` | flight and upward teleport of the aerie horde |
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
 | VetheaTransformer | infusion table, `EntityLheiva`, `EventArmorTick` | infusion recipes, L'Heiva without the belt, Vethea armor rules |
-| WatcherTransformer | `EntityTheWatcher` | the lair fight |
 
 ## Fixes in other mods of the modpack - belong in those mods' forks
 

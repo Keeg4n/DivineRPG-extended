@@ -68,7 +68,6 @@ public class TransformerTargetsTest {
         need("VetheaTransformer", "net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable",
             "net.divinerpg.blocks.vethea.container.SlotInfusion", "net.divinerpg.entities.vethea.EntityLheiva",
             "net.divinerpg.utils.events.EventArmorTick");
-        need("WatcherTransformer", "net.divinerpg.entities.vanilla.EntityTheWatcher");
         // other mods of the modpack
         need("AreaBreakTransformer", "WayofTime.alchemicalWizardry.common.items.BoundPickaxe", "WayofTime.alchemicalWizardry.common.items.BoundAxe",
             "WayofTime.alchemicalWizardry.common.items.BoundShovel", "vazkii.botania.common.item.equipment.tool.ToolCommons",
