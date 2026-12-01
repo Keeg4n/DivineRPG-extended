@@ -66,7 +66,7 @@ public class LunaFight {
         } catch (Throwable ignored) {}
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityLadyLuna.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityLadyLuna) || e.entityLiving.worldObj.isRemote) return;
         EntityLadyLuna l = (EntityLadyLuna) e.entityLiving;

@@ -84,7 +84,7 @@ public class MortumBosses {
         return e.getEntityData().getInteger(OFFER_LEFT);
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate({ EntityTwilightDemon.class, EntityKarot.class })
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityTwilightDemon) demonTick((EntityTwilightDemon) e.entityLiving);

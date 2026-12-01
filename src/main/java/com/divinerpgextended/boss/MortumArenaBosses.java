@@ -201,7 +201,7 @@ public class MortumArenaBosses {
 
     // ---------------------------------------------------------------- boss turn
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate({ EntityDensos.class, EntityReyvor.class, EntityEternalArcher.class, EntitySoulFiend.class, EntityVamacheron.class })
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase m = e.entityLiving;
         if (m.worldObj.isRemote || !arena(m)) return;

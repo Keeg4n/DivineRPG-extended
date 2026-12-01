@@ -151,7 +151,7 @@ public class BlockDreamWater extends BlockFluidClassic {
         /** Released space at the surface: the next press throws him out of the lake. */
         private static final java.util.Map<EntityLivingBase, Boolean> ARMED = new java.util.WeakHashMap<EntityLivingBase, Boolean>();
 
-        @SubscribeEvent
+        @com.divinerpgextended.core.OnLivingUpdate(client = true)
         public void onUpdate(LivingEvent.LivingUpdateEvent ev) {
             EntityLivingBase e = ev.entityLiving;
             double d = depth(e);

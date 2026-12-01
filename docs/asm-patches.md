@@ -1,6 +1,6 @@
 # Bytecode patches (coremod)
 
-The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 34 class transformers. Transformers live in
+The add-on ships a coremod (`com.divinerpgextended.asm.DreCorePlugin`) with 33 class transformers. Transformers live in
 `com.divinerpgextended.asm`, the static methods the patched code calls live in `com.divinerpgextended.asm.hooks`.
 
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
@@ -19,18 +19,15 @@ the change is better made directly in the fork's source and the transformer remo
 
 These fixes are made in the source of DivineRPG in the `fixes` branch of https://github.com/Keeg4n/DivineRPG (based on the
 upstream `1.7.10` branch, one commit per fix, see FIXES.md there). A build of that branch carries the class
-`net.divinerpg.libs.Fixes` (`asm/DivineFixes`); with it the add-on does not apply FurnaceTransformer, BossStatusTransformer,
-the sibling save part of AyeracoTransformer and NearChatTransformer, and TreeShiftHooks does not shift trees a second time.
+`net.divinerpg.libs.Fixes` (`asm/DivineFixes`); with it the add-on does not apply FurnaceTransformer and BossStatusTransformer, and TreeShiftHooks does not shift trees a second time.
 LightningTransformer also replaces the fork's `EntityWeaponLightning` with the add-on's lightning. The other transformers of this
 table do nothing on the fork (the code they look for is gone) or only add the add-on's own rules on top.
 
 | Transformer | Target | What it fixes |
 |---|---|---|
 | ArmorSetTransformer | `EventArmorFullSet` | set bonuses kept in shared static fields: client and server overwrite each other in singleplayer, in PvP the attacker's bonus is computed from the victim's armor |
-| AyeracoTransformer | `EntityAyeraco` | saving an Ayeraco without linked siblings crashes the chunk save (chunk loss); with Morph the kill crashes too |
 | BossStatusTransformer | `EntityDivineRPGBoss` | bosses lack `IBossDisplayData`, so other mods treat them as plain mobs (Blood Magic sacrificial dagger kills them in one hit) |
 | FurnaceTransformer | `TileEntityInfiniteFurnace` | side logic copied from the vanilla furnace: hoppers and pipes cannot insert or extract |
-| NearChatTransformer | `TileEntityAyeracoSpawn` | the summon messages go to the whole server instead of players nearby |
 | PortalTransformer | `BlockModPortal` | every portal entry searches the paired portal by slow brute force |
 | TreeShiftTransformer | `net.divinerpg.dimensions.twilight.*` | trees placed from the chunk corner without the +8 shift spill into loaded neighbors; light recalculation stutters |
 | VetheaGenTransformer | `net.divinerpg.dimensions.vethea.*` | decoration reads and notifies neighbor chunks, generating them in a chain (steps up to 9 s) |
@@ -38,7 +35,15 @@ table do nothing on the fork (the code they look for is gone) or only add the ad
 | LightningTransformer | `ItemStormSword`, `ItemSerenadeStriker` | plain lightning bolts; replaced with the add-on's safe lightning |
 | TeleportTransformer | `ItemEnderScepter`, `ItemTeleportationCrystal` | teleports ignore protected regions |
 | (resources) | Divine `sounds.json` | mob and boss sounds in the master category; see `client/DivineSoundCategories` |
-| (config) BiomeIdGuard | Divine config | default biome IDs 100-107 collide with Biomes O' Plenty |
+
+No longer in the add-on: the DivineRPG of the RedServer Magic pack already fixes them, and so does the fixes branch
+(see `docs/redserver-magic-divine.md`). On a plain DivineRPG 1.4.1.5 these bugs are back.
+
+| Removed | What it fixed |
+|---|---|
+| AyeracoTransformer, sibling save part | saving an Ayeraco without linked siblings crashes the chunk save (chunk loss); with Morph the kill crashes too |
+| NearChatTransformer | the Ayeraco summon messages go to the whole server instead of players nearby |
+| BiomeIdGuard (config) | default biome IDs 100-107 collide with Biomes O' Plenty |
 
 ## Add-on gameplay on DivineRPG classes - simpler in a fork, but these are features, not fixes
 
@@ -48,6 +53,7 @@ table do nothing on the fork (the code they look for is gone) or only add the ad
 | ArcanaTransformer | `ArcanaHelper`, `ClientTicker`, `ArcanaRenderer`, `ItemArcanaPotion` | per-player arcana maximum instead of hardcoded 200; potion drinkable at a full bar |
 | ArcanaUseTransformer | all `net.divinerpg.*` callers of `ArcanaHelper.useBar/forceRegen` | arcana prices and cooldowns by the add-on rules |
 | AttractorTransformer | `EntityAttractor` | the pull respects the PvP flag of protected regions |
+| AyeracoTransformer | `EntityAyeraco` | flight and upward teleport of the aerie horde |
 | DiskTransformer | `ItemVetheanDisk` | the add-on's disk throw |
 | GogglesTransformer | `ItemDivineArmor` | built-in Goggles of Revealing (Thaumcraft interfaces) |
 | IceikaThroneTransformer | `ChunkProviderIceika` | population skips the Frozen Throne arena |

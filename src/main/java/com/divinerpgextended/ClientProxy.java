@@ -57,56 +57,56 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.client.RenderWandererAnvil.register();
         com.divinerpgextended.client.RenderLockedChest.register();
         com.divinerpgextended.client.MaulSwingClient maulSwing = new com.divinerpgextended.client.MaulSwingClient(); // maul cooldown
-        MinecraftForge.EVENT_BUS.register(maulSwing); // mouse
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(maulSwing); // keyboard
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.GhostFlight()); // Wraith flight
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.HevHop()); // bunny hop in H.E.V.
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.NoteParticles()); // note blocks with our instruments
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.CameraTilt.Follow()); // view following the Apalachia Cart
+        com.divinerpgextended.core.EventHub.forge(maulSwing); // mouse
+        com.divinerpgextended.core.EventHub.fml(maulSwing); // keyboard
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.GhostFlight()); // Wraith flight
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.HevHop()); // bunny hop in H.E.V.
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.NoteParticles()); // note blocks with our instruments
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.CameraTilt.Follow()); // view following the Apalachia Cart
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.tsunami, new com.divinerpgextended.client.BowRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.stormBow, new com.divinerpgextended.client.BowRender());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.FinsClient()); // fins
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.ModelWandererArmor.Events()); // Wanderer armor looks
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.FinsClient()); // fins
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ModelWandererArmor.Events()); // Wanderer armor looks
         com.divinerpgextended.DreTab.sort(); // creative tabs - client only
         ClientCommandHandler.instance.registerCommand(new CommandFlySpeed());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.DreBossBar());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.RenderSkyCart.Rider());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.DreBossBar());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.RenderSkyCart.Rider());
         com.divinerpgextended.client.DreamWaterView dreamView = new com.divinerpgextended.client.DreamWaterView();
-        MinecraftForge.EVENT_BUS.register(dreamView);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(dreamView);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.AccessoryButton());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.AccessoryWear()); // accessories from armor sockets on the body
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.boss.EnderGear.Client());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.TooltipShift());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.TooltipWrap());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.TemperTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.ColorTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.TooltipRu());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.PickTierTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.EnchantTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.InfusionTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.SocketTooltip());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.perk.Satiety.Client()); // running while hungry with the Satiety perk
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.AmmoLoadKey());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.EarlyWeaponsTooltip());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.client.ShadowBowMove());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.LunaWings());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.client.EdenWater());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.magic.ArcanaTooltips());
+        com.divinerpgextended.core.EventHub.forge(dreamView);
+        com.divinerpgextended.core.EventHub.fml(dreamView);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryWear()); // accessories from armor sockets on the body
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.EnderGear.Client());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipShift());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipWrap());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TemperTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ColorTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.TooltipRu());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.PickTierTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EnchantTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.InfusionTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.SocketTooltip());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.perk.Satiety.Client()); // running while hungry with the Satiety perk
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AmmoLoadKey());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EarlyWeaponsTooltip());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.FrostRender()); // ice block and the frostbite hint
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.ShadowBowMove());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.LunaWings());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.EdenWater());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaTooltips());
         com.divinerpgextended.client.WeatherHud weatherHud = new com.divinerpgextended.client.WeatherHud();
-        MinecraftForge.EVENT_BUS.register(weatherHud);
-        FMLCommonHandler.instance().bus().register(weatherHud);
+        com.divinerpgextended.core.EventHub.forge(weatherHud);
+        com.divinerpgextended.core.EventHub.fml(weatherHud);
         ColdHud coldHud = new ColdHud();
         com.divinerpgextended.trinket.DoubleJump.Client airMoves = new com.divinerpgextended.trinket.DoubleJump.Client();
-        MinecraftForge.EVENT_BUS.register(coldHud);
+        com.divinerpgextended.core.EventHub.forge(coldHud);
         FMLCommonHandler.instance()
             .bus()
             .register(coldHud);
         FMLCommonHandler.instance()
             .bus()
             .register(airMoves);
-        MinecraftForge.EVENT_BUS.register(airMoves);
+        com.divinerpgextended.core.EventHub.forge(airMoves);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.client.ArcanaText());
@@ -114,7 +114,7 @@ public class ClientProxy extends CommonProxy {
             .bus()
             .register(new com.divinerpgextended.client.TwilightRelight());
         com.divinerpgextended.debug.DebugClient debugClient = new com.divinerpgextended.debug.DebugClient();
-        MinecraftForge.EVENT_BUS.register(debugClient);
+        com.divinerpgextended.core.EventHub.forge(debugClient);
         FMLCommonHandler.instance()
             .bus()
             .register(debugClient);

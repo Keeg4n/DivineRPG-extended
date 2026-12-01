@@ -30,7 +30,7 @@ public class NeiGtnh {
         // the Arcane Brewing Stand is a brewing catalyst
         API.addRecipeCatalyst(new ItemStack(com.divinerpgextended.registry.ModBlocks.arcaneBrewer), brewing);
         infos();
-        MinecraftForge.EVENT_BUS.register(new NeiGtnh());
+        com.divinerpgextended.core.EventHub.forge(new NeiGtnh());
     }
 
     /** NEI rereads tab descriptions on load, so we register ours every time. */

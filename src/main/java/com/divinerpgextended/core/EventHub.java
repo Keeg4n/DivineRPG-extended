@@ -1,0 +1,44 @@
+package com.divinerpgextended.core;
+
+import java.lang.reflect.Method;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+
+import net.minecraftforge.common.MinecraftForge;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+
+/**
+ * The only place where the add-on's event handlers are registered. {@link #forge} and {@link #fml} put the object on the same bus as
+ * before; on top of that the object's methods marked {@link OnLivingUpdate} go to {@link LivingUpdates} (once per object, whichever bus
+ * it is registered on).
+ */
+public final class EventHub {
+
+    private static final Set<Object> SCANNED = Collections.newSetFromMap(new IdentityHashMap<Object, Boolean>());
+
+    private EventHub() {}
+
+    /** Register on the Forge bus (MinecraftForge.EVENT_BUS). */
+    public static <T> T forge(T handler) {
+        MinecraftForge.EVENT_BUS.register(handler);
+        scan(handler);
+        return handler;
+    }
+
+    /** Register on the FML bus (ticks, logins, input). */
+    public static <T> T fml(T handler) {
+        FMLCommonHandler.instance().bus().register(handler);
+        scan(handler);
+        return handler;
+    }
+
+    private static void scan(Object handler) {
+        if (!SCANNED.add(handler)) return;
+        for (Method m : handler.getClass().getMethods()) {
+            OnLivingUpdate a = m.getAnnotation(OnLivingUpdate.class);
+            if (a != null) LivingUpdates.add(handler, m, a);
+        }
+    }
+}

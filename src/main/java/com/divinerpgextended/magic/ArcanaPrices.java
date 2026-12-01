@@ -106,7 +106,7 @@ public class ArcanaPrices {
         if (list != null) apply((EntityDivineRPGVillager) e.target, list);
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(value = EntityDivineRPGVillager.class, client = true)
     public void onMerchantTick(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityDivineRPGVillager) || e.entityLiving.ticksExisted % 10 != 1) return;
         MerchantRecipeList list = ((EntityDivineRPGVillager) e.entityLiving).getRecipes(null);

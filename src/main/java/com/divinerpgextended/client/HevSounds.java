@@ -114,8 +114,8 @@ public final class HevSounds {
 
     public static void init() {
         Events e = new Events();
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(e);
-        FMLCommonHandler.instance().bus().register(e);
+        com.divinerpgextended.core.EventHub.forge(e);
+        com.divinerpgextended.core.EventHub.fml(e);
         // after SoundHandler: it clears the sound registry on reload, we add our events
         ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new Registrar());
     }

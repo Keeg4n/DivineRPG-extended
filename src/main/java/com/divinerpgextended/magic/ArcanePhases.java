@@ -163,7 +163,7 @@ public class ArcanePhases {
     }
 
     /** Parasecta's cocoon is visible: shell particles around her. */
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityParasecta.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase b = e.entityLiving;
         if (!(b instanceof EntityParasecta) || b.worldObj.isRemote || b.ticksExisted % 5 != 0) return;

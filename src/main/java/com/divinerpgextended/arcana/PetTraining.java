@@ -334,7 +334,7 @@ public class PetTraining {
         if (e.entityLiving instanceof EntityParatiku && level(e.entityLiving) >= 1) e.distance = 0;
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityDivineRPGTameable.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityDivineRPGTameable) || e.entityLiving.worldObj.isRemote) return;
         EntityDivineRPGTameable pet = (EntityDivineRPGTameable) e.entityLiving;

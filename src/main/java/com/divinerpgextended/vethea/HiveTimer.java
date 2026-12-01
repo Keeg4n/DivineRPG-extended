@@ -40,7 +40,7 @@ public class HiveTimer {
         return BASE + PER_PLAYER * Math.max(0, players - 1);
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityHiveQueen.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityHiveQueen) || e.entityLiving.worldObj.isRemote) return;
         EntityHiveQueen q = (EntityHiveQueen) e.entityLiving;

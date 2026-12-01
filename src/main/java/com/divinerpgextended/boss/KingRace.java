@@ -115,7 +115,7 @@ public class KingRace {
 
     // ---------------------------------------------------------------- turn
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityKingOfScorchers.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityKingOfScorchers) || e.entityLiving.worldObj.isRemote || e.entityLiving.isDead) return;
         EntityKingOfScorchers k = (EntityKingOfScorchers) e.entityLiving;

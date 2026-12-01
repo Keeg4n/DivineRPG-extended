@@ -27,7 +27,7 @@ public class MoonWolfHealth {
         return wild;
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityMoonWolf.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityMoonWolf) || e.entityLiving.ticksExisted % 20 != 0) return;
         EntityMoonWolf w = (EntityMoonWolf) e.entityLiving;

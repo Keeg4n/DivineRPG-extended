@@ -59,7 +59,7 @@ public class BossMinions {
     /** The Divine boss whose turn is in progress now (null - not a boss turn). */
     private static EntityLivingBase turn;
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    @com.divinerpgextended.core.OnLivingUpdate(priority = EventPriority.HIGHEST)
     public void onTurn(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase b = e.entityLiving;
         turn = !b.worldObj.isRemote && b instanceof net.minecraft.entity.boss.IBossDisplayData && b.getHealth() > 0
@@ -124,7 +124,7 @@ public class BossMinions {
     }
 
     /** Every 5 seconds a minion looks for its owner: if there is no living one nearby, it dies. */
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase m = e.entityLiving;
         if (m.worldObj.isRemote || m.ticksExisted % 100 != 50 || !isMinion(m) || !m.isEntityAlive()) return;

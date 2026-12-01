@@ -102,7 +102,7 @@ public class SkythernWinds {
         else if (!PENDING.isEmpty()) flush(e.player);
     }
 
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityMob.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (e.entityLiving.dimension != ConfigurationHelper.skythern || e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityMob) || special(e.entityLiving)) return;
         EntityMob m = (EntityMob) e.entityLiving;

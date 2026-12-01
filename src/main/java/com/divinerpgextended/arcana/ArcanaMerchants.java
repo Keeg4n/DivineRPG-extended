@@ -239,7 +239,7 @@ public class ArcanaMerchants {
      * Divine code is never met) - a closed trade never opened again. We do it on both sides: the Divine
      * trading window builds the list on the client itself.
      */
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(value = EntityDivineRPGVillager.class, client = true)
     public void onMerchantTick(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityDivineRPGVillager) || e.entityLiving.ticksExisted % 10 != 0) return;
         MerchantRecipeList list = ((EntityDivineRPGVillager) e.entityLiving).getRecipes(null);
@@ -251,7 +251,7 @@ public class ArcanaMerchants {
     }
 
     /** A summoned merchant leaves: the owner is not nearby, long without trading, or another was called. */
-    @SubscribeEvent
+    @com.divinerpgextended.core.OnLivingUpdate(EntityDivineRPGVillager.class)
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent e) {
         Entity v = e.entityLiving;
         if (v.worldObj.isRemote || !(v instanceof EntityDivineRPGVillager) || v.ticksExisted % 20 != 0) return;

@@ -71,163 +71,163 @@ public class CommonProxy {
         com.divinerpgextended.magic.ArcanaCombat.init();
         com.divinerpgextended.magic.ArcanaPrices.init();
         com.divinerpgextended.magic.ArcanaCombat arcanaCombat = new com.divinerpgextended.magic.ArcanaCombat();
-        MinecraftForge.EVENT_BUS.register(arcanaCombat);
-        FMLCommonHandler.instance().bus().register(arcanaCombat);
-        FMLCommonHandler.instance().bus().register(new com.divinerpgextended.magic.ArcaneHoming());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.magic.ArcanaPrices());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.magic.ArcanePhases());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.magic.ArcaneSummons());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.AyeracoScales());
+        com.divinerpgextended.core.EventHub.forge(arcanaCombat);
+        com.divinerpgextended.core.EventHub.fml(arcanaCombat);
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.magic.ArcaneHoming());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaPrices());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanePhases());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcaneSummons());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.AyeracoScales());
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
-        MinecraftForge.EVENT_BUS.register(arrows);
-        FMLCommonHandler.instance().bus().register(arrows);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons, maul cooldown
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
+        com.divinerpgextended.core.EventHub.forge(arrows);
+        com.divinerpgextended.core.EventHub.fml(arrows);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.AquatoothEffects()); // toothed weapons, maul cooldown
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.FrostBite()); // frostbite from ice weapons
         com.divinerpgextended.perk.EarlyWeapons early = new com.divinerpgextended.perk.EarlyWeapons(); // Overworld weapons: roles, serenades, anvil
-        MinecraftForge.EVENT_BUS.register(early);
-        FMLCommonHandler.instance().bus().register(early);
+        com.divinerpgextended.core.EventHub.forge(early);
+        com.divinerpgextended.core.EventHub.fml(early);
         com.divinerpgextended.boss.AyeracoHorde horde = new com.divinerpgextended.boss.AyeracoHorde();
-        MinecraftForge.EVENT_BUS.register(horde);
-        FMLCommonHandler.instance().bus().register(horde);
-        FMLCommonHandler.instance().bus().register(new com.divinerpgextended.boss.EnderGear());
+        com.divinerpgextended.core.EventHub.forge(horde);
+        com.divinerpgextended.core.EventHub.fml(horde);
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.EnderGear());
         com.divinerpgextended.boss.AltarGuard altarGuard = new com.divinerpgextended.boss.AltarGuard();
-        MinecraftForge.EVENT_BUS.register(altarGuard);
-        FMLCommonHandler.instance().bus().register(altarGuard);
+        com.divinerpgextended.core.EventHub.forge(altarGuard);
+        com.divinerpgextended.core.EventHub.fml(altarGuard);
         com.divinerpgextended.magic.ArcaneEffects arcaneEffects = new com.divinerpgextended.magic.ArcaneEffects();
-        MinecraftForge.EVENT_BUS.register(arcaneEffects);
-        FMLCommonHandler.instance().bus().register(arcaneEffects);
+        com.divinerpgextended.core.EventHub.forge(arcaneEffects);
+        com.divinerpgextended.core.EventHub.fml(arcaneEffects);
 
         PerkEffects perks = new PerkEffects();
-        MinecraftForge.EVENT_BUS.register(perks);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.Satiety());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.Scythe());
+        com.divinerpgextended.core.EventHub.forge(perks);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Satiety());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.Scythe());
         FMLCommonHandler.instance()
             .bus()
             .register(perks);
-        MinecraftForge.EVENT_BUS.register(new BossTracker());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.LairSummons());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.HomeArmor());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.MiningTiers());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.SmeltNoFortune());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.CorruptedGear());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.SetPerks());
+        com.divinerpgextended.core.EventHub.forge(new BossTracker());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.LairSummons());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.HomeArmor());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.MiningTiers());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SmeltNoFortune());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.CorruptedGear());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.SetPerks());
         com.divinerpgextended.world.twilight.SkythernWinds skythernWinds = new com.divinerpgextended.world.twilight.SkythernWinds();
-        MinecraftForge.EVENT_BUS.register(skythernWinds);
-        FMLCommonHandler.instance().bus().register(skythernWinds);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.twilight.MortumAfterlife());
+        com.divinerpgextended.core.EventHub.forge(skythernWinds);
+        com.divinerpgextended.core.EventHub.fml(skythernWinds);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.twilight.MortumAfterlife());
         com.divinerpgextended.entity.mini.MiniBosses miniBosses = new com.divinerpgextended.entity.mini.MiniBosses();
-        MinecraftForge.EVENT_BUS.register(miniBosses);
-        FMLCommonHandler.instance().bus().register(miniBosses);
+        com.divinerpgextended.core.EventHub.forge(miniBosses);
+        com.divinerpgextended.core.EventHub.fml(miniBosses);
         com.divinerpgextended.world.twilight.WorldWeather.Events worldWeather = new com.divinerpgextended.world.twilight.WorldWeather.Events();
-        MinecraftForge.EVENT_BUS.register(worldWeather);
-        FMLCommonHandler.instance().bus().register(worldWeather);
-        FMLCommonHandler.instance().bus().register(new com.divinerpgextended.world.twilight.EdenSun());
+        com.divinerpgextended.core.EventHub.forge(worldWeather);
+        com.divinerpgextended.core.EventHub.fml(worldWeather);
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.world.twilight.EdenSun());
         com.divinerpgextended.world.twilight.SeaWeapons seaWeapons = new com.divinerpgextended.world.twilight.SeaWeapons();
-        MinecraftForge.EVENT_BUS.register(seaWeapons);
-        FMLCommonHandler.instance().bus().register(seaWeapons);
+        com.divinerpgextended.core.EventHub.forge(seaWeapons);
+        com.divinerpgextended.core.EventHub.fml(seaWeapons);
         com.divinerpgextended.boss.MortumBosses mortumBosses = new com.divinerpgextended.boss.MortumBosses();
-        MinecraftForge.EVENT_BUS.register(mortumBosses);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(mortumBosses);
+        com.divinerpgextended.core.EventHub.forge(mortumBosses);
+        com.divinerpgextended.core.EventHub.fml(mortumBosses);
         com.divinerpgextended.boss.MortumArenaBosses arenaBosses = new com.divinerpgextended.boss.MortumArenaBosses();
-        MinecraftForge.EVENT_BUS.register(arenaBosses);
+        com.divinerpgextended.core.EventHub.forge(arenaBosses);
         com.divinerpgextended.world.twilight.MortumWorld mortum = new com.divinerpgextended.world.twilight.MortumWorld();
-        MinecraftForge.EVENT_BUS.register(mortum);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(mortum);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(arenaBosses);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.vethea.HiveTimer());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.ArenaCalm());
+        com.divinerpgextended.core.EventHub.forge(mortum);
+        com.divinerpgextended.core.EventHub.fml(mortum);
+        com.divinerpgextended.core.EventHub.fml(arenaBosses);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.HiveTimer());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.ArenaCalm());
         com.divinerpgextended.perk.RangedRoles ranged = new com.divinerpgextended.perk.RangedRoles();
-        MinecraftForge.EVENT_BUS.register(ranged);
+        com.divinerpgextended.core.EventHub.forge(ranged);
         com.divinerpgextended.perk.MeleeRoles meleeRoles = new com.divinerpgextended.perk.MeleeRoles();
-        MinecraftForge.EVENT_BUS.register(meleeRoles);
-        FMLCommonHandler.instance().bus().register(meleeRoles);
+        com.divinerpgextended.core.EventHub.forge(meleeRoles);
+        com.divinerpgextended.core.EventHub.fml(meleeRoles);
         com.divinerpgextended.perk.DreEnchants enchants = new com.divinerpgextended.perk.DreEnchants();
-        MinecraftForge.EVENT_BUS.register(enchants);
-        FMLCommonHandler.instance().bus().register(enchants);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
+        com.divinerpgextended.core.EventHub.forge(enchants);
+        com.divinerpgextended.core.EventHub.fml(enchants);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.NoteInstruments()); // note blocks on twilight world and Vethea blocks
         com.divinerpgextended.world.twilight.TwilightCrafts.RailDrops rails = new com.divinerpgextended.world.twilight.TwilightCrafts.RailDrops();
-        MinecraftForge.EVENT_BUS.register(rails);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.EnderGear());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.portal.PortalFrames.Drops());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.item.ItemLetheBucket.Fill());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.item.RecipeWandererDye.Wash());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.TorchWards());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.item.ItemLairMap.Unfold());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.item.ExplorerMaps.Marks());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.boss.BossNoFly());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.dummy.EntityTrainingDummy.Pickup());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.item.ItemPetWhistle.Events());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.LairDomes.NoSpawns());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.WorldGenOuterLairs.NoSpawns());
+        com.divinerpgextended.core.EventHub.forge(rails);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.EnderGear());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.portal.PortalFrames.Drops());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemLetheBucket.Fill());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.RecipeWandererDye.Wash());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.TorchWards());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.item.ItemLairMap.Unfold());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.item.ExplorerMaps.Marks());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.boss.BossNoFly());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.dummy.EntityTrainingDummy.Pickup());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemPetWhistle.Events());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.LairDomes.NoSpawns());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.WorldGenOuterLairs.NoSpawns());
         com.divinerpgextended.boss.WatcherHunt watcherHunt = new com.divinerpgextended.boss.WatcherHunt();
-        MinecraftForge.EVENT_BUS.register(watcherHunt);
-        FMLCommonHandler.instance().bus().register(watcherHunt);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.KingRace());
+        com.divinerpgextended.core.EventHub.forge(watcherHunt);
+        com.divinerpgextended.core.EventHub.fml(watcherHunt);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.KingRace());
         com.divinerpgextended.boss.NetherArsenal arsenal = new com.divinerpgextended.boss.NetherArsenal();
-        MinecraftForge.EVENT_BUS.register(arsenal);
-        FMLCommonHandler.instance().bus().register(arsenal);
+        com.divinerpgextended.core.EventHub.forge(arsenal);
+        com.divinerpgextended.core.EventHub.fml(arsenal);
         com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
         com.divinerpgextended.easter.Easter.registerMessages();
         com.divinerpgextended.easter.Easter.Events easter = new com.divinerpgextended.easter.Easter.Events();
-        MinecraftForge.EVENT_BUS.register(easter);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(easter);
+        com.divinerpgextended.core.EventHub.forge(easter);
+        com.divinerpgextended.core.EventHub.fml(easter);
         com.divinerpgextended.boss.BossArena arena = new com.divinerpgextended.boss.BossArena();
-        MinecraftForge.EVENT_BUS.register(arena);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(arena);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.ColorGear());
-        FMLCommonHandler.instance().bus().register(rails);
-        FMLCommonHandler.instance().bus().register(ranged);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.TwilightDrops());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.WholeGear());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.BossMinions());
+        com.divinerpgextended.core.EventHub.forge(arena);
+        com.divinerpgextended.core.EventHub.fml(arena);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.ColorGear());
+        com.divinerpgextended.core.EventHub.fml(rails);
+        com.divinerpgextended.core.EventHub.fml(ranged);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.TwilightDrops());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.WholeGear());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.BossMinions());
         com.divinerpgextended.block.BlockSkyRail.Adopt railAdopt = new com.divinerpgextended.block.BlockSkyRail.Adopt();
-        MinecraftForge.EVENT_BUS.register(railAdopt);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(railAdopt);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.twilight.MoonWolfHealth());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.block.BlockDreamWater.Swim());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.block.BlockDreamWater.Loose());
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new com.divinerpgextended.block.BlockBurrow.Convert());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.block.DreamCrops.Planting());
+        com.divinerpgextended.core.EventHub.forge(railAdopt);
+        com.divinerpgextended.core.EventHub.fml(railAdopt);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.twilight.MoonWolfHealth());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockDreamWater.Swim());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockDreamWater.Loose());
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.block.BlockBurrow.Convert());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.DreamCrops.Planting());
         com.divinerpgextended.perk.HomingArrows homing = new com.divinerpgextended.perk.HomingArrows();
-        MinecraftForge.EVENT_BUS.register(homing);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(homing);
+        com.divinerpgextended.core.EventHub.forge(homing);
+        com.divinerpgextended.core.EventHub.fml(homing);
         com.divinerpgextended.world.twilight.Campfire campfire = new com.divinerpgextended.world.twilight.Campfire();
-        MinecraftForge.EVENT_BUS.register(campfire);
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(campfire);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.PopulationResend.Installer());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.SkyRepair());
+        com.divinerpgextended.core.EventHub.forge(campfire);
+        com.divinerpgextended.core.EventHub.fml(campfire);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.PopulationResend.Installer());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.SkyRepair());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.ScatterGen.Init());
         MinecraftForge.TERRAIN_GEN_BUS.register(new com.divinerpgextended.world.VanillaClearance());
-        MinecraftForge.EVENT_BUS.register(new BossDamage());
-        MinecraftForge.EVENT_BUS.register(new BossLoot());
-        MinecraftForge.EVENT_BUS.register(new ProgressSpawns());
+        com.divinerpgextended.core.EventHub.forge(new BossDamage());
+        com.divinerpgextended.core.EventHub.forge(new BossLoot());
+        com.divinerpgextended.core.EventHub.forge(new ProgressSpawns());
         com.divinerpgextended.boss.WorldGates worldGates = new com.divinerpgextended.boss.WorldGates();
-        MinecraftForge.EVENT_BUS.register(worldGates);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.halite.HaliteDrops());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.block.BlockJungleOre.Handler());
+        com.divinerpgextended.core.EventHub.forge(worldGates);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.halite.HaliteDrops());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.block.BlockJungleOre.Handler());
         FMLCommonHandler.instance()
             .bus()
             .register(worldGates);
-        MinecraftForge.EVENT_BUS.register(new ColdMobs());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.perk.ArmorSets());
+        com.divinerpgextended.core.EventHub.forge(new ColdMobs());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.perk.ArmorSets());
         com.divinerpgextended.perk.OverHealth overHealth = new com.divinerpgextended.perk.OverHealth();
-        MinecraftForge.EVENT_BUS.register(overHealth);
+        com.divinerpgextended.core.EventHub.forge(overHealth);
         FMLCommonHandler.instance()
             .bus()
             .register(overHealth);
         IceikaCombat iceikaCombat = new IceikaCombat();
-        MinecraftForge.EVENT_BUS.register(iceikaCombat);
+        com.divinerpgextended.core.EventHub.forge(iceikaCombat);
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.world.RimeSmelting());
         FMLCommonHandler.instance()
             .bus()
             .register(iceikaCombat);
-        MinecraftForge.EVENT_BUS.register(new ItemIcePick.Handler());
+        com.divinerpgextended.core.EventHub.forge(new ItemIcePick.Handler());
         ColdHandler cold = new ColdHandler();
-        MinecraftForge.EVENT_BUS.register(cold);
+        com.divinerpgextended.core.EventHub.forge(cold);
         FMLCommonHandler.instance()
             .bus()
             .register(cold);
@@ -254,13 +254,13 @@ public class CommonProxy {
             RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         GameRegistry.addRecipe(new com.divinerpgextended.boss.NetherArsenal.Reload());
 
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.fishing.FishingEvents());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.arcana.MerikForge());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.arcana.PetTraining());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.arcana.ItemPetCarrier.Handler());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.trinket.JackOMan());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.trinket.AccessorySources());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.bestiary.Bestiary());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.FishingEvents());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.arcana.MerikForge());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.arcana.PetTraining());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.arcana.ItemPetCarrier.Handler());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.trinket.JackOMan());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.trinket.AccessorySources());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.bestiary.Bestiary());
         com.divinerpgextended.bestiary.Bestiary.registerMessages();
         FMLCommonHandler.instance()
             .bus()
@@ -269,55 +269,55 @@ public class CommonProxy {
             .bus()
             .register(new com.divinerpgextended.trinket.DoubleJump());
         com.divinerpgextended.trinket.TrinketEffects trinkets = new com.divinerpgextended.trinket.TrinketEffects();
-        MinecraftForge.EVENT_BUS.register(trinkets);
+        com.divinerpgextended.core.EventHub.forge(trinkets);
         com.divinerpgextended.perk.RelicEffects relics = new com.divinerpgextended.perk.RelicEffects(); // items from the world reliquaries
-        MinecraftForge.EVENT_BUS.register(relics);
-        FMLCommonHandler.instance().bus().register(relics);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.fishing.GoldenHearts()); // golden fish: +1 heart permanently
-        FMLCommonHandler.instance().bus().register(new com.divinerpgextended.fishing.FishSchools()); // schools of fish
+        com.divinerpgextended.core.EventHub.forge(relics);
+        com.divinerpgextended.core.EventHub.fml(relics);
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.GoldenHearts()); // golden fish: +1 heart permanently
+        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.fishing.FishSchools()); // schools of fish
         FMLCommonHandler.instance()
             .bus()
             .register(trinkets);
         // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
         com.divinerpgextended.station.AnvilWork.Events anvilWork = new com.divinerpgextended.station.AnvilWork.Events();
-        MinecraftForge.EVENT_BUS.register(anvilWork);
+        com.divinerpgextended.core.EventHub.forge(anvilWork);
         FMLCommonHandler.instance()
             .bus()
             .register(anvilWork);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.station.AltarLogic.Open());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.station.AltarLogic.Open());
         com.divinerpgextended.accessory.SocketGuard socketGuard = new com.divinerpgextended.accessory.SocketGuard();
-        MinecraftForge.EVENT_BUS.register(socketGuard);
+        com.divinerpgextended.core.EventHub.forge(socketGuard);
         FMLCommonHandler.instance()
             .bus()
             .register(socketGuard);
         com.divinerpgextended.arcana.FurnaceRoles furnaces = new com.divinerpgextended.arcana.FurnaceRoles();
-        MinecraftForge.EVENT_BUS.register(furnaces);
+        com.divinerpgextended.core.EventHub.forge(furnaces);
         FMLCommonHandler.instance()
             .bus()
             .register(furnaces);
         com.divinerpgextended.arcana.Vatticus vatticus = new com.divinerpgextended.arcana.Vatticus();
-        MinecraftForge.EVENT_BUS.register(vatticus);
+        com.divinerpgextended.core.EventHub.forge(vatticus);
         FMLCommonHandler.instance()
             .bus()
             .register(vatticus);
         com.divinerpgextended.arcana.WarGeneral general = new com.divinerpgextended.arcana.WarGeneral();
-        MinecraftForge.EVENT_BUS.register(general);
+        com.divinerpgextended.core.EventHub.forge(general);
         FMLCommonHandler.instance()
             .bus()
             .register(general);
         com.divinerpgextended.arcana.ArcanaMerchants merchants = new com.divinerpgextended.arcana.ArcanaMerchants();
-        MinecraftForge.EVENT_BUS.register(merchants);
+        com.divinerpgextended.core.EventHub.forge(merchants);
         FMLCommonHandler.instance()
             .bus()
             .register(merchants);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.fishing.ItemWormShovel.Handler());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.fishing.ItemWormShovel.Handler());
         com.divinerpgextended.vethea.Nightmare nightmare = new com.divinerpgextended.vethea.Nightmare();
-        MinecraftForge.EVENT_BUS.register(nightmare);
+        com.divinerpgextended.core.EventHub.forge(nightmare);
         FMLCommonHandler.instance()
             .bus()
             .register(nightmare);
         com.divinerpgextended.vethea.NightmareHands hands = new com.divinerpgextended.vethea.NightmareHands(); // other people's stuff on right click and area effects during sleep
-        MinecraftForge.EVENT_BUS.register(hands);
+        com.divinerpgextended.core.EventHub.forge(hands);
         FMLCommonHandler.instance()
             .bus()
             .register(hands);
@@ -325,21 +325,21 @@ public class CommonProxy {
             .bus()
             .register(new com.divinerpgextended.vethea.NightmareBaubles()); // other people's accessories during sleep
         com.divinerpgextended.vethea.VetheaFloors floors = new com.divinerpgextended.vethea.VetheaFloors();
-        MinecraftForge.EVENT_BUS.register(floors);
+        com.divinerpgextended.core.EventHub.forge(floors);
         FMLCommonHandler.instance()
             .bus()
             .register(floors);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.vethea.VetheaCombat());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.world.DivineSpawns());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.item.ItemArcanePick.Handler());
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.vethea.LunaFight());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.VetheaCombat());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.world.DivineSpawns());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.item.ItemArcanePick.Handler());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.LunaFight());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.vethea.VetheaStash());
         com.divinerpgextended.debug.DebugEvents debug = new com.divinerpgextended.debug.DebugEvents();
-        MinecraftForge.EVENT_BUS.register(debug);
+        com.divinerpgextended.core.EventHub.forge(debug);
         com.divinerpgextended.debug.DebugWatch watch = new com.divinerpgextended.debug.DebugWatch();
-        MinecraftForge.EVENT_BUS.register(watch);
+        com.divinerpgextended.core.EventHub.forge(watch);
         FMLCommonHandler.instance()
             .bus()
             .register(watch);
@@ -349,7 +349,7 @@ public class CommonProxy {
         fishingRecipes();
         DreAchievements.register();
         DreAchievements.Handler achievements = new DreAchievements.Handler();
-        MinecraftForge.EVENT_BUS.register(achievements);
+        com.divinerpgextended.core.EventHub.forge(achievements);
         FMLCommonHandler.instance()
             .bus()
             .register(achievements);
@@ -358,15 +358,15 @@ public class CommonProxy {
 
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenJungleLair(), 50);
         GameRegistry.registerWorldGenerator(new IceikaDecor(), 100);
-        MinecraftForge.EVENT_BUS.register(new IceikaDecor.Events());
+        com.divinerpgextended.core.EventHub.forge(new IceikaDecor.Events());
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.vethea.VetheaLakes(), 100);
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.ArcanaFountain(), 100);
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.IceikaXmasTree(), 101);
         GameRegistry.registerWorldGenerator(new WorldGenThrone(), 60);
         GameRegistry.registerWorldGenerator(new WorldGenThrone.Seal(), 100000); // last, after the generators of other mods
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.LairDomes(), 99000); // log domes - on top of chunk population
-        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(new WorldGenThrone.Relight());
-        MinecraftForge.EVENT_BUS.register(new WorldGenThrone.NoSpawns());
+        com.divinerpgextended.core.EventHub.fml(new WorldGenThrone.Relight());
+        com.divinerpgextended.core.EventHub.forge(new WorldGenThrone.NoSpawns());
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenNests(), 62);
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenTwilightFeatures(), 64);
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenOuterLairs(), 99000); // Nether and End lairs - after lakes and other things from other mods
@@ -375,7 +375,7 @@ public class CommonProxy {
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.Reliquaries.Ships(), 66); // Skythern ships with the Skythern reliquary
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.CloudIslands(), 67); // cloud islands with a pond (fishing in the clouds)
         GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenTomb(), 55);
-        MinecraftForge.EVENT_BUS.register(new com.divinerpgextended.boss.ClockGuard());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.ClockGuard());
         FMLCommonHandler.instance()
             .bus()
             .register(new com.divinerpgextended.world.WorldGenTomb.Ticker());

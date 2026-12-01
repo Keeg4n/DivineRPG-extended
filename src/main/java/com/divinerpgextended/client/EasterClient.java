@@ -82,7 +82,7 @@ public final class EasterClient {
 
     public static void init() {
         Events ev = new Events();
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ev);
+        com.divinerpgextended.core.EventHub.forge(ev);
         ClientRegistry.bindTileEntitySpecialRenderer(BlockSofa.TileSofa.class, new SofaRenderer());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.easter.EntitySeat.class, new Render() {
 
