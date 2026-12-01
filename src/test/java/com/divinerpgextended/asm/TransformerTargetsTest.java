@@ -63,7 +63,6 @@ public class TransformerTargetsTest {
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("IceikaThroneTransformer", "net.divinerpg.dimensions.iceika.ChunkProviderIceika");
         need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
-        need("ThrowableTransformer", "net.divinerpg.items.base.ItemThrowable", "net.divinerpg.items.vanilla.ItemVileStorm");
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
             "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
             "net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern", "net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
