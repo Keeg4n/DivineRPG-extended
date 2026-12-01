@@ -44,6 +44,7 @@ import com.divinerpgextended.vethea.NightmareBaubles;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.vethea.VetheaStash;
 import com.divinerpgextended.world.RimeSmelting;
+import com.divinerpgextended.world.WorldGenLairs;
 import com.divinerpgextended.world.WorldGenThrone;
 import com.divinerpgextended.world.WorldGenTomb;
 import com.divinerpgextended.world.twilight.EdenSun;
@@ -123,6 +124,7 @@ public class Ticks {
         FurnaceRoles.onWorldTick(e);
         WorldGenThrone.Relight.onTick(e);
         WorldGenTomb.Ticker.onWorldTick(e);
+        WorldGenLairs.Ticker.onWorldTick(e);
     }
 
     @SubscribeEvent

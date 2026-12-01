@@ -115,7 +115,8 @@ public final class LairSites {
     public static boolean stale(World w, int type, int x, int z) {
         if (!(w instanceof net.minecraft.world.WorldServer)) return false;
         LairData d = LairData.get(w);
-        if (d.near(type, x, z, 96) || type == TOMB && WorldGenTomb.pendingNear(w, x, z, 96)) return false;
+        if (d.near(type, x, z, 96) || type == TOMB && WorldGenTomb.pendingNear(w, x, z, 96) || type == CARCINUS && WorldGenLairs.pendingNear(w, x, z, 96))
+            return false;
         if (!settled((net.minecraft.world.WorldServer) w, x >> 4, z >> 4)) return false;
         d.fail(type, x, z);
         return true;

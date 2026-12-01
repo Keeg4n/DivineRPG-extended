@@ -13,9 +13,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityList;
 import net.minecraft.init.Blocks;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 
@@ -25,6 +27,7 @@ import com.divinerpgextended.block.BlockBurrow;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.IWorldGenerator;
+import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Generation of early boss lairs in the overworld:
@@ -46,13 +49,142 @@ public class WorldGenLairs implements IWorldGenerator {
         // lair sites - from the world seed by the biome map ({@link LairSites}): the lair map knows them in advance
         int[] crab = LairSites.siteInChunk(world, LairSites.CARCINUS, chunkX, chunkZ);
         if (crab != null) {
-            if (crabLair(world, rand, crab[0], crab[1])) DivineRPGExtended.LOG.info("Carcinus lair: " + crab[0] + " " + crab[1]);
-            else LairData.get(world).fail(LairData.CARCINUS, crab[0], crab[1]); // the terrain did not fit - the map will skip this site
+            // the lair fits itself to the shore and the seabed over some 180 x 140 blocks: built when that area is ready ({@link Ticker}),
+            // from here it generated about 60 chunks in a chain inside this chunk's population
+            Pending p = Pending.get(world);
+            p.list.add(new int[] { crab[0], crab[1] });
+            p.markDirty();
         }
         int[] snow = LairSites.siteInChunk(world, LairSites.SNOW, chunkX, chunkZ);
         if (snow != null) {
             if (snowDungeon(world, rand, snow[0], snow[1]) != null) DivineRPGExtended.LOG.info("Glacon ice dome, entrance: " + snow[0] + " " + snow[1]);
             else LairData.get(world).fail(LairData.SNOW, snow[0], snow[1]);
+        }
+    }
+
+    // ---------------------------------------------------------------- Carcinus lair: waiting for its area
+
+    /** Carcinus sites {x, z} whose chunk is populated and whose lair is not built yet. Stored with the world. */
+    public static class Pending extends WorldSavedData {
+
+        private static final String NAME = "divinerpgextended_crab_pending";
+        final List<int[]> list = new ArrayList<int[]>();
+
+        public Pending(String name) {
+            super(name);
+        }
+
+        static Pending get(World w) {
+            Pending p = (Pending) w.perWorldStorage.loadData(Pending.class, NAME);
+            if (p == null) {
+                p = new Pending(NAME);
+                w.perWorldStorage.setData(NAME, p);
+            }
+            return p;
+        }
+
+        @Override
+        public void readFromNBT(NBTTagCompound tag) {
+            list.clear();
+            int[] a = tag.getIntArray("P");
+            for (int i = 0; i + 1 < a.length; i += 2) list.add(new int[] { a[i], a[i + 1] });
+        }
+
+        @Override
+        public void writeToNBT(NBTTagCompound tag) {
+            int[] a = new int[list.size() * 2];
+            for (int i = 0; i < list.size(); i++) {
+                a[i * 2] = list.get(i)[0];
+                a[i * 2 + 1] = list.get(i)[1];
+            }
+            tag.setIntArray("P", a);
+        }
+    }
+
+    /**
+     * How far from its site the lair reads and builds: the entrance is up to 24 blocks from the site, around each entrance tried the seabed
+     * is read from x - 4 to x + 123 and z - 43 to z + 46, the lair itself takes ex - 11 .. ex + 122, ez - 44 .. ez + 44.
+     */
+    static final int REACH_W = 36, REACH_E = 147, REACH_N = 69, REACH_S = 70;
+
+    /**
+     * Chunks that must be loaded and populated before the lair is built, {cx0, cx1, cz0, cz1}: all that it reads or builds in, and all whose
+     * population reaches there (from 8 blocks to the west and north). Then building reads only loaded chunks - nothing is generated - and no
+     * later population (lakes, trees, ores) cuts into the lair.
+     */
+    static int[] area(int x, int z) {
+        return new int[] { (x - REACH_W - 8) >> 4, (x + REACH_E) >> 4, (z - REACH_N - 8) >> 4, (z + REACH_S) >> 4 };
+    }
+
+    private static boolean ready(World w, int x, int z) {
+        int[] a = area(x, z);
+        for (int ax = a[0]; ax <= a[1]; ax++) for (int az = a[2]; az <= a[3]; az++)
+            if (!w.getChunkProvider().chunkExists(ax, az) || !w.getChunkFromChunkCoords(ax, az).isTerrainPopulated) return false;
+        return true;
+    }
+
+    /** Load (create) up to max missing chunks of the area and the ring behind it - without the ring the outermost ones are not populated. */
+    private static void fill(World w, int x, int z, int max) {
+        int[] a = area(x, z);
+        for (int ax = a[0]; ax <= a[1] + 1 && max > 0; ax++) for (int az = a[2]; az <= a[3] + 1 && max > 0; az++) {
+            if (w.getChunkProvider().chunkExists(ax, az)) continue;
+            w.getChunkProvider().loadChunk(ax, az);
+            max--;
+        }
+    }
+
+    /** Chunks of the area that no player sees (loaded by {@link #fill}) - to the unload queue. */
+    private static void release(World w, int x, int z) {
+        if (!(w instanceof net.minecraft.world.WorldServer)) return;
+        net.minecraft.world.WorldServer ws = (net.minecraft.world.WorldServer) w;
+        if (ws.getPlayerManager() == null) return; // the world is still being created - too early to unload
+        int[] a = area(x, z);
+        for (int ax = a[0]; ax <= a[1] + 1; ax++) for (int az = a[2]; az <= a[3] + 1; az++)
+            if (ws.theChunkProviderServer.chunkExists(ax, az) && !ws.getPlayerManager().func_152621_a(ax, az)) ws.theChunkProviderServer.unloadChunksIfNotNearSpawn(ax, az);
+    }
+
+    /** Whether a Carcinus lair closer than r blocks is waiting to be built (its site is populated, the area is not ready yet). */
+    static boolean pendingNear(World w, int x, int z, int r) {
+        for (int[] s : Pending.get(w).list) if ((long) (s[0] - x) * (s[0] - x) + (long) (s[1] - z) * (s[1] - z) <= (long) r * r) return true;
+        return false;
+    }
+
+    /**
+     * The random this generator gets in the population of chunk (chunkX, chunkZ) - seeded as in FML's GameRegistry.generateWorld: the lair
+     * is the one that would have been built in that population.
+     */
+    static Random populateRandom(long seed, int chunkX, int chunkZ) {
+        Random r = new Random(seed);
+        long xSeed = r.nextLong() >> 2 + 1L, zSeed = r.nextLong() >> 2 + 1L;
+        r.setSeed((xSeed * chunkX + zSeed * chunkZ) ^ seed);
+        return r;
+    }
+
+    /**
+     * Every second: build the waiting lairs whose area is ready. Every 5 seconds, if a player is near a lair whose area is not ready (a short
+     * view distance would never make it ready), load a few missing chunks, otherwise let the chunks loaded for it go.
+     */
+    public static class Ticker {
+
+        public static void onWorldTick(TickEvent.WorldTickEvent event) {
+            World w = event.world;
+            if (event.phase != TickEvent.Phase.END || w.isRemote || w.provider.dimensionId != 0 || w.getTotalWorldTime() % 20 != 10) return;
+            Pending p = Pending.get(w);
+            if (p.list.isEmpty()) return;
+            boolean slow = w.getTotalWorldTime() % 100 == 50; // between the tomb's turns (it loads chunks the same way)
+            for (int[] s : new ArrayList<int[]>(p.list)) {
+                if (!ready(w, s[0], s[1])) {
+                    if (!slow) continue;
+                    if (w.getClosestPlayer(s[0], 62, s[1], 96) != null) fill(w, s[0], s[1], 12);
+                    else release(w, s[0], s[1]);
+                    continue;
+                }
+                p.list.remove(s);
+                p.markDirty();
+                if (crabLair(w, populateRandom(w.getSeed(), s[0] >> 4, s[1] >> 4), s[0], s[1])) DivineRPGExtended.LOG.info("Carcinus lair: " + s[0] + " " + s[1]);
+                else LairData.get(w).fail(LairData.CARCINUS, s[0], s[1]); // the terrain did not fit - the map will skip this site
+                release(w, s[0], s[1]);
+            }
         }
     }
 
@@ -82,7 +214,7 @@ public class WorldGenLairs implements IWorldGenerator {
      * ceiling glow Kraken lamps and aqua lamps. In the east behind a bubble curtain is a dry grotto with the Carcinus summoning altar - a ship
      * graveyard (1.1.3: the bow of a wreck, a fallen mast, cargo, a fish skeleton); over the funnel lies a wrecked ship aground.
      */
-    private boolean crabLair(World world, Random rand, int cx, int cz) {
+    private static boolean crabLair(World world, Random rand, int cx, int cz) {
         // entrance: sea-level water right at land (the beach edge). Several candidates: the labyrinth goes from the entrance
         // east, and a thickness of bottom is needed above it - at a sharp drop (Biomes O' Plenty oceans) the first entrance may not fit
         int span = (N - 1) * STEP;
