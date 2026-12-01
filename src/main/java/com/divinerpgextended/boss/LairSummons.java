@@ -73,8 +73,7 @@ public class LairSummons {
     /** Bosses summoned by a crystal in a Mortum arena are put on a leash to the arena (the archer - straight onto his platform). */
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.EntityLiving) || e.entity.getEntityData().hasKey(HOME)) return;
-        if (!(e.entity instanceof net.minecraft.entity.boss.IBossDisplayData || e.entity instanceof net.divinerpg.entities.base.EntityDivineRPGBoss
-            || e.entity instanceof net.divinerpg.entities.vanilla.EntityAyeraco)) return;
+        if (!Boss.isBoss(e.entity)) return; // the Ayeraco dragons too
         if (com.divinerpgextended.world.twilight.TwilightWorld.of(e.world.provider.dimensionId) == com.divinerpgextended.world.twilight.TwilightWorld.MORTUM) {
             int[] c = WorldGenNests.nearest(e.world.getSeed(), e.world.provider.dimensionId, e.entity.posX, e.entity.posZ);
             if (c != null) {

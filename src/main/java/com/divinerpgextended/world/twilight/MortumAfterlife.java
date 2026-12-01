@@ -3,7 +3,6 @@ package com.divinerpgextended.world.twilight;
 import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -35,7 +34,7 @@ public class MortumAfterlife {
             v.recentlyHit = 0;
             return;
         }
-        if (!(v instanceof EntityLiving) || !(v instanceof IMob) || v instanceof IBossDisplayData || v instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(v) != null || BossMinions.isMinion(v) || v.getEntityData().hasKey(MortumArenaBosses.SOUL)) return;
+        if (!(v instanceof EntityLiving) || !(v instanceof IMob) || com.divinerpgextended.boss.Boss.isBoss(v) || v instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(v) != null || BossMinions.isMinion(v) || v.getEntityData().hasKey(MortumArenaBosses.SOUL)) return;
         if (!(e.source.getEntity() instanceof EntityPlayer) || v.getRNG().nextDouble() >= Config.mortumSoulChance) return;
         v.worldObj.spawnEntityInWorld(new EntityLostSoul(v.worldObj, (EntityLiving) v));
     }

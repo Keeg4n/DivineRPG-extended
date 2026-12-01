@@ -7,7 +7,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
@@ -60,7 +59,7 @@ public class ArenaCalm {
     }
 
     public static void onSpawn(LivingSpawnEvent.CheckSpawn e) {
-        if (e.world.isRemote || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof IBossDisplayData) return;
+        if (e.world.isRemote || !(e.entityLiving instanceof IMob) || Boss.isBoss(e.entityLiving)) return;
         if (arenaAt(e.world, e.x, e.y, e.z) != null) e.setResult(Event.Result.DENY);
     }
 
@@ -72,7 +71,7 @@ public class ArenaCalm {
         List<EntityLiving> list = w.getEntitiesWithinAABB(EntityLiving.class,
             net.minecraft.util.AxisAlignedBB.getBoundingBox(cx - rr, cy - 20, cz - rr, cx + rr + 1, cy + 30, cz + rr + 1));
         for (EntityLiving m : list) {
-            if (!(m instanceof IMob) || m instanceof IBossDisplayData || m instanceof net.divinerpg.entities.base.EntityDivineRPGBoss) continue;
+            if (!(m instanceof IMob) || Boss.isBoss(m)) continue;
             if (m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey("dreCadillionAdd")
                 || m.getEntityData().hasKey("dreDemonAdd") || m.getEntityData().hasKey(AyeracoHorde.ADD)) continue;
             ((WorldServer) w).func_147487_a("largesmoke", m.posX, m.posY + m.height / 2, m.posZ, 10, 0.3, 0.5, 0.3, 0.02);

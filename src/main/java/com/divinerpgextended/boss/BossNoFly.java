@@ -23,9 +23,7 @@ public class BossNoFly {
         if (p.worldObj.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.skythern) return false;
         for (Object o : p.worldObj.getEntitiesWithinAABB(EntityLiving.class, p.boundingBox.expand(RADIUS, RADIUS, RADIUS))) {
             EntityLiving e = (EntityLiving) o;
-            String cls = e.getClass().getName(); // only Divine and addon bosses: with bosses of other mods flying is allowed
-            if (e.isEntityAlive() && (e instanceof net.minecraft.entity.boss.IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss)
-                && (cls.startsWith("net.divinerpg.") || cls.startsWith("com.divinerpgextended."))) return true;
+            if (e.isEntityAlive() && Boss.isOwnBoss(e)) return true; // only Divine and addon bosses: with bosses of other mods flying is allowed
         }
         return false;
     }

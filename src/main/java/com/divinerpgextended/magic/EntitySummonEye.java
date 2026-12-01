@@ -54,7 +54,7 @@ public class EntitySummonEye extends EntitySummonShark {
         }
         double res = t.getEntityAttribute(SharedMonsterAttributes.knockbackResistance) == null ? 0
             : t.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue();
-        boolean boss = t instanceof net.minecraft.entity.boss.IBossDisplayData || t instanceof net.divinerpg.entities.base.EntityDivineRPGBoss;
+        boolean boss = com.divinerpgextended.boss.Boss.isBoss(t);
         double p = AnchorSummons.EYE_PUSH * Math.max(0, 1 - res) * (boss ? AnchorSummons.EYE_PUSH_BOSS : 1);
         if (p <= 0) return 0;
         t.motionX += dx / len * p;

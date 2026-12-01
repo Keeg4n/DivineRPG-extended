@@ -25,7 +25,6 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.registry.ModItems;
 
 
@@ -62,27 +61,7 @@ public class AccessorySources {
         if (!p.inventory.addItemStackToInventory(s)) p.worldObj.spawnEntityInWorld(new EntityItem(p.worldObj, p.posX, p.posY + 0.5, p.posZ, s));
     }
 
-    // ---------------- Bosses ----------------
-
-    public static Trinket forBoss(Boss b) {
-        switch (b) {
-            case CARCINUS: return Trinket.CARCINUS_SHELL;
-            case SNOW_GLACON: return Trinket.ICE_BROOCH;
-            case LICH_KING: return Trinket.LICH_CROWN;
-            case ANCIENT_ENTITY: return Trinket.ANCIENT_CHARM;
-            case WATCHER: return Trinket.WATCHER_EYE;
-            case KING_OF_SCORCHERS: return Trinket.BLUE_FLAME;
-            case DRAMIX: return Trinket.DRAMIX_SEAL;
-            case PARASECTA: return Trinket.PARASECTA_STING;
-            case LIOPLEURODON: return Trinket.LIO_FINS;
-            default: return null;
-        }
-    }
-
-    /** A second accessory for a boss: Flying Carpet - from the Ancient Entity, to the first twilight world. */
-    public static Trinket extraForBoss(Boss b) {
-        return b == Boss.ANCIENT_ENTITY ? Trinket.MAGIC_CARPET : null;
-    }
+    // ---------------- Bosses (which accessory a boss gives: Boss.trinket, Boss.extraTrinket) ----------------
 
     /**
      * Accessory for a boss: the first time (for this player) - guaranteed, then 10%. Not put into the inventory: it drops by the boss's

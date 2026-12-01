@@ -26,7 +26,7 @@ import com.divinerpgextended.boss.Boss;
 public class HaliteDrops {
 
     static boolean mortum(Boss b) {
-        return b != null && Halite.trophyOf(b) != null;
+        return b != null && b.trophy != null;
     }
 
     static boolean halite(Item i) {

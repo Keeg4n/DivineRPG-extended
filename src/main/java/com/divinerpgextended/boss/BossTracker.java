@@ -109,8 +109,8 @@ public class BossTracker {
             EntityPlayerMP player = (EntityPlayerMP) o;
             if (ids.contains(player.getUniqueID()) && !ProgressSpawns.bossReady(player, event.entityLiving)) continue;
             if (ids.contains(player.getUniqueID())) {
-                com.divinerpgextended.trinket.AccessorySources.reward(player, com.divinerpgextended.trinket.AccessorySources.forBoss(boss), event.entityLiving);
-                com.divinerpgextended.trinket.AccessorySources.reward(player, com.divinerpgextended.trinket.AccessorySources.extraForBoss(boss), event.entityLiving);
+                com.divinerpgextended.trinket.AccessorySources.reward(player, boss.trinket(), event.entityLiving);
+                com.divinerpgextended.trinket.AccessorySources.reward(player, boss.extraTrinket(), event.entityLiving);
                 BossDrops.reward(player, boss, event.entityLiving); // Tsunami Bow, summoning anchors
             }
             int rankWas = ProgressSpawns.rank(player);

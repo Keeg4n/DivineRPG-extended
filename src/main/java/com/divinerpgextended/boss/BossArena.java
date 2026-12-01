@@ -10,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
@@ -87,9 +86,7 @@ public class BossArena {
     /** A boss that has an arena: Divine and addon bosses, except the Hive Queen. */
     public static boolean applies(Entity e) {
         if (!(e instanceof EntityLiving) || e instanceof net.divinerpg.entities.vethea.EntityHiveQueen) return false;
-        if (!(e instanceof IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss)) return false;
-        String cls = e.getClass().getName();
-        return cls.startsWith("net.divinerpg.") || cls.startsWith("com.divinerpgextended.");
+        return Boss.isOwnBoss(e);
     }
 
     /** Set the arena explicitly (summon at an altar, when the boss stands not in the hall center). */

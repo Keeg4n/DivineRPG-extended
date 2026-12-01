@@ -214,7 +214,7 @@ public class RangedRoles {
     }
 
     static boolean boss(Entity e) {
-        return e instanceof net.minecraft.entity.boss.IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss;
+        return com.divinerpgextended.boss.Boss.isBoss(e);
     }
 
     /** End of tick: pellets older than BLITZ_LIFE vanish; pellet knockback - KNOCK_KEEP of what accumulated (zero for bosses). */

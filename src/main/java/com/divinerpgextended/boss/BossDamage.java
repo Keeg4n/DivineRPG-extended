@@ -17,21 +17,9 @@ public class BossDamage {
     /** Armor tier required against the boss, or -1 if the boss is not tiered. */
     public static int requiredTier(Boss boss) {
         if (boss == null) return -1;
-        switch (boss) {
-            case CADILLION_EDEN:
-            case CADILLION_WILDWOOD:
-            case CADILLION_APALACHIA:
-            case CADILLION_SKYTHERN: {
-                int v = boss.ordinal() - Boss.CADILLION_EDEN.ordinal();
-                return Config.cadillionRequiredTier[Math.min(v, Config.cadillionRequiredTier.length - 1)];
-            }
-            case TWILIGHT_DEMON:
-                return Config.twilightDemonRequiredTier;
-            case KAROT: // Karot is a mirror: his strength is set by the player's gear, not by the armor tier
-                return -1;
-            default:
-                return -1;
-        }
+        if (boss.grove != null) return Config.cadillionRequiredTier[Math.min(boss.grove.ordinal(), Config.cadillionRequiredTier.length - 1)];
+        // Karot is a mirror: his strength is set by the player's gear, not by the armor tier
+        return boss == Boss.TWILIGHT_DEMON ? Config.twilightDemonRequiredTier : -1;
     }
 
     /** Raw damage of the Great Cadillion: so that in armor of the required tier a hit takes off cadillionHit health. */

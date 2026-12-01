@@ -115,10 +115,6 @@ public final class Bestiary {
         return Chapter.OVERWORLD;
     }
 
-    static boolean boss(Class<?> c) {
-        return net.minecraft.entity.boss.IBossDisplayData.class.isAssignableFrom(c) || net.divinerpg.entities.base.EntityDivineRPGBoss.class.isAssignableFrom(c);
-    }
-
     /** Build chapters from spawn lists (once; the same on the server and the client). */
     public static synchronized void build() {
         if (chapters != null) return;
@@ -131,7 +127,7 @@ public final class Bestiary {
             for (net.minecraft.entity.EnumCreatureType t : net.minecraft.entity.EnumCreatureType.values())
                 for (Object o : b.getSpawnableList(t)) {
                     BiomeGenBase.SpawnListEntry s = (BiomeGenBase.SpawnListEntry) o;
-                    if (!s.entityClass.getName().startsWith("net.divinerpg.") || boss(s.entityClass)) continue;
+                    if (!s.entityClass.getName().startsWith("net.divinerpg.") || com.divinerpgextended.boss.Boss.isBossClass(s.entityClass)) continue;
                     String name = (String) EntityList.classToStringMapping.get(s.entityClass);
                     if (name == null) continue;
                     Chapter was = of.get(name);

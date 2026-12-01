@@ -7,55 +7,88 @@ import net.divinerpg.entities.vanilla.EntityJungleDramcryx;
 import net.divinerpg.entities.vanilla.EntityKingOfScorchers;
 import net.divinerpg.entities.vanilla.EntityTheWatcher;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.boss.IBossDisplayData;
 
+import com.divinerpgextended.bestiary.Bestiary.Chapter;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntityLichKing;
 import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.halite.Halite.Spark;
+import com.divinerpgextended.halite.Halite.Trophy;
+import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Bosses (and biome "masters") whose kill unlocks upgrades. Do not change the order: player progress is stored
  * as bits by number. Add new bosses only at the end.
+ * <p>
+ * Each boss carries its properties: the world whose stage it belongs to (or the rank for Overworld, Nether and End bosses),
+ * the grove of a twilight guardian, the Mortum trophy and the soul spark.
  */
 public enum Boss {
 
-    ANCIENT_ENTITY(EntityAncientEntity.class, -1),
-    WATCHER(EntityTheWatcher.class, -1),
-    KING_OF_SCORCHERS(EntityKingOfScorchers.class, -1),
-    JUNGLE_DRAMCRYX(EntityJungleDramcryx.class, -1),
-    CADILLION_EDEN(EntityGreatCadillion.class, 0),
-    CADILLION_WILDWOOD(com.divinerpgextended.entity.EntityAncientGolem.class, -1), // Wildwood grove guardian - Ancient Golem
-    CADILLION_APALACHIA(com.divinerpgextended.entity.EntityWarriorKing.class, -1), // Apalachia grove guardian - Warrior King
-    CADILLION_SKYTHERN(com.divinerpgextended.entity.EntityWindLord.class, -1), // Skythern grove guardian - Wind Lord
-    TWILIGHT_DEMON(EntityTwilightDemon.class, -1),
-    KAROT(EntityKarot.class, -1),
-    CARCINUS(EntityCarcinus.class, -1),
-    SNOW_GLACON(EntitySnowGlacon.class, -1),
-    LICH_KING(EntityLichKing.class, -1),
-    DRAMIX(net.divinerpg.entities.arcana.EntityDramix.class, -1),
-    PARASECTA(net.divinerpg.entities.arcana.EntityParasecta.class, -1),
+    ANCIENT_ENTITY(EntityAncientEntity.class, null, 2, null, Spark.ANCIENT_ENTITY),
+    WATCHER(EntityTheWatcher.class, null, 3, null, null),
+    KING_OF_SCORCHERS(EntityKingOfScorchers.class, null, 2, null, Spark.SCORCHERS),
+    JUNGLE_DRAMCRYX(EntityJungleDramcryx.class, null, 2, null, null),
+    CADILLION_EDEN(EntityGreatCadillion.class, 0, TwilightWorld.EDEN),
+    CADILLION_WILDWOOD(com.divinerpgextended.entity.EntityAncientGolem.class, -1, TwilightWorld.WILDWOOD), // Wildwood grove guardian - Ancient Golem
+    CADILLION_APALACHIA(com.divinerpgextended.entity.EntityWarriorKing.class, -1, TwilightWorld.APALACHIA), // Apalachia grove guardian - Warrior King
+    CADILLION_SKYTHERN(com.divinerpgextended.entity.EntityWindLord.class, -1, TwilightWorld.SKYTHERN), // Skythern grove guardian - Wind Lord
+    TWILIGHT_DEMON(EntityTwilightDemon.class, Chapter.MORTUM, 0, Trophy.DEMON, Spark.DEMON),
+    KAROT(EntityKarot.class, Chapter.MORTUM, 0, Trophy.KAROT, Spark.KAROT),
+    CARCINUS(EntityCarcinus.class, null, 0, null, null),
+    SNOW_GLACON(EntitySnowGlacon.class, null, 1, null, null),
+    LICH_KING(EntityLichKing.class, null, 1, null, null),
+    DRAMIX(net.divinerpg.entities.arcana.EntityDramix.class, Chapter.ARCANA, 0, null, Spark.DRAMIX),
+    PARASECTA(net.divinerpg.entities.arcana.EntityParasecta.class, Chapter.ARCANA, 0, null, Spark.PARASECTA),
     // Mortum arena bosses (Vethea gate); twins count as one victory: counted when the last of the two has fallen
-    ETERNAL_ARCHER(net.divinerpg.entities.twilight.EntityEternalArcher.class, -1),
-    TWINS(net.divinerpg.entities.twilight.EntityDensos.class, -1),
-    SOUL_FIEND(net.divinerpg.entities.twilight.EntitySoulFiend.class, -1),
-    VAMACHERON(net.divinerpg.entities.twilight.EntityVamacheron.class, -1),
+    ETERNAL_ARCHER(net.divinerpg.entities.twilight.EntityEternalArcher.class, Chapter.MORTUM, 0, Trophy.ARCHER, Spark.ARCHER),
+    TWINS(net.divinerpg.entities.twilight.EntityDensos.class, Chapter.MORTUM, 0, Trophy.TWINS, Spark.TWINS),
+    SOUL_FIEND(net.divinerpg.entities.twilight.EntitySoulFiend.class, Chapter.MORTUM, 0, Trophy.FIEND, Spark.FIEND),
+    VAMACHERON(net.divinerpg.entities.twilight.EntityVamacheron.class, Chapter.MORTUM, 0, Trophy.VAMACHERON, Spark.VAMACHERON),
     /** Boss of the lair under the jungle temple. */
-    JUNGLE_KING(com.divinerpgextended.entity.EntityAncientDramcryx.class, -1),
+    JUNGLE_KING(com.divinerpgextended.entity.EntityAncientDramcryx.class, null, 2, null, Spark.JUNGLE),
     // the last three Vethea bosses (floor 4); the Raglok - Wreck - Luna queue holds the gear
     // ({@link com.divinerpgextended.vethea.VetheaCombat#gate}): Wreck is hurt only by heliosis from Raglok, Luna - by arksiane from Wreck
-    WRECK(net.divinerpg.entities.vethea.EntityWreck.class, -1),
-    RAGLOK(net.divinerpg.entities.vethea.EntityRaglok.class, -1),
-    LADY_LUNA(net.divinerpg.entities.vethea.EntityLadyLuna.class, -1),
-    /** Ocean fish boss (optional, between Apalachia and Skythern). */
-    LIOPLEURODON(com.divinerpgextended.entity.EntityLiopleurodonBoss.class, -1);
+    WRECK(net.divinerpg.entities.vethea.EntityWreck.class, Chapter.VETHEA, 0, null, null),
+    RAGLOK(net.divinerpg.entities.vethea.EntityRaglok.class, Chapter.VETHEA, 0, null, null),
+    LADY_LUNA(net.divinerpg.entities.vethea.EntityLadyLuna.class, Chapter.VETHEA, 0, null, null),
+    /** Ocean fish boss (optional, between Apalachia and Skythern): its stage is Skythern, after the Apalachia guardian. */
+    LIOPLEURODON(com.divinerpgextended.entity.EntityLiopleurodonBoss.class, Chapter.SKYTHERN, 0, null, null);
 
     private final Class<? extends Entity> entityClass;
     /** For the Great Cadillion - the world number, otherwise -1. */
     private final int variant;
+    /** The world to reach before the boss counts ({@link ProgressSpawns#reached}); null - the rank decides. */
+    public final Chapter stage;
+    /** The rank an Overworld, Nether or End boss needs (the chain Carcinus - Lich King - Ancient Entity - Watcher); 0 - none. */
+    public final int rank;
+    /** The twilight world whose grove this guardian keeps (the four Great Cadillion victories), otherwise null. */
+    public final TwilightWorld grove;
+    /** Mortum boss trophy (null - not a Mortum boss). */
+    public final Trophy trophy;
+    /** Soul spark of this boss (null - none; Ayeraco - separately, for the last of the pack). */
+    public final Spark spark;
 
-    Boss(Class<? extends Entity> entityClass, int variant) {
+    Boss(Class<? extends Entity> entityClass, Chapter stage, int rank, Trophy trophy, Spark spark) {
+        this(entityClass, -1, null, stage, rank, trophy, spark);
+    }
+
+    /** A grove guardian: its stage is its own world. */
+    Boss(Class<? extends Entity> entityClass, int variant, TwilightWorld grove) {
+        this(entityClass, variant, grove, Chapter.valueOf(grove.name()), 0, null, null);
+    }
+
+    Boss(Class<? extends Entity> entityClass, int variant, TwilightWorld grove, Chapter stage, int rank, Trophy trophy, Spark spark) {
         this.entityClass = entityClass;
         this.variant = variant;
+        this.grove = grove;
+        this.stage = stage;
+        this.rank = rank;
+        this.trophy = trophy;
+        this.spark = spark;
     }
 
     public String langKey() {
@@ -64,6 +97,27 @@ public enum Boss {
 
     public int bit() {
         return 1 << ordinal();
+    }
+
+    /** The accessory of this boss (null - none). A method, not a field: accessories hold items that exist only after preInit. */
+    public Trinket trinket() {
+        switch (this) {
+            case CARCINUS: return Trinket.CARCINUS_SHELL;
+            case SNOW_GLACON: return Trinket.ICE_BROOCH;
+            case LICH_KING: return Trinket.LICH_CROWN;
+            case ANCIENT_ENTITY: return Trinket.ANCIENT_CHARM;
+            case WATCHER: return Trinket.WATCHER_EYE;
+            case KING_OF_SCORCHERS: return Trinket.BLUE_FLAME;
+            case DRAMIX: return Trinket.DRAMIX_SEAL;
+            case PARASECTA: return Trinket.PARASECTA_STING;
+            case LIOPLEURODON: return Trinket.LIO_FINS;
+            default: return null;
+        }
+    }
+
+    /** The second accessory of this boss (null - none). */
+    public Trinket extraTrinket() {
+        return this == ANCIENT_ENTITY ? Trinket.MAGIC_CARPET : null;
     }
 
     public static Boss of(Entity entity) {
@@ -79,5 +133,25 @@ public enum Boss {
 
     public static Boss cadillion(int variant) {
         return values()[CADILLION_EDEN.ordinal() + variant];
+    }
+
+    /**
+     * Any boss: the add-on bosses, the Divine ones ({@link net.divinerpg.entities.base.EntityDivineRPGBoss} implements
+     * IBossDisplayData) and bosses of other mods. Not every recorded victory: the Jungle Dramcryx is an ordinary Divine mob.
+     */
+    public static boolean isBoss(Entity e) {
+        return e instanceof IBossDisplayData;
+    }
+
+    /** {@link #isBoss} for a class. */
+    public static boolean isBossClass(Class<?> c) {
+        return IBossDisplayData.class.isAssignableFrom(c);
+    }
+
+    /** A Divine or add-on boss (bosses of other mods are not ours to change). */
+    public static boolean isOwnBoss(Entity e) {
+        if (!isBoss(e)) return false;
+        String cls = e.getClass().getName();
+        return cls.startsWith("net.divinerpg.") || cls.startsWith("com.divinerpgextended.");
     }
 }

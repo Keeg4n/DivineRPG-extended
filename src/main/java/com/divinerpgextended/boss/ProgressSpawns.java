@@ -219,7 +219,7 @@ public class ProgressSpawns {
     }
 
     static boolean bossLike(Entity e) {
-        return Boss.of(e) != null || e instanceof net.minecraft.entity.boss.IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss;
+        return Boss.of(e) != null || Boss.isBoss(e);
     }
 
     /**
@@ -289,32 +289,6 @@ public class ProgressSpawns {
         return ch == null || reached(p, ch);
     }
 
-    /** Boss stage: the world to reach (null - rank by {@link #bossRank} or no conditions). */
-    public static com.divinerpgextended.bestiary.Bestiary.Chapter bossWorld(Boss b) {
-        switch (b) {
-            case CADILLION_EDEN: return com.divinerpgextended.bestiary.Bestiary.Chapter.EDEN;
-            case CADILLION_WILDWOOD: return com.divinerpgextended.bestiary.Bestiary.Chapter.WILDWOOD;
-            case CADILLION_APALACHIA: return com.divinerpgextended.bestiary.Bestiary.Chapter.APALACHIA;
-            case CADILLION_SKYTHERN: return com.divinerpgextended.bestiary.Bestiary.Chapter.SKYTHERN;
-            case TWILIGHT_DEMON: case KAROT: case ETERNAL_ARCHER: case TWINS: case SOUL_FIEND: case VAMACHERON:
-                return com.divinerpgextended.bestiary.Bestiary.Chapter.MORTUM;
-            case DRAMIX: case PARASECTA: return com.divinerpgextended.bestiary.Bestiary.Chapter.ARCANA;
-            case WRECK: case RAGLOK: case LADY_LUNA: return com.divinerpgextended.bestiary.Bestiary.Chapter.VETHEA;
-            case LIOPLEURODON: return com.divinerpgextended.bestiary.Bestiary.Chapter.SKYTHERN; // after the Apalachia guardian
-            default: return null;
-        }
-    }
-
-    /** The rank an Overworld, Nether and End boss needs: the chain Carcinus - Lich King - Ancient Entity - Watcher. */
-    static int bossRank(Boss b) {
-        switch (b) {
-            case SNOW_GLACON: case LICH_KING: return 1;
-            case ANCIENT_ENTITY: case KING_OF_SCORCHERS: case JUNGLE_DRAMCRYX: case JUNGLE_KING: return 2;
-            case WATCHER: return 3;
-            default: return 0;
-        }
-    }
-
     /**
      * A boss in the Overworld, the Nether or the End: whether the player has reached its stage. If not - no share of the loot and no victory
      * ({@link BossTracker}, {@link com.divinerpgextended.halite.HaliteDrops}). In other worlds - always yes.
@@ -324,8 +298,7 @@ public class ProgressSpawns {
         Boss b = Boss.of(boss);
         if (boss instanceof com.divinerpgextended.entity.EntityFrostColossus) b = Boss.LICH_KING; // the Lich King's companion: his stage
         if (b == null) return !(boss instanceof EntityAyeraco) || rank(p) >= 3; // the Ayeraco horde in the End - after the Ancient Entity
-        com.divinerpgextended.bestiary.Bestiary.Chapter ch = bossWorld(b);
-        return ch != null ? reached(p, ch) : rank(p) >= bossRank(b);
+        return b.stage != null ? reached(p, b.stage) : rank(p) >= b.rank;
     }
 
     /** Whom to defeat before this boss (translation key; null - no conditions). */
@@ -333,9 +306,8 @@ public class ProgressSpawns {
         Boss b = Boss.of(boss);
         if (boss instanceof com.divinerpgextended.entity.EntityFrostColossus) b = Boss.LICH_KING;
         if (b == null) return boss instanceof EntityAyeraco ? Boss.ANCIENT_ENTITY.langKey() : null;
-        com.divinerpgextended.bestiary.Bestiary.Chapter ch = bossWorld(b);
-        if (ch != null) return needKey(ch);
-        int r = bossRank(b);
+        if (b.stage != null) return needKey(b.stage);
+        int r = b.rank;
         return r == 1 ? Boss.CARCINUS.langKey() : r == 2 ? Boss.LICH_KING.langKey() : r == 3 ? Boss.ANCIENT_ENTITY.langKey() : null;
     }
 

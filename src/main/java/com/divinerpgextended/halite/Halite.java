@@ -84,33 +84,6 @@ public final class Halite {
         return new ItemStack(ModItems.worldSpirit, 1, s.ordinal());
     }
 
-    /** Mortum boss trophy (null - not that one). */
-    public static Trophy trophyOf(Boss b) {
-        switch (b) {
-            case TWILIGHT_DEMON: return Trophy.DEMON;
-            case ETERNAL_ARCHER: return Trophy.ARCHER;
-            case TWINS: return Trophy.TWINS;
-            case SOUL_FIEND: return Trophy.FIEND;
-            case VAMACHERON: return Trophy.VAMACHERON;
-            case KAROT: return Trophy.KAROT;
-            default: return null;
-        }
-    }
-
-    /** Soul spark for a boss (null - none is given for it; Ayeraco - separately, for the last of the pack). */
-    public static Spark sparkOf(Boss b) {
-        Trophy t = trophyOf(b);
-        if (t != null) return Spark.values()[t.ordinal()];
-        switch (b) {
-            case DRAMIX: return Spark.DRAMIX;
-            case PARASECTA: return Spark.PARASECTA;
-            case ANCIENT_ENTITY: return Spark.ANCIENT_ENTITY;
-            case KING_OF_SCORCHERS: return Spark.SCORCHERS;
-            case JUNGLE_KING: return Spark.JUNGLE;
-            default: return null;
-        }
-    }
-
     /** The radius within which players get their share of the boss loot. */
     public static final double SHARE_R = 48;
     public static final String OWNER = "dreOwner";
@@ -137,12 +110,12 @@ public final class Halite {
     /** One player's share from a boss: shards (if Mortum), trophy, spark - marked with their name. */
     public static java.util.List<ItemStack> share(EntityPlayer p, Boss b, java.util.Random r) {
         java.util.List<ItemStack> l = new java.util.ArrayList<ItemStack>();
-        Trophy t = trophyOf(b);
+        Trophy t = b.trophy;
         if (t != null) {
             l.add(own(part(Part.SHARD, SHARDS_MIN + r.nextInt(SHARDS_MAX - SHARDS_MIN + 1)), p));
             l.add(own(trophy(t), p));
         }
-        Spark s = sparkOf(b);
+        Spark s = b.spark;
         if (s != null) l.add(own(spark(s), p));
         return l;
     }

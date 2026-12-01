@@ -10,7 +10,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.MathHelper;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
@@ -113,7 +112,7 @@ public class SeaWeapons {
     }
 
     private static boolean tall(EntityLivingBase t) {
-        return t instanceof IBossDisplayData || t instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || Boss.of(t) != null;
+        return Boss.isBoss(t) || t instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || Boss.of(t) != null;
     }
 
     private static boolean pullable(EntityPlayer p, EntityLivingBase t) {

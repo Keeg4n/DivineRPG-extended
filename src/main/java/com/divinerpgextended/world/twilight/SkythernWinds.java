@@ -6,7 +6,6 @@ import java.util.WeakHashMap;
 import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.WorldServer;
@@ -64,7 +63,7 @@ public class SkythernWinds {
     }
 
     private static boolean special(Entity e) {
-        return e instanceof IBossDisplayData || e instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(e) != null || BossMinions.isMinion(e);
+        return com.divinerpgextended.boss.Boss.isBoss(e) || e instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(e) != null || BossMinions.isMinion(e);
     }
 
     /** A deferred gust; knockback resistance 1.0 (Stone Wall, indestructibility) holds in place, as with the Wind Lord. */
