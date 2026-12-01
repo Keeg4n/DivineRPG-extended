@@ -169,8 +169,10 @@ public final class Sockets {
      * creating items.
      */
     public static boolean wears(EntityPlayer p, Trinket t) {
-        for (ItemStack armor : p.inventory.armorInventory) {
-            if (foreign(armor, p)) continue;
+        ItemStack[] worn = p.inventory.armorInventory;
+        for (int slot = 0; slot < worn.length; slot++) {
+            ItemStack armor = worn[slot];
+            if (foreign(p, slot, armor)) continue;
             NBTTagList l = list(armor);
             for (int i = 0; l != null && i < l.tagCount(); i++) {
                 NBTTagCompound c = l.getCompoundTagAt(i);
@@ -189,15 +191,17 @@ public final class Sockets {
         return false;
     }
 
-    /** Another player's Wanderer armor: its sockets are silent on this player. */
-    private static boolean foreign(ItemStack armor, EntityPlayer p) {
-        return armor != null && armor.getItem() instanceof ItemWandererArmor && !com.divinerpgextended.item.ArmorData.owns(armor, p);
+    /** Another player's Wanderer armor (worn in this armor slot): its sockets are silent on this player. */
+    private static boolean foreign(EntityPlayer p, int slot, ItemStack armor) {
+        return armor != null && armor.getItem() instanceof ItemWandererArmor && !com.divinerpgextended.item.ArmorData.ownsWorn(p, slot);
     }
 
     /** Whether the item (a Divine accessory) is built into the worn armor. */
     public static boolean wearsItem(EntityPlayer p, Item item) {
-        for (ItemStack armor : p.inventory.armorInventory) {
-            if (foreign(armor, p)) continue;
+        ItemStack[] worn = p.inventory.armorInventory;
+        for (int slot = 0; slot < worn.length; slot++) {
+            ItemStack armor = worn[slot];
+            if (foreign(p, slot, armor)) continue;
             NBTTagList l = list(armor);
             for (int i = 0; l != null && i < l.tagCount(); i++) if (Item.getItemById(l.getCompoundTagAt(i).getShort("id")) == item) return true;
         }
