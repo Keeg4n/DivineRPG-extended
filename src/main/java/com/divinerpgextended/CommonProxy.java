@@ -135,7 +135,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(mortum);
         com.divinerpgextended.core.EventHub.fml(mortum);
         com.divinerpgextended.core.EventHub.fml(arenaBosses);
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.vethea.HiveTimer());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.boss.ArenaCalm());
         com.divinerpgextended.perk.RangedRoles ranged = new com.divinerpgextended.perk.RangedRoles();
         com.divinerpgextended.core.EventHub.forge(ranged);
