@@ -65,6 +65,31 @@ public class DoubleJump {
         double lastY;
         /** The carpet underfoot is shown to nearby players. */
         boolean carpetShown;
+        /** Carpet and wing reserve as last computed (on the ground - refreshed every 10 ticks, in the air - every tick). */
+        int carpet, wing;
+        /** Was on the ground last tick: the first tick in the air takes the exact reserve. */
+        boolean landed = true;
+        /** The reserve has been computed at least once. */
+        boolean known;
+    }
+
+    /** The server's flight counter of a player (packets in the air): looked up once, not by name every tick. */
+    private static final java.lang.reflect.Field FLOATING = ReflectionHelper.findField(NetHandlerPlayServer.class, "floatingTickCount", "field_147365_f");
+
+    private static int floating(EntityPlayerMP p) {
+        try {
+            return FLOATING.getInt(p.playerNetServerHandler);
+        } catch (IllegalAccessException e) {
+            return 1;
+        }
+    }
+
+    private static void resetFloating(EntityPlayerMP p) {
+        try {
+            FLOATING.setInt(p.playerNetServerHandler, 0);
+        } catch (IllegalAccessException ignored) {
+            // the flight kick then works as in vanilla
+        }
     }
 
     private static final Map<UUID, State> STATE = new HashMap<UUID, State>();
@@ -147,14 +172,25 @@ public class DoubleJump {
         State s = state(p);
         double dy = p.posY - s.lastY;
         s.lastY = p.posY;
+        boolean ground = grounded(p);
+        // the reserve (accessories, progress, Crown) is computed every tick only in the air; on the ground it only refills, and the value
+        // from the last 10-tick refresh is enough - the first tick in the air takes the exact one
+        if (!ground || p.ticksExisted % 10 == 0 || !s.known) {
+            s.carpet = carpetTicks(p);
+            s.wing = wingTicks(p);
+            s.known = true;
+        }
+        int carpet = s.carpet, wing = s.wing;
+        if (!ground && s.landed) {
+            s.carpetLeft = carpet;
+            s.wingLeft = wing;
+        }
+        s.landed = ground;
         // the client sends a movement packet every tick, in the air the server counts them in the flight counter (we reset it every
         // hover tick). No packets since the last tick - the client hung (freeze): carpet and wing reserve is not spent
-        int packets = ReflectionHelper.<Integer, NetHandlerPlayServer>getPrivateValue(NetHandlerPlayServer.class, p.playerNetServerHandler,
-            "floatingTickCount", "field_147365_f");
-        boolean moved = packets > 0;
-        int carpet = carpetTicks(p), wing = wingTicks(p);
+        boolean moved = !ground && floating(p) > 0;
         boolean hovering = false, rising = false, gliding = false;
-        if (grounded(p)) {
+        if (ground) {
             s.used = 0;
             s.carpetLeft = carpet;
             s.wingLeft = wing;
@@ -162,8 +198,7 @@ public class DoubleJump {
             // dream wing takeoff: not forbidden flight
             rising = true;
             if (moved) s.wingLeft = Math.min(s.wingLeft, wing) - 1;
-            ReflectionHelper.setPrivateValue(NetHandlerPlayServer.class, p.playerNetServerHandler, 0, "floatingTickCount",
-                "field_147365_f");
+            resetFloating(p);
             if (s.wingLeft == 0) com.divinerpgextended.debug.Debug.note(p, "Dream Wings: flight reserve ran out at y " + (int) p.posY);
         } else if (carpet != 0 && (carpet == UNLIMITED || s.carpetLeft > 0)
             && (skyMaster(p) ? dy < SKY_SPEED + 0.05 && dy > -SKY_SPEED - 0.05 : dy < 0.05 && dy > -0.1)) {
@@ -172,8 +207,7 @@ public class DoubleJump {
             hovering = true;
             if (carpet != UNLIMITED && moved) s.carpetLeft = Math.min(s.carpetLeft, carpet) - 1;
             p.fallDistance = 0;
-            ReflectionHelper.setPrivateValue(NetHandlerPlayServer.class, p.playerNetServerHandler, 0, "floatingTickCount",
-                "field_147365_f");
+            resetFloating(p);
             if (p.ticksExisted % 4 == 0) {
                 ((WorldServer) p.worldObj).func_147487_a("cloud", p.posX, p.boundingBox.minY, p.posZ, 2, 0.3, 0.02, 0.3, 0.01);
             }

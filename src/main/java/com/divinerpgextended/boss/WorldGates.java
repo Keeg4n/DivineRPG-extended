@@ -147,7 +147,20 @@ public class WorldGates {
             return;
         }
         if (p.ticksExisted % 4 != 0) return;
-        Chapter locked = lockedPortalNear(p);
+        // the block scan around the player (about 150 blocks) only when he moved to another block, and once a second anyway (a portal lit
+        // next to a standing player); otherwise the last answer is applied again - the pause before a locked portal must keep being renewed
+        long at = ((long) MathHelper.floor_double(p.posX) & 0x3FFFFFF) << 38 | ((long) MathHelper.floor_double(p.posZ) & 0x3FFFFFF) << 12
+            | MathHelper.floor_double(p.posY) & 0xFFF;
+        Scan last = SCANS.get(p.getUniqueID());
+        if (last == null) SCANS.put(p.getUniqueID(), last = new Scan());
+        Chapter locked;
+        if (last.at == at && last.dim == p.dimension && p.ticksExisted % 20 != 0) locked = last.locked;
+        else {
+            locked = lockedPortalNear(p);
+            last.at = at;
+            last.dim = p.dimension;
+            last.locked = locked;
+        }
         if (locked != null) {
             p.timeUntilPortal = 20; // the Divine portal will not transfer until the pause ends
             if (p.ticksExisted % 60 == 0) p.addChatMessage(refusal(p, locked));
@@ -160,7 +173,18 @@ public class WorldGates {
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         SAFE.remove(e.player.getUniqueID());
+        SCANS.remove(e.player.getUniqueID());
     }
+
+    /** The last portal scan around a player: the block he stood on, the world and the answer. */
+    private static final class Scan {
+
+        long at = Long.MIN_VALUE;
+        int dim;
+        Chapter locked;
+    }
+
+    private static final java.util.Map<java.util.UUID, Scan> SCANS = new java.util.HashMap<java.util.UUID, Scan>();
 
     /** Nightmare Bed outside Vethea: without the Spirit of the Universe bosses you cannot fall asleep - we say whom to defeat. */
     @SubscribeEvent
