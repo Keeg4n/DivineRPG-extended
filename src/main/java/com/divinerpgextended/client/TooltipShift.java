@@ -35,6 +35,44 @@ public class TooltipShift {
         base = new ArrayList<String>(e.toolTip);
     }
 
+    /** The item's own lines asked for one tooltip event (failed - addInformation threw; lines holds what it wrote before that). */
+    static final class Info {
+
+        final ItemTooltipEvent event;
+        @SuppressWarnings("rawtypes")
+        final List lines;
+        final boolean failed;
+
+        @SuppressWarnings("rawtypes")
+        Info(ItemTooltipEvent event, List lines, boolean failed) {
+            this.event = event;
+            this.lines = lines;
+            this.failed = failed;
+        }
+    }
+
+    /** The last {@link #info} answer: one object, so a thread never pairs one event with another event's lines. */
+    private static volatile Info info;
+
+    /**
+     * addInformation of the event's item into a fresh list, asked once per event: {@link EarlyWeaponsTooltip} (the Cyclopsian Staff and the
+     * Serenade of Death) and {@link #apply} both need it with the same stack, player and flag within the same event.
+     */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    static Info info(ItemTooltipEvent e) {
+        Info i = info;
+        if (i != null && i.event == e) return i;
+        List lines = new ArrayList();
+        boolean failed = false;
+        try {
+            e.itemStack.getItem().addInformation(e.itemStack, e.entityPlayer, lines, e.showAdvancedItemTooltips);
+        } catch (Throwable t) {
+            failed = true;
+        }
+        info = i = new Info(e, lines, failed);
+        return i;
+    }
+
     public static boolean divine(Item i) {
         String id = Item.itemRegistry.getNameForObject(i);
         return id != null && (id.startsWith("divinerpg:") || id.startsWith("divinerpgextended:"));
@@ -48,11 +86,7 @@ public class TooltipShift {
         boolean own = divine(item);
         Map<String, Integer> hide = new HashMap<String, Integer>();
         if (own) { // lines of the item itself
-            List info = new ArrayList();
-            try {
-                item.addInformation(e.itemStack, e.entityPlayer, info, e.showAdvancedItemTooltips);
-            } catch (Throwable ignored) {}
-            for (Object o : info) bump(hide, String.valueOf(o), 1);
+            for (Object o : info(e).lines) bump(hide, String.valueOf(o), 1);
         }
         if (seen == e) { // appended by events (without vanilla lines)
             Map<String, Integer> was = new HashMap<String, Integer>();

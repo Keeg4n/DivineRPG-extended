@@ -1,6 +1,8 @@
 package com.divinerpgextended.client;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -58,8 +60,42 @@ public class TooltipRu {
         return k;
     }
 
+    /** "No translation" in {@link #CACHE} (a map cannot tell a stored null from a missing key). */
+    private static final String NONE = new String("");
+    private static final int CACHE_MAX = 512;
+    /**
+     * Results by line: a hovered tooltip is rebuilt every frame and each line went through up to 39 patterns. A result depends only on the line
+     * and the loaded translations, so the map is emptied when they reload (a language or resource pack switch). Synchronized: NEI's tooltip
+     * search builds tooltips on its worker threads too. Least recently used lines go first.
+     */
+    private static final Map<String, String> CACHE = new LinkedHashMap<String, String>(64, 0.75F, true) {
+
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
+            return size() > CACHE_MAX;
+        }
+    };
+    private static long cacheStamp;
+
     /** Translation of one tooltip line (null - not from Divine or there is no translation in this language). */
     public static String translate(String line) {
+        long stamp = StatCollector.getLastTranslationUpdateTimeInMilliseconds();
+        synchronized (CACHE) {
+            if (stamp != cacheStamp) {
+                CACHE.clear();
+                cacheStamp = stamp;
+            }
+            String t = CACHE.get(line);
+            if (t != null) return t == NONE ? null : t;
+        }
+        String t = translateNow(line);
+        synchronized (CACHE) {
+            if (stamp == cacheStamp) CACHE.put(line, t == null ? NONE : t);
+        }
+        return t;
+    }
+
+    private static String translateNow(String line) {
         String[] r = rule(EnumChatFormatting.getTextWithoutFormattingCodes(line).trim());
         if (r == null || !StatCollector.canTranslate(r[0])) return null;
         Object[] args = new Object[r.length - 1];

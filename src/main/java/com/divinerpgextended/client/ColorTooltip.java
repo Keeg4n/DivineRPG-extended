@@ -101,10 +101,43 @@ public class ColorTooltip {
         boolean plain = s.window[i] == com.divinerpgextended.perk.MeleeRoles.VANILLA_WINDOW && s.damage[i] == 1F;
         boolean plainPvp = !s.pvp || s.windowPvp[i] == com.divinerpgextended.perk.MeleeRoles.VANILLA_WINDOW && s.damagePvp[i] == 1F;
         if (plain && plainPvp) return;
-        java.text.DecimalFormat f = new java.text.DecimalFormat("0.##");
         e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.melee", StatCollector.translateToLocal("dre.tooltip.melee." + k.key()),
-            f.format(s.window[i] / 20F), f.format(s.damage[i])));
-        if (s.pvp) e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.melee_pvp", f.format(s.windowPvp[i] / 20F), f.format(s.damagePvp[i])));
+            decimal("0.##", s.window[i] / 20F), decimal("0.##", s.damage[i])));
+        if (s.pvp) e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.melee_pvp", decimal("0.##", s.windowPvp[i] / 20F),
+            decimal("0.##", s.damagePvp[i])));
+    }
+
+    /** DecimalFormats by pattern for one thread, and the default format locale they were built for. */
+    private static final class Formats {
+
+        java.util.Locale locale;
+        final java.util.Map<String, java.text.DecimalFormat> byPattern = new java.util.HashMap<String, java.text.DecimalFormat>();
+    }
+
+    /**
+     * Tooltips are built every frame while hovering, and NEI's tooltip search builds them on its worker threads too. A DecimalFormat is not
+     * thread-safe and costly to build: one per thread and pattern, built again if the default format locale changes (new DecimalFormat(pattern)
+     * takes its symbols from it).
+     */
+    private static final ThreadLocal<Formats> FORMATS = new ThreadLocal<Formats>() {
+
+        @Override
+        protected Formats initialValue() {
+            return new Formats();
+        }
+    };
+
+    /** The same as new DecimalFormat(pattern).format(v). */
+    static String decimal(String pattern, double v) {
+        Formats f = FORMATS.get();
+        java.util.Locale l = java.util.Locale.getDefault(java.util.Locale.Category.FORMAT);
+        if (!l.equals(f.locale)) {
+            f.byPattern.clear();
+            f.locale = l;
+        }
+        java.text.DecimalFormat d = f.byPattern.get(pattern);
+        if (d == null) f.byPattern.put(pattern, d = new java.text.DecimalFormat(pattern));
+        return d.format(v);
     }
 
     /** Armor whose full set protects from explosions (Bedrock and Ender of any colors). */

@@ -1,6 +1,5 @@
 package com.divinerpgextended.client;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.divinerpg.utils.items.IceikaItems;
@@ -34,14 +33,11 @@ public class EarlyWeaponsTooltip {
     }
 
     /** Remove the lines written by the Divine item itself (the first n; n < 0 - all). */
-    @SuppressWarnings({ "rawtypes", "unchecked" })
+    @SuppressWarnings("rawtypes")
     private static void strip(ItemTooltipEvent e, int n) {
-        List info = new ArrayList();
-        try {
-            e.itemStack.getItem().addInformation(e.itemStack, e.entityPlayer, info, e.showAdvancedItemTooltips);
-        } catch (Throwable ignored) {
-            return;
-        }
+        TooltipShift.Info own = TooltipShift.info(e); // asked once per event, TooltipShift reuses it
+        if (own.failed) return;
+        List info = own.lines;
         for (int i = 0; i < info.size() && (n < 0 || i < n); i++) e.toolTip.remove(String.valueOf(info.get(i)));
     }
 
