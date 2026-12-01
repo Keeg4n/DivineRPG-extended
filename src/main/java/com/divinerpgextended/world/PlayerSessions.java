@@ -3,6 +3,7 @@ package com.divinerpgextended.world;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.Vatticus;
 import com.divinerpgextended.arcana.WarGeneral;
 import com.divinerpgextended.block.DreamWaterWorlds;
@@ -13,6 +14,7 @@ import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcanaCombat;
 import com.divinerpgextended.perk.DreEnchants;
 import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.station.AnvilWork;
 import com.divinerpgextended.trinket.DoubleJump;
 import com.divinerpgextended.vethea.Nightmare;
@@ -35,6 +37,7 @@ public class PlayerSessions {
     public void login(PlayerEvent.PlayerLoggedInEvent e) {
         MeleeRoles.onLogin(e);
         DreEnchants.onLogin(e);
+        PerkEffects.onLogin(e);
         Easter.Events.onLogin(e);
         ProgressSync.onLogin(e);
         WarGeneral.onLogin(e);
@@ -65,6 +68,7 @@ public class PlayerSessions {
         NightmareBaubles.onLogout(e);
         VetheaFloors.onLogout(e);
         AnchorSummons.onLogout(e);
+        Accessories.onLogout(e);
     }
 
     @SubscribeEvent

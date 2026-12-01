@@ -200,7 +200,7 @@ public class GuiWandererAnvil extends GuiContainer {
             out.add(t("dre.help.0.how"));
             out.add("");
             out.add("§e" + t("dre.gui.donor_upgrade"));
-            String speed = new java.text.DecimalFormat("0.##").format(com.divinerpgextended.Config.coreShadowSpeed);
+            String speed = new java.text.DecimalFormat("0.##").format(com.divinerpgextended.perk.PerkEffects.shadowSpeed(true));
             for (com.divinerpgextended.item.ArmorCore c : com.divinerpgextended.item.ArmorCore.values()) {
                 out.add("§7" + t("dre.core." + c.key() + ".name") + ": §f" + c.fuelCount() + " x " + new ItemStack(c.fuel()).getDisplayName());
                 out.add("§8" + StatCollector.translateToLocalFormatted("dre.core." + c.key() + ".desc", speed));

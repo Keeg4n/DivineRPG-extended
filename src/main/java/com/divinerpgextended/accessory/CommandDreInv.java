@@ -89,7 +89,11 @@ public class CommandDreInv extends CommandBase {
             return;
         }
         PENDING.put(admin.getUniqueID(), acc);
-        admin.openGui(DivineRPGExtended.instance, GuiHandler.ACCESSORIES, admin.worldObj, acc.unlocked, acc.readOnly ? 1 : 0, 0);
+        try {
+            admin.openGui(DivineRPGExtended.instance, GuiHandler.ACCESSORIES, admin.worldObj, acc.unlocked, acc.readOnly ? 1 : 0, 0);
+        } finally {
+            PENDING.remove(admin.getUniqueID()); // the window takes it at once; if it did not, the map must not keep the player
+        }
         admin.addChatMessage(new ChatComponentTranslation(acc.readOnly ? "dre.cmd.inv_offline" : "dre.cmd.inv_online", name));
         com.divinerpgextended.audit.Audit.log(admin, "dreinv", name + (acc.readOnly ? " - view (offline)" : " - edit"));
     }

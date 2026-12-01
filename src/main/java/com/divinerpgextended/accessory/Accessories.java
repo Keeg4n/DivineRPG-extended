@@ -1,6 +1,7 @@
 package com.divinerpgextended.accessory;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
@@ -9,6 +10,10 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.common.DimensionManager;
+
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
@@ -58,6 +63,8 @@ public class Accessories implements IInventory {
 
     /** Server player object. If the entity changed (death, rejoin) - it is read again from its data. */
     public static Accessories of(EntityPlayer p) {
+        MinecraftServer srv = MinecraftServer.getServer();
+        if (srv != null && LIVE.size() > srv.getCurrentPlayerCount()) forgetGone(p);
         Accessories a = LIVE.get(p.getUniqueID());
         if (a == null || a.player != p) {
             a = new Accessories(p, unlocked(p));
@@ -66,6 +73,27 @@ public class Accessories implements IInventory {
         }
         a.unlocked = unlocked(p);
         return a;
+    }
+
+    /**
+     * Logout step: the player's object is forgotten, so the map does not keep the entity (and through it a world that may be unloaded later).
+     * Windows on it close as for a stale object ({@link #valid}); nothing is lost - every change is written into the player's data at once.
+     */
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        Accessories a = LIVE.get(e.player.getUniqueID());
+        if (a != null && a.player == e.player) LIVE.remove(e.player.getUniqueID()); // a newer entity of a rejoin stays
+    }
+
+    /**
+     * Drops objects whose player is gone: dead (the old entity after death, respawn or logout) or in a world that is no longer loaded. Windows
+     * on a dead player's object are already closed ({@link #valid}), so nothing changes for them. The asking player's own entry is left to
+     * {@link #of}.
+     */
+    private static void forgetGone(EntityPlayer keep) {
+        for (Iterator<Accessories> it = LIVE.values().iterator(); it.hasNext();) {
+            EntityPlayer o = it.next().player;
+            if (o != keep && (o.isDead || DimensionManager.getWorld(o.worldObj.provider.dimensionId) != o.worldObj)) it.remove();
+        }
     }
 
     /** View only: a snapshot from offline player data. */

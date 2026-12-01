@@ -1,5 +1,7 @@
 package com.divinerpgextended.perk;
 
+import io.netty.buffer.ByteBuf;
+
 import java.util.List;
 
 import net.divinerpg.entities.vanilla.EntityCrab;
@@ -15,6 +17,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -25,12 +28,17 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import cpw.mods.fml.relauncher.Side;
 
 /** Effects of perks and the core of the full Wanderer armor set, and bonuses of Divine's water sets (Kraken, Aquastrive). */
 public class PerkEffects {
@@ -293,7 +301,7 @@ public class PerkEffects {
         highStep(p);
         if (ArmorData.equippedTier(p) == 0 || com.divinerpgextended.vethea.Nightmare.inVethea(p)) return;
         float mult = 1F;
-        if (ArmorCore.worn(p) == ArmorCore.SHADOW) mult = (float) Config.coreShadowSpeed;
+        if (ArmorCore.worn(p) == ArmorCore.SHADOW) mult = (float) shadowSpeed(p.worldObj.isRemote);
         if (ArmorData.hasEquippedPerk(p, Perk.SWIFTNESS)) mult = Math.max(mult, SWIFT_SPEED);
         if (mult != 1F) p.capabilities.walkSpeed = 0.1F * mult;
     }
@@ -349,6 +357,59 @@ public class PerkEffects {
             for (EntityLivingBase e : near) {
                 if (e instanceof IMob) e.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
             }
+        }
+    }
+
+    // ---------------- Shadow core speed: the server's number, not the client's own config ----------------
+
+    /** On the client - the Shadow core speed the server sent at login (NaN - nothing yet). */
+    private static double shadowFromServer = Double.NaN;
+
+    /**
+     * Walking speed multiplier of the Shadow core. The client computes its own walking, so it has to walk by the server's number: its own
+     * config can be edited to any speed. On the server - its config; on the client - what the server sent (no bonus until it arrives).
+     */
+    public static double shadowSpeed(boolean client) {
+        if (!client) return Config.coreShadowSpeed;
+        return Double.isNaN(shadowFromServer) ? 1.0 : shadowFromServer;
+    }
+
+    public static void registerMessages() {
+        ColdHandler.NET.registerMessage(ShadowSpeedHandler.class, ShadowSpeed.class, 30, Side.CLIENT);
+    }
+
+    /** Login step: the server's Shadow core speed goes to the client. */
+    public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.player instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new ShadowSpeed(Config.coreShadowSpeed), (EntityPlayerMP) e.player);
+    }
+
+    public static class ShadowSpeed implements IMessage {
+
+        double speed;
+
+        public ShadowSpeed() {}
+
+        ShadowSpeed(double speed) {
+            this.speed = speed;
+        }
+
+        @Override
+        public void fromBytes(ByteBuf buf) {
+            speed = buf.readDouble();
+        }
+
+        @Override
+        public void toBytes(ByteBuf buf) {
+            buf.writeDouble(speed);
+        }
+    }
+
+    public static class ShadowSpeedHandler implements IMessageHandler<ShadowSpeed, IMessage> {
+
+        @Override
+        public IMessage onMessage(ShadowSpeed m, MessageContext ctx) {
+            shadowFromServer = m.speed;
+            return null;
         }
     }
 }

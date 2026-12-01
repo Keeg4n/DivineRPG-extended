@@ -56,6 +56,7 @@ public class DivineRPGExtended {
         event.registerServerCommand(new com.divinerpgextended.boss.CommandDreRank());
         event.registerServerCommand(new com.divinerpgextended.accessory.CommandDreInv());
         event.registerServerCommand(new com.divinerpgextended.debug.CommandDreDebug());
+        event.registerServerCommand(new com.divinerpgextended.perk.CommandFlySpeed());
     }
 
     @Mod.EventHandler

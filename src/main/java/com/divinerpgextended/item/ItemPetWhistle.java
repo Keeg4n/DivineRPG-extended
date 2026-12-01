@@ -12,7 +12,9 @@ import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
@@ -132,6 +134,28 @@ public class ItemPetWhistle extends Item {
         return ka != null && ka.equals(kb);
     }
 
+    /** The entity class an entity tag names (null - an unknown id). Checked before the entity is created from an item's tag. */
+    public static Class<?> savedClass(NBTTagCompound saved) {
+        return (Class<?>) EntityList.stringToClassMapping.get(saved.getString("id"));
+    }
+
+    /**
+     * Whether a saved entity holds an item anywhere in its tag (equipment, an inventory of another mod...). Such a pet is not packed into an
+     * egg or the carrier - the items would hide there from moderation (/dreinv and inventory views do not see them) - and such a tag is not
+     * let out either: an edited one could drop forged items.
+     */
+    public static boolean holdsItems(NBTBase t) {
+        if (t instanceof NBTTagCompound) {
+            NBTTagCompound c = (NBTTagCompound) t;
+            if (c.hasKey("id", 2) && c.hasKey("Count", 1)) return true; // a saved ItemStack
+            for (Object k : c.func_150296_c()) if (holdsItems(c.getTag((String) k))) return true;
+        } else if (t instanceof NBTTagList) {
+            NBTTagList l = (NBTTagList) t.copy();
+            while (l.tagCount() > 0) if (holdsItems(l.removeTag(l.tagCount() - 1))) return true;
+        }
+        return false;
+    }
+
     /** The egg the pet came from (null - not from an egg). */
     public static ItemStack eggOf(Entity e) {
         if (e instanceof net.divinerpg.entities.vanilla.EntityGrizzle)
@@ -143,6 +167,14 @@ public class ItemPetWhistle extends Item {
         return null;
     }
 
+    /** Before the entity is created from an egg's tag: a Divine or add-on tameable class and no items in the tag. */
+    static boolean hatchable(NBTTagCompound saved) {
+        Class<?> c = savedClass(saved);
+        if (c == null || !EntityTameable.class.isAssignableFrom(c) || holdsItems(saved)) return false;
+        String n = c.getName();
+        return n.startsWith("net.divinerpg.") || n.startsWith("com.divinerpgextended.");
+    }
+
     /** Release a pet with the whistle: the egg (with it inside) goes to the owner, a ghost disperses, others leave. */
     public static ItemStack dismiss(EntityPlayer p, Entity e) {
         // two hits in one tick: the pet is already released (setDead leaves it in the world until the end of the tick) - and a dead one is not
@@ -152,6 +184,10 @@ public class ItemPetWhistle extends Item {
         if (egg != null) {
             NBTTagCompound t = new NBTTagCompound();
             if (!e.writeToNBTOptional(t)) return null; // the pet could not be written - it stays, no empty egg
+            if (holdsItems(t)) { // such an egg would not hatch (onUseEgg) - the pet stays
+                p.addChatMessage(new ChatComponentTranslation("dre.chat.whistle_items"));
+                return null;
+            }
             NBTTagCompound tag = new NBTTagCompound();
             tag.setTag(PET, t);
             tag.setString("DrePetName", e.getCommandSenderName());
@@ -218,8 +254,15 @@ public class ItemPetWhistle extends Item {
             if (held == null || !held.hasTagCompound() || !held.getTagCompound().hasKey(PET)) return;
             e.useItem = cpw.mods.fml.common.eventhandler.Event.Result.DENY;
             e.setCanceled(true);
-            Entity pet = EntityList.createEntityFromNBT(held.getTagCompound().getCompoundTag(PET), e.world);
-            if (pet == null) return;
+            // only what the whistle puts into this kind of egg: the tag can be edited (creative, NBT editors) to hold any entity
+            NBTTagCompound saved = held.getTagCompound().getCompoundTag(PET);
+            Entity pet = hatchable(saved) ? EntityList.createEntityFromNBT(saved, e.world) : null;
+            ItemStack kind = pet == null ? null : eggOf(pet);
+            if (kind == null || kind.getItem() != held.getItem() || !pet(pet)) {
+                e.entityPlayer.addChatMessage(new ChatComponentTranslation("dre.chat.egg_refused"));
+                com.divinerpgextended.audit.Audit.log(e.entityPlayer, "Pet egg refused", saved.getString("id") + " in " + held.getDisplayName());
+                return; // the egg stays as it is
+            }
             pet.setLocationAndAngles(e.x + 0.5, e.y + 1, e.z + 0.5, e.entityPlayer.rotationYaw + 180F, 0F);
             pet.fallDistance = 0;
             if (!e.world.spawnEntityInWorld(pet)) return;
