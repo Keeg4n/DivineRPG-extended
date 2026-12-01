@@ -25,7 +25,7 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
         return new String[] { Dump.Before.class.getName(),
             PortalTransformer.class.getName(), TreeShiftTransformer.class.getName(), CameraTransformer.class.getName(),
             BiomeRitualTransformer.class.getName(),
-            VetheaTransformer.class.getName(), WaterTransformer.class.getName(), ArcanaUseTransformer.class.getName(),
+            VetheaTransformer.class.getName(), WaterTransformer.class.getName(),
             MorphModelTransformer.class.getName(), BiomeMutationTransformer.class.getName(), EasterArmorTransformer.class.getName(),
             SpawnTransformer.class.getName(), AmmoTransformer.class.getName(), MiningGuardTransformer.class.getName(), GogglesTransformer.class.getName(), MoverTransformer.class.getName(),
             AmmoCountTransformer.class.getName(),

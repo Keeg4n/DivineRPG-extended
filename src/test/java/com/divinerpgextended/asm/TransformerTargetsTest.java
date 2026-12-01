@@ -310,16 +310,6 @@ public class TransformerTargetsTest {
         if (!BROKEN.isEmpty()) fail(BROKEN.size() + " problems:\n" + join(BROKEN));
     }
 
-    @Test
-    public void wholeDivinePatchesTouchTheCallers() {
-        // arcana prices go through the add-on rules in every caller of ArcanaHelper, Vethea generation in its decoration classes
-        for (File jar : PRESENT.keySet()) {
-            if (!isDivine(jar)) continue;
-            Set<String> arcana = CHANGED.get(jar).get("ArcanaUseTransformer");
-            assertTrue(jar.getName() + ": arcana spending patched in " + arcana, arcana != null && arcana.size() >= 10);
-        }
-    }
-
     private static String join(List<String> l) {
         StringBuilder b = new StringBuilder();
         for (String s : l) b.append("  ").append(s).append('\n');
