@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Random;
 
 import net.divinerpg.utils.blocks.ArcanaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -14,6 +13,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
 import com.divinerpgextended.block.TileLockedChest;
@@ -45,7 +45,7 @@ public class ArcanaChests implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
-        if (!Config.arcanaChests || w.provider.dimensionId != ConfigurationHelper.arcana) return;
+        if (!Config.arcanaChests || !Realm.ARCANA.is(w)) return;
         for (int lv = 0; lv < LEVELS; lv++) room(w, cx * 16, (lv + 1) * H, cz * 16);
     }
 

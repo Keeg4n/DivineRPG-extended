@@ -25,6 +25,8 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.google.common.collect.Multimap;
 
+import com.divinerpgextended.realm.Realm;
+
 
 /**
  * Bosses of the Mortum Demonic Circle:
@@ -141,7 +143,7 @@ public class MortumBosses {
         int[] s = tag.getIntArray(SPIRE);
         if (s.length == 2) return s;
         int[] h = LairSummons.home(d);
-        if (h == null || tag.getInteger(STAGE) > 0 || com.divinerpgextended.world.twilight.TwilightWorld.of(d.worldObj.provider.dimensionId) != com.divinerpgextended.world.twilight.TwilightWorld.MORTUM)
+        if (h == null || tag.getInteger(STAGE) > 0 || !Realm.MORTUM.is(d.worldObj))
             return null;
         if (com.divinerpgextended.world.twilight.MortumArenas.typeAt(d.worldObj, h) != com.divinerpgextended.world.twilight.MortumArenas.Type.DEMON) return null;
         s = new int[] { h[0], h[2] };

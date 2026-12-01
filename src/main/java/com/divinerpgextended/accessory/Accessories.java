@@ -15,6 +15,7 @@ import net.minecraftforge.common.DimensionManager;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.trinket.Trinket;
@@ -113,7 +114,7 @@ public class Accessories implements IInventory {
     public static boolean wears(EntityPlayer p, Trinket t) {
         if (p == null || p.worldObj.isRemote) return false;
         if (!t.vethean() && com.divinerpgextended.Config.vetheaNightmare
-            && p.dimension == net.divinerpg.utils.config.ConfigurationHelper.vethea && !com.divinerpgextended.vethea.VetheaFloors.allBosses(p)) return false;
+            && Realm.VETHEA.is(p.dimension) && !com.divinerpgextended.vethea.VetheaFloors.allBosses(p)) return false;
         return Sockets.wears(p, t);
     }
 

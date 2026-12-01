@@ -3,7 +3,6 @@ package com.divinerpgextended.trinket;
 import java.util.List;
 import java.util.UUID;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -28,6 +27,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.registry.ModItems;
 
@@ -217,7 +217,7 @@ public class TrinketEffects {
         if (wears(p, Trinket.PARASECTA_STING)) clear(p, Potion.poison);
         // Sun Halo: by day (the sun never sets in Eden) under open sky - half a heart every 2 s
         if (p.ticksExisted % SUN_HALO_TICKS == 0 && p.getHealth() < p.getMaxHealth() && wears(p, Trinket.SUN_HALO)
-            && (p.dimension == ConfigurationHelper.eden || p.worldObj.isDaytime()) && com.divinerpgextended.world.twilight.WorldWeather.open(p)) p.heal(SUN_HALO_HEAL);
+            && (Realm.EDEN.is(p.dimension) || p.worldObj.isDaytime()) && com.divinerpgextended.world.twilight.WorldWeather.open(p)) p.heal(SUN_HALO_HEAL);
         if (p.ticksExisted % 600 == 0 && wears(p, Trinket.LICH_CROWN) && !p.isPotionActive(Potion.field_76444_x)) {
             p.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 600, 1, true)); // absorption: a shield of 4 hearts
             com.divinerpgextended.debug.Debug.note(p, "Lich Crown: shield for 4 hearts");
@@ -226,7 +226,7 @@ public class TrinketEffects {
             p.setAir(Math.min(300, p.getAir() + 5)); // air runs out twice as slowly
             keep(p, Potion.nightVision, 0);
         }
-        if (wears(p, Trinket.DUNGEON_LAMP) && p.dimension == ConfigurationHelper.arcana) keep(p, Potion.nightVision, 0);
+        if (wears(p, Trinket.DUNGEON_LAMP) && Realm.ARCANA.is(p.dimension)) keep(p, Potion.nightVision, 0);
         if (wears(p, Trinket.DRAMIX_SEAL)) {
             ArcanaHelper h = ArcanaHelper.getProperties(p);
             if (h != null && h.regenDelay == 0) h.forceRegen(10.0F); // as much again as Divine restores in 10 ticks

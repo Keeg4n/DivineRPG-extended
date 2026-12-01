@@ -1,13 +1,13 @@
 package com.divinerpgextended.perk;
 
 import net.divinerpg.utils.Util;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.vethea.Nightmare;
@@ -99,7 +99,7 @@ public class ArmorSets {
             note(p, "Rupee set: mob hits x0.3");
         }
             if (Gear.wears(p, DivineSet.SANTA)
-                && p.worldObj.provider.dimensionId == ConfigurationHelper.iceika) {
+                && Realm.ICEIKA.is(p.worldObj)) {
             e.ammount *= 0.2F;
             note(p, "Santa set in Iceika: x0.2");
         }
@@ -132,7 +132,7 @@ public class ArmorSets {
         boolean melee = !s.isProjectile() && !s.isMagicDamage() && !com.divinerpgextended.magic.ArcanaCombat.arcaneHit(s), dream = Nightmare.active(p);
         if (!dream) {
             if (melee && Gear.wears(p, DivineSet.SANTA)
-                && e.entityLiving.worldObj.provider.dimensionId == ConfigurationHelper.iceika) {
+                && Realm.ICEIKA.is(e.entityLiving.worldObj)) {
             e.ammount += 6.0F;
             note(p, "Santa set in Iceika: +6");
         }

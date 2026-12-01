@@ -11,13 +11,13 @@ import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.IceikaItems;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -40,7 +40,7 @@ public class IceikaDecor implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != ConfigurationHelper.iceika) return;
+        if (!Realm.ICEIKA.is(world)) return;
         // Rime Ore: veins of 5 in frozen stone below y=46
         for (int i = 0; i < 6; i++) {
             new WorldGenMinable(ModBlocks.rimeOre, 0, 5, IceikaBlocks.frozenStone).generate(world, rand,
@@ -284,7 +284,7 @@ public class IceikaDecor implements IWorldGenerator {
     public static class Events {
 
         public static void onPlace(net.minecraftforge.event.world.BlockEvent.PlaceEvent e) {
-            if (e.world.isRemote || e.world.provider.dimensionId != ConfigurationHelper.iceika) return;
+            if (e.world.isRemote || !Realm.ICEIKA.is(e.world)) return;
             if (e.placedBlock == IceikaBlocks.frostedChest || e.placedBlock == IceikaBlocks.decorativeFrostedChest) Seen.get(e.world).add(e.x, e.y, e.z);
         }
     }

@@ -5,7 +5,6 @@ import java.util.List;
 
 import net.divinerpg.entities.vanilla.EntityCrab;
 import net.divinerpg.entities.vanilla.EntityKingCrab;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
@@ -20,6 +19,7 @@ import net.divinerpg.libs.DivineRPGAchievements;
 import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.ArcanaMerchant;
 import com.divinerpgextended.arcana.WarGeneral;
@@ -178,7 +178,7 @@ public final class DreAchievements {
         /** Everything that can be learned from the saved progress. */
         private static void check(EntityPlayer p) {
             for (Boss b : Boss.values()) if (BossProgress.has(p, b)) give(p, forBoss(b));
-            if (p.dimension == ConfigurationHelper.arcana) give(p, DivineRPGAchievements.whatLiesWithin);
+            if (Realm.ARCANA.is(p.dimension)) give(p, DivineRPGAchievements.whatLiesWithin);
             if (FishingEvents.quests(p) >= 1) give(p, fishQuest);
             if (FishingEvents.quests(p) >= 10) give(p, goldenRod);
             if (ArcanaMerchant.metMask(p) != 0) give(p, memoryCrystal);

@@ -21,6 +21,7 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -41,7 +42,7 @@ public class WorldGenJungleLair implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != 0) return;
+        if (!Realm.OVERWORLD.is(world)) return;
         int x0 = chunkX * 16, z0 = chunkZ * 16;
         BiomeGenBase b = world.getBiomeGenForCoords(x0 + 8, z0 + 8);
         if (jungle(b)) for (int i = 0; i < ORE_VEINS; i++)

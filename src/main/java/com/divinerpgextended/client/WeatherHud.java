@@ -1,6 +1,5 @@
 package com.divinerpgextended.client;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
@@ -8,6 +7,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.WorldStateMessage;
 import com.divinerpgextended.world.twilight.WorldWeather;
 
@@ -26,7 +26,7 @@ public class WeatherHud extends Gui {
         if (event.type != RenderGameOverlayEvent.ElementType.HOTBAR) return;
         Minecraft mc = Minecraft.getMinecraft();
         float heat = WorldStateMessage.clientHeat;
-        if (mc.thePlayer == null || mc.thePlayer.dimension != ConfigurationHelper.eden && heat <= 0) return;
+        if (mc.thePlayer == null || !Realm.EDEN.is(mc.thePlayer.dimension) && heat <= 0) return;
         ScaledResolution res = event.resolution;
         int w = res.getScaledWidth(), h = res.getScaledHeight();
         GL11.glEnable(GL11.GL_BLEND);
@@ -59,9 +59,9 @@ public class WeatherHud extends Gui {
         Minecraft mc = Minecraft.getMinecraft();
         if (event.phase != TickEvent.Phase.END || mc.thePlayer == null || mc.theWorld == null || mc.isGamePaused()) return;
         int phase = WorldStateMessage.clientPhase;
-        if (mc.thePlayer.dimension == ConfigurationHelper.wildwood) {
+        if (Realm.WILDWOOD.is(mc.thePlayer.dimension)) {
             mc.theWorld.getWorldInfo().setRaining(phase == WorldWeather.ACTIVE);
-        } else if (mc.thePlayer.dimension == ConfigurationHelper.apalachia && phase != WorldWeather.CALM && mc.thePlayer.ticksExisted % 40 == 0) {
+        } else if (Realm.APALACHIA.is(mc.thePlayer.dimension) && phase != WorldWeather.CALM && mc.thePlayer.ticksExisted % 40 == 0) {
             mc.theWorld.playSound(mc.thePlayer.posX, mc.thePlayer.posY - 3, mc.thePlayer.posZ, "random.explode", phase == WorldWeather.ACTIVE ? 0.35F : 0.15F, 0.4F, false);
         }
     }

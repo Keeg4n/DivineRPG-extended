@@ -21,6 +21,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -95,8 +96,7 @@ public class ProgressSpawns {
     public static final int SPAWN_CHUNKS = 8;
 
     private static boolean gated(World w) {
-        int d = w.provider.dimensionId;
-        return Config.progressSpawns && (d == 0 || d == -1 || d == 1);
+        return Config.progressSpawns && Realm.isVanilla(w.provider.dimensionId);
     }
 
     public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
@@ -118,7 +118,7 @@ public class ProgressSpawns {
      * No players nearby - no restrictions.
      */
     public static int allowedRank(World w, int cx, int cz) {
-        boolean end = w.provider.dimensionId == 1, any = false;
+        boolean end = Realm.END.is(w), any = false;
         int r = end ? 0 : MAX_RANK;
         for (Object o : w.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
@@ -227,7 +227,7 @@ public class ProgressSpawns {
      * this mob to notice him and drop something. Bosses (decided by {@link BossTracker}), merchants and tamed ones - null.
      */
     public static com.divinerpgextended.bestiary.Bestiary.Chapter foreign(Entity e) {
-        if (e == null || e.worldObj == null || e.worldObj.provider.dimensionId != 0 || !Config.foreignMobsByStage || !(e instanceof EntityLiving)) return null;
+        if (e == null || e.worldObj == null || !Realm.OVERWORLD.is(e.worldObj) || !Config.foreignMobsByStage || !(e instanceof EntityLiving)) return null;
         if (bossLike(e) || e instanceof net.minecraft.entity.IMerchant || e instanceof net.minecraft.entity.INpc) return null;
         if (e instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable) e).isTamed()) return null;
         return home(e);

@@ -21,6 +21,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
 import com.divinerpgextended.registry.ModBlocks;
@@ -96,7 +97,7 @@ public class WorldGenTomb implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != 0) return;
+        if (!Realm.OVERWORLD.is(world)) return;
         for (int x = chunkX * 16 + 8; x < chunkX * 16 + 24; x++) {
             for (int z = chunkZ * 16 + 8; z < chunkZ * 16 + 24; z++) {
                 for (int y = 70; y >= 30; y--) {
@@ -115,7 +116,7 @@ public class WorldGenTomb implements IWorldGenerator {
 
         public static void onWorldTick(TickEvent.WorldTickEvent event) {
             World w = event.world;
-            if (event.phase != TickEvent.Phase.END || w.isRemote || w.provider.dimensionId != 0
+            if (event.phase != TickEvent.Phase.END || w.isRemote || !Realm.OVERWORLD.is(w)
                 || w.getTotalWorldTime() % 100 != 0) return;
             Pending p = Pending.get(w);
             if (p.list.isEmpty()) return;

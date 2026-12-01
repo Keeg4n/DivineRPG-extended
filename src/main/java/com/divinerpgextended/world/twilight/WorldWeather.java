@@ -1,6 +1,5 @@
 package com.divinerpgextended.world.twilight;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.IBossDisplayData;
@@ -16,6 +15,7 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
@@ -60,11 +60,11 @@ public class WorldWeather extends WorldSavedData {
     }
 
     private static boolean wild(World w) {
-        return w.provider.dimensionId == ConfigurationHelper.wildwood;
+        return Realm.WILDWOOD.is(w);
     }
 
     private static boolean apalachia(World w) {
-        return w.provider.dimensionId == ConfigurationHelper.apalachia;
+        return Realm.APALACHIA.is(w);
     }
 
     /** Whether a downpour is going on in this world. */

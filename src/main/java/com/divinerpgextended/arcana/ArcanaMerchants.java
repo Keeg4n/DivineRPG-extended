@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -19,6 +18,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -56,7 +56,7 @@ public class ArcanaMerchants {
     private static final java.util.Set<UUID> FULL = new java.util.HashSet<UUID>();
 
     private static boolean arcana(World w) {
-        return w.provider.dimensionId == ConfigurationHelper.arcana;
+        return Realm.ARCANA.is(w);
     }
 
     private static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {

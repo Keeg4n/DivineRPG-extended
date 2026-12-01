@@ -1,6 +1,5 @@
 package com.divinerpgextended.entity.mini;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
@@ -12,6 +11,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -51,13 +51,13 @@ public class MiniBosses {
     public static EntityMiniBoss create(EntityPlayer p) {
         World w = p.worldObj;
         int d = p.dimension;
-        if (d == ConfigurationHelper.eden) return new EntityNoonCori(w);
-        if (d == ConfigurationHelper.wildwood) return new EntityOldVerek(w);
-        if (d == ConfigurationHelper.apalachia) return new EntityStonebreaker(w);
-        if (d == ConfigurationHelper.skythern) return new EntitySkyGrabber(w);
-        if (d == ConfigurationHelper.mortum) return new EntityMourner(w);
-        if (d == ConfigurationHelper.iceika) return com.divinerpgextended.cold.Blizzard.get(w).phase == com.divinerpgextended.cold.Blizzard.STORM ? new EntityBlizzardSpruce(w) : null;
-        if (d == ConfigurationHelper.vethea && VetheaFloors.floorOf(p.posY) == 3) { // floors 1-2 - too early, 4 - the arena bosses
+        if (Realm.EDEN.is(d)) return new EntityNoonCori(w);
+        if (Realm.WILDWOOD.is(d)) return new EntityOldVerek(w);
+        if (Realm.APALACHIA.is(d)) return new EntityStonebreaker(w);
+        if (Realm.SKYTHERN.is(d)) return new EntitySkyGrabber(w);
+        if (Realm.MORTUM.is(d)) return new EntityMourner(w);
+        if (Realm.ICEIKA.is(d)) return com.divinerpgextended.cold.Blizzard.get(w).phase == com.divinerpgextended.cold.Blizzard.STORM ? new EntityBlizzardSpruce(w) : null;
+        if (Realm.VETHEA.is(d) && VetheaFloors.floorOf(p.posY) == 3) { // floors 1-2 - too early, 4 - the arena bosses
             EntitySleepwalker s = new EntitySleepwalker(w);
             s.setFloor(3);
             return s;
@@ -91,7 +91,7 @@ public class MiniBosses {
 
     /** Check a player: whether the time has come, and if lucky - a mini-boss. */
     public static EntityMiniBoss tick(EntityPlayer p) {
-        if (!Config.miniBosses || p.capabilities.isCreativeMode || p.dimension == ConfigurationHelper.iceika) return null; // the spruce comes with the blizzard
+        if (!Config.miniBosses || p.capabilities.isCreativeMode || Realm.ICEIKA.is(p.dimension)) return null; // the spruce comes with the blizzard
         long now = p.worldObj.getTotalWorldTime();
         if (!data(p).hasKey(NEXT)) setNext(p, now + FIRST_DELAY);
         if (now < next(p) || p.worldObj.rand.nextDouble() >= CHANCE) return null;
@@ -143,12 +143,12 @@ public class MiniBosses {
     public static boolean ready(EntityPlayer p) {
         World w = p.worldObj;
         int d = p.dimension;
-        if (d == ConfigurationHelper.eden) return !Config.edenSun || heating(p);
-        if (d == ConfigurationHelper.wildwood) return !Config.wildwoodRain || com.divinerpgextended.world.twilight.WorldWeather.rain(w);
-        if (d == ConfigurationHelper.apalachia) return !Config.apalachiaRockfall || com.divinerpgextended.world.twilight.WorldWeather.quake(w);
-        if (d == ConfigurationHelper.skythern) return nearVoid(p);
-        if (d == ConfigurationHelper.mortum) return streak(p) >= MORTUM_KILLS;
-        if (d == ConfigurationHelper.vethea) return streak(p) >= VETHEA_KILLS;
+        if (Realm.EDEN.is(d)) return !Config.edenSun || heating(p);
+        if (Realm.WILDWOOD.is(d)) return !Config.wildwoodRain || com.divinerpgextended.world.twilight.WorldWeather.rain(w);
+        if (Realm.APALACHIA.is(d)) return !Config.apalachiaRockfall || com.divinerpgextended.world.twilight.WorldWeather.quake(w);
+        if (Realm.SKYTHERN.is(d)) return nearVoid(p);
+        if (Realm.MORTUM.is(d)) return streak(p) >= MORTUM_KILLS;
+        if (Realm.VETHEA.is(d)) return streak(p) >= VETHEA_KILLS;
         return true;
     }
 
@@ -195,13 +195,13 @@ public class MiniBosses {
     public static void onKill(LivingDeathEvent e) {
         if (e.isCanceled() || e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof EntityMiniBoss) return;
         int d = e.entityLiving.dimension;
-        if (d != ConfigurationHelper.mortum && d != ConfigurationHelper.vethea) return;
+        if (!Realm.MORTUM.is(d) && !Realm.VETHEA.is(d)) return;
         if (e.source.getEntity() instanceof EntityPlayer) countKill((EntityPlayer) e.source.getEntity());
     }
 
     /** A mob death nearby feeds the Mourner. */
     public static void onDeath(LivingDeathEvent e) {
-        if (e.entityLiving.worldObj.isRemote || e.entityLiving.dimension != ConfigurationHelper.mortum || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof EntityMiniBoss) return;
+        if (e.entityLiving.worldObj.isRemote || !Realm.MORTUM.is(e.entityLiving.dimension) || !(e.entityLiving instanceof IMob) || e.entityLiving instanceof EntityMiniBoss) return;
         double r = EntityMourner.REACH;
         for (Object o : e.entityLiving.worldObj.getEntitiesWithinAABB(EntityMourner.class, e.entityLiving.boundingBox.expand(r, r, r))) ((EntityMourner) o).feed();
     }

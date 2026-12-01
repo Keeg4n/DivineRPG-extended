@@ -1,6 +1,5 @@
 package com.divinerpgextended.vethea;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -12,6 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -65,7 +65,7 @@ public class VetheaStash {
         if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) return;
         NBTTagCompound ps = d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
         if (!ps.hasKey("VetheaInv") && !ps.hasKey("OverworldInv")) return;
-        String real = p.dimension == ConfigurationHelper.vethea ? "OverworldInv" : "VetheaInv";
+        String real = Realm.VETHEA.is(p.dimension) ? "OverworldInv" : "VetheaInv";
         NBTTagList locked = ps.getTagList(real, 10);
         ps.removeTag("VetheaInv");
         ps.removeTag("OverworldInv");

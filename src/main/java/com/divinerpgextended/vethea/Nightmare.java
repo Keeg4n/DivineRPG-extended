@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.UUID;
 
 import net.divinerpg.utils.blocks.VetheaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -41,6 +40,7 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.registry.ModItems;
@@ -70,11 +70,11 @@ public class Nightmare {
     private static final Map<UUID, Set<String>> HINTS = new HashMap<UUID, Set<String>>();
 
     public static boolean inVethea(Entity e) {
-        return e != null && e.dimension == ConfigurationHelper.vethea;
+        return e != null && Realm.VETHEA.is(e.dimension);
     }
 
     public static boolean inVetheaWorld(net.minecraft.world.World w) {
-        return w != null && w.provider.dimensionId == ConfigurationHelper.vethea;
+        return w != null && Realm.VETHEA.is(w);
     }
 
     /** The nightmare is in effect: in Vethea, not in creative and until all Vethea bosses are defeated (after that the dream is conquered). */
@@ -194,7 +194,7 @@ public class Nightmare {
     }
 
     public static void onEnter(PlayerEvent.PlayerChangedDimensionEvent e) {
-        if (e.toDim == ConfigurationHelper.vethea && Config.vetheaNightmare) {
+        if (Realm.VETHEA.is(e.toDim) && Config.vetheaNightmare) {
             Set<String> seen = HINTS.get(e.player.getUniqueID());
             if (seen != null) seen.remove("enter");
             hint(e.player, "enter");

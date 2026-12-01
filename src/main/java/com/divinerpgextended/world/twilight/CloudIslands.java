@@ -6,6 +6,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -23,7 +24,7 @@ public class CloudIslands implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
-        if (Config.cloudIslandRarity <= 0 || TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.SKYTHERN) return;
+        if (Config.cloudIslandRarity <= 0 || !Realm.SKYTHERN.is(w)) return;
         Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xC10DL);
         if (r.nextInt(Config.cloudIslandRarity) != 0) return;
         int x = cx * 16 + 16, z = cz * 16 + 16, rx = 5 + r.nextInt(3), rz = 4 + r.nextInt(3);

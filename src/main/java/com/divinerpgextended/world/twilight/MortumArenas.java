@@ -9,6 +9,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.realm.Realm;
+
 /**
  * Mortum boss arenas: each crystal has its own, the boss can be summoned only on it. In each Mortum square
  * ({@link WorldGenNests#spacing}) there is one arena, the type is from the seed and the square coordinates so that neighboring squares are always different.
@@ -82,7 +84,7 @@ public final class MortumArenas {
 
     /** A point on an arena of this type (its crystal works there). */
     public static boolean inArena(World w, Type t, double x, double y, double z) {
-        if (TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.MORTUM) return false;
+        if (!Realm.MORTUM.is(w)) return false;
         int[] c = nearest(w, x, z);
         if (c == null || typeAt(w, c) != t) return false;
         double dx = x - c[0] - 0.5, dz = z - c[2] - 0.5;
@@ -130,7 +132,7 @@ public final class MortumArenas {
      */
     public static int heal(net.minecraft.entity.player.EntityPlayer p) {
         World w = p.worldObj;
-        if (TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.MORTUM) return 0;
+        if (!Realm.MORTUM.is(w)) return 0;
         int[] c = nearest(w, p.posX, p.posZ);
         if (c == null) return 0;
         Type t = typeAt(w, c);

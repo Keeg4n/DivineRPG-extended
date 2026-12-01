@@ -13,6 +13,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -99,7 +100,7 @@ public class MortumWorld {
      */
     static boolean native_(net.minecraft.entity.EntityLivingBase e, int x, int z) {
         if (e instanceof com.divinerpgextended.entity.EntityCharon) return true;
-        boolean mortum = e.worldObj.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.mortum;
+        boolean mortum = Realm.MORTUM.is(e.worldObj);
         if (e instanceof net.minecraft.entity.boss.IBossDisplayData && mortum) return true;
         for (Class<?> c : TwilightWorld.MORTUM.mobs()) if (c == e.getClass()) return true;
         if (!mortum) return false;

@@ -1,9 +1,9 @@
 package com.divinerpgextended.world;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.EntityList;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -18,9 +18,7 @@ public class DivineSpawns {
 
     /** A Divine world. */
     public static boolean divine(int dim) {
-        return dim == ConfigurationHelper.iceika || dim == ConfigurationHelper.eden || dim == ConfigurationHelper.wildwood
-            || dim == ConfigurationHelper.apalachia || dim == ConfigurationHelper.skythern || dim == ConfigurationHelper.mortum
-            || dim == ConfigurationHelper.arcana || dim == ConfigurationHelper.vethea;
+        return Realm.isDivine(dim);
     }
 
     /** Whether this mob may appear on its own in a Divine world: a Divine/addon class or from the whitelist (class, entity name or modid). */

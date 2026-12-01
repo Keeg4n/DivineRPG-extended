@@ -2,10 +2,10 @@ package com.divinerpgextended.block;
 
 import io.netty.buffer.ByteBuf;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -31,7 +31,7 @@ public final class DreamWaterWorlds {
     public static boolean mayHold(World w) {
         if (w == null) return false;
         int d = w.provider.dimensionId;
-        if (d == ConfigurationHelper.vethea) return true;
+        if (Realm.VETHEA.is(d)) return true;
         for (int x : dims) if (x == d) return true;
         return false;
     }
@@ -47,7 +47,7 @@ public final class DreamWaterWorlds {
 
     /** Server: Dream Water is in this world - remember it and tell the players. */
     public static void mark(World w) {
-        if (w.isRemote || w.provider.dimensionId == ConfigurationHelper.vethea || !add(w.provider.dimensionId)) return;
+        if (w.isRemote || Realm.VETHEA.is(w) || !add(w.provider.dimensionId)) return;
         net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
         if (s != null && s.getConfigurationManager() != null && !s.getConfigurationManager().playerEntityList.isEmpty())
             ColdHandler.NET.sendToAll(new Sync(new int[] { w.provider.dimensionId }));

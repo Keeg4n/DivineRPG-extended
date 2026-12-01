@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.divinerpg.entities.arcana.EntityCaptianMerik;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.entity.Entity;
@@ -23,6 +22,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+
+import com.divinerpgextended.realm.Realm;
 
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge
@@ -155,7 +156,7 @@ public class MerikForge {
     }
 
     private static boolean icy(EntityLivingBase t) {
-        if (t.worldObj.provider.dimensionId == ConfigurationHelper.iceika) return true;
+        if (Realm.ICEIKA.is(t.worldObj)) return true;
         String n = t.getClass().getSimpleName();
         return n.contains("Glacon") || n.contains("Frost") || n.contains("Lich") || n.contains("Snow") || n.contains("Ice");
     }

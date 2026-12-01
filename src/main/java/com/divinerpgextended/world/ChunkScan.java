@@ -15,6 +15,7 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.block.DreamWaterWorlds;
@@ -143,7 +144,7 @@ public final class ChunkScan {
             }
         }
         TorchWards.loaded(w, c.xPosition, c.zPosition, found);
-        if (dream && w.provider.dimensionId != net.divinerpg.utils.config.ConfigurationHelper.vethea) {
+        if (dream && !Realm.VETHEA.is(w)) {
             DreamWaterWorlds.mark(w);
             again = true;
         }

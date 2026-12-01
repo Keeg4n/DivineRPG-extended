@@ -1,8 +1,9 @@
 package com.divinerpgextended.world;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.item.Item;
+
+import com.divinerpgextended.realm.Realm;
 
 /** Twilight dimensions where the Great Cadillion lives. The number = the boss variant = the gear and call metadata. */
 public enum CadillionWorld {
@@ -19,13 +20,13 @@ public enum CadillionWorld {
     public int dimension() {
         switch (this) {
             case EDEN:
-                return ConfigurationHelper.eden;
+                return Realm.EDEN.dimension();
             case WILDWOOD:
-                return ConfigurationHelper.wildwood;
+                return Realm.WILDWOOD.dimension();
             case APALACHIA:
-                return ConfigurationHelper.apalachia;
+                return Realm.APALACHIA.dimension();
             default:
-                return ConfigurationHelper.skythern;
+                return Realm.SKYTHERN.dimension();
         }
     }
 

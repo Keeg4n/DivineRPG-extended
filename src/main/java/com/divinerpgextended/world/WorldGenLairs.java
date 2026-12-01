@@ -21,6 +21,7 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
@@ -45,7 +46,7 @@ public class WorldGenLairs implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != 0) return;
+        if (!Realm.OVERWORLD.is(world)) return;
         // lair sites - from the world seed by the biome map ({@link LairSites}): the lair map knows them in advance
         int[] crab = LairSites.siteInChunk(world, LairSites.CARCINUS, chunkX, chunkZ);
         if (crab != null) {
@@ -168,7 +169,7 @@ public class WorldGenLairs implements IWorldGenerator {
 
         public static void onWorldTick(TickEvent.WorldTickEvent event) {
             World w = event.world;
-            if (event.phase != TickEvent.Phase.END || w.isRemote || w.provider.dimensionId != 0 || w.getTotalWorldTime() % 20 != 10) return;
+            if (event.phase != TickEvent.Phase.END || w.isRemote || !Realm.OVERWORLD.is(w) || w.getTotalWorldTime() % 20 != 10) return;
             Pending p = Pending.get(w);
             if (p.list.isEmpty()) return;
             boolean slow = w.getTotalWorldTime() % 100 == 50; // between the tomb's turns (it loads chunks the same way)

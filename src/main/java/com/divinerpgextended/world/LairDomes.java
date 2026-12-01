@@ -12,6 +12,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.ColumnStructure;
 
@@ -137,7 +138,7 @@ public class LairDomes implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != 0) return;
+        if (!Realm.OVERWORLD.is(world)) return;
         int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8; // the population area of this chunk
         for (int[] c : glaconCenters(world, x0 + 8, z0 + 8)) {
             // the dome and a tunnel west to the igloo
@@ -177,7 +178,7 @@ public class LairDomes implements IWorldGenerator {
 
     /** A point inside a dome: inside, foreign mobs do not appear. */
     public static boolean inside(World w, double x, double y, double z) {
-        if (w.provider.dimensionId != 0 || y > J_FL + J_H + 2) return false;
+        if (!Realm.OVERWORLD.is(w) || y > J_FL + J_H + 2) return false;
         int ix = (int) Math.floor(x), iz = (int) Math.floor(z);
         if (y <= G_FL + G_H + 1) for (int[] c : glaconCenters(w, ix, iz)) {
             double dx = x - c[0], dz = z - c[2];

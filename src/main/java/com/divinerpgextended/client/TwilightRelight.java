@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.World;
@@ -16,6 +15,8 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
+import com.divinerpgextended.realm.Realm;
 
 /**
  * Freezes while exploring Eden and Wildwood. After receiving a chunk over the network, the client re-checks light in it
@@ -83,7 +84,7 @@ public class TwilightRelight {
         Minecraft mc = Minecraft.getMinecraft();
         if (e.player != mc.thePlayer || mc.theWorld == null) return;
         int dim = mc.theWorld.provider.dimensionId;
-        if (dim != ConfigurationHelper.eden && dim != ConfigurationHelper.wildwood) {
+        if (!Realm.EDEN.is(dim) && !Realm.WILDWOOD.is(dim)) {
             forget();
             return;
         }

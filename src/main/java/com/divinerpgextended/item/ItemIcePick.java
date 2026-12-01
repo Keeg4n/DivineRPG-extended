@@ -3,7 +3,6 @@ package com.divinerpgextended.item;
 import java.util.List;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -17,6 +16,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
 
@@ -46,7 +46,7 @@ public class ItemIcePick extends ItemPickaxe {
     }
 
     private static boolean inIceika(World world) {
-        return world != null && world.provider.dimensionId == ConfigurationHelper.iceika;
+        return world != null && Realm.ICEIKA.is(world);
     }
 
     /** Iceika frozen rock that the ice pick digs quickly and in a square. */

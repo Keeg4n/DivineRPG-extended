@@ -1,6 +1,5 @@
 package com.divinerpgextended.world.twilight;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.IMob;
@@ -8,6 +7,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
@@ -28,7 +28,7 @@ public class MortumAfterlife {
 
     public static void onDeath(LivingDeathEvent e) {
         EntityLivingBase v = e.entityLiving;
-        if (v.worldObj.isRemote || v.dimension != ConfigurationHelper.mortum) return;
+        if (v.worldObj.isRemote || !Realm.MORTUM.is(v.dimension)) return;
         if (risen(v)) {
             // experience drops while a player hit recently - remove the hit mark
             v.recentlyHit = 0;

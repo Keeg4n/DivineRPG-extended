@@ -8,7 +8,6 @@ import java.util.Set;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -16,6 +15,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.Voxels;
@@ -77,7 +77,7 @@ public class WorldGenThrone implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != ConfigurationHelper.iceika || Config.throneSpacing <= 0) return;
+        if (!Realm.ICEIKA.is(world) || Config.throneSpacing <= 0) return;
         int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8; // the population area of this chunk
         int[] c = nearest(world.getSeed(), x0 + 8, z0 + 8);
         if (c == null || Math.abs(c[0] - (x0 + 8)) > R + 16 || Math.abs(c[2] - (z0 + 8)) > R + 16) return;
@@ -131,7 +131,7 @@ public class WorldGenThrone implements IWorldGenerator {
 
         @Override
         public void generate(Random rand, int chunkX, int chunkZ, World w, IChunkProvider gen, IChunkProvider prov) {
-            if (w.provider.dimensionId != ConfigurationHelper.iceika || Config.throneSpacing <= 0) return;
+            if (!Realm.ICEIKA.is(w) || Config.throneSpacing <= 0) return;
             int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8;
             int[] c = nearest(w.getSeed(), x0 + 8, z0 + 8);
             if (c == null || Math.abs(c[0] - (x0 + 8)) > R + 48 || Math.abs(c[2] - (z0 + 8)) > R + 48) return;
@@ -322,7 +322,7 @@ public class WorldGenThrone implements IWorldGenerator {
     static final int REACH = 32;
 
     public static boolean shields(World w, int x, int y, int z) {
-        if (w.provider.dimensionId != ConfigurationHelper.iceika || Config.throneSpacing <= 0) return false;
+        if (!Realm.ICEIKA.is(w) || Config.throneSpacing <= 0) return false;
         int[] c = nearest(w.getSeed(), x, z);
         double d = Math.sqrt((x - c[0]) * (x - c[0]) + (z - c[2]) * (z - c[2]));
         if (d <= CITADEL + 16) return y <= TOP + 64;
@@ -333,7 +333,7 @@ public class WorldGenThrone implements IWorldGenerator {
 
     /** A point in the Throne or closer than margin blocks to its edge (horizontally, at any height). */
     public static boolean near(World w, int x, int z, int margin) {
-        if (w.provider.dimensionId != ConfigurationHelper.iceika || Config.throneSpacing <= 0) return false;
+        if (!Realm.ICEIKA.is(w) || Config.throneSpacing <= 0) return false;
         int[] c = nearest(w.getSeed(), x, z);
         double dx = x - c[0], dz = z - c[2];
         return dx * dx + dz * dz <= (double) (R + 4 + margin) * (R + 4 + margin);

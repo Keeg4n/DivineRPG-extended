@@ -5,7 +5,6 @@ import java.lang.reflect.Modifier;
 import java.util.HashMap;
 import java.util.Map;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsWeapons;
@@ -14,6 +13,8 @@ import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
+
+import com.divinerpgextended.realm.Realm;
 
 /** Where a Divine sword comes from: the world determines the reforge price at Merik and the world property. Vanilla swords do not get here. */
 public enum WeaponOrigin {
@@ -63,9 +64,9 @@ public enum WeaponOrigin {
             }
             origins.put(item, o);
             if (o == TWILIGHT) {
-                int d = n.startsWith("eden") ? ConfigurationHelper.eden : n.startsWith("wildwood") ? ConfigurationHelper.wildwood
-                    : n.startsWith("apalachia") ? ConfigurationHelper.apalachia : n.startsWith("skythern") ? ConfigurationHelper.skythern
-                        : n.startsWith("mortum") ? ConfigurationHelper.mortum : -1;
+                int d = n.startsWith("eden") ? Realm.EDEN.dimension() : n.startsWith("wildwood") ? Realm.WILDWOOD.dimension()
+                    : n.startsWith("apalachia") ? Realm.APALACHIA.dimension() : n.startsWith("skythern") ? Realm.SKYTHERN.dimension()
+                        : n.startsWith("mortum") ? Realm.MORTUM.dimension() : -1;
                 dims.put(item, d);
             }
         }
@@ -85,7 +86,6 @@ public enum WeaponOrigin {
     }
 
     public static boolean isTwilight(int dim) {
-        return dim == ConfigurationHelper.eden || dim == ConfigurationHelper.wildwood || dim == ConfigurationHelper.apalachia
-            || dim == ConfigurationHelper.skythern || dim == ConfigurationHelper.mortum;
+        return Realm.isTwilight(dim);
     }
 }

@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.gui.Gui;
@@ -17,6 +16,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
@@ -92,8 +92,7 @@ public class DoubleJump {
     }
 
     public static boolean twilight(int d) {
-        return d == ConfigurationHelper.eden || d == ConfigurationHelper.wildwood || d == ConfigurationHelper.apalachia
-            || d == ConfigurationHelper.skythern || d == ConfigurationHelper.mortum;
+        return Realm.isTwilight(d);
     }
 
     public static int allowed(EntityPlayer p) {
@@ -103,7 +102,7 @@ public class DoubleJump {
 
     /** Carpet reserve in ticks: 0 - does not work, {@link #UNLIMITED} - unlimited. */
     public static int carpetTicks(EntityPlayer p) {
-        if (!Accessories.wears(p, Trinket.MAGIC_CARPET) || p.dimension == ConfigurationHelper.vethea) return 0;
+        if (!Accessories.wears(p, Trinket.MAGIC_CARPET) || Realm.VETHEA.is(p.dimension)) return 0;
         if (!p.worldObj.isRemote && com.divinerpgextended.boss.ArenaCalm.carpetBlocked(p)) return 0; // the carpet does not fly during a boss fight
         boolean demon = BossProgress.has(p, Boss.TWILIGHT_DEMON);
         // outside the twilight worlds the carpet barely holds (3 s) until the twilight worlds are completed (Twilight Demon) - then 10 s
@@ -112,8 +111,8 @@ public class DoubleJump {
         // per world: in the first three there are gaps between islands - the carpet is needed most there; in Skythern height matters more,
         // in Mortum there are almost no gaps
         int d = p.dimension;
-        int t = d == ConfigurationHelper.eden || d == ConfigurationHelper.wildwood ? 200 : d == ConfigurationHelper.apalachia ? 160
-            : d == ConfigurationHelper.skythern ? 100 : 60;
+        int t = Realm.EDEN.is(d) || Realm.WILDWOOD.is(d) ? 200 : Realm.APALACHIA.is(d) ? 160
+            : Realm.SKYTHERN.is(d) ? 100 : 60;
         return skyMaster(p) ? t * 2 : t; // Wind Master: double reserve
     }
 
@@ -136,7 +135,7 @@ public class DoubleJump {
 
     /** Dream wing takeoff reserve, ticks: always in Vethea, in other worlds - when Vethea is completed (Lady Luna). */
     public static int wingTicks(EntityPlayer p) {
-        if (p.dimension != ConfigurationHelper.vethea && !com.divinerpgextended.vethea.VetheaFloors.dreamDone(p)) return 0;
+        if (!Realm.VETHEA.is(p.dimension) && !com.divinerpgextended.vethea.VetheaFloors.dreamDone(p)) return 0;
         return WING_TICKS[com.divinerpgextended.vethea.VetheaFloors.wingTier(p)];
     }
 
@@ -458,7 +457,7 @@ public class DoubleJump {
                 return;
             }
             // the carpet reserve arrives from the server twice a second - there is no carpet in Vethea
-            if (p.dimension == ConfigurationHelper.vethea) clientCarpet = 0;
+            if (Realm.VETHEA.is(p.dimension)) clientCarpet = 0;
             boolean down = mc.gameSettings.keyBindJump.getIsKeyPressed();
             // a normal jump from the ground lifts the player in the same tick as the press - a jump in the air counts
             // only a press when the player was already in the air on the previous tick

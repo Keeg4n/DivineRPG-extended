@@ -1,12 +1,13 @@
 package com.divinerpgextended.world.twilight;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.DimensionManager;
+
+import com.divinerpgextended.realm.Realm;
 
 /** /dreweather rain|quake start|stop - for testing: start (through the warning) or stop the downpour in Wildwood, the rockfall in Apalachia. */
 public class CommandWorldWeather extends CommandBase {
@@ -30,7 +31,7 @@ public class CommandWorldWeather extends CommandBase {
     public void processCommand(ICommandSender sender, String[] args) {
         if (args.length != 2 || !("rain".equals(args[0]) || "quake".equals(args[0])) || !("start".equals(args[1]) || "stop".equals(args[1])))
             throw new WrongUsageException(getCommandUsage(sender));
-        World w = DimensionManager.getWorld("rain".equals(args[0]) ? ConfigurationHelper.wildwood : ConfigurationHelper.apalachia);
+        World w = DimensionManager.getWorld("rain".equals(args[0]) ? Realm.WILDWOOD.dimension() : Realm.APALACHIA.dimension());
         if (w == null) {
             sender.addChatMessage(new ChatComponentTranslation("dre.command.weather.no_world"));
             return;

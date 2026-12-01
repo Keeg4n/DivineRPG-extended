@@ -3,11 +3,11 @@ package com.divinerpgextended.vethea;
 import java.util.Random;
 
 import net.divinerpg.utils.blocks.VetheaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -30,7 +30,7 @@ public class VetheaLakes implements IWorldGenerator {
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World w, IChunkProvider gen, IChunkProvider prov) {
-        if (w.provider.dimensionId != ConfigurationHelper.vethea || Config.vetheaLakeRarity <= 0) return;
+        if (!Realm.VETHEA.is(w) || Config.vetheaLakeRarity <= 0) return;
         long t0 = System.nanoTime();
         try {
             lakes(chunkX, chunkZ, w);

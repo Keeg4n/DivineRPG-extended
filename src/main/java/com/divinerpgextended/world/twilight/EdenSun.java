@@ -1,6 +1,5 @@
 package com.divinerpgextended.world.twilight;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
@@ -8,6 +7,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.item.ArmorData;
@@ -50,7 +50,7 @@ public class EdenSun {
     /** One second of the player. */
     public static void step(EntityPlayer p) {
         float before = heat(p), h = before;
-        boolean eden = p.dimension == ConfigurationHelper.eden && Config.edenSun && !p.capabilities.isCreativeMode;
+        boolean eden = Realm.EDEN.is(p.dimension) && Config.edenSun && !p.capabilities.isCreativeMode;
         if (!eden) h -= AWAY_COOL;
         else if (p.isInWater()) h -= WATER_COOL;
         else if (WorldWeather.open(p) && rate(p) > 0) h += 100F / FULL_SECONDS * rate(p);
@@ -80,8 +80,8 @@ public class EdenSun {
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         float was = heat(p);
         step(p);
-        boolean weather = p.dimension == ConfigurationHelper.wildwood || p.dimension == ConfigurationHelper.apalachia;
-        if (!(p instanceof EntityPlayerMP) || p instanceof net.minecraftforge.common.util.FakePlayer || !(weather || p.dimension == ConfigurationHelper.eden || was > 0))
+        boolean weather = Realm.WILDWOOD.is(p.dimension) || Realm.APALACHIA.is(p.dimension);
+        if (!(p instanceof EntityPlayerMP) || p instanceof net.minecraftforge.common.util.FakePlayer || !(weather || Realm.EDEN.is(p.dimension) || was > 0))
             return;
         float heat = heat(p);
         int phase = weather ? WorldWeather.get(p.worldObj).phase : WorldWeather.CALM;

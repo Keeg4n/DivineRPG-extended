@@ -3,7 +3,6 @@ package com.divinerpgextended.world;
 import java.util.Random;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.IceikaItems;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -14,6 +13,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import cpw.mods.fml.common.IWorldGenerator;
+
+import com.divinerpgextended.realm.Realm;
 
 /**
  * The Iceika New Year tree is a rare find (about one per {@link #RARITY} chunks): a spruce of frozen log and brittle
@@ -29,7 +30,7 @@ public class IceikaXmasTree implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (world.provider.dimensionId != ConfigurationHelper.iceika) return;
+        if (!Realm.ICEIKA.is(world)) return;
         Random r = new Random(world.getSeed() ^ chunkX * 341873128712L ^ chunkZ * 132897987541L ^ 0x0C0FFEEL);
         if (r.nextInt(RARITY) != 0) return;
         int x = chunkX * 16 + 16, z = chunkZ * 16 + 16; // the middle of the population area: the tree entirely within loaded chunks

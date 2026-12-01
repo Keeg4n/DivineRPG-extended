@@ -8,6 +8,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -33,7 +34,7 @@ public class WorldGenNests implements IWorldGenerator {
 
     /** Height of the arena floor in this dimension. */
     public static int top(int dim) {
-        return TwilightWorld.of(dim) == TwilightWorld.MORTUM ? MORTUM_TOP : TOP;
+        return Realm.MORTUM.is(dim) ? MORTUM_TOP : TOP;
     }
     public static final int NEST_R = 34, CIRCLE_R = 22;
     /** The grove crowns extend past the edge of the island. */
@@ -46,7 +47,7 @@ public class WorldGenNests implements IWorldGenerator {
     // ---------------------------------------------------------------- location
 
     public static int radius(int dim) {
-        return TwilightWorld.of(dim) == TwilightWorld.MORTUM ? MORTUM_R : NEST_R + CANOPY_REACH;
+        return Realm.MORTUM.is(dim) ? MORTUM_R : NEST_R + CANOPY_REACH;
     }
 
     /** Mortum arenas with tunnels take up to MORTUM_R from the center. */
@@ -56,7 +57,7 @@ public class WorldGenNests implements IWorldGenerator {
     public static int spacing(int dim) {
         int g = Config.nestSpacing;
         if (g <= 0) return g;
-        return TwilightWorld.of(dim) == TwilightWorld.MORTUM ? Math.max(160, g / 2) : g;
+        return Realm.MORTUM.is(dim) ? Math.max(160, g / 2) : g;
     }
 
     /** Center of the lair in area (rx, rz) of world dim, or null if lairs are disabled. */
@@ -66,7 +67,7 @@ public class WorldGenNests implements IWorldGenerator {
         Random r = new Random(seed ^ (rx * 341873128712L + rz * 132897987541L) ^ (dim * 0x9E3779B97F4A7C15L) ^ 0x4E35L);
         int margin = Math.min(g / 3, NEST_R + 40);
         int x = rx * g + margin + r.nextInt(Math.max(1, g - 2 * margin)), z = rz * g + margin + r.nextInt(Math.max(1, g - 2 * margin));
-        if (TwilightWorld.of(dim) == TwilightWorld.MORTUM) {
+        if (Realm.MORTUM.is(dim)) {
             int ext = MortumArenas.extent(MortumArenas.type(seed, rx, rz)), m2 = ext + 6; // it can be shifted toward the river across almost the whole square
             int[] near = nearRiver(seed, x, z, rx * g + m2, rz * g + m2, rx * g + g - m2, rz * g + g - m2, ext);
             if (near != null) {
@@ -172,7 +173,7 @@ public class WorldGenNests implements IWorldGenerator {
      * the surface) would grow on the colonnade and the cornice. They don't belong here.
      */
     public static boolean templeIsland(World w, int x, int z) {
-        if (TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.SKYTHERN) return false;
+        if (!Realm.SKYTHERN.is(w)) return false;
         int[] c = nearest(w.getSeed(), w.provider.dimensionId, x, z);
         return c != null && (x - c[0]) * (x - c[0]) + (z - c[2]) * (z - c[2]) <= (Temple.R_ISLAND + 10) * (Temple.R_ISLAND + 10);
     }

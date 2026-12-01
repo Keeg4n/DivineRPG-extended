@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockBossAltar;
 import com.divinerpgextended.world.WorldGenOuterLairs;
@@ -74,7 +75,7 @@ public class LairSummons {
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.EntityLiving) || e.entity.getEntityData().hasKey(HOME)) return;
         if (!Boss.isBoss(e.entity)) return; // the Ayeraco dragons too
-        if (com.divinerpgextended.world.twilight.TwilightWorld.of(e.world.provider.dimensionId) == com.divinerpgextended.world.twilight.TwilightWorld.MORTUM) {
+        if (Realm.MORTUM.is(e.world)) {
             int[] c = WorldGenNests.nearest(e.world.getSeed(), e.world.provider.dimensionId, e.entity.posX, e.entity.posZ);
             if (c != null) {
                 com.divinerpgextended.world.twilight.MortumArenas.Type t = com.divinerpgextended.world.twilight.MortumArenas.typeAt(e.world, c);

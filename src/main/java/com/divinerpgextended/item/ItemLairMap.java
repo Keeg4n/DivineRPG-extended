@@ -13,6 +13,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.LairData;
 
 import cpw.mods.fml.relauncher.Side;
@@ -99,8 +100,8 @@ public class ItemLairMap extends Item {
         if (t == NEST || t == CIRCLE || t >= ARENA) return twilight(stack, world, player, t);
         if (t >= WATCHER) return outer(world, player, t);
         // the lairs are in the Overworld, the Frozen Throne is in Iceika
-        int dim = t == LairData.THRONE ? net.divinerpg.utils.config.ConfigurationHelper.iceika : 0;
-        if (world.provider.dimensionId != dim) {
+        Realm home = t == LairData.THRONE ? Realm.ICEIKA : Realm.OVERWORLD;
+        if (!home.is(world)) {
             player.addChatMessage(new ChatComponentTranslation(t == LairData.THRONE ? "dre.chat.map_iceika"
                 : "dre.chat.map_overworld"));
             return stack;
@@ -151,7 +152,7 @@ public class ItemLairMap extends Item {
             for (java.util.Iterator<java.util.Map.Entry<EntityPlayer, double[]>> it = UNFOLDING.entrySet().iterator(); it.hasNext() && System.nanoTime() < deadline;) {
                 java.util.Map.Entry<EntityPlayer, double[]> q = it.next();
                 EntityPlayer p = q.getKey();
-                if (p.isDead || p.worldObj.provider.dimensionId != 0) {
+                if (p.isDead || !Realm.OVERWORLD.is(p.worldObj)) {
                     it.remove();
                     continue;
                 }
@@ -235,7 +236,7 @@ public class ItemLairMap extends Item {
      * biome of the place ({@link com.divinerpgextended.world.ScatterGen#kind}); biomes are known even in not yet created areas.
      */
     private static ItemStack jungle(ItemStack stack, World world, EntityPlayer player) {
-        if (world.provider.dimensionId != 0) {
+        if (!Realm.OVERWORLD.is(world)) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_overworld"));
             return stack;
         }

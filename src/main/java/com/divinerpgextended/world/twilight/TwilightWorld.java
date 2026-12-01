@@ -1,25 +1,24 @@
 package com.divinerpgextended.world.twilight;
 
 import net.divinerpg.utils.blocks.TwilightBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.item.Item;
+
+import com.divinerpgextended.realm.Realm;
 
 /** Twilight dimensions for addon structures: world blocks, its souls and stones, mobs for guards and spawners. */
 public enum TwilightWorld {
 
     EDEN, WILDWOOD, APALACHIA, SKYTHERN, MORTUM;
 
+    public Realm realm() {
+        return Realm.valueOf(name());
+    }
+
     public int dimension() {
-        switch (this) {
-            case EDEN: return ConfigurationHelper.eden;
-            case WILDWOOD: return ConfigurationHelper.wildwood;
-            case APALACHIA: return ConfigurationHelper.apalachia;
-            case SKYTHERN: return ConfigurationHelper.skythern;
-            default: return ConfigurationHelper.mortum;
-        }
+        return realm().dimension();
     }
 
     public static TwilightWorld of(int dim) {

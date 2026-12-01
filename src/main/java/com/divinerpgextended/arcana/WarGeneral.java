@@ -6,7 +6,6 @@ import java.util.UUID;
 
 import net.divinerpg.entities.arcana.EntityWarGeneral;
 import net.divinerpg.utils.blocks.VanillaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -24,6 +23,7 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 
@@ -98,14 +98,14 @@ public class WarGeneral {
         }
 
         int dim() {
-            if ("iceika".equals(world)) return ConfigurationHelper.iceika;
-            if ("arcana".equals(world)) return ConfigurationHelper.arcana;
-            if ("eden".equals(world)) return ConfigurationHelper.eden;
-            if ("wildwood".equals(world)) return ConfigurationHelper.wildwood;
-            if ("apalachia".equals(world)) return ConfigurationHelper.apalachia;
-            if ("skythern".equals(world)) return ConfigurationHelper.skythern;
-            if ("mortum".equals(world)) return ConfigurationHelper.mortum;
-            if ("vethea".equals(world)) return ConfigurationHelper.vethea;
+            if ("iceika".equals(world)) return Realm.ICEIKA.dimension();
+            if ("arcana".equals(world)) return Realm.ARCANA.dimension();
+            if ("eden".equals(world)) return Realm.EDEN.dimension();
+            if ("wildwood".equals(world)) return Realm.WILDWOOD.dimension();
+            if ("apalachia".equals(world)) return Realm.APALACHIA.dimension();
+            if ("skythern".equals(world)) return Realm.SKYTHERN.dimension();
+            if ("mortum".equals(world)) return Realm.MORTUM.dimension();
+            if ("vethea".equals(world)) return Realm.VETHEA.dimension();
             return Integer.MIN_VALUE;
         }
 

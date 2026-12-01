@@ -2,12 +2,12 @@ package com.divinerpgextended.world;
 
 import java.util.Random;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -25,7 +25,7 @@ public class ArcanaFountain implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
-        if (w.provider.dimensionId != ConfigurationHelper.arcana || Config.arcanaFountainChance <= 0) return;
+        if (!Realm.ARCANA.is(w) || Config.arcanaFountainChance <= 0) return;
         Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xA3CA4AL);
         if (r.nextInt(Config.arcanaFountainChance) != 0) return;
         build(w, cx * 16, floorY(r.nextInt(LEVELS)), cz * 16);

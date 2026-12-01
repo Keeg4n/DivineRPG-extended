@@ -6,8 +6,8 @@ import net.minecraft.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.WorldWeather;
 
 /** /dreblizzard start|stop - for testing: an Iceika blizzard, a Wildwood downpour and an Apalachia rockfall at once. Start (through the warning) or stop a blizzard in Iceika. */
@@ -36,7 +36,7 @@ public class CommandBlizzard extends CommandBase {
         boolean start = "start".equals(args[0]);
         MinecraftServer server = MinecraftServer.getServer();
         // weather is stored in the world save: a world without players is loaded, as in a teleport
-        Blizzard b = Blizzard.get(server.worldServerForDimension(ConfigurationHelper.iceika));
+        Blizzard b = Blizzard.get(server.worldServerForDimension(Realm.ICEIKA.dimension()));
         // start: from a lull - the next second is the warning, the event comes after 30 seconds; one already in progress is not touched.
         // stop: the one in progress (or the warning) ends on the next second; a lull is not touched, so there is no extra "ended"
         if (start ? b.phase == Blizzard.CALM : b.phase != Blizzard.CALM) {
@@ -44,7 +44,7 @@ public class CommandBlizzard extends CommandBase {
             b.timer = 20;
             b.markDirty();
         }
-        for (int dim : new int[] { ConfigurationHelper.wildwood, ConfigurationHelper.apalachia }) {
+        for (int dim : new int[] { Realm.WILDWOOD.dimension(), Realm.APALACHIA.dimension() }) {
             WorldWeather w = WorldWeather.get(server.worldServerForDimension(dim));
             if (start ? w.phase != WorldWeather.CALM : w.phase == WorldWeather.CALM) continue;
             w.phase = start ? WorldWeather.CALM : WorldWeather.ACTIVE;

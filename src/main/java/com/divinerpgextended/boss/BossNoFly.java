@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChatComponentTranslation;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -20,7 +21,7 @@ public class BossNoFly {
 
     /** There is a living boss near the player that forbids flying. */
     public static boolean near(EntityPlayer p) {
-        if (p.worldObj.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.skythern) return false;
+        if (Realm.SKYTHERN.is(p.worldObj)) return false;
         for (Object o : p.worldObj.getEntitiesWithinAABB(EntityLiving.class, p.boundingBox.expand(RADIUS, RADIUS, RADIUS))) {
             EntityLiving e = (EntityLiving) o;
             if (e.isEntityAlive() && Boss.isOwnBoss(e)) return true; // only Divine and addon bosses: with bosses of other mods flying is allowed

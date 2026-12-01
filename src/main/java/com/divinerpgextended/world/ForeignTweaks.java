@@ -2,10 +2,10 @@ package com.divinerpgextended.world;
 
 import java.util.List;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.item.Item;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 
@@ -16,8 +16,8 @@ public final class ForeignTweaks {
 
     /** Divine dimensions: twilight dimensions, Iceika, Vethea, Arcana. */
     public static int[] divineDims() {
-        return new int[] { ConfigurationHelper.eden, ConfigurationHelper.wildwood, ConfigurationHelper.apalachia, ConfigurationHelper.skythern,
-            ConfigurationHelper.mortum, ConfigurationHelper.iceika, ConfigurationHelper.vethea, ConfigurationHelper.arcana };
+        return new int[] { Realm.EDEN.dimension(), Realm.WILDWOOD.dimension(), Realm.APALACHIA.dimension(), Realm.SKYTHERN.dimension(),
+            Realm.MORTUM.dimension(), Realm.ICEIKA.dimension(), Realm.VETHEA.dimension(), Realm.ARCANA.dimension() };
     }
 
     public static void apply() {

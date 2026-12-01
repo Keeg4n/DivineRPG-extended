@@ -8,6 +8,8 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
+import com.divinerpgextended.realm.Realm;
+
 /**
  * Overworld lairs do not intersect vanilla underground generation: lair sites are known in advance from the seed
  * ({@link LairSites}, {@link ScatterGen}), and next to them the game does not place abandoned mineshafts (their start - no closer than
@@ -26,7 +28,7 @@ public class VanillaClearance {
      * of ~45 blocks, the ice cave - stretched east by ~180, the jungle lair - under the temple.
      */
     public static boolean nearLair(World w, int bx, int bz, int margin) {
-        if (w == null || w.provider.dimensionId != 0) return false;
+        if (w == null || !Realm.OVERWORLD.is(w)) return false;
         if (near(w, LairSites.CARCINUS, bx, bz, -48, 48, -48, 48, margin)) return true;
         if (near(w, LairSites.SNOW, bx, bz, -32, 192, -80, 80, margin)) return true;
         if (near(w, LairSites.TOMB, bx, bz, -40, 40, -40, 40, margin)) return true;
@@ -74,7 +76,7 @@ public class VanillaClearance {
     }
 
     public static void onPopulate(PopulateChunkEvent.Populate e) {
-        if (e.type != PopulateChunkEvent.Populate.EventType.DUNGEON || e.world.provider.dimensionId != 0) return;
+        if (e.type != PopulateChunkEvent.Populate.EventType.DUNGEON || !Realm.OVERWORLD.is(e.world)) return;
         if (nearLair(e.world, e.chunkX * 16 + 16, e.chunkZ * 16 + 16, DUNGEON_REACH)) e.setResult(Event.Result.DENY);
     }
 }

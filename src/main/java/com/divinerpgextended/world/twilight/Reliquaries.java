@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
 import com.divinerpgextended.registry.ModItems;
@@ -114,7 +115,7 @@ public final class Reliquaries {
 
         @Override
         public void generate(Random rand, int cx, int cz, World w, IChunkProvider gen, IChunkProvider prov) {
-            if (Config.skythernShipRarity <= 0 || TwilightWorld.of(w.provider.dimensionId) != TwilightWorld.SKYTHERN) return;
+            if (Config.skythernShipRarity <= 0 || !Realm.SKYTHERN.is(w)) return;
             Random r = new Random(w.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0x5B1FL);
             if (r.nextInt(Config.skythernShipRarity) != 0) return;
             int x0 = cx * 16 + 8 + 1, z0 = cz * 16 + 8 + 4;

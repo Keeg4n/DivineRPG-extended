@@ -1,9 +1,10 @@
 package com.divinerpgextended.world;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.event.world.ChunkDataEvent;
+
+import com.divinerpgextended.realm.Realm;
 
 
 /**
@@ -17,7 +18,7 @@ public class SkyRepair {
     public static void onLoad(ChunkDataEvent.Load e) {
         if (e.world.isRemote || e.world.provider.hasNoSky) return;
         int dim = e.world.provider.dimensionId;
-        if (dim != ConfigurationHelper.eden && dim != ConfigurationHelper.wildwood) return;
+        if (!Realm.EDEN.is(dim) && !Realm.WILDWOOD.is(dim)) return;
         NBTTagCompound level = e.getData().getCompoundTag("Level");
         NBTTagList sections = level.getTagList("Sections", 10);
         if (sections.tagCount() == 0 || !dark(sections)) return;

@@ -18,6 +18,8 @@ import net.minecraftforge.fluids.Fluid;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
+import com.divinerpgextended.realm.Realm;
+
 /**
  * Dream Water is the inverted water of the lakes in the ceiling of Vethea floors: flows upward (density below zero), the surface faces
  * down. For the game it is water (water material): you swim, sink and fish in it. Between two sources under a support a new one is born
@@ -59,7 +61,7 @@ public class BlockDreamWater extends BlockFluidClassic {
     @Override
     public void onBlockAdded(World w, int x, int y, int z) {
         super.onBlockAdded(w, x, y, z);
-        if (w.isRemote || w.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.vethea) return;
+        if (w.isRemote || Realm.VETHEA.is(w)) return;
         DreamWaterWorlds.mark(w);
         com.divinerpgextended.world.ChunkScan.unsettle(w.getChunkFromBlockCoords(x, z));
     }

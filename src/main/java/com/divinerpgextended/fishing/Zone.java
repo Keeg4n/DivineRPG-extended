@@ -1,10 +1,11 @@
 package com.divinerpgextended.fishing;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
+
+import com.divinerpgextended.realm.Realm;
 
 /** Where we fish: the catch and crates depend on the dimension, biome, depth and liquid. */
 public enum Zone {
@@ -46,18 +47,18 @@ public enum Zone {
     public static Zone at(World w, double px, double py, double pz, boolean lava) {
         if (lava) return HELL;
         int d = w.provider.dimensionId;
-        if (d == -1) return HELL;
-        if (d == ConfigurationHelper.iceika) return ICEIKA;
+        if (Realm.NETHER.is(d)) return HELL;
+        if (Realm.ICEIKA.is(d)) return ICEIKA;
         // Arcana fish only in arcane concentrate (fountain halls), wherever it is; the rest of Arcana's water is fresh
         if (com.divinerpgextended.block.BlockArcaneConcentrate.at(w, px, py, pz) || com.divinerpgextended.block.BlockArcaneConcentrate.at(w, px, py - 0.5, pz)) return ARCANA;
-        if (d == ConfigurationHelper.arcana) return FRESH;
-        if (d == ConfigurationHelper.eden) return EDEN;
-        if (d == ConfigurationHelper.wildwood) return WILDWOOD;
-        if (d == ConfigurationHelper.apalachia) return APALACHIA;
-        if (d == ConfigurationHelper.skythern)
+        if (Realm.ARCANA.is(d)) return FRESH;
+        if (Realm.EDEN.is(d)) return EDEN;
+        if (Realm.WILDWOOD.is(d)) return WILDWOOD;
+        if (Realm.APALACHIA.is(d)) return APALACHIA;
+        if (Realm.SKYTHERN.is(d))
             return cloudPond(w, MathHelper.floor_double(px), MathHelper.floor_double(py), MathHelper.floor_double(pz)) ? CLOUD : SKYTHERN;
-        if (d == ConfigurationHelper.mortum) return MORTUM;
-        if (d == ConfigurationHelper.vethea) return DREAM;
+        if (Realm.MORTUM.is(d)) return MORTUM;
+        if (Realm.VETHEA.is(d)) return DREAM;
         int x = MathHelper.floor_double(px), y = MathHelper.floor_double(py), z = MathHelper.floor_double(pz);
         if (y < 48 && !w.canBlockSeeTheSky(x, y + 1, z)) return CAVE;
         BiomeGenBase b = w.getBiomeGenForCoords(x, z);

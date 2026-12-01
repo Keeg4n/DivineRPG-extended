@@ -9,7 +9,6 @@ import java.util.Set;
 import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
@@ -20,6 +19,7 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
 
@@ -48,8 +48,8 @@ public class TorchWards {
     /** The dimension where the torch works (MIN_VALUE - nowhere). */
     public static int home(Block b) {
         if (b == VanillaBlocks.skeletonTorch || b == VanillaBlocks.aquaTorch) return 0;
-        if (b == TwilightBlocks.edenTorch) return ConfigurationHelper.eden;
-        if (b == ArcanaBlocks.arcaniumTorch) return ConfigurationHelper.arcana;
+        if (b == TwilightBlocks.edenTorch) return Realm.EDEN.dimension();
+        if (b == ArcanaBlocks.arcaniumTorch) return Realm.ARCANA.dimension();
         if (b instanceof BlockWorldTorch) return ((BlockWorldTorch) b).dimension();
         return Integer.MIN_VALUE;
     }

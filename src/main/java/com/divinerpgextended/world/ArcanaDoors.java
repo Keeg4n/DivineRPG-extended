@@ -2,12 +2,12 @@ package com.divinerpgextended.world;
 
 import java.util.Random;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -39,7 +39,7 @@ public class ArcanaDoors implements IWorldGenerator {
 
     @Override
     public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkProvider gen, IChunkProvider prov) {
-        if (!Config.arcanaNoDeadEnds || world.provider.dimensionId != ConfigurationHelper.arcana) return;
+        if (!Config.arcanaNoDeadEnds || !Realm.ARCANA.is(world)) return;
         // joints not only of this chunk but of its neighbors: populating a chunk (Divine's boss halls) rebuilds neighboring rooms too, and
         // an already decided joint would get an opening into the wall again. Decisions are fixed (from coordinates), a repeat pass does not change them
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) junctions(world, chunkX + dx, chunkZ + dz);

@@ -16,7 +16,6 @@ import net.divinerpg.entities.vethea.EntityQuadro;
 import net.divinerpg.entities.vethea.EntityRaglok;
 import net.divinerpg.entities.vethea.EntityWreck;
 import net.divinerpg.utils.blocks.VetheaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.block.Block;
@@ -41,6 +40,7 @@ import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.trinket.Trinket;
@@ -132,7 +132,7 @@ public class VetheaFloors {
     }
 
     static boolean vethea(World w) {
-        return w.provider.dimensionId == ConfigurationHelper.vethea;
+        return Realm.VETHEA.is(w);
     }
 
     // ---------------- Rifts: cut once ----------------

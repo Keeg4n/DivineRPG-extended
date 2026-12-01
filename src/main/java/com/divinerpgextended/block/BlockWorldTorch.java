@@ -6,6 +6,7 @@ import net.minecraft.block.BlockTorch;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -55,8 +56,8 @@ public class BlockWorldTorch extends BlockTorch {
     /** Dimension where the torch repels monsters. */
     public int dimension() {
         if (world != null) return world.dimension();
-        if ("iceika".equals(key)) return net.divinerpg.utils.config.ConfigurationHelper.iceika;
-        if ("vethea".equals(key)) return net.divinerpg.utils.config.ConfigurationHelper.vethea;
+        if ("iceika".equals(key)) return Realm.ICEIKA.dimension();
+        if ("vethea".equals(key)) return Realm.VETHEA.dimension();
         return -1;
     }
 

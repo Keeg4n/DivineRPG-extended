@@ -47,6 +47,8 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
+import com.divinerpgextended.realm.Realm;
+
 /**
  * Overworld weapons with no use in Divine - each gets its own role (slime and eye summons - {@link com.divinerpgextended.magic.AnchorSummons},
  * throwable stacks - {@link ThrowStack}):
@@ -125,7 +127,7 @@ public class EarlyWeapons {
 
     /** Corrupted Cannon multiplier by shooter height: in the Overworld from 64 and up x1, toward bedrock - up to {@link #CANNON_DEEP}. */
     public static float cannonDepth(EntityLivingBase shooter) {
-        if (shooter == null || shooter.dimension != 0) return 1F;
+        if (shooter == null || !Realm.OVERWORLD.is(shooter.dimension)) return 1F;
         double t = (CANNON_TOP - shooter.posY) / (CANNON_TOP - CANNON_BOTTOM);
         return 1F + (CANNON_DEEP - 1F) * (float) Math.max(0, Math.min(1, t));
     }
@@ -438,7 +440,7 @@ public class EarlyWeapons {
     public static void onDeath(LivingDeathEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.source == DamageSource.outOfWorld) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
-        if (p.dimension == net.divinerpg.utils.config.ConfigurationHelper.vethea || com.divinerpgextended.trinket.TrinketEffects.ankhReady(p)) return;
+        if (Realm.VETHEA.is(p.dimension) || com.divinerpgextended.trinket.TrinketEffects.ankhReady(p)) return;
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             if (inv[i] == null || inv[i].getItem() != VanillaItemsWeapons.serenadeOfDeath) continue;

@@ -1,12 +1,13 @@
 package com.divinerpgextended.world;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.management.PlayerManager;
 import net.minecraft.world.IWorldAccess;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.world.WorldEvent;
+
+import com.divinerpgextended.realm.Realm;
 
 
 
@@ -29,7 +30,7 @@ public class PopulationResend implements IWorldAccess {
     }
 
     public static boolean applies(int dim) {
-        return dim == ConfigurationHelper.eden || dim == ConfigurationHelper.wildwood;
+        return Realm.EDEN.is(dim) || Realm.WILDWOOD.is(dim);
     }
 
     /** Populations of Eden and Wildwood chunks in progress (their chunk providers mark them): only their blocks are resent whole. */

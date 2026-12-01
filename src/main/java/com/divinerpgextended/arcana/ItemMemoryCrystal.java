@@ -2,7 +2,6 @@ package com.divinerpgextended.arcana;
 
 import java.util.List;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -14,6 +13,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.cold.ColdHandler;
 
 /** Memory Crystal: given in Arcana, right click - window of met merchants. Cannot be dropped, vanishes outside Arcana. */
@@ -29,7 +29,7 @@ public class ItemMemoryCrystal extends Item {
     @Override
     public ItemStack onItemRightClick(ItemStack s, World w, EntityPlayer p) {
         if (w.isRemote || !(p instanceof EntityPlayerMP)) return s;
-        if (w.provider.dimensionId != ConfigurationHelper.arcana) {
+        if (!Realm.ARCANA.is(w)) {
             p.addChatMessage(new ChatComponentTranslation("dre.chat.crystal_only_arcana"));
             return s;
         }

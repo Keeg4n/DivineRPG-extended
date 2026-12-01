@@ -3,7 +3,6 @@ package com.divinerpgextended.world.twilight;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityMob;
@@ -12,6 +11,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.perk.HomeArmor;
@@ -54,7 +54,7 @@ public class SkythernWinds {
     public static void onHurt(LivingHurtEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
-        if (!(a instanceof EntityMob) || a.dimension != ConfigurationHelper.skythern || e.source.getSourceOfDamage() != a || special(a)) return;
+        if (!(a instanceof EntityMob) || !Realm.SKYTHERN.is(a.dimension) || e.source.getSourceOfDamage() != a || special(a)) return;
         long now = a.worldObj.getTotalWorldTime();
         if (a.getEntityData().hasKey(GUST_AT) && now - a.getEntityData().getLong(GUST_AT) < GUST_EVERY) return;
         a.getEntityData().setLong(GUST_AT, now);
@@ -87,7 +87,7 @@ public class SkythernWinds {
 
     @com.divinerpgextended.core.OnLivingUpdate(EntityMob.class)
     public void onUpdate(LivingEvent.LivingUpdateEvent e) {
-        if (e.entityLiving.dimension != ConfigurationHelper.skythern || e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityMob) || special(e.entityLiving)) return;
+        if (!Realm.SKYTHERN.is(e.entityLiving.dimension) || e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityMob) || special(e.entityLiving)) return;
         EntityMob m = (EntityMob) e.entityLiving;
         if (!m.onGround && !m.isInWater()) {
             m.motionY += GRAVITY_CUT;

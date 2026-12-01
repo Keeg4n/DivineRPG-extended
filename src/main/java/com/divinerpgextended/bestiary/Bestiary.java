@@ -9,7 +9,6 @@ import java.util.Map;
 import io.netty.buffer.ByteBuf;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.vanilla.EntityLivestockMerchant;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -27,6 +26,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.registry.ModItems;
@@ -61,19 +61,7 @@ public final class Bestiary {
         }
 
         public int dim() {
-            switch (this) {
-                case OVERWORLD: return 0;
-                case NETHER: return -1;
-                case END: return 1;
-                case ICEIKA: return ConfigurationHelper.iceika;
-                case EDEN: return ConfigurationHelper.eden;
-                case WILDWOOD: return ConfigurationHelper.wildwood;
-                case APALACHIA: return ConfigurationHelper.apalachia;
-                case SKYTHERN: return ConfigurationHelper.skythern;
-                case MORTUM: return ConfigurationHelper.mortum;
-                case ARCANA: return ConfigurationHelper.arcana;
-                default: return ConfigurationHelper.vethea;
-            }
+            return Realm.valueOf(name()).dimension();
         }
 
         /** Hunter's mark of this chapter. */

@@ -8,7 +8,6 @@ import net.divinerpg.entities.vanilla.EntityTheWatcher;
 import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.blocks.VetheaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
@@ -26,6 +25,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
 import com.divinerpgextended.registry.ModItems;
@@ -63,14 +63,14 @@ public class WorldGates {
 
     /** The gated world of a dimension, or null. */
     public static Chapter chapterOf(int dim) {
-        if (dim == ConfigurationHelper.arcana) return Chapter.ARCANA;
+        if (Realm.ARCANA.is(dim)) return Chapter.ARCANA;
         if (!Config.worldGates) return null;
-        if (dim == ConfigurationHelper.eden) return Chapter.EDEN;
-        if (dim == ConfigurationHelper.wildwood) return Chapter.WILDWOOD;
-        if (dim == ConfigurationHelper.apalachia) return Chapter.APALACHIA;
-        if (dim == ConfigurationHelper.skythern) return Chapter.SKYTHERN;
-        if (dim == ConfigurationHelper.mortum) return Chapter.MORTUM;
-        if (dim == ConfigurationHelper.vethea) return Chapter.VETHEA;
+        if (Realm.EDEN.is(dim)) return Chapter.EDEN;
+        if (Realm.WILDWOOD.is(dim)) return Chapter.WILDWOOD;
+        if (Realm.APALACHIA.is(dim)) return Chapter.APALACHIA;
+        if (Realm.SKYTHERN.is(dim)) return Chapter.SKYTHERN;
+        if (Realm.MORTUM.is(dim)) return Chapter.MORTUM;
+        if (Realm.VETHEA.is(dim)) return Chapter.VETHEA;
         return null;
     }
 
@@ -89,13 +89,13 @@ public class WorldGates {
 
     static int dimOf(Chapter ch) {
         switch (ch) {
-            case ARCANA: return ConfigurationHelper.arcana;
-            case EDEN: return ConfigurationHelper.eden;
-            case WILDWOOD: return ConfigurationHelper.wildwood;
-            case APALACHIA: return ConfigurationHelper.apalachia;
-            case SKYTHERN: return ConfigurationHelper.skythern;
-            case MORTUM: return ConfigurationHelper.mortum;
-            default: return ConfigurationHelper.vethea;
+            case ARCANA: return Realm.ARCANA.dimension();
+            case EDEN: return Realm.EDEN.dimension();
+            case WILDWOOD: return Realm.WILDWOOD.dimension();
+            case APALACHIA: return Realm.APALACHIA.dimension();
+            case SKYTHERN: return Realm.SKYTHERN.dimension();
+            case MORTUM: return Realm.MORTUM.dimension();
+            default: return Realm.VETHEA.dimension();
         }
     }
 
@@ -189,7 +189,7 @@ public class WorldGates {
     public static void onInteract(PlayerInteractEvent e) {
         // only on the server: the client does not know the progress, and a click cancelled there would not reach the server
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
-        if (e.world.getBlock(e.x, e.y, e.z) != VetheaBlocks.nightmareBedBlock || e.entityPlayer.dimension == ConfigurationHelper.vethea) return;
+        if (e.world.getBlock(e.x, e.y, e.z) != VetheaBlocks.nightmareBedBlock || Realm.VETHEA.is(e.entityPlayer.dimension)) return;
         if (!Config.worldGates || allowed(e.entityPlayer, Chapter.VETHEA)) return;
         e.setCanceled(true);
         e.entityPlayer.addChatMessage(refusal(e.entityPlayer, Chapter.VETHEA));

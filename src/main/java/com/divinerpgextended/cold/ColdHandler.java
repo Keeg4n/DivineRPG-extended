@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
-import net.divinerpg.utils.config.ConfigurationHelper;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.ItemsFood;
 import net.minecraft.block.Block;
@@ -23,6 +22,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
@@ -78,7 +78,7 @@ public class ColdHandler {
     }
 
     public static boolean isIceika(net.minecraft.world.World w) {
-        return w.provider.dimensionId == ConfigurationHelper.iceika;
+        return Realm.ICEIKA.is(w);
     }
 
     /** Fire, lava or a burning furnace nearby. */
