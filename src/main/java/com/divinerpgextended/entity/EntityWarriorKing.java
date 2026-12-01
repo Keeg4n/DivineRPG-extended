@@ -14,7 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Warrior King of Apalachia, the grove guardian - an escalation boss: three encounters in a row. When he falls he does not die but kneels
@@ -57,8 +57,8 @@ public class EntityWarriorKing extends EntityGroveGuardian {
     }
 
     @Override
-    public CadillionWorld world() {
-        return CadillionWorld.APALACHIA;
+    public TwilightWorld world() {
+        return TwilightWorld.APALACHIA;
     }
 
     @Override
@@ -89,14 +89,14 @@ public class EntityWarriorKing extends EntityGroveGuardian {
     }
 
     private float baseHealth() {
-        return Config.cadillionHealth[Math.min(world().ordinal(), Config.cadillionHealth.length - 1)];
+        return Config.cadillionHealth[Math.min(world().meta, Config.cadillionHealth.length - 1)];
     }
 
     private void applyRound(int r) {
         dataWatcher.updateObject(DW_ROUND, Byte.valueOf((byte) r));
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(baseHealth() * HEALTH[r]);
         getEntityAttribute(SharedMonsterAttributes.attackDamage)
-            .setBaseValue(com.divinerpgextended.boss.BossDamage.cadillionRawDamage(world().ordinal()) * DAMAGE[r]);
+            .setBaseValue(com.divinerpgextended.boss.BossDamage.cadillionRawDamage(world().meta) * DAMAGE[r]);
         setHealth(getMaxHealth());
     }
 

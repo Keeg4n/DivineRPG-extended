@@ -14,7 +14,7 @@ import net.minecraft.world.World;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.entity.EntityGreatCadillion;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -35,22 +35,22 @@ public class ItemCadillionCall extends Item {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        return "item.dre.cadillionCall." + CadillionWorld.byMeta(stack.getItemDamage())
+        return "item.dre.cadillionCall." + TwilightWorld.grove(stack.getItemDamage())
             .key();
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack stack, int pass) {
-        return COLORS[CadillionWorld.byMeta(stack.getItemDamage())
-            .ordinal()];
+        return COLORS[TwilightWorld.grove(stack.getItemDamage())
+            .meta];
     }
 
     @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
         float hx, float hy, float hz) {
         if (world.isRemote) return true;
-        CadillionWorld w = CadillionWorld.byMeta(stack.getItemDamage());
+        TwilightWorld w = TwilightWorld.grove(stack.getItemDamage());
         if (world.provider.dimensionId != w.dimension()) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.call_wrong_world",
                 new ChatComponentTranslation("dre.world." + w.key())));
@@ -80,16 +80,16 @@ public class ItemCadillionCall extends Item {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (CadillionWorld w : CadillionWorld.values()) list.add(new ItemStack(item, 1, w.ordinal()));
+        for (TwilightWorld w : TwilightWorld.GROVES) list.add(new ItemStack(item, 1, w.meta));
     }
 
     @Override
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
-        CadillionWorld w = CadillionWorld.byMeta(stack.getItemDamage());
+        TwilightWorld w = TwilightWorld.grove(stack.getItemDamage());
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.cadillion_call",
             StatCollector.translateToLocal("dre.world." + w.key())));
-        int req = BossDamage.requiredTier(Boss.cadillion(w.ordinal()));
+        int req = BossDamage.requiredTier(Boss.guardian(w));
         list.add(EnumChatFormatting.RED + StatCollector.translateToLocalFormatted("dre.tooltip.required_tier", req,
             StatCollector.translateToLocal("dre.tier." + req)));
     }

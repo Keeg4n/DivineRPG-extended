@@ -41,7 +41,7 @@ public final class ModBlocks {
     public static Block lockedChest;
     /** Twilight world torches by TwilightWorld index. */
     public static final Block[] worldTorch = new Block[5];
-    /** Gate stones by CadillionWorld index: the portal frame to the next world. */
+    /** Gate stones by grove world (TwilightWorld.meta): the portal frame to the next world. */
     public static final Block[] gateStone = new Block[4];
     public static Block windTotem;
     public static Block cloud;
@@ -203,9 +203,9 @@ public final class ModBlocks {
         GameRegistry.registerBlock(cloud, "cloud");
         windTotem = new com.divinerpgextended.block.BlockWindTotem();
         GameRegistry.registerBlock(windTotem, "windTotem");
-        for (com.divinerpgextended.world.CadillionWorld w : com.divinerpgextended.world.CadillionWorld.values()) {
-            gateStone[w.ordinal()] = new com.divinerpgextended.block.BlockGateStone(w);
-            GameRegistry.registerBlock(gateStone[w.ordinal()], "gateStone_" + w.key());
+        for (com.divinerpgextended.world.twilight.TwilightWorld w : com.divinerpgextended.world.twilight.TwilightWorld.GROVES) {
+            gateStone[w.meta] = new com.divinerpgextended.block.BlockGateStone(w);
+            GameRegistry.registerBlock(gateStone[w.meta], "gateStone_" + w.key());
         }
     }
 }

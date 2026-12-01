@@ -12,7 +12,8 @@ import net.minecraft.world.WorldSavedData;
 public class LairData extends WorldSavedData {
 
     public static final String NAME = "divinerpgextended_lairs";
-    public static final int CARCINUS = 0, SNOW = 1, THRONE = 2, TOMB = 3;
+    /** Saved lair types: the numbers of {@link Lair}. */
+    public static final int CARCINUS = Lair.CARCINUS.meta, SNOW = Lair.SNOW.meta, THRONE = Lair.THRONE.meta, TOMB = Lair.TOMB.meta;
 
     /** [type, x, y, z] */
     private final List<int[]> lairs = new ArrayList<int[]>();

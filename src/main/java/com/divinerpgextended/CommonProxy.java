@@ -21,7 +21,6 @@ import com.divinerpgextended.item.ItemWandererClock;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.GuiHandler;
-import com.divinerpgextended.world.CadillionWorld;
 import com.divinerpgextended.world.IceikaDecor;
 import com.divinerpgextended.world.WorldGenThrone;
 import com.divinerpgextended.world.WorldGenLairs;
@@ -187,11 +186,10 @@ public class CommonProxy {
 
         // Call of the Great Cadillion: world souls, world stone, a horn (for Skythern - an essence) from the world's mobs, and a sanctum seal
         // from the island dungeon - the boss cannot be reached without exploring the world
-        for (CadillionWorld w : CadillionWorld.values()) {
-            com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.values()[w.ordinal()];
-            GameRegistry.addRecipe(new ItemStack(ModItems.cadillionCall, 1, w.ordinal()), "SHS", "SGS", "SPS", 'S', w.soul(), 'G', w.gem(),
-                'H', new ItemStack(ModItems.twilightMaterial, 1, com.divinerpgextended.world.twilight.TwilightMaterial.call(tw).ordinal()),
-                'P', new ItemStack(ModItems.sanctumSeal, 1, w.ordinal()));
+        for (com.divinerpgextended.world.twilight.TwilightWorld w : com.divinerpgextended.world.twilight.TwilightWorld.GROVES) {
+            GameRegistry.addRecipe(new ItemStack(ModItems.cadillionCall, 1, w.meta), "SHS", "SGS", "SPS", 'S', w.soul(), 'G', w.gem(),
+                'H', new ItemStack(ModItems.twilightMaterial, 1, com.divinerpgextended.world.twilight.TwilightMaterial.call(w).ordinal()),
+                'P', new ItemStack(ModItems.sanctumSeal, 1, w.meta));
         }
     }
 

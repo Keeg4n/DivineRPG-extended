@@ -11,7 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 
 import cpw.mods.fml.relauncher.Side;
@@ -19,7 +19,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Materials of twilight dimension mobs (meta - {@link TwilightMaterial}) and the sanctum seal (a separate item, meta -
- * {@link CadillionWorld}): the seal lies in the island dungeons and is needed for the Cadillion Call.
+ * {@link TwilightWorld#GROVES}): the seal lies in the island dungeons and is needed for the Cadillion Call.
  */
 public class ItemTwilightMaterial extends Item {
 
@@ -36,11 +36,11 @@ public class ItemTwilightMaterial extends Item {
     }
 
     private int count() {
-        return seal ? CadillionWorld.values().length : TwilightMaterial.values().length;
+        return seal ? TwilightWorld.GROVES.length : TwilightMaterial.values().length;
     }
 
     private String key(int meta) {
-        return seal ? CadillionWorld.byMeta(meta).key() : TwilightMaterial.byMeta(meta).key();
+        return seal ? TwilightWorld.grove(meta).key() : TwilightMaterial.byMeta(meta).key();
     }
 
     @Override

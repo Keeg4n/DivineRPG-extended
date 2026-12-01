@@ -120,8 +120,8 @@ public class BlockBossAltar extends Block {
      * {@link com.divinerpgextended.world.twilight.WorldGenNests#ALTAR_DZ} blocks north of the center).
      */
     private boolean nest(World world, int x, int y, int z, EntityPlayer player) {
-        com.divinerpgextended.world.CadillionWorld w = null;
-        for (com.divinerpgextended.world.CadillionWorld c : com.divinerpgextended.world.CadillionWorld.values()) {
+        com.divinerpgextended.world.twilight.TwilightWorld w = null;
+        for (com.divinerpgextended.world.twilight.TwilightWorld c : com.divinerpgextended.world.twilight.TwilightWorld.GROVES) {
             if (c.dimension() == world.provider.dimensionId) w = c;
         }
         if (w == null) return true;
@@ -131,13 +131,13 @@ public class BlockBossAltar extends Block {
             return true;
         }
         ItemStack held = player.getHeldItem();
-        ItemStack need = new ItemStack(ModItems.cadillionCall, 1, w.ordinal());
-        if (!player.capabilities.isCreativeMode && (held == null || held.getItem() != ModItems.cadillionCall || held.getItemDamage() != w.ordinal())) {
+        ItemStack need = new ItemStack(ModItems.cadillionCall, 1, w.meta);
+        if (!player.capabilities.isCreativeMode && (held == null || held.getItem() != ModItems.cadillionCall || held.getItemDamage() != w.meta)) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_cost", 1, need.getDisplayName()));
             return true;
         }
         net.minecraft.entity.EntityLiving boss = com.divinerpgextended.entity.EntityGroveGuardian.create(world, w);
-        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.values()[w.ordinal()];
+        com.divinerpgextended.world.twilight.TwilightWorld tw = w;
         int dzOff = com.divinerpgextended.world.twilight.WorldGenNests.altarDz(tw);
         // on the mound the center is taken by the mound - the King stands on the floor beside the altar, past the stairs
         boolean mound = tw == com.divinerpgextended.world.twilight.TwilightWorld.APALACHIA;

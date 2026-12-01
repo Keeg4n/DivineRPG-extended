@@ -11,7 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -34,21 +34,21 @@ public class ItemTimeGear extends Item {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        return "item.dre.timeGear." + CadillionWorld.byMeta(stack.getItemDamage())
+        return "item.dre.timeGear." + TwilightWorld.grove(stack.getItemDamage())
             .key();
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister reg) {
-        icons = new IIcon[CadillionWorld.values().length];
-        for (CadillionWorld w : CadillionWorld.values()) icons[w.ordinal()] = reg.registerIcon("divinerpgextended:time_gear_" + w.key());
+        icons = new IIcon[TwilightWorld.GROVES.length];
+        for (TwilightWorld w : TwilightWorld.GROVES) icons[w.meta] = reg.registerIcon("divinerpgextended:time_gear_" + w.key());
     }
 
     @Override
     public IIcon getIconFromDamage(int meta) {
-        return icons[CadillionWorld.byMeta(meta)
-            .ordinal()];
+        return icons[TwilightWorld.grove(meta)
+            .meta];
     }
 
     @Override
@@ -61,7 +61,7 @@ public class ItemTimeGear extends Item {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (CadillionWorld w : CadillionWorld.values()) list.add(new ItemStack(item, 1, w.ordinal()));
+        for (TwilightWorld w : TwilightWorld.GROVES) list.add(new ItemStack(item, 1, w.meta));
     }
 
     /** After crafting the gear returns to its own cell. */

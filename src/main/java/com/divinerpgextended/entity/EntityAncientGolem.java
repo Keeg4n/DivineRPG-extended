@@ -17,7 +17,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
@@ -73,8 +73,8 @@ public class EntityAncientGolem extends EntityGroveGuardian {
     }
 
     @Override
-    public CadillionWorld world() {
-        return CadillionWorld.WILDWOOD;
+    public TwilightWorld world() {
+        return TwilightWorld.WILDWOOD;
     }
 
     @Override

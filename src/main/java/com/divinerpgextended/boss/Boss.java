@@ -131,8 +131,10 @@ public enum Boss {
         return null;
     }
 
-    public static Boss cadillion(int variant) {
-        return values()[CADILLION_EDEN.ordinal() + variant];
+    /** The victory over the guardian of this twilight world's grove (null - Mortum has none). */
+    public static Boss guardian(TwilightWorld grove) {
+        for (Boss b : values()) if (b.grove == grove) return b;
+        return null;
     }
 
     /**

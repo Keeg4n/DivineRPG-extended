@@ -12,12 +12,12 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Guardian Heart (meta - {@link CadillionWorld}): a trophy of the Great Cadillion, gate stones are assembled from it. */
+/** Guardian Heart (meta - {@link TwilightWorld#GROVES}): a trophy of the Great Cadillion, gate stones are assembled from it. */
 public class ItemGuardianHeart extends Item {
 
     private IIcon[] icons;
@@ -32,7 +32,7 @@ public class ItemGuardianHeart extends Item {
 
     @Override
     public String getUnlocalizedName(ItemStack s) {
-        return "item.dre.guardianHeart." + CadillionWorld.byMeta(s.getItemDamage()).key();
+        return "item.dre.guardianHeart." + TwilightWorld.grove(s.getItemDamage()).key();
     }
 
     @Override
@@ -43,21 +43,21 @@ public class ItemGuardianHeart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerIcons(IIconRegister reg) {
-        icons = new IIcon[CadillionWorld.values().length];
-        for (CadillionWorld w : CadillionWorld.values()) icons[w.ordinal()] = reg.registerIcon("divinerpgextended:guardian_heart_" + w.key());
+        icons = new IIcon[TwilightWorld.GROVES.length];
+        for (TwilightWorld w : TwilightWorld.GROVES) icons[w.meta] = reg.registerIcon("divinerpgextended:guardian_heart_" + w.key());
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int meta) {
-        return icons[CadillionWorld.byMeta(meta).ordinal()];
+        return icons[TwilightWorld.grove(meta).meta];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (CadillionWorld w : CadillionWorld.values()) list.add(new ItemStack(item, 1, w.ordinal()));
+        for (TwilightWorld w : TwilightWorld.GROVES) list.add(new ItemStack(item, 1, w.meta));
     }
 
     @Override
@@ -65,6 +65,6 @@ public class ItemGuardianHeart extends Item {
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
         int next = Math.min(s.getItemDamage() + 1, 4);
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.guardian_heart",
-            StatCollector.translateToLocal("dre.world." + com.divinerpgextended.world.twilight.TwilightWorld.values()[next].key())));
+            StatCollector.translateToLocal("dre.world." + TwilightWorld.byMeta(next).key())));
     }
 }

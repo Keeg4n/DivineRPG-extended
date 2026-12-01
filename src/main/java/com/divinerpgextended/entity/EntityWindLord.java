@@ -14,7 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Skythern Wind Lord, the grove guardian - a puzzle boss. Itself invulnerable: it hovers over the glade, blows you away with gusts, shoots
@@ -48,8 +48,8 @@ public class EntityWindLord extends EntityGroveGuardian {
     }
 
     @Override
-    public CadillionWorld world() {
-        return CadillionWorld.SKYTHERN;
+    public TwilightWorld world() {
+        return TwilightWorld.SKYTHERN;
     }
 
     @Override

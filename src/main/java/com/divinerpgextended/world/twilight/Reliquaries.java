@@ -92,7 +92,7 @@ public final class Reliquaries {
     public static List<ItemStack> loot(Kind k, Random r) {
         List<ItemStack> out = new ArrayList<ItemStack>();
         if (k.arcana()) return out;
-        TwilightWorld w = TwilightWorld.values()[k.world()];
+        TwilightWorld w = TwilightWorld.byMeta(k.world());
         out.add(relic(w));
         if (w.gem() != null) out.add(new ItemStack(w.gem(), n(r, 2, 4)));
         if (w.soul() != null) out.add(new ItemStack(w.soul(), n(r, 2, 4)));

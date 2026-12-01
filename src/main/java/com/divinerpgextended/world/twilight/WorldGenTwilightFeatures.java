@@ -409,7 +409,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
     static void sealIn(World w, int x, int y, int z, TwilightWorld tw) {
         if (tw == TwilightWorld.MORTUM || !(w.getTileEntity(x, y, z) instanceof TileEntityChest)) return;
         TileEntityChest c = (TileEntityChest) w.getTileEntity(x, y, z);
-        net.minecraft.item.ItemStack seal = new net.minecraft.item.ItemStack(com.divinerpgextended.registry.ModItems.sanctumSeal, 1, tw.ordinal());
+        net.minecraft.item.ItemStack seal = new net.minecraft.item.ItemStack(com.divinerpgextended.registry.ModItems.sanctumSeal, 1, tw.meta);
         for (int i = 0; i < c.getSizeInventory(); i++) {
             if (c.getStackInSlot(i) == null) {
                 c.setInventorySlotContents(i, seal);

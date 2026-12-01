@@ -14,40 +14,36 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.world.Lair;
 import com.divinerpgextended.world.LairData;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Lair Map: right click writes the distance, direction and depth to the nearest lair in chat. Meta 0 - Carcinus
- * lair, 1 - snow dungeon. It knows only lairs that are already generated; if there are none, it shows the nearest
+ * Lair Map: right click writes the distance, direction and depth to the nearest lair in chat. Meta - {@link Lair#meta} (0 - Carcinus
+ * lair, 1 - snow dungeon ...). It knows only lairs that are already generated; if there are none, it shows the nearest
  * suitable biome (ocean or snowy lands) - biomes are known even in unexplored areas.
  */
 public class ItemLairMap extends Item {
 
-    private static final String[] KEYS = { "carcinus", "snow", "throne", "tomb", "nest", "circle", "watcher", "scorchers", "ayeraco", "twins", "karot",
-        "archer", "fiend", "vamacheron", "jungle" };
-    private static final int[] COLORS = { 0x4FA3C8, 0xDDEEFF, 0x6FC8FF, 0xE8C060, 0x7FD15A, 0xB0302A, 0x7A2E4E, 0xF07A20, 0xD0C890, 0xE0E0E0, 0x9050C0,
-        0xC09040, 0x50A070, 0xD8D0B8, 0x3E8A2E };
     /** Meta of the map to the jungle temple with the Ancient Dramcryx lair. */
-    public static final int JUNGLE = 14;
+    public static final int JUNGLE = Lair.JUNGLE.meta;
     /** Maps to the Mortum arenas (except the Demonic Circle - CIRCLE): twins, Karot, archer, Soul Fiend, Vamacheron. */
-    public static final int ARENA = 9;
+    public static final int ARENA = Lair.TWINS.meta;
 
     /** Meta of the map to the arena of this kind. */
     public static int arenaMap(com.divinerpgextended.world.twilight.MortumArenas.Type t) {
-        return t == com.divinerpgextended.world.twilight.MortumArenas.Type.DEMON ? CIRCLE : ARENA + t.ordinal() - 1;
+        return Lair.of(t).meta;
     }
 
     private static com.divinerpgextended.world.twilight.MortumArenas.Type arenaOf(int t) {
-        if (t == CIRCLE) return com.divinerpgextended.world.twilight.MortumArenas.Type.DEMON;
-        return t >= ARENA && t < JUNGLE ? com.divinerpgextended.world.twilight.MortumArenas.Type.values()[t - ARENA + 1] : null;
+        return Lair.of(t).arena();
     }
     /** Meta of the maps to the Nether and End lairs: Watcher, King of Scorchers, Ayeraco horde. */
-    public static final int WATCHER = 6, SCORCHERS = 7, AYERACO = 8;
+    public static final int WATCHER = Lair.WATCHER.meta, SCORCHERS = Lair.SCORCHERS.meta, AYERACO = Lair.AYERACO.meta;
     /** Meta of the map to the Great Cadillion nest (in its dimension) and to the Demonic Circle (Mortum). */
-    public static final int NEST = 4, CIRCLE = 5;
+    public static final int NEST = Lair.NEST.meta, CIRCLE = Lair.CIRCLE.meta;
     private static final String[] DIRS = { "s", "sw", "w", "nw", "n", "ne", "e", "se" };
     private static final String COOLDOWN = "dreLairMapUsed";
 
@@ -61,18 +57,18 @@ public class ItemLairMap extends Item {
     }
 
     private static int type(ItemStack stack) {
-        return Math.max(0, Math.min(KEYS.length - 1, stack.getItemDamage()));
+        return Lair.of(stack.getItemDamage()).meta;
     }
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        return "item.dre.lairMap." + KEYS[type(stack)];
+        return "item.dre.lairMap." + Lair.of(type(stack)).key;
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack stack, int pass) {
-        return COLORS[type(stack)];
+        return Lair.of(type(stack)).color;
     }
 
     @Override
@@ -112,13 +108,13 @@ public class ItemLairMap extends Item {
             int[] c = pick(com.divinerpgextended.Config.throneSpacing, player.posX, player.posZ, 3,
                 (rx, rz) -> com.divinerpgextended.world.WorldGenThrone.center(seed, rx, rz));
             if (c == null) {
-                player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + KEYS[t]));
+                player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
                 return stack;
             }
             int[] lair = new int[] { t, c[0], com.divinerpgextended.world.WorldGenThrone.TOP + 1, c[2] - com.divinerpgextended.world.WorldGenThrone.CITADEL };
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + KEYS[t], distance(player, lair[1], lair[3]),
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, lair[1], lair[3]),
                 direction(player, lair[1], lair[3]), lair[2], lair[1], lair[3]));
-            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + KEYS[t] + ".name", lair[1], lair[3]);
+            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", lair[1], lair[3]);
             return stack;
         }
         return overworld(stack, world, player, t);
@@ -186,17 +182,17 @@ public class ItemLairMap extends Item {
         if (site == com.divinerpgextended.world.LairSites.UNFINISHED) return false;
         double siteD = site == null ? Double.MAX_VALUE : (site[0] - px) * (site[0] - px) + (site[1] - pz) * (site[1] - pz);
         if (built == null && site == null) {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + KEYS[t], radius));
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key, radius));
             return true;
         }
         if (built != null && builtD <= siteD) {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + KEYS[t], distance(player, built[1], built[3]),
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, built[1], built[3]),
                 direction(player, built[1], built[3]), built[2], built[1], built[3]));
-            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + KEYS[t] + ".name", built[1], built[3]);
+            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", built[1], built[3]);
         } else {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_site_" + KEYS[t], distance(player, site[0], site[1]),
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_site_" + Lair.of(t).key, distance(player, site[0], site[1]),
                 direction(player, site[0], site[1]), site[0], site[1]));
-            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + KEYS[t] + ".name", site[0], site[1]);
+            ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", site[0], site[1]);
         }
         return true;
     }
@@ -218,13 +214,13 @@ public class ItemLairMap extends Item {
             (rx, rz) -> want != null && com.divinerpgextended.world.twilight.MortumArenas.type(seed, rx, rz) != want ? null
                 : com.divinerpgextended.world.twilight.WorldGenNests.center(seed, dim, rx, rz));
         if (c == null) {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + KEYS[t]));
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
         int floor = arena != null ? com.divinerpgextended.world.twilight.MortumArenas.floorY(arena) + 1 : c[1] + 1;
-        player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + KEYS[t], distance(player, c[0], c[2]),
+        player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, c[0], c[2]),
             direction(player, c[0], c[2]), floor, c[0], c[2]));
-        ExplorerMaps.give(world, player, t, "item.dre.lairMap." + KEYS[t] + ".name", c[0], c[2]);
+        ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", c[0], c[2]);
         return stack;
     }
 
@@ -264,7 +260,7 @@ public class ItemLairMap extends Item {
         int type = t - WATCHER;
         ItemStack stack = player.getHeldItem();
         if (!com.divinerpgextended.world.WorldGenOuterLairs.enabled(type)) {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + KEYS[t]));
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
         if (world.provider.dimensionId != com.divinerpgextended.world.WorldGenOuterLairs.dim(type)) {
@@ -276,7 +272,7 @@ public class ItemLairMap extends Item {
         int[] c = type == com.divinerpgextended.world.WorldGenOuterLairs.AYERACO ? com.divinerpgextended.world.WorldGenOuterLairs.nearest(seed, type, player.posX, player.posZ)
             : pick(com.divinerpgextended.Config.netherLairSpacing, player.posX, player.posZ, 3, (rx, rz) -> com.divinerpgextended.world.WorldGenOuterLairs.center(seed, type, rx, rz));
         if (c == null || !inBounds(c[0], c[2])) {
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + KEYS[t]));
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
         // the lairs of the Watcher and the scorchers are under lava: the map leads to the entrance - the porch by the gate, from where the tunnel goes down
@@ -285,9 +281,9 @@ public class ItemLairMap extends Item {
             && com.divinerpgextended.world.ScorcherPit.isOld(world, c[0], c[2]);
         if (type == com.divinerpgextended.world.WorldGenOuterLairs.WATCHER || type == com.divinerpgextended.world.WorldGenOuterLairs.SCORCHERS && !oldPit)
             c = new int[] { c[0] + com.divinerpgextended.world.WatcherVault.tunnelEnd() + 2, com.divinerpgextended.world.WatcherVault.TUNNEL_Y - 1, c[2] };
-        player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + KEYS[t], distance(player, c[0], c[2]),
+        player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, c[0], c[2]),
             direction(player, c[0], c[2]), c[1] + 1, c[0], c[2]));
-        ExplorerMaps.give(world, player, t, "item.dre.lairMap." + KEYS[t] + ".name", c[0], c[2]);
+        ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", c[0], c[2]);
         return stack;
     }
 
@@ -346,7 +342,7 @@ public class ItemLairMap extends Item {
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.lair_map"));
-        String boss = "dre.tooltip.map_boss." + KEYS[type(stack)]; // who is summoned there
+        String boss = "dre.tooltip.map_boss." + Lair.of(type(stack)).key; // who is summoned there
         if (StatCollector.canTranslate(boss)) list.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(boss));
     }
 }

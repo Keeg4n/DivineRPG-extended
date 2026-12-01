@@ -54,14 +54,14 @@ public class BlockLockedChest extends BlockContainer {
             return v[meta >= 0 && meta < v.length ? meta : 0];
         }
 
-        /** World of the reliquary (in TwilightWorld order, also the meta of the world key) or -1 for Arcana chests. */
+        /** World of the reliquary ({@link com.divinerpgextended.world.twilight.TwilightWorld#meta}, also the meta of the world key) or -1 for Arcana chests. */
         public int world() {
             return arcana() ? -1 : ordinal() - EDEN.ordinal();
         }
 
         /** Kind of world reliquary. */
         public static Kind of(com.divinerpgextended.world.twilight.TwilightWorld w) {
-            return values()[EDEN.ordinal() + w.ordinal()];
+            return values()[EDEN.ordinal() + w.meta];
         }
 
         /** Key that opens it (null - no key item). */

@@ -3,7 +3,7 @@ package com.divinerpgextended.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Gate Stone: the portal frame to the next twilight world (the Eden Gate Stone - to Wildwood and so on). Assembled from
@@ -11,9 +11,9 @@ import com.divinerpgextended.world.CadillionWorld;
  */
 public class BlockGateStone extends Block {
 
-    public final CadillionWorld world;
+    public final TwilightWorld world;
 
-    public BlockGateStone(CadillionWorld world) {
+    public BlockGateStone(TwilightWorld world) {
         super(Material.rock);
         this.world = world;
         setHardness(3.0F);

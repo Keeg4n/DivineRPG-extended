@@ -17,7 +17,7 @@ public class BossDamage {
     /** Armor tier required against the boss, or -1 if the boss is not tiered. */
     public static int requiredTier(Boss boss) {
         if (boss == null) return -1;
-        if (boss.grove != null) return Config.cadillionRequiredTier[Math.min(boss.grove.ordinal(), Config.cadillionRequiredTier.length - 1)];
+        if (boss.grove != null) return Config.cadillionRequiredTier[Math.min(boss.grove.meta, Config.cadillionRequiredTier.length - 1)];
         // Karot is a mirror: his strength is set by the player's gear, not by the armor tier
         return boss == Boss.TWILIGHT_DEMON ? Config.twilightDemonRequiredTier : -1;
     }

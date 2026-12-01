@@ -23,7 +23,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.CadillionWorld;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -94,7 +93,7 @@ public final class TwilightCrafts {
 
     /** The time gear of the previous world - the key to world w armor (before Eden is the overworld, there is no gear - null). */
     public static ItemStack gear(TwilightWorld w) {
-        return w == TwilightWorld.EDEN ? null : new ItemStack(ModItems.timeGear, 1, w.ordinal() - 1);
+        return w == TwilightWorld.EDEN ? null : new ItemStack(ModItems.timeGear, 1, w.meta - 1);
     }
 
     /**
@@ -301,16 +300,15 @@ public final class TwilightCrafts {
         try {
             java.lang.reflect.Field f = BlockModPortal.class.getDeclaredField("blockFrame");
             f.setAccessible(true);
-            for (CadillionWorld w : CadillionWorld.values()) f.set(portals[w.ordinal()], ModBlocks.gateStone[w.ordinal()]);
+            for (TwilightWorld w : TwilightWorld.GROVES) f.set(portals[w.meta], ModBlocks.gateStone[w.meta]);
         } catch (Exception e) {
             DivineRPGExtended.LOG.error("Could not replace portal frames with gate stones", e);
             return;
         }
-        for (CadillionWorld w : CadillionWorld.values()) {
-            TwilightWorld tw = TwilightWorld.values()[w.ordinal()];
+        for (TwilightWorld w : TwilightWorld.GROVES) {
             // 10 pieces - exactly for a 4 x 5 portal frame
-            GameRegistry.addRecipe(new ItemStack(ModBlocks.gateStone[w.ordinal()], 10), "BBB", "BHB", "BBB", 'B', tw.gemBlock(), 'H',
-                new ItemStack(ModItems.guardianHeart, 1, w.ordinal()));
+            GameRegistry.addRecipe(new ItemStack(ModBlocks.gateStone[w.meta], 10), "BBB", "BHB", "BBB", 'B', w.gemBlock(), 'H',
+                new ItemStack(ModItems.guardianHeart, 1, w.meta));
         }
     }
 

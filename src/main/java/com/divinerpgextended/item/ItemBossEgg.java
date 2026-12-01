@@ -14,7 +14,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.entity.*;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -87,7 +87,7 @@ public class ItemBossEgg extends Item {
         } catch (Exception ex) {
             return null;
         }
-        if (b.variant >= 0) ((EntityGreatCadillion) e).setVariant(CadillionWorld.byMeta(b.variant).ordinal());
+        if (b.variant >= 0) ((EntityGreatCadillion) e).setVariant(TwilightWorld.grove(b.variant).meta);
         e.setLocationAndAngles(x, y, z, w.rand.nextFloat() * 360.0F, 0.0F);
         e.rotationYawHead = e.rotationYaw;
         e.renderYawOffset = e.rotationYaw;
@@ -112,7 +112,7 @@ public class ItemBossEgg extends Item {
     public String getItemStackDisplayName(ItemStack s) {
         return StatCollector.translateToLocalFormatted("item.dre.bossEgg.name",
             StatCollector.translateToLocal("entity.divinerpgextended." + boss(s).entityName() + ".name"))
-            + (boss(s).variant >= 0 ? " (" + StatCollector.translateToLocal("dre.world." + CadillionWorld.byMeta(boss(s).variant).key()) + ")" : "");
+            + (boss(s).variant >= 0 ? " (" + StatCollector.translateToLocal("dre.world." + TwilightWorld.grove(boss(s).variant).key()) + ")" : "");
     }
 
     @Override

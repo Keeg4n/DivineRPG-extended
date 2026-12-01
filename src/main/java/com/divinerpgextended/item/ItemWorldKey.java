@@ -36,9 +36,8 @@ public class ItemWorldKey extends Item {
     }
 
     public static TwilightWorld world(ItemStack s) {
-        TwilightWorld[] v = TwilightWorld.values();
-        int m = s.getItemDamage();
-        return v[m >= 0 && m < v.length ? m : 0];
+        TwilightWorld w = TwilightWorld.byMeta(s.getItemDamage());
+        return w != null ? w : TwilightWorld.EDEN;
     }
 
     @Override
@@ -50,7 +49,7 @@ public class ItemWorldKey extends Item {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (TwilightWorld w : TwilightWorld.values()) list.add(new ItemStack(item, 1, w.ordinal()));
+        for (TwilightWorld w : TwilightWorld.values()) list.add(new ItemStack(item, 1, w.meta));
     }
 
     @Override
@@ -80,6 +79,6 @@ public class ItemWorldKey extends Item {
         Item[] arcana = { net.divinerpg.utils.items.ArcanaItems.sludgeKey, net.divinerpg.utils.items.ArcanaItems.ancientKey,
             net.divinerpg.utils.items.ArcanaItems.soulKey, net.divinerpg.utils.items.ArcanaItems.degradedKey };
         for (TwilightWorld w : TwilightWorld.values()) for (Item a : arcana)
-            if (a != null && w.gem() != null) GameRegistry.addRecipe(new ItemStack(key, 1, w.ordinal()), " G ", "GKG", " G ", 'G', w.gem(), 'K', a);
+            if (a != null && w.gem() != null) GameRegistry.addRecipe(new ItemStack(key, 1, w.meta), " G ", "GKG", " G ", 'G', w.gem(), 'K', a);
     }
 }

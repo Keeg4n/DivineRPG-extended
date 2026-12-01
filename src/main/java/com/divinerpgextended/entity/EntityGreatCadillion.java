@@ -28,7 +28,7 @@ import net.minecraft.world.WorldServer;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Great Cadillion - a boss of the twilight dimensions (Eden, Wildwood, Apalachia, Skythern). The Cadillion model from Divine,
@@ -89,8 +89,8 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
         return dataWatcher.getWatchableObjectByte(DW_VARIANT);
     }
 
-    public CadillionWorld world() {
-        return CadillionWorld.byMeta(getVariant());
+    public TwilightWorld world() {
+        return TwilightWorld.grove(getVariant());
     }
 
     /** Set the dimension on summoning: changes the strength and restores health. */
@@ -236,7 +236,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
 
     /** Call mobs of its dimension: two nearby, if there are fewer living minions than {@link #MAX_ADDS}. */
     public int callAdds() {
-        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.values()[getVariant()];
+        TwilightWorld tw = TwilightWorld.byMeta(getVariant());
         Class<? extends net.minecraft.entity.EntityLiving>[] mobs = tw.surfaceMobs(); // the grove is open to the sky
         Class<? extends net.minecraft.entity.EntityLiving> flyer = tw.flyer();
         // we count only its own minions: there are plenty of regular dimension mobs in the grove anyway
@@ -310,7 +310,7 @@ public class EntityGreatCadillion extends EntityMob implements IBossDisplayData 
 
     /** Horn chip: the Eden Cadillion, a pickaxe hit in a full Eden set (Sun Miner). */
     private boolean breaksHorn(Entity e) {
-        if (world() != CadillionWorld.EDEN || !(e instanceof EntityPlayer)) return false;
+        if (world() != TwilightWorld.EDEN || !(e instanceof EntityPlayer)) return false;
         EntityPlayer p = (EntityPlayer) e;
         return p.getHeldItem() != null && p.getHeldItem().getItem() instanceof net.minecraft.item.ItemPickaxe
             && com.divinerpgextended.perk.HomeArmor.wears(p, com.divinerpgextended.world.twilight.TwilightWorld.EDEN, false);

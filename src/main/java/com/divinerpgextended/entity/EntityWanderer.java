@@ -53,7 +53,7 @@ public class EntityWanderer extends EntityVillager {
     public static final int STRAY = -2;
 
     public void setHome(TwilightWorld tw) {
-        dataWatcher.updateObject(DW_HOME, Byte.valueOf((byte) tw.ordinal()));
+        dataWatcher.updateObject(DW_HOME, Byte.valueOf((byte) tw.meta));
         trades = null;
     }
 
@@ -75,9 +75,9 @@ public class EntityWanderer extends EntityVillager {
     }
 
     public TwilightWorld world() {
-        int home = dataWatcher.getWatchableObjectByte(DW_HOME);
-        if (home >= 0 && home < TwilightWorld.values().length) return TwilightWorld.values()[home];
-        TwilightWorld tw = TwilightWorld.of(worldObj.provider.dimensionId);
+        TwilightWorld tw = TwilightWorld.byMeta(dataWatcher.getWatchableObjectByte(DW_HOME));
+        if (tw != null) return tw;
+        tw = TwilightWorld.of(worldObj.provider.dimensionId);
         return tw == null ? TwilightWorld.EDEN : tw;
     }
 
@@ -99,7 +99,7 @@ public class EntityWanderer extends EntityVillager {
         } else {
             l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.NEST)));
             // sanctum seal: in the island dungeons it is always there, but in dimensions with thin islands (Apalachia) there are few of them
-            l.add(new MerchantRecipe(new ItemStack(gem, SEAL_PRICE), new ItemStack(ModItems.sanctumSeal, 1, w.ordinal())));
+            l.add(new MerchantRecipe(new ItemStack(gem, SEAL_PRICE), new ItemStack(ModItems.sanctumSeal, 1, w.meta)));
         }
         l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(ModBlocks.worldTorch[w.ordinal()], 8)));
         if (w.arrow() != null) l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(w.arrow(), 16)));

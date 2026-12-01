@@ -20,7 +20,7 @@ import net.minecraft.world.WorldServer;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.CadillionWorld;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Guardian of the sacred grove of a twilight dimension (except Eden - there it is the Great Cadillion): what they share - strength by dimension (like
@@ -42,12 +42,12 @@ public abstract class EntityGroveGuardian extends EntityMob implements IBossDisp
     }
 
     /** This guardian's dimension. */
-    public abstract CadillionWorld world();
+    public abstract TwilightWorld world();
 
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
-        int v = world().ordinal();
+        int v = world().meta;
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(Config.cadillionHealth[Math.min(v, Config.cadillionHealth.length - 1)]);
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(BossDamage.cadillionRawDamage(v));
         getEntityAttribute(SharedMonsterAttributes.followRange).setBaseValue(40.0D);
@@ -124,18 +124,18 @@ public abstract class EntityGroveGuardian extends EntityMob implements IBossDisp
 
     @Override
     protected void dropFewItems(boolean byPlayer, int looting) {
-        entityDropItem(new ItemStack(ModItems.timeGear, 1, world().ordinal()), 0.5F);
-        entityDropItem(new ItemStack(ModItems.guardianHeart, 1, world().ordinal()), 0.5F); // gate stones to the next dimension
+        entityDropItem(new ItemStack(ModItems.timeGear, 1, world().meta), 0.5F);
+        entityDropItem(new ItemStack(ModItems.guardianHeart, 1, world().meta), 0.5F); // gate stones to the next dimension
         entityDropItem(new ItemStack(world().soul(), 4 + rand.nextInt(5 + looting)), 0.5F);
     }
 
     /** The guardian of the needed dimension for the grove altar and the Call: Eden - Great Cadillion, Wildwood - Ancient Golem, Apalachia - Warrior King, Skythern - Wind Lord. */
-    public static EntityLiving create(World world, CadillionWorld w) {
-        if (w == CadillionWorld.WILDWOOD) return new EntityAncientGolem(world);
-        if (w == CadillionWorld.APALACHIA) return new EntityWarriorKing(world);
-        if (w == CadillionWorld.SKYTHERN) return new EntityWindLord(world);
+    public static EntityLiving create(World world, TwilightWorld w) {
+        if (w == TwilightWorld.WILDWOOD) return new EntityAncientGolem(world);
+        if (w == TwilightWorld.APALACHIA) return new EntityWarriorKing(world);
+        if (w == TwilightWorld.SKYTHERN) return new EntityWindLord(world);
         EntityGreatCadillion c = new EntityGreatCadillion(world);
-        c.setVariant(w.ordinal());
+        c.setVariant(w.meta);
         return c;
     }
 }

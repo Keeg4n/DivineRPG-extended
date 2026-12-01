@@ -8,10 +8,37 @@ import net.minecraft.item.Item;
 
 import com.divinerpgextended.realm.Realm;
 
-/** Twilight dimensions for addon structures: world blocks, its souls and stones, mobs for guards and spawners. */
+/**
+ * Twilight dimensions for addon structures: world blocks, its souls and stones, mobs for guards and spawners. The order is the chain
+ * of the worlds (Eden first).
+ */
 public enum TwilightWorld {
 
-    EDEN, WILDWOOD, APALACHIA, SKYTHERN, MORTUM;
+    EDEN(0), WILDWOOD(1), APALACHIA(2), SKYTHERN(3), MORTUM(4);
+
+    /**
+     * The saved number of the world: metadata of world keys, sanctum seals, Cadillion calls, time gears and guardian hearts, the Great
+     * Cadillion's variant, the Wanderer's home. It equals the old ordinal; never change it.
+     */
+    public final int meta;
+
+    /** The worlds with a Great Cadillion grove and a guardian (Mortum has the Demonic Circle instead). */
+    public static final TwilightWorld[] GROVES = { EDEN, WILDWOOD, APALACHIA, SKYTHERN };
+
+    TwilightWorld(int meta) {
+        this.meta = meta;
+    }
+
+    /** The world with this saved number, null - none. */
+    public static TwilightWorld byMeta(int meta) {
+        for (TwilightWorld w : values()) if (w.meta == meta) return w;
+        return null;
+    }
+
+    /** A grove world by saved number; out of range - the nearest grove (Skythern above, Eden below). */
+    public static TwilightWorld grove(int meta) {
+        return GROVES[Math.max(0, Math.min(meta, GROVES.length - 1))];
+    }
 
     public Realm realm() {
         return Realm.valueOf(name());
