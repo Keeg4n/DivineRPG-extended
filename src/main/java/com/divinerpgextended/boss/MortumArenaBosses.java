@@ -150,7 +150,7 @@ public class MortumArenaBosses {
         if (t == null) return null;
         t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
         int[] h = LairSummons.home(b);
-        if (h != null) t.getEntityData().setIntArray("dreLairHome", h);
+        if (h != null) t.getEntityData().setIntArray(LairSummons.HOME, h);
         t.getEntityData().setBoolean(REVIVED, true);
         w.spawnEntityInWorld(t);
         t.setHealth(t.getMaxHealth() / 2);

@@ -71,7 +71,7 @@ public class ArenaCalm {
             net.minecraft.util.AxisAlignedBB.getBoundingBox(cx - rr, cy - 20, cz - rr, cx + rr + 1, cy + 30, cz + rr + 1));
         for (EntityLiving m : list) {
             if (!(m instanceof IMob) || m instanceof IBossDisplayData || m instanceof net.divinerpg.entities.base.EntityDivineRPGBoss) continue;
-            if (m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey("dreCadillionAdd")
+            if (m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGreatCadillion.ADD_TAG)
                 || m.getEntityData().hasKey(MortumBosses.DEMON_ADD) || m.getEntityData().hasKey(KEEP) || m.getEntityData().hasKey(AyeracoHorde.ADD)) continue;
             ((WorldServer) w).func_147487_a("largesmoke", m.posX, m.posY + m.height / 2, m.posZ, 10, 0.3, 0.5, 0.3, 0.02);
             m.setDead();

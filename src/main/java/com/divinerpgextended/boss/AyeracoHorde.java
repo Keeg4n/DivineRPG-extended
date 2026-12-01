@@ -94,6 +94,8 @@ public class AyeracoHorde {
     /** Healing: fraction of health per second from the pillar, green - health per second; after a player hit it is not healed for this many ticks. */
     public static final float PILLAR_HEAL = 0.004F, GREEN_HEAL = 1F;
     public static final int NO_HEAL = 100;
+    /** End of the no-heal window after a player's hit (world time, long). Not EarlyWeapons.NO_HEAL - that is the Poison Saber's mark. */
+    static final String NO_HEAL_UNTIL = "dreHordeNoHeal";
     /** Mouth open (breathing) - damage to the dragon xBREATH_VULN; End Bow - xBOW_K and the anchor for ANCHOR_TICKS ticks. */
     public static final float BREATH_VULN = 1.5F, BOW_K = 2F;
     public static final int ANCHOR_TICKS = 60, BURN_TICKS = 60;
@@ -609,7 +611,7 @@ public class AyeracoHorde {
             for (EntityLiving a : all) {
                 Hue h = Hue.of(a);
                 // pillar of its own color - regeneration
-                boolean hit = a.getEntityData().getLong("dreNoHeal") >= now; // a player hit it recently - no healing
+                boolean hit = a.getEntityData().getLong(NO_HEAL_UNTIL) >= now; // a player hit it recently - no healing
                 if (h != null && !hit && pillar(e.world, p, h) && a.getHealth() < a.getMaxHealth()) {
                     a.heal(a.getMaxHealth() * PILLAR_HEAL);
                     beam(e.world, pillarAt(p.x, p.y, p.z, h), a);
@@ -702,7 +704,7 @@ public class AyeracoHorde {
             long now = a.worldObj.getTotalWorldTime();
             NBTTagCompound d = e.entityLiving.getEntityData();
             // any player hit suppresses healing for a while; green armor - twice as long
-            d.setLong("dreNoHeal", Math.max(d.getLong("dreNoHeal"), now + (EnderColors.wears(pl, Hue.GREEN) ? NO_HEAL * 2 : NO_HEAL)));
+            d.setLong(NO_HEAL_UNTIL, Math.max(d.getLong(NO_HEAL_UNTIL), now + (EnderColors.wears(pl, Hue.GREEN) ? NO_HEAL * 2 : NO_HEAL)));
             if (d.getLong(BREATH) > now) k *= BREATH_VULN; // mouth open
             if (e.source.isProjectile() && enderBow(pl)) {
                 k *= BOW_K;

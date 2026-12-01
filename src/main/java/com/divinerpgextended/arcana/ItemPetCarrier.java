@@ -103,7 +103,7 @@ public class ItemPetCarrier extends Item {
         } else {
             String name = tag.hasKey("CustomName") && tag.getString("CustomName").length() > 0 ? tag.getString("CustomName")
                 : StatCollector.translateToLocal("entity." + tag.getString("id") + ".name");
-            int lvl = tag.getCompoundTag("ForgeData").getInteger("dreLevel");
+            int lvl = tag.getCompoundTag("ForgeData").getInteger(PetTraining.LEVEL);
             list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.carrier_full", name, lvl));
         }
     }

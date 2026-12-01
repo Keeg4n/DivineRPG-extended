@@ -51,7 +51,8 @@ public class EntityGreatCadillion extends EntityGroveBoss {
     /** Reinforcements: mobs of its dimension (including flying Cori), once per ~15 s of combat, no more than 4 alive. */
     private int addsTimer = 200;
     public static final int MAX_ADDS = 4;
-    private static final String ADD_TAG = "dreCadillionAdd";
+    /** Its minions: the Cadillion's entity id (int). */
+    public static final String ADD_TAG = "dreCadillionAdd";
 
     public EntityGreatCadillion(World world) {
         super(world);

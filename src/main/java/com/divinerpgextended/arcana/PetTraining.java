@@ -46,7 +46,8 @@ import com.divinerpgextended.DreUtil;
 public class PetTraining {
 
     public static final int MAX_LEVEL = 3;
-    private static final String LEVEL = "dreLevel";
+    /** The pet's training level (int, in its entity data). */
+    static final String LEVEL = "dreLevel";
     private static final UUID HP = UUID.fromString("2b8f4c61-9d3e-4a7b-8c5f-1e6d2a9b7c34");
 
     public static int level(Entity e) {
