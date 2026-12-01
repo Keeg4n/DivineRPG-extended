@@ -22,7 +22,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -44,18 +43,15 @@ public class MerikForge {
         p.addChatMessage(c);
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        if (!(e.target instanceof EntityCaptianMerik) || !p.isSneaking()) return;
+    /** Sneak + right click on Captain Merik (from EntityCaptianMerik.talk, both sides): false - no sword in hand, ordinary trading. */
+    public static boolean talk(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
-        if (held == null || !(held.getItem() instanceof ItemSword)) return; // sneaked without a sword - ordinary trading
-        e.setCanceled(true);
-        if (p.worldObj.isRemote) return;
+        if (held == null || !(held.getItem() instanceof ItemSword)) return false; // sneaked without a sword - ordinary trading
+        if (p.worldObj.isRemote) return true;
         WeaponOrigin origin = WeaponOrigin.of(held);
         if (origin == null) {
             say(p, EnumChatFormatting.GRAY, "dre.merik.only_divine");
-            return;
+            return true;
         }
         long now = p.worldObj.getTotalWorldTime();
         long[] pend = PENDING.get(p.getUniqueID());
@@ -65,12 +61,12 @@ public class MerikForge {
             Reforge cur = Reforge.of(held);
             say(p, EnumChatFormatting.YELLOW, "dre.merik.offer", held.getDisplayName(), String.valueOf(origin.cost),
                 cur == null ? new ChatComponentTranslation("dre.merik.none") : new ChatComponentTranslation("dre.reforge." + cur.key()));
-            return;
+            return true;
         }
         PENDING.remove(p.getUniqueID());
         if (!p.capabilities.isCreativeMode && !take(p, origin.cost)) {
             say(p, EnumChatFormatting.RED, "dre.merik.no_money", String.valueOf(origin.cost));
-            return;
+            return true;
         }
         Reforge r = Reforge.roll(p.worldObj.rand, origin);
         r.apply(held);
@@ -81,6 +77,7 @@ public class MerikForge {
         p.worldObj.playSoundAtEntity(p, "random.anvil_use", 0.7F, 1.0F + p.worldObj.rand.nextFloat() * 0.3F);
         say(p, r.bad() ? EnumChatFormatting.GRAY : r == Reforge.LEGENDARY ? EnumChatFormatting.GOLD : EnumChatFormatting.GREEN,
             r.bad() ? "dre.merik.result_bad" : "dre.merik.result", new ChatComponentTranslation("dre.reforge." + r.key()));
+        return true;
     }
 
     private static boolean take(EntityPlayer p, int n) {

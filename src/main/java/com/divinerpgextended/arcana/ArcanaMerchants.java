@@ -15,13 +15,9 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
-import net.minecraft.village.MerchantRecipe;
-import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.registry.ModItems;
 
@@ -83,26 +79,27 @@ public class ArcanaMerchants {
         }
     }
 
-    /** Conversation: the meeting (remembering), refusal to those who are too early, extending the summon. */
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        ArcanaMerchant m = ArcanaMerchant.of(e.target);
-        if (m == null || p.worldObj.isRemote) return;
+    /**
+     * From EntityDivineRPGVillager.interact (server): false - the merchant does not talk to one who is too early. The meeting
+     * (remembering), extending the summon.
+     */
+    public static boolean receives(EntityDivineRPGVillager v, EntityPlayer p) {
+        ArcanaMerchant m = ArcanaMerchant.of(v);
+        if (m == null || p.worldObj.isRemote) return true;
         if (!m.unlocked(p)) {
             say(p, EnumChatFormatting.GRAY, "dre.chat.merchant_notready", name(m));
-            e.setCanceled(true);
-            return;
+            return false;
         }
-        NBTTagCompound tag = e.target.getEntityData();
+        NBTTagCompound tag = v.getEntityData();
         if (m.meet(p)) say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.chat.merchant_met", name(m));
         if (tag.hasKey(BEACON)) {
             // the meeting took place: from now on he behaves as summoned by this player and leaves by the same rules
             tag.removeTag(BEACON);
             tag.setString(OWNER, p.getUniqueID().toString());
-            ACTIVE.put(p.getUniqueID(), e.target);
+            ACTIVE.put(p.getUniqueID(), v);
         }
         if (tag.hasKey(OWNER)) tag.setLong(LAST, p.worldObj.getTotalWorldTime());
+        return true;
     }
 
     @SubscribeEvent
@@ -234,27 +231,9 @@ public class ArcanaMerchants {
         e.setDead();
     }
 
-    /**
-     * Divine merchants' trades never run out. In Divine a trade closes after 7 purchases, and the reset is broken (a condition in
-     * Divine code is never met) - a closed trade never opened again. We do it on both sides: the Divine
-     * trading window builds the list on the client itself.
-     */
-    @com.divinerpgextended.core.OnLivingUpdate(value = EntityDivineRPGVillager.class, client = true)
-    public void onMerchantTick(LivingEvent.LivingUpdateEvent e) {
-        if (!(e.entityLiving instanceof EntityDivineRPGVillager) || e.entityLiving.ticksExisted % 10 != 0) return;
-        MerchantRecipeList list = ((EntityDivineRPGVillager) e.entityLiving).getRecipes(null);
-        if (list == null) return;
-        for (Object o : list) {
-            MerchantRecipe r = (MerchantRecipe) o;
-            if (r.isRecipeDisabled()) r.func_82783_a(7);
-        }
-    }
-
-    /** A summoned merchant leaves: the owner is not nearby, long without trading, or another was called. */
-    @com.divinerpgextended.core.OnLivingUpdate(EntityDivineRPGVillager.class)
-    public void onLivingUpdate(LivingEvent.LivingUpdateEvent e) {
-        Entity v = e.entityLiving;
-        if (v.worldObj.isRemote || !(v instanceof EntityDivineRPGVillager) || v.ticksExisted % 20 != 0) return;
+    /** From EntityDivineRPGVillager.updateAITick (server): a summoned merchant leaves - the owner is not nearby, long without trading, or another was called. */
+    public static void stayOrLeave(EntityDivineRPGVillager v) {
+        if (v.ticksExisted % 20 != 0) return;
         NBTTagCompound tag = v.getEntityData();
         if (tag.hasKey(BEACON)) {
             // did not wait for the meeting: leaves after 10 minutes if nobody is nearby

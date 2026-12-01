@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
+import net.divinerpg.entities.arcana.EntityDatticon;
 import net.divinerpg.entities.arcana.EntityVatticus;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.utils.items.ArcanaItems;
@@ -14,18 +15,16 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.common.ChestGenHooks;
-import net.minecraftforge.event.entity.living.LivingEvent;
 
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
- * Prices of arcane weapons at Arcana traders - by usefulness and stage (in Divine from 1 to 30 mixed up). Lord Vatticus no longer
- * sells arcana potions (they now come from chests and are brewed), but sells the Arcane Ward and the Crystal of Clarity. Done on
- * both sides: Divine builds the trade list on the client too.
+ * Trade lists of Divine merchants ({@link #adjust}, from EntityDivineRPGVillager.getRecipes). Trades never run out. Prices of arcane
+ * weapons at Arcana traders - by usefulness and stage (in Divine from 1 to 30 mixed up). Lord Vatticus no longer sells arcana potions
+ * (they now come from chests and are brewed), but sells the Arcane Ward and the Crystal of Clarity. Datticon sells furnace modules.
  */
 public class ArcanaPrices {
 
@@ -68,8 +67,23 @@ public class ArcanaPrices {
         return c == 1 ? ArcanaItems.dungeonTokens : ArcanaItems.arcanium;
     }
 
+    /**
+     * The merchant's trade list, every time it is read - on both sides (the Divine trading window builds the list on the client too), so
+     * every change here is idempotent. In Divine a trade closes after 7 purchases and its reset never comes (a condition in Divine code
+     * is never met) - here a closed trade opens again.
+     */
+    public static void adjust(EntityDivineRPGVillager v, MerchantRecipeList list) {
+        if (list == null) return;
+        for (Object o : list) {
+            MerchantRecipe r = (MerchantRecipe) o;
+            if (r.isRecipeDisabled()) r.func_82783_a(7);
+        }
+        prices(v, list);
+        if (v instanceof EntityDatticon) com.divinerpgextended.arcana.FurnaceRoles.datticonTrades(list);
+    }
+
     /** Price in the trade list: fixes the purchase, at Lord Vatticus replaces potions with arcana accessories. */
-    public static void apply(EntityDivineRPGVillager v, MerchantRecipeList list) {
+    private static void prices(EntityDivineRPGVillager v, MerchantRecipeList list) {
         boolean ward = false, clarity = false, brewer = false;
         Item brewerItem = Item.getItemFromBlock(com.divinerpgextended.registry.ModBlocks.arcaneBrewer);
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
@@ -96,20 +110,5 @@ public class ArcanaPrices {
             if (!clarity) list.add(new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, CLARITY_PRICE), new ItemStack(ModItems.trinket, 1, Trinket.CLARITY_CRYSTAL.ordinal())));
             if (!brewer) list.add(new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, BREWER_PRICE), new ItemStack(brewerItem)));
         }
-    }
-
-    /** And right before the trade opens (the list may have just been assembled). */
-    @SubscribeEvent(priority = cpw.mods.fml.common.eventhandler.EventPriority.LOW)
-    public void onInteract(net.minecraftforge.event.entity.player.EntityInteractEvent e) {
-        if (!(e.target instanceof EntityDivineRPGVillager)) return;
-        MerchantRecipeList list = ((EntityDivineRPGVillager) e.target).getRecipes(e.entityPlayer);
-        if (list != null) apply((EntityDivineRPGVillager) e.target, list);
-    }
-
-    @com.divinerpgextended.core.OnLivingUpdate(value = EntityDivineRPGVillager.class, client = true)
-    public void onMerchantTick(LivingEvent.LivingUpdateEvent e) {
-        if (!(e.entityLiving instanceof EntityDivineRPGVillager) || e.entityLiving.ticksExisted % 10 != 1) return;
-        MerchantRecipeList list = ((EntityDivineRPGVillager) e.entityLiving).getRecipes(null);
-        if (list != null) apply((EntityDivineRPGVillager) e.entityLiving, list);
     }
 }

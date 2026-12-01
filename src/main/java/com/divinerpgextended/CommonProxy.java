@@ -74,7 +74,6 @@ public class CommonProxy {
         com.divinerpgextended.core.EventHub.forge(arcanaCombat);
         com.divinerpgextended.core.EventHub.fml(arcanaCombat);
         com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.magic.ArcaneHoming());
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanaPrices());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcanePhases());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.ArcaneSummons());
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.magic.AnchorSummons()); // summon anchors: crab and shark

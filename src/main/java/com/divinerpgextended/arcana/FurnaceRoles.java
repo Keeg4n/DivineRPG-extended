@@ -28,7 +28,6 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.oredict.OreDictionary;
@@ -310,25 +309,37 @@ public class FurnaceRoles {
 
     // ---------------- Datticon ----------------
 
-    /** Sneak + right click on Datticon - furnace help; without sneaking - trading with the modules at the end of the list. */
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        if (!(e.target instanceof EntityDatticon)) return;
-        EntityPlayer p = e.entityPlayer;
-        if (p.isSneaking()) {
-            e.setCanceled(true);
-            if (p.worldObj.isRemote) return;
-            say(p, EnumChatFormatting.GOLD, "dre.furnace.datticon");
-            for (Role r : Role.values()) {
-                say(p, EnumChatFormatting.YELLOW, "dre.furnace.role", new ChatComponentTranslation("dre.furnace." + r.key()),
-                    String.valueOf(Math.round(r.chance * 100)), new ChatComponentTranslation("dre.furnace.sig." + r.key()));
-            }
-            say(p, EnumChatFormatting.GRAY, "dre.furnace.modules_hint");
-            return;
+    /** Sneak + right click on Datticon (from EntityDatticon.talk, server): furnace help. */
+    public static void datticonHelp(EntityPlayer p) {
+        say(p, EnumChatFormatting.GOLD, "dre.furnace.datticon");
+        for (Role r : Role.values()) {
+            say(p, EnumChatFormatting.YELLOW, "dre.furnace.role", new ChatComponentTranslation("dre.furnace." + r.key()),
+                String.valueOf(Math.round(r.chance * 100)), new ChatComponentTranslation("dre.furnace.sig." + r.key()));
         }
-        // the Divine trading window builds the list on the client - we append the modules identically on both sides
-        MerchantRecipeList list = ((EntityDatticon) e.target).getRecipes(p);
-        if (list == null) return;
+        say(p, EnumChatFormatting.GRAY, "dre.furnace.modules_hint");
+    }
+
+    /** Datticon's list ends with the two furnace modules and the pocket magnet (infinite trades). */
+    static boolean datticonTradesInPlace(MerchantRecipeList list) {
+        int n = list.size();
+        return n >= 3 && sells(list.get(n - 3), ModItems.furnaceModule, 0, 12) && sells(list.get(n - 2), ModItems.furnaceModule, 1, 10)
+            && sells(list.get(n - 1), ModItems.trinket, com.divinerpgextended.trinket.Trinket.POCKET_MAGNET.ordinal(), 16);
+    }
+
+    private static boolean sells(Object o, Item item, int meta, int arcanium) {
+        if (!(o instanceof InfiniteTrade)) return false;
+        MerchantRecipe r = (MerchantRecipe) o;
+        ItemStack sell = r.getItemToSell(), buy = r.getItemToBuy();
+        return sell != null && sell.getItem() == item && sell.getItemDamage() == meta && buy != null && buy.getItem() == ArcanaItems.arcanium
+            && buy.stackSize == arcanium;
+    }
+
+    /**
+     * From ArcanaPrices.adjust (both sides: the Divine trading window builds the list on the client): the modules and the pocket magnet at the
+     * end of Datticon's list; the old module and accessory trades are replaced.
+     */
+    public static void datticonTrades(MerchantRecipeList list) {
+        if (datticonTradesInPlace(list)) return;
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.furnaceModule) it.remove();

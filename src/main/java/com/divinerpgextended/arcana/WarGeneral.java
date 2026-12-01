@@ -23,12 +23,10 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -178,12 +176,8 @@ public class WarGeneral {
             p.posZ, s));
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        if (!(e.target instanceof EntityWarGeneral) || !p.isSneaking()) return;
-        e.setCanceled(true);
-        if (p.worldObj.isRemote) return;
+    /** Sneak + right click on the War General (from EntityWarGeneral.talk, server): a statue for the hall of fame, orders, ranks. */
+    public static void talk(EntityPlayer p) {
         NBTTagCompound g = data(p);
         ItemStack held = p.getCurrentEquippedItem();
         int si = statueIndex(held);

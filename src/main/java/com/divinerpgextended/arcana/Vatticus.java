@@ -17,7 +17,6 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
-import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
@@ -90,12 +89,8 @@ public class Vatticus {
         return new ChatComponentTranslation("%s", sb.toString());
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onInteract(EntityInteractEvent e) {
-        EntityPlayer p = e.entityPlayer;
-        if (!(e.target instanceof EntityVatticus) || !p.isSneaking()) return;
-        e.setCanceled(true);
-        if (p.worldObj.isRemote) return;
+    /** Sneak + right click on Lord Vatticus (from EntityVatticus.talk, server): accessory lore, Arcana tasks, the handbook. */
+    public static void talk(EntityPlayer p) {
         // with an accessory in hand - he tells about it (the tooltip on the item itself is short, the player learns the rest from him)
         net.minecraft.item.ItemStack held = p.getHeldItem();
         if (held != null && held.getItem() == com.divinerpgextended.registry.ModItems.trinket) {
