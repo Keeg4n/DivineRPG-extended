@@ -37,7 +37,7 @@ public class EntityArcaneWraith extends EntityWraith {
 
     public EntityPlayer owner() {
         if (master != null && !master.isDead) return master;
-        EntityLivingBase o = func_70902_q();
+        EntityLivingBase o = getOwner();
         return o instanceof EntityPlayer ? (EntityPlayer) o : null;
     }
 

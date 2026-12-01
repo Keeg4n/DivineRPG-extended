@@ -120,22 +120,9 @@ public class TransformerTargetsTest {
         for (File jar : JARS) {
             Map<String, Set<String>> changed = new LinkedHashMap<String, Set<String>>();
             Set<String> present = new TreeSet<String>();
-            ZipFile zip = new ZipFile(jar);
-            try {
-                for (Enumeration<? extends ZipEntry> en = zip.entries(); en.hasMoreElements();) {
-                    ZipEntry e = en.nextElement();
-                    if (!e.getName().endsWith(".class")) continue;
-                    String cls = e.getName().substring(0, e.getName().length() - 6).replace('/', '.');
-                    // whole DivineRPG: some patches (arcana prices, Vethea generation) touch every class that makes a call
-                    if (!wanted.contains(cls) && !cls.startsWith(DIVINE)) continue;
-                    if (wanted.contains(cls)) present.add(cls);
-                    InputStream in = zip.getInputStream(e);
-                    byte[] bytes = IOUtils.toByteArray(in);
-                    in.close();
-                    run(jar, cls, bytes, changed);
-                }
-            } finally {
-                zip.close();
+            for (Map.Entry<String, byte[]> e : classes(jar, wanted).entrySet()) {
+                if (wanted.contains(e.getKey())) present.add(e.getKey());
+                run(jar, e.getKey(), e.getValue(), changed);
             }
             if (present.isEmpty()) continue;
             CHANGED.put(jar, changed);
@@ -156,11 +143,54 @@ public class TransformerTargetsTest {
         }
     }
 
+    /**
+     * The classes of a jar or of a folder of compiled classes that the chain has to see: the targets and the whole of DivineRPG
+     * (some patches, arcana prices and Vethea generation, touch every class that makes a call).
+     */
+    private static Map<String, byte[]> classes(File src, Set<String> wanted) throws IOException {
+        Map<String, byte[]> out = new LinkedHashMap<String, byte[]>();
+        if (src.isDirectory()) {
+            List<File> todo = new ArrayList<File>(Arrays.asList(src));
+            String root = src.getPath() + File.separator;
+            while (!todo.isEmpty()) {
+                File f = todo.remove(todo.size() - 1);
+                File[] list = f.listFiles();
+                if (list != null) for (File c : list) {
+                    if (c.isDirectory()) todo.add(c);
+                    else if (c.getName().endsWith(".class")) {
+                        String cls = c.getPath().substring(root.length(), c.getPath().length() - 6).replace(File.separatorChar, '.');
+                        if (wanted.contains(cls) || cls.startsWith(DIVINE)) out.put(cls, java.nio.file.Files.readAllBytes(c.toPath()));
+                    }
+                }
+            }
+            return out;
+        }
+        ZipFile zip = new ZipFile(src);
+        try {
+            for (Enumeration<? extends ZipEntry> en = zip.entries(); en.hasMoreElements();) {
+                ZipEntry e = en.nextElement();
+                if (!e.getName().endsWith(".class")) continue;
+                String cls = e.getName().substring(0, e.getName().length() - 6).replace('/', '.');
+                if (!wanted.contains(cls) && !cls.startsWith(DIVINE)) continue;
+                InputStream in = zip.getInputStream(e);
+                out.put(cls, IOUtils.toByteArray(in));
+                in.close();
+            }
+        } finally {
+            zip.close();
+        }
+        return out;
+    }
+
     private static boolean has(File jar, String cls) {
         return PRESENT.get(jar).contains(cls);
     }
 
     private static void collect(File f) {
+        if (f.isDirectory() && new File(f, "net/divinerpg/DivineRPG.class").isFile()) {
+            JARS.add(f); // compiled DivineRPG classes (this build), read like a jar
+            return;
+        }
         if (f.isDirectory()) {
             File[] list = f.listFiles();
             if (list == null) return;
@@ -277,6 +307,7 @@ public class TransformerTargetsTest {
     }
 
     private static boolean isDivine(File jar) {
+        if (jar.isDirectory()) return new File(jar, "net/divinerpg/DivineRPG.class").isFile();
         try {
             ZipFile z = new ZipFile(jar);
             try {

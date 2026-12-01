@@ -34,7 +34,7 @@ public class FastTeleporter extends DivineTeleporter {
     public boolean placeInExistingPortal(Entity entity, double x, double y, double z, float rotation) {
         int ex = MathHelper.floor_double(entity.posX), ez = MathHelper.floor_double(entity.posZ);
         long key = ChunkCoordIntPair.chunkXZ2Int(ex, ez);
-        if (!field_85191_c.containsItem(key)) {
+        if (!destinationCoordinateCache.containsItem(key)) {
             int[] found;
             try {
                 found = find(entity, ex, ez);
@@ -42,8 +42,8 @@ public class FastTeleporter extends DivineTeleporter {
                 return super.placeInExistingPortal(entity, x, y, z, rotation); // something is wrong - Divine's search
             }
             if (found == null) return false;
-            field_85191_c.add(key, this.new PortalPosition(found[0], found[1], found[2], field_85192_a.getTotalWorldTime()));
-            field_85190_d.add(key);
+            destinationCoordinateCache.add(key, this.new PortalPosition(found[0], found[1], found[2], worldServerInstance.getTotalWorldTime()));
+            destinationCoordinateKeys.add(key);
         }
         return super.placeInExistingPortal(entity, x, y, z, rotation);
     }
@@ -59,7 +59,7 @@ public class FastTeleporter extends DivineTeleporter {
     @Override
     public boolean makePortal(Entity entity) {
         net.minecraft.entity.player.EntityPlayer pl = entity instanceof net.minecraft.entity.player.EntityPlayer ? (net.minecraft.entity.player.EntityPlayer) entity : null;
-        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.of(field_85192_a.provider.dimensionId);
+        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.of(worldServerInstance.provider.dimensionId);
         if (tw != null && tw != com.divinerpgextended.world.twilight.TwilightWorld.MORTUM) {
             int[] land = island(tw, MathHelper.floor_double(entity.posX), MathHelper.floor_double(entity.posZ), pl);
             if (land != null) entity.setLocationAndAngles(land[0] + 0.5, land[1] + 1, land[2] + 0.5, entity.rotationYaw, entity.rotationPitch);
@@ -71,9 +71,9 @@ public class FastTeleporter extends DivineTeleporter {
             if (spot != null) entity.setLocationAndAngles(spot[0] + 0.5, spot[1], spot[2] + 0.5, entity.rotationYaw, entity.rotationPitch);
         }
         int ex = MathHelper.floor_double(entity.posX), ez = MathHelper.floor_double(entity.posZ), r = 20;
-        java.util.Set<Long> before = PortalFrames.snapshot(field_85192_a, frameBlock, ex, ez, r);
+        java.util.Set<Long> before = PortalFrames.snapshot(worldServerInstance, frameBlock, ex, ez, r);
         boolean made = super.makePortal(entity);
-        PortalFrames.mark(field_85192_a, frameBlock, before, ex, ez, r);
+        PortalFrames.mark(worldServerInstance, frameBlock, before, ex, ez, r);
         return made;
     }
 
@@ -119,7 +119,7 @@ public class FastTeleporter extends DivineTeleporter {
         for (int r = 8; r <= 96; r += 8) {
             for (int dx = -r; dx <= r; dx += 8) for (int dz = -r; dz <= r; dz += 8) {
                 if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
-                int x = x0 + dx, z = z0 + dz, top = field_85192_a.getTopSolidOrLiquidBlock(x, z);
+                int x = x0 + dx, z = z0 + dz, top = worldServerInstance.getTopSolidOrLiquidBlock(x, z);
                 int y = top > 0 ? top : y0;
                 if (free(p, x, y, z)) return new int[] { x, y, z };
             }
@@ -131,28 +131,28 @@ public class FastTeleporter extends DivineTeleporter {
     private int flat(com.divinerpgextended.world.twilight.TwilightWorld tw, int x, int z) {
         int lo = 999, hi = -1;
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
-            int y = com.divinerpgextended.world.twilight.WorldGenTwilightFeatures.surface(field_85192_a, tw, x + dx, z + dz);
+            int y = com.divinerpgextended.world.twilight.WorldGenTwilightFeatures.surface(worldServerInstance, tw, x + dx, z + dz);
             if (y < 0) return -1;
             lo = Math.min(lo, y);
             hi = Math.max(hi, y);
         }
         if (hi - lo > 1) return -1;
-        for (int y = hi - 3; y < hi; y++) if (field_85192_a.isAirBlock(x, y, z)) return -1;
-        for (int y = hi + 1; y <= hi + 5; y++) if (!field_85192_a.isAirBlock(x, y, z) && !field_85192_a.getBlock(x, y, z).isReplaceable(field_85192_a, x, y, z)) return -1;
+        for (int y = hi - 3; y < hi; y++) if (worldServerInstance.isAirBlock(x, y, z)) return -1;
+        for (int y = hi + 1; y <= hi + 5; y++) if (!worldServerInstance.isAirBlock(x, y, z) && !worldServerInstance.getBlock(x, y, z).isReplaceable(worldServerInstance, x, y, z)) return -1;
         return hi;
     }
 
     /** The nearest portal block (the lowest in its column) in a square of radius 128, as in Divine; null - none. */
     int[] find(Entity entity, int ex, int ez) {
-        ChunkProviderServer cps = field_85192_a.theChunkProviderServer;
+        ChunkProviderServer cps = worldServerInstance.theChunkProviderServer;
         IChunkLoader loader = ReflectionHelper.getPrivateValue(ChunkProviderServer.class, cps, "currentChunkLoader", "field_73247_e");
         double best = -1;
         int[] at = null;
         for (int cx = (ex - RADIUS) >> 4; cx <= (ex + RADIUS) >> 4; cx++) {
             for (int cz = (ez - RADIUS) >> 4; cz <= (ez + RADIUS) >> 4; cz++) {
                 if (!cps.chunkExists(cx, cz)
-                    && !(loader instanceof AnvilChunkLoader && ((AnvilChunkLoader) loader).chunkExists(field_85192_a, cx, cz))) continue;
-                Chunk c = field_85192_a.getChunkFromChunkCoords(cx, cz);
+                    && !(loader instanceof AnvilChunkLoader && ((AnvilChunkLoader) loader).chunkExists(worldServerInstance, cx, cz))) continue;
+                Chunk c = worldServerInstance.getChunkFromChunkCoords(cx, cz);
                 ExtendedBlockStorage[] secs = c.getBlockStorageArray();
                 for (int si = 0; si < secs.length; si++) {
                     ExtendedBlockStorage s = secs[si];

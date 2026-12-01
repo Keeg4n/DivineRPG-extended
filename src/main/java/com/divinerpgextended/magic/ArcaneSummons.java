@@ -87,7 +87,7 @@ public class ArcaneSummons {
 
     /** Owner of a Divine ghost: Divine writes the player's display name into the owner field, the vanilla lookup expects a UUID. */
     static EntityPlayer owner(EntityWraith w) {
-        EntityLivingBase o = w.func_70902_q();
+        EntityLivingBase o = w.getOwner();
         if (o instanceof EntityPlayer) return (EntityPlayer) o;
         String n = w.func_152113_b();
         if (n == null || n.isEmpty()) return null;
