@@ -19,7 +19,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
+import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.cold.ColdHandler;
@@ -32,7 +32,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 /**
  * Lord Vatticus - the world expert. Sneak and right click: a "what next" hint based on killed bosses, a side tip and
  * the mage's research; with an accessory in hand - a detailed account of it. Research means bringing materials; each gives +25 to the arcana maximum permanently (8 researches,
- * 200 -> 400). The maximum works through {@link ArcanaHooks}.
+ * 200 -> 400). The maximum works through {@link ArcanaReserve}.
  */
 public class Vatticus {
 
@@ -102,18 +102,18 @@ public class Vatticus {
             say(p, EnumChatFormatting.GOLD, "dre.trinket." + com.divinerpgextended.trinket.ItemTrinket.of(held).key() + ".lore");
             return;
         }
-        int done = ArcanaHooks.tasks(p);
+        int done = ArcanaReserve.tasks(p);
         Object[][] t = task(done);
         if (t != null && has(p, t)) {
             if (!p.capabilities.isCreativeMode) for (Object[] r : t) take(p, (Item) r[0], (Integer) r[1]);
             NBTTagCompound ps = p.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-            ps.setInteger(ArcanaHooks.TASKS, done + 1);
+            ps.setInteger(ArcanaReserve.TASKS, done + 1);
             p.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, ps);
             sync(p);
             p.inventoryContainer.detectAndSendChanges();
             p.worldObj.playSoundAtEntity(p, "random.levelup", 0.7F, 1.4F);
             say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task_done", String.valueOf(done + 1),
-                String.valueOf((int) ArcanaHooks.max(p)));
+                String.valueOf((int) ArcanaReserve.max(p)));
             Object[][] next = task(done + 1);
             if (next != null) say(p, EnumChatFormatting.GRAY, "dre.vatticus.task_next", needs(next));
             return;
@@ -124,9 +124,9 @@ public class Vatticus {
         if (tip != null) say(p, EnumChatFormatting.YELLOW, "dre.vatticus.tip." + tip);
         if (t != null) {
             say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.task", String.valueOf(done + 1), String.valueOf(TASK_COUNT), needs(t),
-                String.valueOf((int) ArcanaHooks.PER_TASK));
+                String.valueOf((int) ArcanaReserve.PER_TASK));
         } else {
-            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.tasks_all", String.valueOf((int) ArcanaHooks.max(p)));
+            say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vatticus.tasks_all", String.valueOf((int) ArcanaReserve.max(p)));
         }
     }
 
@@ -153,7 +153,7 @@ public class Vatticus {
 
     /** To the client - its arcana maximum (for the Divine bar). */
     public static void sync(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(ArcanaHooks.max(p)), (EntityPlayerMP) p);
+        if (p instanceof EntityPlayerMP) ColdHandler.NET.sendTo(new MerchantMessages.ArcanaMax(ArcanaReserve.max(p)), (EntityPlayerMP) p);
     }
 
     @SubscribeEvent
@@ -166,7 +166,7 @@ public class Vatticus {
         if (p.worldObj.isRemote) return;
         net.divinerpg.utils.events.ArcanaHelper a = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
         if (a == null) return;
-        a.setBarValue(ArcanaHooks.max(p));
+        a.setBarValue(ArcanaReserve.max(p));
         sync(p);
     }
 

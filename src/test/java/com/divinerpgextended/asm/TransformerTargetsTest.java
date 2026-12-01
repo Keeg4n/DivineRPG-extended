@@ -57,8 +57,6 @@ public class TransformerTargetsTest {
         // DivineRPG
         need("AmmoTransformer", "net.divinerpg.items.base.ItemModBow", "net.divinerpg.items.base.ItemProjectileShooter",
             "net.divinerpg.items.arcana.ItemLaVekor", "net.divinerpg.items.vanilla.ItemCorruptedCannon");
-        need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker",
-            "net.divinerpg.client.ArcanaRenderer", "net.divinerpg.items.arcana.ItemArcanaPotion");
         need("GogglesTransformer", "net.divinerpg.items.base.ItemDivineArmor", "com.divinerpgextended.item.ItemWandererArmor");
         need("PortalTransformer", "net.divinerpg.blocks.base.portal.BlockModPortal");
         need("TreeShiftTransformer", "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",

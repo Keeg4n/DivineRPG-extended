@@ -22,7 +22,7 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
     @Override
     public String[] getASMTransformerClass() {
         // Dump.Before / Dump.After stand around the add-on's transformers (-Ddre.asm.dump: dumps of the changed classes)
-        return new String[] { Dump.Before.class.getName(), ArcanaTransformer.class.getName(),
+        return new String[] { Dump.Before.class.getName(),
             PortalTransformer.class.getName(), TreeShiftTransformer.class.getName(), CameraTransformer.class.getName(),
             BiomeRitualTransformer.class.getName(),
             VetheaTransformer.class.getName(), WaterTransformer.class.getName(), ArcanaUseTransformer.class.getName(),

@@ -16,7 +16,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -120,7 +119,7 @@ public class ArcaneEffects {
         if (e.source.isProjectile() && !arcane && (l = level(p, ArcaneEffect.STEADY_HAND)) > 0) e.ammount *= l == 1 ? 1.15F : 1.25F;
         if (arcane && (l = level(p, ArcaneEffect.ARCANE_HUNGER)) > 0) {
             ArcanaHelper h = ArcanaHelper.getProperties(p);
-            if (h != null) h.setBarValue(Math.min(ArcanaHooks.max(p), h.getBarValue() + e.ammount * (l == 1 ? 0.05F : 0.08F)));
+            if (h != null) h.setBarValue(Math.min(ArcanaReserve.max(p), h.getBarValue() + e.ammount * (l == 1 ? 0.05F : 0.08F)));
         }
     }
 

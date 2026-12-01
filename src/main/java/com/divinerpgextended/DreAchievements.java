@@ -23,7 +23,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.ArcanaMerchant;
 import com.divinerpgextended.arcana.WarGeneral;
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
+import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.entity.EntityLairCrab;
@@ -189,7 +189,7 @@ public final class DreAchievements {
             if (ArcanaMerchant.metMask(p) != 0) give(p, memoryCrystal);
             if (WarGeneral.statueCount(p) >= 1) give(p, hallOfFame);
             if (WarGeneral.ordersDone(p) >= 3) give(p, corporal);
-            if (ArcanaHooks.tasks(p) >= 1) give(p, research);
+            if (ArcanaReserve.tasks(p) >= 1) give(p, research);
             if (Accessories.unlocked(p) >= Accessories.SIZE) give(p, allSlots);
             if (p.inventory.hasItem(ModItems.rimeIngot)) give(p, rime);
             int tier = ArmorData.equippedTier(p);

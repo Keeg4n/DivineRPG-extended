@@ -1,13 +1,13 @@
-package com.divinerpgextended.asm.hooks;
+package com.divinerpgextended.magic;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 
 /**
- * Divine arcana maximum (hardcoded 200 in Divine). Called from Divine code after {@link ArcanaTransformer}: on the server -
- * per player (200 + 25 for each Lord Vatticus quest), on the client - the value sent by the server.
+ * The arcana reserve of a player (DivineRPG had it fixed at 200): 200 + 25 for each Lord Vatticus task, +50 with a full Korma set.
+ * The server computes it per player and sends it to the client, which fills and draws the bar to it.
  */
-public final class ArcanaHooks {
+public final class ArcanaReserve {
 
     public static final float BASE = 200.0F, PER_TASK = 25.0F;
     public static final String TASKS = "dre_vatticus_tasks";
@@ -15,7 +15,7 @@ public final class ArcanaHooks {
     /** Client copy of the maximum (comes from the server). */
     public static float clientMax = BASE;
 
-    private ArcanaHooks() {}
+    private ArcanaReserve() {}
 
     public static int tasks(EntityPlayer p) {
         if (p == null) return 0;
@@ -25,7 +25,7 @@ public final class ArcanaHooks {
 
     public static float max(EntityPlayer p) {
         // full Korma set - +50 to the reserve
-        return BASE + PER_TASK * tasks(p) + (com.divinerpgextended.magic.ArcanaRules.korma(p) ? com.divinerpgextended.magic.ArcanaRules.KORMA_MAX : 0);
+        return BASE + PER_TASK * tasks(p) + (ArcanaRules.korma(p) ? ArcanaRules.KORMA_MAX : 0);
     }
 
     public static float clientMax() {

@@ -367,7 +367,7 @@ public class DebugEvents {
             .append(com.divinerpgextended.item.ArmorData.effectiveTier(p));
         if (p.getEntityData().hasKey("dreCold")) b.append(" | cold ").append(f(p.getEntityData().getFloat("dreCold")));
         net.divinerpg.utils.events.ArcanaHelper ar = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
-        if (ar != null) b.append(" | arcana ").append(f(ar.getBarValue())).append('/').append(f(com.divinerpgextended.asm.hooks.ArcanaHooks.max(p)));
+        if (ar != null) b.append(" | arcana ").append(f(ar.getBarValue())).append('/').append(f(com.divinerpgextended.magic.ArcanaReserve.max(p)));
         b.append(" | held ").append(stack(p.getHeldItem())).append(" | armor");
         for (int i = 3; i >= 0; i--) b.append(' ').append(stack(p.inventory.armorItemInSlot(i)));
         b.append(" | in sockets");

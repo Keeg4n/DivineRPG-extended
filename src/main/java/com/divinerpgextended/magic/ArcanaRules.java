@@ -9,7 +9,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.trinket.Trinket;
 
@@ -21,7 +20,7 @@ import com.divinerpgextended.trinket.Trinket;
  * <li>not enough arcana - nothing is spent and the recovery delay is not reset (in Divine it was reset);</li>
  * <li>delay after a spend {@link #DELAY} ticks (Crystal of Clarity - {@link #DELAY_CLARITY}, under a potion - none);</li>
  * <li>the Angelic set spends {@link #ANGELIC} of Divine's price on flight;</li>
- * <li>full Korma set: shots 20% cheaper, +50 to the supply ({@link ArcanaHooks#max});</li>
+ * <li>full Korma set: shots 20% cheaper, +50 to the supply ({@link ArcanaReserve#max});</li>
  * <li>arcana potions give not instant arcana but the "Arcana Regeneration" effect ({@link #buff}).</li>
  * </ul>
  * Arcane damage grows with the player's stage ({@link #stage}): from x1.0 on entering Arcana to x2.2 after Lady Luna.

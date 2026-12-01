@@ -8,7 +8,7 @@ import net.minecraft.client.gui.ScaledResolution;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
+import com.divinerpgextended.magic.ArcanaReserve;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -30,11 +30,11 @@ public class ArcanaText {
     @SubscribeEvent
     public void onTick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
-        last[at = (at + 1) % last.length] = Math.min(ArcanaRenderer.value, ArcanaHooks.clientMax());
+        last[at = (at + 1) % last.length] = Math.min(ArcanaRenderer.value, ArcanaReserve.clientMax());
     }
 
     private float shown() {
-        float v = Math.min(ArcanaRenderer.value, ArcanaHooks.clientMax());
+        float v = Math.min(ArcanaRenderer.value, ArcanaReserve.clientMax());
         // real spending (more than 2) is visible at once; jitter of one is suppressed
         for (float x : last) if (x > v && x - v <= 2) v = x;
         return v;
@@ -46,7 +46,7 @@ public class ArcanaText {
         if (e.phase != TickEvent.Phase.END || mc.currentScreen != null || mc.thePlayer == null || mc.gameSettings.hideGUI) return;
         ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
         int x = r.getScaledWidth() - ConfigurationHelper.arcanaX, y = r.getScaledHeight() - ConfigurationHelper.arcanaY;
-        String t = (int) shown() + "/" + (int) ArcanaHooks.clientMax();
+        String t = (int) shown() + "/" + (int) ArcanaReserve.clientMax();
         FontRenderer f = mc.fontRenderer;
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         f.drawStringWithShadow(t, x + 50 - f.getStringWidth(t) / 2, y + 1, 0xFFFFFF);

@@ -24,7 +24,6 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -478,10 +477,10 @@ public class ArcanaCombat {
         if (h == null) return;
         NBTTagCompound d = p.getEntityData();
         if (d.hasKey(SAVED) && p.ticksExisted > 2) { // after login: Divine zeroed the bar - restore what it was
-            h.setBarValue(Math.min(d.getFloat(SAVED), ArcanaHooks.max(p)));
+            h.setBarValue(Math.min(d.getFloat(SAVED), ArcanaReserve.max(p)));
             d.removeTag(SAVED);
         }
-        float max = ArcanaHooks.max(p);
+        float max = ArcanaReserve.max(p);
         int mult = ArcanaRules.buffMult(p);
         if (mult > 0) {
             h.regenDelay = 0;
