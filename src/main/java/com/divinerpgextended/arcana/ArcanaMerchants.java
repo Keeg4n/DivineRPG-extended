@@ -41,7 +41,16 @@ public class ArcanaMerchants {
     private static final int STAY_TICKS = 3 * 60 * 20, SUMMON_COOLDOWN = 10 * 20, BEACON_EVERY = 30 * 20,
         BEACON_COOLDOWN = 5 * 60 * 20, BEACON_LIFE = 10 * 60 * 20;
 
-    private static final Map<UUID, Entity> ACTIVE = new HashMap<UUID, Entity>();
+    /**
+     * Owner -> the merchant he summoned (or met by the beacon). Weak: a merchant left in a world that unloads does not keep that world in
+     * memory. A cleared reference answers like the old object did - it is not the living merchant asked about.
+     */
+    private static final Map<UUID, java.lang.ref.WeakReference<Entity>> ACTIVE = new HashMap<UUID, java.lang.ref.WeakReference<Entity>>();
+
+    private static Entity active(UUID owner) {
+        java.lang.ref.WeakReference<Entity> r = ACTIVE.get(owner);
+        return r == null ? null : r.get();
+    }
     private static final Map<UUID, Long> LAST_SUMMON = new HashMap<UUID, Long>();
     private static final Map<String, Long> LAST_BEACON = new HashMap<String, Long>();
     private static final java.util.Set<UUID> FULL = new java.util.HashSet<UUID>();
@@ -93,7 +102,7 @@ public class ArcanaMerchants {
             // the meeting took place: from now on he behaves as summoned by this player and leaves by the same rules
             tag.removeTag(BEACON);
             tag.setString(OWNER, p.getUniqueID().toString());
-            ACTIVE.put(p.getUniqueID(), v);
+            ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<Entity>(v));
         }
         if (tag.hasKey(OWNER)) tag.setLong(LAST, p.worldObj.getTotalWorldTime());
         return true;
@@ -204,7 +213,8 @@ public class ArcanaMerchants {
             say(p, EnumChatFormatting.GRAY, "dre.chat.summon_cooldown");
             return;
         }
-        Entity old = ACTIVE.remove(p.getUniqueID());
+        Entity old = active(p.getUniqueID());
+        ACTIVE.remove(p.getUniqueID());
         if (old != null && !old.isDead) vanish(old);
         EntityDivineRPGVillager v = m.create(w);
         if (v == null) return;
@@ -214,7 +224,7 @@ public class ArcanaMerchants {
         v.getEntityData().setString(OWNER, p.getUniqueID().toString());
         v.getEntityData().setLong(LAST, now);
         w.spawnEntityInWorld(v);
-        ACTIVE.put(p.getUniqueID(), v);
+        ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<Entity>(v));
         LAST_SUMMON.put(p.getUniqueID(), now);
         if (w instanceof WorldServer) ((WorldServer) w).func_147487_a("portal", s[0], s[1] + 1, s[2], 60, 0.4, 0.8, 0.4, 0.5);
         w.playSoundEffect(s[0], s[1], s[2], "mob.endermen.portal", 0.8F, 1.2F);
@@ -247,8 +257,8 @@ public class ArcanaMerchants {
         }
         EntityPlayer p = v.worldObj.func_152378_a(owner);
         boolean idle = v.worldObj.getTotalWorldTime() - tag.getLong(LAST) > STAY_TICKS;
-        if (p == null || p.getDistanceSqToEntity(v) > 48 * 48 || idle || ACTIVE.get(owner) != v) {
-            if (ACTIVE.get(owner) == v) ACTIVE.remove(owner);
+        if (p == null || p.getDistanceSqToEntity(v) > 48 * 48 || idle || active(owner) != v) {
+            if (active(owner) == v) ACTIVE.remove(owner);
             vanish(v);
         }
     }

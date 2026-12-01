@@ -27,6 +27,7 @@ public class ArcaneSummons {
     /** Ghost aggro radius - the largest of the summons (slime 6 - crab 8 - eye 10 - shark 12). */
     public static final double AGGRO = 16;
     static final Map<UUID, List<EntityArcaneWraith>> LIVE = new HashMap<UUID, List<EntityArcaneWraith>>();
+    /** Owner -> {weak reference to the target, when it was marked}: a target in a world that unloads does not keep the world in memory. */
     static final Map<UUID, Object[]> TARGET = new HashMap<UUID, Object[]>();
 
     static List<EntityArcaneWraith> of(EntityPlayer p) {
@@ -54,8 +55,8 @@ public class ArcaneSummons {
     static Entity target(EntityPlayer p) {
         Object[] t = TARGET.get(p.getUniqueID());
         if (t == null) return null;
-        Entity e = (Entity) t[0];
-        if (e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
+        Entity e = (Entity) ((java.lang.ref.Reference<?>) t[0]).get(); // null only when nothing holds it: not in a loaded world
+        if (e == null || e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
             || p.worldObj.getTotalWorldTime() - (Long) t[1] > MEMORY || e.getDistanceSqToEntity(p) > 24 * 24
             || com.divinerpgextended.perk.Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim
             TARGET.remove(p.getUniqueID());
@@ -71,7 +72,7 @@ public class ArcaneSummons {
 
     public static void mark(EntityPlayer p, Entity t) {
         if (t == p || AnchorSummons.own(p, t) || com.divinerpgextended.perk.Protection.spare(p, t)) return; // claims protect players and peaceful creatures
-        TARGET.put(p.getUniqueID(), new Object[] { t, p.worldObj.getTotalWorldTime() });
+        TARGET.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
     }
 
     /** A Divine ghost with a player owner - replace with the addon's summon (before spawn filters: it is a summon, not a mob). */
