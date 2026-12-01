@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 
-import com.divinerpgextended.client.CommandFlySpeed;
 import com.divinerpgextended.client.RenderFrostColossus;
 import com.divinerpgextended.client.RenderGreatCadillion;
 import com.divinerpgextended.client.RenderLichKing;
@@ -24,7 +23,6 @@ import com.divinerpgextended.entity.EntitySnowGlacon;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.client.ClientCommandHandler;
 import net.minecraftforge.common.MinecraftForge;
 
 public class ClientProxy extends CommonProxy {
@@ -61,7 +59,6 @@ public class ClientProxy extends CommonProxy {
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.tsunami, new com.divinerpgextended.client.BowRender());
         net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.stormBow, new com.divinerpgextended.client.BowRender());
         com.divinerpgextended.DreTab.sort(); // creative tabs - client only
-        ClientCommandHandler.instance.registerCommand(new CommandFlySpeed());
         com.divinerpgextended.client.ClientRender render = new com.divinerpgextended.client.ClientRender(); // everything hooked into drawing, in order
         com.divinerpgextended.core.EventHub.forge(render);
         com.divinerpgextended.core.EventHub.fml(render); // the frame tick
