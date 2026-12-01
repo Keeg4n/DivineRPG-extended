@@ -38,6 +38,9 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         com.divinerpgextended.world.ScatterGen.register();
         Config.load(event.getSuggestedConfigurationFile());
+        com.divinerpgextended.perk.MeleeRoles.config(Config.file()); // melee.<subtype>: windows and damage
+        com.divinerpgextended.perk.DreEnchants.config(Config.file()); // enchants.*
+        Config.save();
         ModItems.register();
         ModBlocks.register();
         ColdHandler.init();
@@ -64,7 +67,6 @@ public class CommonProxy {
         com.divinerpgextended.perk.ArrowCleanup arrows = new com.divinerpgextended.perk.ArrowCleanup(); // arrows nobody can pick up vanish in 5 s
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.tick.LivingTicks()); // the living update of every entity, in order
 
-        com.divinerpgextended.easter.Easter.enabled = com.divinerpgextended.Config.easterEggs;
         com.divinerpgextended.easter.Easter.registerRecipes();
 
         GameRegistry.addRecipe(new ItemStack(ModBlocks.wandererAnvil), "RRR", " A ", "III", 'R',

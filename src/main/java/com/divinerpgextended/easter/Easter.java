@@ -39,11 +39,18 @@ public final class Easter {
 
     private Easter() {}
 
-    /** Easter eggs are on: on the server - from the config, for the player - as the server decided ({@link Toggle}). */
-    public static volatile boolean enabled = true;
+    /** What the server this client plays on sent at login ({@link Toggle}); null - nothing yet. */
+    private static volatile Boolean fromServer;
 
+    /** The server's switch: its config. World generation and the login message go by it. */
+    public static boolean server() {
+        return com.divinerpgextended.Config.easterEggs;
+    }
+
+    /** Easter eggs are on: a client follows what its server sent at login, a server (and a client before that) - {@link #server}. */
     public static boolean on() {
-        return enabled;
+        Boolean s = fromServer;
+        return s != null ? s : server();
     }
 
     /** The server tells the player on login whether Easter eggs are on. */
@@ -72,7 +79,7 @@ public final class Easter {
 
         @Override
         public cpw.mods.fml.common.network.simpleimpl.IMessage onMessage(Toggle m, cpw.mods.fml.common.network.simpleimpl.MessageContext ctx) {
-            enabled = m.on;
+            fromServer = m.on;
             return null;
         }
     }
@@ -90,7 +97,7 @@ public final class Easter {
 
     /** A part of the H.E.V. suit: Realmite armor named H.E.V. */
     public static boolean hev(ItemStack s) {
-        return enabled && s != null && realmiteArmor(s.getItem()) && named(s, "H.E.V", "H.E.V.", "HEV");
+        return on() && s != null && realmiteArmor(s.getItem()) && named(s, "H.E.V", "H.E.V.", "HEV");
     }
 
     /** The suit helmet in the form of Gordon's glasses (otherwise - the Mark IV helmet). */
@@ -153,19 +160,19 @@ public final class Easter {
 
     /** Crowbar: a Realmite sword named crowbar. */
     public static boolean crowbar(ItemStack s) {
-        return enabled && s != null && s.getItem() == VanillaItemsWeapons.realmiteSword && named(s, "crowbar");
+        return on() && s != null && s.getItem() == VanillaItemsWeapons.realmiteSword && named(s, "crowbar");
     }
 
     public static final String MUSOU = "DreMusou", MUSOU_NAME = "Musou no Hitotachi";
 
     /** Musou no Hitotachi: an Arcana Storm Sword transformed by lightning (a mark in the item). */
     public static boolean musou(ItemStack s) {
-        return enabled && s != null && s.getItem() == ArcanaItems.stormSword && s.hasTagCompound() && s.getTagCompound().getBoolean(MUSOU);
+        return on() && s != null && s.getItem() == ArcanaItems.stormSword && s.hasTagCompound() && s.getTagCompound().getBoolean(MUSOU);
     }
 
     /** Transform the Storm Sword: mark and name; true - succeeded (it is a Storm Sword and not yet transformed). */
     public static boolean awaken(ItemStack s) {
-        if (!enabled || s == null || s.getItem() != ArcanaItems.stormSword) return false;
+        if (!on() || s == null || s.getItem() != ArcanaItems.stormSword) return false;
         if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
         if (s.getTagCompound().getBoolean(MUSOU)) return false;
         s.getTagCompound().setBoolean(MUSOU, true);
@@ -175,7 +182,7 @@ public final class Easter {
 
     /** RPG-7: Merik's Rocket Launcher named rpg. */
     public static boolean rpg(ItemStack s) {
-        return enabled && s != null && s.getItem() == ArcanaItems.meriksMissile && named(s, "rpg", "rpg-7", "rpg7");
+        return on() && s != null && s.getItem() == ArcanaItems.meriksMissile && named(s, "rpg", "rpg-7", "rpg7");
     }
 
     static void say(EntityPlayer p, String key) {
@@ -192,7 +199,7 @@ public final class Easter {
             if (!(e.entity instanceof net.minecraft.entity.item.EntityItem) || e.entity.worldObj.isRemote) return;
             net.minecraft.entity.item.EntityItem it = (net.minecraft.entity.item.EntityItem) e.entity;
             ItemStack s = it.getEntityItem();
-            if (!enabled || s == null || s.getItem() != ArcanaItems.stormSword) return;
+            if (!on() || s == null || s.getItem() != ArcanaItems.stormSword) return;
             e.setCanceled(true);
             it.isImmuneToFire = true;
             it.extinguish();
@@ -204,7 +211,7 @@ public final class Easter {
 
         public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
             if (e.player instanceof net.minecraft.entity.player.EntityPlayerMP)
-                com.divinerpgextended.core.Net.CH.sendTo(new Toggle(com.divinerpgextended.Config.easterEggs), (net.minecraft.entity.player.EntityPlayerMP) e.player);
+                com.divinerpgextended.core.Net.CH.sendTo(new Toggle(server()), (net.minecraft.entity.player.EntityPlayerMP) e.player);
         }
 
         public static void onTick(TickEvent.PlayerTickEvent e) {

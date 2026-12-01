@@ -67,6 +67,28 @@ public class MeleeRoles {
         }
     }
 
+    /** The subtypes' own sections of the config (melee.knife, melee.rapier...): read in preInit, after {@link Config}. */
+    public static void config(net.minecraftforge.common.config.Configuration cfg) {
+        for (Kind k : Kind.values()) {
+            String c = "melee." + k.key();
+            k.window = cfg.getInt("windowTicks", c, k.window, 0, 200,
+                "How many ticks the target is invulnerable after a hit, against mobs (20 ticks = 1 second; 10 in vanilla Minecraft). A hit stronger than the previous one goes through even inside the window - by the difference");
+            k.damage = cfg.getFloat("damage", c, k.damage, 0F, 100F, "Damage multiplier against mobs");
+            k.windowPvp = cfg.getInt("windowTicksPvp", c, k.windowPvp, 0, 200, "The same window in player-versus-player combat (if melee.pvp is enabled)");
+            k.damagePvp = cfg.getFloat("damagePvp", c, k.damagePvp, 0F, 100F, "Damage multiplier in player-versus-player combat (if melee.pvp is enabled)");
+            if (k == Kind.MAUL) { // before 0.99.122 the defaults were x2 and x1.5: old values - to the new ones
+                if (Math.abs(k.damage - 2F) < 1e-4F) {
+                    k.damage = 1.2F;
+                    cfg.getCategory(c).get("damage").set("1.2");
+                }
+                if (Math.abs(k.damagePvp - 1.5F) < 1e-4F) {
+                    k.damagePvp = 1.2F;
+                    cfg.getCategory(c).get("damagePvp").set("1.2");
+                }
+            }
+        }
+    }
+
     /** The window in regular Minecraft: this subtype does not touch the target's window. */
     public static final int VANILLA_WINDOW = 10;
     /** Terran set crit: the same as the regular jump crit. */
