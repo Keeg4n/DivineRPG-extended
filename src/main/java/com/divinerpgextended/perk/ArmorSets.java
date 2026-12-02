@@ -233,12 +233,15 @@ public class ArmorSets {
 
     /**
      * Jump step, on the side that moves the player (Divine's EventArmorFullSet.onJump, the same boosts): the Divine set, the Skythern
-     * set when it does not float, a Vethea set with its hood.
+     * set when it does not float, a Vethea set with its hood. In the Vethea nightmare the sets of waking life give nothing, the jump
+     * included (as their other bonuses there).
      */
     public static void onJump(LivingJumpEvent e) {
         if (!replaced || !(e.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
-        double up = jumpBoost(Gear.wears(p, DivineSet.DIVINE), Gear.wears(p, DivineSet.SKYTHERN), SkythernWinds.wearsSet(p), Vethean.hooded(p));
+        boolean dream = Nightmare.active(p);
+        double up = jumpBoost(!dream && Gear.wears(p, DivineSet.DIVINE), !dream && Gear.wears(p, DivineSet.SKYTHERN), SkythernWinds.wearsSet(p),
+            Vethean.hooded(p));
         if (up > 0) p.addVelocity(0, up, 0);
     }
 
