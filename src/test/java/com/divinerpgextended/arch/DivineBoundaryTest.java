@@ -96,7 +96,7 @@ public class DivineBoundaryTest {
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
         "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
-        "FurnaceTransformer", "BossStatusTransformer");
+        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer");
 
     /**
      * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
@@ -107,7 +107,12 @@ public class DivineBoundaryTest {
         "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer",
         "BossStatusTransformer: net.divinerpg.entities.base.EntityDivineRPGBoss",
         "FurnaceTransformer: net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace",
-        "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
+        "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor",
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood",
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern",
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full

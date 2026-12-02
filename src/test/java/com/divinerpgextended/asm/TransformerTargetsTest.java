@@ -434,6 +434,7 @@ public class TransformerTargetsTest {
             return true;
         }
         if ("BossStatusTransformer".equals(bridge)) return n.interfaces.contains(BossStatusTransformer.BOSS);
+        if ("TreeShiftTransformer".equals(bridge)) return TreeShiftTransformer.unshifted(Bridge.method(n, TreeShiftTransformer.POPULATE)).isEmpty();
         throw new IllegalArgumentException("no fix check for the bridge " + bridge);
     }
 
