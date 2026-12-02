@@ -21,7 +21,6 @@ import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareBaubles;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
-import com.divinerpgextended.vethea.VetheaStash;
 import com.divinerpgextended.world.twilight.Campfire;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -41,7 +40,6 @@ public class PlayerSessions {
         Easter.Events.onLogin(e);
         ProgressSync.onLogin(e);
         WarGeneral.onLogin(e);
-        VetheaStash.onLogin(e);
         DreAchievements.Handler.onLogin(e);
         DreamWaterWorlds.onLogin(e);
         com.divinerpgextended.ServerBalance.onLogin(e);
