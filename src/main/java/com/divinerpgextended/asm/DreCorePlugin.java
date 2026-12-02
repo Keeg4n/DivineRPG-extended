@@ -20,6 +20,9 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
  * <li>DivineRPG, two patches approved by the server admin: the arcana reserve above 200 and spending by the add-on's rules
  * ({@link ArcanaTransformer}: ArcanaHelper and its client bar), Thaumcraft interfaces of built-in goggles on its armor
  * ({@link GogglesTransformer}).</li>
+ * <li>DivineRPG, temporary bridges ({@link Bridge}): fixes of DivineRPG bugs from the redserver-fixes branch of DivineRPG, patched in
+ * only while the server's DivineRPG is still 1.4.1.5 at that place, each switching itself off when DivineRPG has the fix - infinite
+ * furnaces for hoppers and pipes ({@link FurnaceTransformer}).</li>
  * </ul>
  * TransformerTargetsTest checks every patch against the real jars, DivineBoundaryTest pins the list; see docs/asm-patches.md.
  */
@@ -41,6 +44,8 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
             BiomeRitualTransformer.class.getName(), MorphModelTransformer.class.getName(), MoverTransformer.class.getName(),
             // DivineRPG
             ArcanaTransformer.class.getName(), GogglesTransformer.class.getName(),
+            // DivineRPG, temporary bridges: each one only where DivineRPG lacks its fix
+            FurnaceTransformer.class.getName(),
             Dump.After.class.getName() };
     }
 

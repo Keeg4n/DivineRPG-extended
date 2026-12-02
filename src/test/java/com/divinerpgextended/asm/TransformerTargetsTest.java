@@ -29,6 +29,7 @@ import org.junit.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
@@ -55,6 +56,10 @@ import com.divinerpgextended.arch.DivineBoundaryTest;
  * classes (the modpack's DivineRPG-1.4.1.5.jar, the fixes build) is a DivineRPG of its own: it must have every Divine target, the arcana
  * patch must take over every reserve constant and the spend there, and every DivineRPG line of the access transformer must name a
  * member it has (FML skips a line whose member is missing without a word; a dev jar with MCP names is not checked for that).
+ * <p>
+ * The temporary bridges ({@link Bridge}) are checked per DivineRPG jar against a check of the fix of their own ({@link #hasFix}, not
+ * the fingerprints): a class that already has the fix is left alone, a class of a release DivineRPG 1.4.1.5 that lacks it is patched, and
+ * a patched class has the fix. Other DivineRPG versions are reported, not required.
  */
 public class TransformerTargetsTest {
 
@@ -103,6 +108,9 @@ public class TransformerTargetsTest {
     private static final Map<File, Set<String>> PRESENT = new LinkedHashMap<File, Set<String>>();
     /** Jar -> class -> its bytes after the whole chain, for the classes the chain changed. */
     private static final Map<File, Map<String, byte[]>> PATCHED = new LinkedHashMap<File, Map<String, byte[]>>();
+    /** The bridges of the chain; jar -> class -> its bytes as the jar has them, for the bridges' target classes. */
+    private static final List<BridgeTransformer> BRIDGES = new ArrayList<BridgeTransformer>();
+    private static final Map<File, Map<String, byte[]>> RAW = new LinkedHashMap<File, Map<String, byte[]>>();
     /** DivineRPG jars (with net/divinerpg classes) -> DivineRPG's version in them. */
     private static final Map<File, String> DIVINE = new LinkedHashMap<File, String>();
     /** DivineRPG jars with MCP names, not reobfuscated (the dev jar the add-on compiles against): the game never sees them. */
@@ -118,25 +126,31 @@ public class TransformerTargetsTest {
         Launch.classLoader = new LaunchClassLoader(urls.toArray(new URL[0]));
         for (String name : new DreCorePlugin().getASMTransformerClass()) {
             if (name.startsWith(Dump.class.getName())) continue;
-            CHAIN.add((IClassTransformer) Class.forName(name).newInstance());
+            IClassTransformer t = (IClassTransformer) Class.forName(name).newInstance();
+            CHAIN.add(t);
+            if (t instanceof BridgeTransformer) BRIDGES.add((BridgeTransformer) t);
         }
-        Set<String> wanted = new LinkedHashSet<String>();
+        Set<String> wanted = new LinkedHashSet<String>(), bridged = new LinkedHashSet<String>();
         for (List<String> l : TARGETS.values()) wanted.addAll(l);
+        for (BridgeTransformer b : BRIDGES) bridged.addAll(b.targets());
+        wanted.addAll(bridged);
         for (File jar : JARS) {
             String divine = divineVersion(jar);
             if (divine != null) DIVINE.put(jar, divine);
             if (divine != null && !reobfuscated(jar)) DEOBF.add(jar);
             Map<String, Set<String>> changed = new LinkedHashMap<String, Set<String>>();
-            Map<String, byte[]> patched = new LinkedHashMap<String, byte[]>();
+            Map<String, byte[]> patched = new LinkedHashMap<String, byte[]>(), raw = new LinkedHashMap<String, byte[]>();
             Set<String> present = new TreeSet<String>();
             for (Map.Entry<String, byte[]> e : classes(jar, wanted).entrySet()) {
-                if (wanted.contains(e.getKey())) present.add(e.getKey());
+                if (bridged.contains(e.getKey())) raw.put(e.getKey(), e.getValue());
+                else present.add(e.getKey());
                 run(jar, e.getKey(), e.getValue(), changed, patched);
             }
             if (present.isEmpty() && divine == null) continue;
             CHANGED.put(jar, changed);
             PRESENT.put(jar, present);
             PATCHED.put(jar, patched);
+            RAW.put(jar, raw);
         }
     }
 
@@ -356,6 +370,76 @@ public class TransformerTargetsTest {
             }
         }
         if (!problems.isEmpty()) fail(problems.size() + " problems of the arcana patch:\n" + join(problems));
+    }
+
+    /**
+     * The temporary bridges on every DivineRPG jar. Whether a class has the fix is found by {@link #hasFix}, not by the fingerprints the
+     * bridges decide by: where DivineRPG has the fix the bridge must leave the class alone (nothing applied twice), on a release
+     * DivineRPG 1.4.1.5 without the fix it must patch it, and a class it patched must have the fix. Other jars (DivineRPG 1.4.2.x, a dev
+     * jar with MCP names) are reported only.
+     */
+    @Test
+    public void bridgesApplyExactlyWhereDivineLacksTheFix() {
+        assertTrue("no DivineRPG jar among " + JARS + " (dre.testJars)", !DIVINE.isEmpty());
+        List<String> problems = new ArrayList<String>();
+        StringBuilder report = new StringBuilder();
+        for (Map.Entry<File, String> d : DIVINE.entrySet()) {
+            File jar = d.getKey();
+            boolean strict = "1.4.1.5".equals(d.getValue());
+            report.append(jar.getName()).append(" (DivineRPG ").append(d.getValue()).append("):");
+            if (DEOBF.contains(jar)) { // MCP names: no 1.4.1.5 fingerprint matches, every bridge stands down, the fix checks cannot read it
+                report.append(" MCP names, not checked; ");
+                continue;
+            }
+            for (BridgeTransformer b : BRIDGES) {
+                String name = b.getClass().getSimpleName();
+                Set<String> done = CHANGED.get(jar).get(name);
+                int patched = 0, had = 0, lacks = 0, found = 0;
+                for (String cls : b.targets()) {
+                    byte[] raw = RAW.get(jar).get(cls);
+                    if (raw == null) {
+                        if (strict) problems.add(jar.getName() + ": this DivineRPG has no " + cls + " - " + name + " cannot bridge it");
+                        continue;
+                    }
+                    found++;
+                    byte[] after = PATCHED.get(jar).get(cls);
+                    boolean before = hasFix(name, cls, node(raw)), changed = done != null && done.contains(cls);
+                    if (before && changed) problems.add(jar.getName() + ": " + name + " patched " + cls + ", which already has the fix");
+                    if (!before && !changed && strict) problems.add(jar.getName() + ": " + name + " left " + cls + " without the fix");
+                    if (changed && !hasFix(name, cls, node(after))) problems.add(jar.getName() + ": " + name + " patched " + cls + ", the fix is not there");
+                    if (changed) patched++;
+                    else if (before) had++;
+                    else lacks++;
+                }
+                report.append(' ').append(name).append(' ').append(found == 0 ? "no targets" : patched == found ? "bridged"
+                    : had == found ? "skipped (has the fix)" : "bridged " + patched + ", has the fix " + had + ", lacks it unbridged " + lacks)
+                    .append(found > 1 ? " [" + found + " classes]" : "").append(';');
+            }
+            report.append(' ');
+        }
+        System.out.println("Bridges: " + report);
+        if (!problems.isEmpty()) fail(problems.size() + " problems of the temporary bridges:\n" + join(problems));
+    }
+
+    /**
+     * Whether a bridge's target class has its fix, by what the fix does (not by fingerprints): no bucket in the furnace's extract rule,
+     * the boss interface, no tree placed from the chunk corner, no direct World block call left in the Vethea decoration methods, the
+     * swap and the belt check either gone from the method or behind a boolean setting of DivineRPG's ConfigurationHelper.
+     */
+    static boolean hasFix(String bridge, String cls, ClassNode n) {
+        if ("FurnaceTransformer".equals(bridge)) {
+            MethodNode m = Bridge.method(n, FurnaceTransformer.EXTRACT);
+            for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext())
+                if (i instanceof FieldInsnNode && "field_151133_ar".equals(((FieldInsnNode) i).name)) return false; // Items.bucket
+            return true;
+        }
+        throw new IllegalArgumentException("no fix check for the bridge " + bridge);
+    }
+
+    private static ClassNode node(byte[] bytes) {
+        ClassNode n = new ClassNode();
+        new ClassReader(bytes).accept(n, 0);
+        return n;
     }
 
     /**

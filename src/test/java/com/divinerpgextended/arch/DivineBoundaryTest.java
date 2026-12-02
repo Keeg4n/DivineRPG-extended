@@ -86,17 +86,27 @@ public class DivineBoundaryTest {
         "public net.divinerpg.client.render.entity.vanilla.model.ModelGlacon head",
         "public net.divinerpg.client.render.entity.vanilla.model.ModelDramcryx WolfHead");
 
-    /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG (Arcana, Goggles). */
+    /**
+     * The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods,
+     * 2 on DivineRPG (Arcana, Goggles) and the temporary bridges on DivineRPG (asm/Bridge: fixes of the redserver-fixes branch, each one
+     * only where DivineRPG is still 1.4.1.5 there; the owner's decision, to be removed once the admin's DivineRPG has the fixes).
+     */
     static final List<String> TRANSFORMERS = Arrays.asList(
         "CameraTransformer", "WaterTransformer", "SpawnTransformer", "AmmoTransformer",
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
-        "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer");
+        "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
+        "FurnaceTransformer");
 
-    /** "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's approval: the arcana maximum and prices, the Goggles of Revealing interfaces. */
+    /**
+     * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
+     * approval: the arcana maximum and prices, the Goggles of Revealing interfaces; and the temporary bridges, with his decision.
+     */
     static final List<String> DIVINE_PATCH_TARGETS = Arrays.asList(
         "ArcanaTransformer: net.divinerpg.utils.events.ArcanaHelper", "ArcanaTransformer: net.divinerpg.utils.events.ClientTicker",
-        "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer", "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
+        "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer",
+        "FurnaceTransformer: net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace",
+        "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full
