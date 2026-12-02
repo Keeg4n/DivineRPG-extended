@@ -1,4 +1,4 @@
-package com.divinerpgextended.combat;
+package com.divinerpgextended.rules;
 
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;

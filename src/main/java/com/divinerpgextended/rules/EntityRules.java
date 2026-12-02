@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.rules;
 
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
@@ -45,6 +45,10 @@ import com.divinerpgextended.trinket.TrinketEffects;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.VetheaCombat;
 import com.divinerpgextended.vethea.VetheaFloors;
+import com.divinerpgextended.world.DivineSpawns;
+import com.divinerpgextended.world.LairDomes;
+import com.divinerpgextended.world.WorldGenOuterLairs;
+import com.divinerpgextended.world.WorldGenThrone;
 import com.divinerpgextended.world.twilight.MortumWorld;
 import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.WorldWeather;

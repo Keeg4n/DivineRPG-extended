@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.rules;
 
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.ServerBalance;

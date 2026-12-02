@@ -1,4 +1,4 @@
-package com.divinerpgextended.tick;
+package com.divinerpgextended.rules;
 
 import net.divinerpg.entities.base.EntityDivineRPGBoss;
 import net.divinerpg.entities.base.EntityDivineRPGTameable;

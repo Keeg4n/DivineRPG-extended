@@ -33,7 +33,7 @@ the DivineRPG classes named in the patch code), so another one cannot slip in.
 Everything else the add-on does with DivineRPG goes through Forge events, the access transformer
 (`META-INF/divinerpgextended_at.cfg`, its DivineRPG section) and the add-on's own code.
 
-Divine items the add-on changes go through events (`world/PlayerActions`): on the server the add-on denies the
+Divine items the add-on changes go through events (`rules/PlayerActions`): on the server the add-on denies the
 Divine use (`useItem = DENY`) and performs it itself with Divine's logic where its rules differ - loaded ammo of shooters,
 bows, the Corrupted Cannon and La Vekor (`perk/AmmoShots`), music weapons and their notes (`boss/NetherArsenal`), throws
 from gathered stacks (`perk/ThrowStack`), Vethea disks (`vethea/DiskThrow`), the Strike Serenade's lightning
@@ -50,7 +50,7 @@ is not found, a warning is logged and the add-on's set steps stand down.
 The other add-on rules over DivineRPG classes:
 
 - boss fights (the Watcher's lair, the Ayeraco horde, the King of Scorchers, Lady Luna, the Hive Queen, the Mortum bosses) - steps of
-  `tick/LivingTicks` (the boss's turn, before Divine's own update of the tick) and `combat/Combat` that hold Divine's AI through its
+  `rules/LivingTicks` (the boss's turn, before Divine's own update of the tick) and `rules/Combat` that hold Divine's AI through its
   own counters and fields (made public by the access transformer where Divine has them private or protected);
 - merchants (sneak talks, trade lists, endless trades) - `arcana/DivineMerchants`, a step of `PlayerActions` on EntityInteractEvent;
 - the infusion altar - the add-on's window over the altar's slots (`vethea/Infusion`);

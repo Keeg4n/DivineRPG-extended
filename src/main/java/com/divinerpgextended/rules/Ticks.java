@@ -1,4 +1,4 @@
-package com.divinerpgextended.tick;
+package com.divinerpgextended.rules;
 
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;

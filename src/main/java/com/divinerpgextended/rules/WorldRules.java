@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.rules;
 
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
@@ -21,6 +21,13 @@ import com.divinerpgextended.perk.EarlyWeapons;
 import com.divinerpgextended.perk.EnderGear;
 import com.divinerpgextended.perk.MeleeRoles;
 import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.world.ChunkScan;
+import com.divinerpgextended.world.NoteInstruments;
+import com.divinerpgextended.world.PopulationResend;
+import com.divinerpgextended.world.ScatterGen;
+import com.divinerpgextended.world.SkyRepair;
+import com.divinerpgextended.world.VanillaClearance;
+import com.divinerpgextended.world.WorldGenThrone;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

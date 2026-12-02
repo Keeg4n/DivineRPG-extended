@@ -54,13 +54,13 @@ is the listed exception).
 
 | Class | Events (priorities) | Listeners |
 |---|---|---|
-| `combat/Combat` | LivingAttack (HIGH, NORMAL, LOWEST), LivingHurt (HIGH, NORMAL, LOW, LOWEST), LivingDeath (HIGH, NORMAL, LOW), LivingDrops (HIGH, NORMAL, LOWEST) | 13 |
-| `tick/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
-| `tick/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
-| `world/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
-| `world/PlayerActions` | PlayerInteract (HIGH, NORMAL, LOWEST), AttackEntity (HIGHEST, LOWEST), EntityInteract (HIGHEST, HIGH, LOWEST), LivingJump, BreakSpeed (HIGH, NORMAL), BreakEvent (HIGH, NORMAL, LOWEST), HarvestDrops (NORMAL, LOWEST), PlaceEvent (HIGH, NORMAL), ItemPickup (NORMAL, LOW), PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 30 |
-| `world/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
-| `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play, PopulateChunkEvent Pre/Post; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunkEvent.Populate, DecorateBiomeEvent.Decorate | 12 |
+| `rules/Combat` | LivingAttack (HIGH, NORMAL, LOWEST), LivingHurt (HIGH, NORMAL, LOW, LOWEST), LivingDeath (HIGH, NORMAL, LOW), LivingDrops (HIGH, NORMAL, LOWEST) | 13 |
+| `rules/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
+| `rules/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
+| `rules/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
+| `rules/PlayerActions` | PlayerInteract (HIGH, NORMAL, LOWEST), AttackEntity (HIGHEST, LOWEST), EntityInteract (HIGHEST, HIGH, LOWEST), LivingJump, BreakSpeed (HIGH, NORMAL), BreakEvent (HIGH, NORMAL, LOWEST), HarvestDrops (NORMAL, LOWEST), PlaceEvent (HIGH, NORMAL), ItemPickup (NORMAL, LOW), PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 30 |
+| `rules/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
+| `rules/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play, PopulateChunkEvent Pre/Post; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunkEvent.Populate, DecorateBiomeEvent.Decorate | 12 |
 | `client/ClientTicks` | ClientTick | 1 |
 | `client/ClientRender` | HUD overlay, player and living render Pre/Post and specials, armor model, world last, fog, RenderTick (FML), TextureStitch | 18 |
 | `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |

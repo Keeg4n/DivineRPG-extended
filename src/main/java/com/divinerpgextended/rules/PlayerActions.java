@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.rules;
 
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
@@ -66,6 +66,7 @@ import com.divinerpgextended.vethea.Infusion;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
+import com.divinerpgextended.world.IceikaDecor;
 import com.divinerpgextended.world.twilight.Campfire;
 import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
