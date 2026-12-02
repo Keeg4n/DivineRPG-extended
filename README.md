@@ -18,10 +18,14 @@ An add-on for [DivineRPG](https://modrinth.com/mod/divinerpg) 1.4.1.5 for Minecr
 Put the add-on into the `mods` folder next to DivineRPG 1.4.1.5: the plain release or a build with fixes (below). The add-on
 does not change the DivineRPG jar. NEI is optional.
 
-DivineRPG bug fixes are not part of the add-on: they are commits of the `redserver-fixes` branch of
+DivineRPG bug fixes belong to DivineRPG: they are commits of the `redserver-fixes` branch of
 [Keeg4n/DivineRPG](https://github.com/Keeg4n/DivineRPG/tree/redserver-fixes), described one by one in `FIXES-REDSERVER.md` there;
-a server may build DivineRPG 1.4.1.5 with any of them. At startup the add-on logs what the installed DivineRPG does itself (the line
-"DivineRPG: bosses are IBossDisplayData: ...").
+a server may build DivineRPG 1.4.1.5 with any of them. Until the server's DivineRPG has them, six of those fixes come with the add-on
+as temporary bridges: infinite furnaces with hoppers and pipes, Divine bosses as bosses for other mods, twilight trees with the +8
+shift, Vethea decoration that does not generate neighbour chunks, no Vethea inventory swap while the add-on's nightmare is on, L'Heiva
+without the Band of Heiva Hunting. A bridge patches DivineRPG at load time only where its code is still exactly 1.4.1.5's, so it
+switches itself off on a DivineRPG that has the fix. At startup the add-on logs what the installed DivineRPG does itself and what each
+bridge did (the line "DivineRPG: bosses are IBossDisplayData: ..., temporary bridges: ...").
 
 A DivineRPG build with those fixes has two settings in `config/DivineRPG.cfg` that the add-on asks to turn off; while one is on, the
 server log names the exact line to change:
@@ -31,8 +35,8 @@ server log names the exact line to change:
 - `B:"Require Band of Heiva Hunting to hurt L Heiva"=false` in the `vethea mobs` section: the add-on's Vethea rules expect L'Heiva to
   be beaten without the Band of Heiva Hunting.
 
-Plain DivineRPG 1.4.1.5 has neither setting: it always swaps the Vethea inventory and always needs the belt for L'Heiva, and the
-add-on only notes that in the log.
+Plain DivineRPG 1.4.1.5 has neither setting: there the add-on's temporary bridges keep the inventory at the Nightmare Bed and the
+Vethea portal while the nightmare is on, and let any player hurt L'Heiva.
 
 ## Building
 
@@ -52,8 +56,9 @@ Requires JDK 8.
 - `TransformerTargetsTest` runs every coremod patch over the real mod jars and fails when a target no longer matches
   (a rebuilt DivineRPG, a new version of another mod). It checks the jars of `-PtestJars=<jars or folders>` (separated by the
   path separator; by default `libs`), for example the mods folder of the modpack. Every jar with DivineRPG classes is checked as a
-  DivineRPG of its own: both DivineRPG patches must apply and every DivineRPG line of the access transformer must name a member it
-  has. To check both DivineRPG builds, pass a folder with each: the modpack's mods folder (plain DivineRPG 1.4.1.5) and a folder with
+  DivineRPG of its own: both DivineRPG patches must apply, every DivineRPG line of the access transformer must name a member it
+  has, and each temporary bridge must patch where that DivineRPG lacks its fix and leave it alone where it has it. To check both
+  DivineRPG builds, pass a folder with each: the modpack's mods folder (plain DivineRPG 1.4.1.5) and a folder with
   the jar built from the `redserver-fixes` branch (`./gradlew build` there):
   `./gradlew build -PtestJars=<modpack>/mods:<folder with the fixes build>`.
 

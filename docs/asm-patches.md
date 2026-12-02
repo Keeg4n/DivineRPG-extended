@@ -1,9 +1,10 @@
 # Bytecode patches (coremod)
 
-The add-on's jar carries a coremod (`com.divinerpgextended.asm.DreCorePlugin`, manifest `FMLCorePlugin`) with 16 class
-transformers: 8 on Minecraft and Forge, 6 on other mods of the modpack and 2 on DivineRPG. DivineRPG itself is a separate jar the
-add-on never changes on disk: the server admin's DivineRPG 1.4.1.5, plain or built with any of the fixes of the `redserver-fixes`
-branch (see below). Transformers live in `com.divinerpgextended.asm`, the static methods the patched code calls live in
+The add-on's jar carries a coremod (`com.divinerpgextended.asm.DreCorePlugin`, manifest `FMLCorePlugin`) with 22 class
+transformers: 8 on Minecraft and Forge, 6 on other mods of the modpack, 2 on DivineRPG and 6 temporary bridges on DivineRPG (fixes of
+DivineRPG bugs that switch themselves off where DivineRPG has the fix, see below). DivineRPG itself is a separate jar the add-on never
+changes on disk: the server admin's DivineRPG 1.4.1.5, plain or built with any of the fixes of the `redserver-fixes` branch (see
+below). Transformers live in `com.divinerpgextended.asm`, the static methods the patched code calls live in
 `com.divinerpgextended.asm.hooks`.
 
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
@@ -12,7 +13,8 @@ warning: the game does not crash, but the patch does not work either. A rebuilt 
 the patch checked again: `TransformerTargetsTest` (unit test) runs every transformer over the jars given with `-PtestJars` and
 fails on a target that is not patched, on patched bytecode that does not verify and on a call to a missing hook. Each jar with
 DivineRPG classes counts as a DivineRPG of its own (plain 1.4.1.5, the build with the redserver fixes): both DivineRPG patches must
-apply and verify there, and every DivineRPG line of the access transformer must name a member it has.
+apply and verify there, every DivineRPG line of the access transformer must name a member it has, and each temporary bridge must patch
+a DivineRPG 1.4.1.5 that lacks its fix and leave alone one that has it.
 
 To see what the coremod did to a class, start the game with `-Ddre.asm.dump=true`: every class the add-on's transformers
 changed is written to `asm-dump/` of the game directory as `<class>.orig.class` (as it came) and `<class>.class` (after the
@@ -20,8 +22,8 @@ patches); `javap -c` or any decompiler shows the difference. `-Ddre.asm.dump=<di
 
 ## DivineRPG patches
 
-Two patches, approved by the server admin. `DivineBoundaryTest` pins them (the transformer list and the DivineRPG classes named in
-the patch code), so a third one cannot slip in.
+Two patches, approved by the server admin, and the temporary bridges below. `DivineBoundaryTest` pins them (the transformer list and
+the DivineRPG classes named in the patch code), so another one cannot slip in.
 
 | Transformer | Target | Why no event can do it |
 |---|---|---|
@@ -58,31 +60,82 @@ The other add-on rules over DivineRPG classes:
   events where a Divine chunk provider posts them (plain DivineRPG 1.4.1.5 posts PopulateChunkEvent only in Mortum, and Post alone in
   Vethea);
 - the Miner's Amulet - works only when built into worn armor (`accessory/MinersAmulet`, a player tick step);
-- the Vethea inventory swap and L'Heiva's belt are left to DivineRPG: a build with the redserver fixes has a setting for each, and the
-  add-on names the line to set in the server log (`compat/DivineFeatures`, `vethea/VetheaStash`, `vethea/VetheaCombat`).
+- the Vethea inventory swap and L'Heiva's belt: on plain 1.4.1.5 the temporary bridges below; a build with the redserver fixes has a
+  setting for each, the bridges stand down there, and the add-on names the line to set in the server log (`compat/DivineFeatures`,
+  `vethea/VetheaStash`, `vethea/VetheaCombat`).
+
+## Temporary bridges
+
+**What.** Six DivineRPG bug fixes that the released add-on (up to 1.1.21) patched at load time and that now live in DivineRPG itself,
+as commits of the `redserver-fixes` branch (next section). The add-on patches them into the server's DivineRPG again, but only
+until that DivineRPG has the fix: each bridge switches itself off. `asm/Bridge` is the shared helper (the rule, the fingerprints, the
+log lines, what each bridge did), `asm/BridgeTransformer` the common transformer.
+
+| Bridge (transformer) | Target | What it does | Fix in redserver-fixes | Hooks |
+|---|---|---|---|---|
+| furnace sides (`FurnaceTransformer`) | `TileEntityInfiniteFurnace` `getAccessibleSlotsFromSide`, `canExtractItem` | inputs go in from the top and the sides, the result comes out below: hoppers and pipes work with the infinite furnaces | f853450ea | `FurnaceHooks` |
+| boss data (`BossStatusTransformer`) | `EntityDivineRPGBoss` | implements `IBossDisplayData`, so mods that spare bosses spare Divine's (the Blood Magic sacrificial dagger does not one-shot them) | 65ad1955b | - |
+| twilight trees (`TreeShiftTransformer`) | `populate` of the Eden, Wildwood, Apalachia, Skythern and Mortum chunk providers | trees get the +8 shift of every other decoration, the height is taken at the shifted place: crowns are not cut at chunk borders and do not spill into chunks the player has (client relight stutter) | 05cfd9e4d | - (an inline `+ 8`) |
+| Vethea decoration (`VetheaGenTransformer`) | the 21 methods of 15 decoration classes that the fix changes (population, ceiling patterns, cones, flowers, forests, trees, village spikes) | their World block calls skip chunks that do not exist yet (read as air) and place without notifying neighbours: no chain generation of neighbour chunks; structures are built whole, as before | ace44995b | `VetheaGenHooks` |
+| Vethea swap (`VetheaSwapTransformer`) | `BlockNightmareBed.onBlockActivated`, `BlockVetheaPortal.onEntityCollidedWithBlock` | no inventory swap while the add-on's Vethea nightmare is on (`vetheaNightmare`); with it off DivineRPG swaps as before | 44d03663a (a setting, as in 1.4.2.3) | `VetheaSwapHooks` |
+| L'Heiva belt (`LheivaTransformer`) | `EntityLheiva.attackEntityFrom` | any player can hurt L'Heiva, belt or not; damage without a player stays DivineRPG's | 7f40c93c4 (a setting) | `LheivaHooks` |
+
+**Why.** The add-on ships next to the admin's unmodified DivineRPG 1.4.1.5 (the RedServer Magic pack's jar), and the fixes moved into
+DivineRPG's `redserver-fixes` branch. Until the admin's build has them, dropping the old patches would bring the bugs back for the
+players. The owner chose to keep them as temporary bridges rather than as permanent patches on DivineRPG.
+
+**The rule.** A bridge changes a class only when every method it changes there is exactly DivineRPG 1.4.1.5's, as in the RedServer
+Magic pack's jar. Each method is compared by its fingerprint: the first 16 hex digits of the SHA-1 of its instructions written out
+one per line - the opcode with its operands (types, fields and methods by owner, name and descriptor; constants with their type; jump
+and switch targets and try-block edges as instruction numbers), labels, line numbers, frames and local variable names left out
+(`Bridge.normalize`). The fingerprints recorded from the Magic pack's jar are in each transformer (SRG names, as in DivineRPG's release
+jar). The boss bridge only adds an interface; its rule is "the class does not implement `IBossDisplayData` yet". When the code is not
+the recorded one, the class stays untouched.
+
+**How they switch off.** A DivineRPG with the fix has other code in exactly those methods, so the bridge is skipped there. Measured on
+the jars: the build of the redserver fixes (Java 8 class files) and the Magic pack's jar (Java 6 class files) have the same fingerprint
+in 5469 of their 5563 common methods, and the 94 others are exactly the methods the branch's commits change. So a DivineRPG built with
+any subset of the fixes is bridged exactly where it lacks one. A dev jar with MCP names matches nothing: no bridge applies there.
+DivineRPG 1.4.2.3 still has five of the six bugs with the very same code: the bridges for them apply, the Vethea swap bridge stands
+down (1.4.2.3 has the setting).
+
+**What the log says.** One line per bridge when its first class loads: `<what>: bridged (temporary, until DivineRPG has the fix)` or
+`<what>: DivineRPG already differs from 1.4.1.5 here (fixed build?), bridge skipped`. The startup line of `compat/DivineFeatures` ends
+with all six: `temporary bridges: furnace sides bridged, boss data bridged, twilight trees bridges on load, ...`. The twilight chunk
+providers and the Vethea generators load only with their worlds, after that line, so for them it tells what the bridge will do,
+judged from the class bytes in the jar ("bridges on load", "skips on load").
+
+**The Vethea swap and L'Heiva.** The bridge and `DivineFeatures` decide alike: the setting of the fixes (44d03663a, 7f40c93c4; the
+swap setting of 1.4.2.3) lives in the very methods the bridge patches, so where DivineRPG has the setting the bridge is skipped and the
+startup note names the line to set in `config/DivineRPG.cfg`. Where the bridge is on, a setting found in that file is left from another
+build (this DivineRPG does not read it), and the note says so.
+
+**Removing a bridge.** Once the admin's DivineRPG has the fix (the log says "skipped"), the bridge's transformer, its hooks, its line in
+`DreCorePlugin` and its entries in `DivineBoundaryTest` (`TRANSFORMERS`, `DIVINE_PATCH_TARGETS`) go, and this table loses its row.
 
 ## DivineRPG bug fixes - in the redserver-fixes branch of DivineRPG
 
-The add-on does not fix DivineRPG's bugs. Up to release 1.1.21 it patched several of them at load time; those fixes,
+The add-on does not fix DivineRPG's bugs for good. Up to release 1.1.21 it patched several of them at load time; those fixes,
 and more, are now commits of the `redserver-fixes` branch of https://github.com/Keeg4n/DivineRPG (based on the DivineRPG 1.4.1.5
-source, one commit per fix). `FIXES-REDSERVER.md` there describes each commit: what was wrong, what changed, how to check it, the
-risk and the commits it depends on. The admin may take any subset into his DivineRPG build. The add-on works with plain 1.4.1.5 and
-with any such build: `compat/DivineFeatures` finds in postInit what the build does itself and logs it in one line ("DivineRPG:
-bosses are IBossDisplayData: ...").
+source, one commit per fix). Six of them come back as the temporary bridges above until the server's DivineRPG has them.
+`FIXES-REDSERVER.md` there describes each commit: what was wrong, what changed, how to check it, the risk and the commits it depends
+on. The admin may take any subset into his DivineRPG build. The add-on works with plain 1.4.1.5 and with any such build:
+`compat/DivineFeatures` finds in postInit what the build does itself and logs it in one line ("DivineRPG: bosses are
+IBossDisplayData: ..., temporary bridges: ...").
 
-| Bug | Commit in redserver-fixes | Was the add-on patch |
+| Bug | Commit in redserver-fixes | The add-on's patch up to 1.1.21 / now |
 |---|---|---|
 | Armor set bonuses kept in shared static fields | a1c6e50ac | ArmorSetTransformer (not needed with the add-on: `EventArmorFullSet` is off the bus) |
-| Bosses lack `IBossDisplayData` | 65ad1955b (`DivineFeatures` reports it) | BossStatusTransformer |
-| Infinite furnaces do not work with hoppers and pipes | f853450ea | FurnaceTransformer |
+| Bosses lack `IBossDisplayData` | 65ad1955b (`DivineFeatures` reports it) | BossStatusTransformer / temporary bridge |
+| Infinite furnaces do not work with hoppers and pipes | f853450ea | FurnaceTransformer / temporary bridge |
 | Every portal entry searches the paired portal by brute force | 41cf596cc (twilight portals), 2f06744ca (Nightmare Bed, Vethea portal) | PortalTransformer |
-| Trees placed without the +8 shift | 05cfd9e4d (twilight worlds), 90c2dacf7 (Overworld and Nether) | TreeShiftTransformer |
-| Vethea decoration generates neighbor chunks in a chain | ace44995b | VetheaGenTransformer |
-| The Vethea inventory swap cannot be turned off | 44d03663a (setting, as in 1.4.2.3; `DivineFeatures` reads it) | VetheaSwapTransformer |
+| Trees placed without the +8 shift | 05cfd9e4d (twilight worlds), 90c2dacf7 (Overworld and Nether) | TreeShiftTransformer / temporary bridge for the twilight worlds |
+| Vethea decoration generates neighbor chunks in a chain | ace44995b | VetheaGenTransformer / temporary bridge (decorations only, as the fix) |
+| The Vethea inventory swap cannot be turned off | 44d03663a (setting, as in 1.4.2.3; `DivineFeatures` reads it) | VetheaSwapTransformer / temporary bridge while the nightmare is on |
 | Weapon lightning burns blocks, the caster, drops and experience | a05d1a5d0 | LightningTransformer |
 | Ender Scepter and Teleportation Crystal ignore protected regions | b21f12362 (`DivineFeatures` finds it) | TeleportTransformer |
 | Mob and boss sounds in the master category | 89e40c56a | (resources) |
-| L'Heiva needs the Band of Heiva Hunting, no way to turn it off | 7f40c93c4 (setting; `DivineFeatures` reads it) | VetheaTransformer, L'Heiva part |
+| L'Heiva needs the Band of Heiva Hunting, no way to turn it off | 7f40c93c4 (setting; `DivineFeatures` reads it) | VetheaTransformer, L'Heiva part / temporary bridge |
 | Eden, Wildwood, Apalachia, Skythern, Iceika and Arcana populate without Forge's population events | 71c320a9d | - |
 
 The other commits of the branch fix generation, server lag, network traffic and client rendering problems (see

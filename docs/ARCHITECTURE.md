@@ -5,7 +5,8 @@ server admin's build of 1.4.1.5, which the add-on never changes). The jar holds:
 
 - the mod `divinerpgextended` (`DivineRPGExtended`, `dependencies = "required-after:divinerpg"`);
 - a coremod, `asm/DreCorePlugin` (manifest `FMLCorePlugin`, `FMLCorePluginContainsFMLMod`), with bytecode patches on Minecraft, Forge
-  and other mods of the modpack, and two on DivineRPG that the server admin approved (the arcana bar, the goggles interfaces);
+  and other mods of the modpack, two on DivineRPG that the server admin approved (the arcana bar, the goggles interfaces) and six
+  temporary bridges on DivineRPG (fixes of DivineRPG bugs, each one patched in only where DivineRPG still lacks it);
 - an access transformer, `META-INF/divinerpgextended_at.cfg` (manifest `FMLAT`), for vanilla, Forge and DivineRPG members.
 
 Everything below is about `src/main/java/com/divinerpgextended`. The short rules for whoever writes code here are in
@@ -110,11 +111,14 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 - `compat` - other mods and server plugins the add-on never links against: `Bukkit` (claims, PvP flag, teleports on a hybrid
   server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `DivineFeatures` - what the admin's DivineRPG
   build does itself (see below). Uses only core (and the mod's logger, a listed exception).
-- `asm` - the coremod: `DreCorePlugin` lists 16 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG), `asm/hooks` holds the
-  static methods the patched code calls, `Dump` writes the changed classes with `-Ddre.asm.dump=true`. `docs/asm-patches.md`
-  describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar
-  with DivineRPG classes (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply
-  and verify there, and every DivineRPG line of the access transformer must name a member it has.
+- `asm` - the coremod: `DreCorePlugin` lists 22 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG, 6 temporary
+  bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls, `Dump` writes the changed classes with
+  `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is DivineRPG 1.4.1.5's),
+  their log lines and what each one did; `BridgeTransformer` their common transformer. `docs/asm-patches.md` describes each patch;
+  `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar with DivineRPG classes
+  (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply and verify there, every
+  DivineRPG line of the access transformer must name a member it has, and each bridge must patch where that DivineRPG lacks its fix and
+  only there.
 - `debug` - /dredebug: per-player traces in chat and CSV logs (`logs/dre-debug`). Its listeners go on the buses only while someone
   has it on (`Debug.listen`); the features feed it through `core/Trace`. The state snapshots read feature state (listed exceptions).
 - `nei` - NEI pages (fishing, crates, trades, anvil, brewing, infusion), classic and GTNH NEI.
@@ -174,6 +178,13 @@ sees Divine as a library and works through Forge events, the access transformer 
   spending by the add-on's rules) and `GogglesTransformer` (Thaumcraft interfaces on `ItemDivineArmor`). A new patch on Divine needs
   the owner's approval, a section in `docs/asm-patches.md` and its line in `DivineBoundaryTest` (which pins the transformer list and
   the Divine names in the patch code).
+- **Temporary bridges.** Six more transformers carry fixes of DivineRPG bugs that the released add-on patched and that now live in
+  DivineRPG's redserver-fixes branch: the infinite furnaces' sides, bosses as `IBossDisplayData`, twilight trees with the +8 shift,
+  Vethea decoration only in existing chunks, no Vethea inventory swap while the nightmare is on, L'Heiva without the belt. The owner's
+  decision, until the admin's DivineRPG has the fixes: each one patches a method only when its bytecode is exactly DivineRPG 1.4.1.5's
+  (a fingerprint recorded from the Magic pack's jar, `asm/Bridge`), so on a DivineRPG with the fix it switches itself off and logs
+  so. What each bridge did ends the `DivineFeatures` startup line; the Vethea swap and L'Heiva notes (`vethea/VetheaStash`,
+  `vethea/VetheaCombat`) follow it. See "Temporary bridges" in `docs/asm-patches.md`.
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
   bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `perk/ArmorSets` applies
@@ -181,18 +192,21 @@ sees Divine as a library and works through Forge events, the access transformer 
   apply and nothing counts twice. `DivineBoundaryTest.DIVINE_HANDLERS_OFF` lists the Divine handlers taken off.
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
   Iceika chunk providers do not post PopulateChunkEvent (Mortum posts Pre and Post, Vethea only Post), so population after them is an `IWorldGenerator`
-  (`world/Generators`). Divine's bosses do not implement `IBossDisplayData`: `Boss.isBoss` also accepts `EntityDivineRPGBoss`.
+  (`world/Generators`). Divine's bosses implement `IBossDisplayData` only in a build with the fix or through the boss bridge:
+  `Boss.isBoss` also accepts `EntityDivineRPGBoss`, so it does not depend on either.
 - **Divine builds with fixes.** The admin may take any subset of the fixes of Keeg4n/DivineRPG redserver-fixes (FIXES-REDSERVER.md
   there). `compat/DivineFeatures` finds in postInit, without reflection, what his build does itself and logs it as one line ("DivineRPG:
   bosses are IBossDisplayData: ..."): bosses as `IBossDisplayData`, Divine's Vethea inventory and L'Heiva belt settings (read from
   config/DivineRPG.cfg, never written), its own teleport guard for the Ender Scepter and the Teleportation Crystal (the add-on then
-  checks only the ender pin), and, per Divine world at its first new chunk, whether its provider posts the population events. The
-  startup notes about the Vethea swap and L'Heiva's belt follow these settings.
+  checks only the ender pin), and, per Divine world at its first new chunk, whether its provider posts the population events; the
+  line ends with what the temporary bridges did ("temporary bridges: furnace sides bridged, ..."). The startup notes about the Vethea
+  swap and L'Heiva's belt follow these settings and the bridges: a build with a setting has other code where the bridge would patch,
+  so its bridge is skipped and the note names the line to set.
 - **Replacing a Divine action.** Denying the use of a Divine item and doing it ourselves is allowed; the replacement copies Divine's
   logic (projectile, damage, sounds, cooldown, durability) on both sides where the client would predict otherwise. Taking over a
   Divine entity's update (cancelling LivingUpdateEvent) only when no other way exists.
 - **Divine bugs** are not fixed by the add-on; they are listed for the admin (`docs/redserver-magic-divine.md` compares his build
-  with our fixes).
+  with our fixes). The six temporary bridges are the exception, and only until his DivineRPG has those fixes.
 - **No reflection into Divine members.** What stays reflective only looks at public things: `arcana/WeaponOrigin` and
   `vethea/Nightmare` list the public static item fields of Divine's item holders (`VanillaItemsWeapons`, `VetheaItems` and others),
   `vethea/NightmareHands` asks which methods an item class overrides.
