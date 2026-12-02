@@ -433,6 +433,7 @@ public class TransformerTargetsTest {
                 if (i instanceof FieldInsnNode && "field_151133_ar".equals(((FieldInsnNode) i).name)) return false; // Items.bucket
             return true;
         }
+        if ("BossStatusTransformer".equals(bridge)) return n.interfaces.contains(BossStatusTransformer.BOSS);
         throw new IllegalArgumentException("no fix check for the bridge " + bridge);
     }
 

@@ -96,7 +96,7 @@ public class DivineBoundaryTest {
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
         "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
-        "FurnaceTransformer");
+        "FurnaceTransformer", "BossStatusTransformer");
 
     /**
      * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
@@ -105,6 +105,7 @@ public class DivineBoundaryTest {
     static final List<String> DIVINE_PATCH_TARGETS = Arrays.asList(
         "ArcanaTransformer: net.divinerpg.utils.events.ArcanaHelper", "ArcanaTransformer: net.divinerpg.utils.events.ClientTicker",
         "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer",
+        "BossStatusTransformer: net.divinerpg.entities.base.EntityDivineRPGBoss",
         "FurnaceTransformer: net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace",
         "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
 
