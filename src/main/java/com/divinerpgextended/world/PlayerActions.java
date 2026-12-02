@@ -50,6 +50,7 @@ import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
 import com.divinerpgextended.portal.PortalFrames;
 import com.divinerpgextended.station.AltarLogic;
+import com.divinerpgextended.vethea.DiskThrow;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -102,7 +103,8 @@ public class PlayerActions {
             // DivineRPG items used by the add-on's rules, last, once every other rule has had its say: a refusal first, then the uses
             // the add-on performs itself (Divine's use denied on the server; the client cannot deny and is set to show the server's result)
             AmmoShots::onUse,
-            NetherArsenal::onMusicUse);
+            NetherArsenal::onMusicUse,
+            DiskThrow::onUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
