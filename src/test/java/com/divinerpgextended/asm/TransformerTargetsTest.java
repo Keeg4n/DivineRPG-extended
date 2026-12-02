@@ -50,6 +50,7 @@ public class TransformerTargetsTest {
 
     static {
         // DivineRPG
+        need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker", "net.divinerpg.client.ArcanaRenderer");
         // other mods of the modpack
         need("AreaBreakTransformer", "WayofTime.alchemicalWizardry.common.items.BoundPickaxe", "WayofTime.alchemicalWizardry.common.items.BoundAxe",
             "WayofTime.alchemicalWizardry.common.items.BoundShovel", "vazkii.botania.common.item.equipment.tool.ToolCommons",

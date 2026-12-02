@@ -28,6 +28,7 @@ import com.divinerpgextended.fishing.FishSchools;
 import com.divinerpgextended.item.ExplorerMaps;
 import com.divinerpgextended.item.ItemLairMap;
 import com.divinerpgextended.magic.ArcanaCombat;
+import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.magic.ArcaneEffects;
 import com.divinerpgextended.magic.ArcaneHoming;
 import com.divinerpgextended.perk.ArrowCleanup;
@@ -134,6 +135,7 @@ public class Ticks {
         SeaWeapons.onServerTick(e);
         ItemLairMap.Unfold.onTick(e);
         RangedRoles.onServerTick(e);
+        ArcanaRules.onServerTick(e);
         BlockSkyRail.Adopt.onTick(e);
         HomingArrows.onTick(e);
     }

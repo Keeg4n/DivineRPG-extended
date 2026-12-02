@@ -38,6 +38,7 @@ import com.divinerpgextended.item.ItemLetheBucket;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.item.RecipeWandererDye;
 import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.perk.AmmoShots;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.CorruptedGear;
@@ -110,7 +111,8 @@ public class PlayerActions {
             NetherArsenal::onMusicUse,
             ThrowStack::onUse,
             DiskThrow::onUse,
-            SeaWeapons::onAttractorUse);
+            SeaWeapons::onAttractorUse,
+            ArcanaRules::onPotionUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
@@ -225,6 +227,7 @@ public class PlayerActions {
     public void useFinish(PlayerUseItemEvent.Finish e) {
         ColdHandler.onEat(e);
         Nightmare.onEaten(e);
+        ArcanaRules.onPotionDrunk(e);
     }
 
     @SubscribeEvent
