@@ -30,7 +30,10 @@ import org.apache.logging.log4j.Logger;
  * which adds the class net.divinerpg.utils.TeleportGuard together with its two calls). This is a class-presence check: the class file is
  * looked up as a resource of Divine's class loader, nothing is loaded or called;</li>
  * <li>population events cannot be known before chunks generate: {@link #onPopulatePre} notes the worlds whose chunk provider posts
- * PopulateChunkEvent.Pre, and {@link #onGenerate} logs once per Divine world, at its first new chunk, whether its provider does.</li>
+ * PopulateChunkEvent.Pre, and {@link #onGenerate} logs once per Divine world, at its first new chunk, whether its provider does;</li>
+ * <li>the coremod's temporary bridges (asm/Bridge: fixes patched into DivineRPG only where it is still 1.4.1.5) and what each one did,
+ * handed in by the proxy as a text. Where DivineRPG has the fix, its bridge is skipped: the Vethea swap and L'Heiva bridges stand down
+ * exactly where the build has the setting read above, because that setting changes the very methods the bridge would patch.</li>
  * </ul>
  */
 public final class DivineFeatures {
@@ -52,18 +55,21 @@ public final class DivineFeatures {
 
     private DivineFeatures() {}
 
-    /** Once in postInit: Divine has read (and saved) its config in its own preInit by then. */
-    public static void detect(File configDir) {
+    /**
+     * Once in postInit: Divine has read (and saved) its config in its own preInit by then. {@code bridges} - what the coremod's temporary
+     * bridges did (asm/Bridge.summary), for the same line.
+     */
+    public static void detect(File configDir, String bridges) {
         bossData = IBossDisplayData.class.isAssignableFrom(EntityDivineRPGBoss.class);
         ClassLoader divine = EntityDivineRPGBoss.class.getClassLoader();
         teleportGuard = divine != null && divine.getResource(TELEPORT_GUARD) != null;
         Configuration cfg = read(new File(configDir, CONFIG));
         vetheaSwap = setting(cfg, VETHEA_INVENTORY, VETHEA_SWAP);
         lheivaBelt = setting(cfg, VETHEA_MOBS, LHEIVA_BELT);
-        LOG.info(summary(bossData, vetheaSwap, lheivaBelt, teleportGuard));
+        LOG.info(summary(bossData, vetheaSwap, lheivaBelt, teleportGuard, bridges));
     }
 
-    /** Divine's bosses are IBossDisplayData. */
+    /** Divine's bosses are IBossDisplayData (its own or through the add-on's bridge). */
     public static boolean bossData() {
         return bossData;
     }
@@ -116,10 +122,10 @@ public final class DivineFeatures {
     }
 
     /** The startup line. */
-    static String summary(boolean bossData, Boolean vetheaSwap, Boolean lheivaBelt, boolean teleportGuard) {
+    static String summary(boolean bossData, Boolean vetheaSwap, Boolean lheivaBelt, boolean teleportGuard, String bridges) {
         return "DivineRPG: bosses are IBossDisplayData: " + yes(bossData) + ", Vethea inventory swap setting: " + value(vetheaSwap)
             + ", L'Heiva belt setting: " + value(lheivaBelt) + ", own Ender Scepter and Teleportation Crystal teleport guard: "
-            + yes(teleportGuard) + ", population events: logged per Divine world at its first new chunk";
+            + yes(teleportGuard) + ", population events: logged per Divine world at its first new chunk, temporary bridges: " + bridges;
     }
 
     private static String yes(boolean b) {

@@ -60,8 +60,10 @@ test {
         events "failed"
         exceptionFormat "full"
     }
-    // the transformer test reports which jars it checked, the ratchet which thresholds to lower; the transformers' own log stays out
-    onOutput { d, e -> if (e.message.startsWith("Transformer targets") || e.message.startsWith("Divine jars") || e.message.startsWith("lower ")) logger.lifecycle(e.message.trim()) }
+    // the transformer test reports which jars it checked and what the temporary bridges did there, the ratchet which thresholds to
+    // lower; the transformers' own log stays out
+    onOutput { d, e -> if (e.message.startsWith("Transformer targets") || e.message.startsWith("Divine jars") || e.message.startsWith("Bridges")
+        || e.message.startsWith("lower ")) logger.lifecycle(e.message.trim()) }
 }
 
 processResources {

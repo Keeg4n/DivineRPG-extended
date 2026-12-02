@@ -123,9 +123,10 @@ public class DivineFeaturesTest {
     public void summaryLine() {
         assertEquals("DivineRPG: bosses are IBossDisplayData: no, Vethea inventory swap setting: absent, L'Heiva belt setting: absent, "
             + "own Ender Scepter and Teleportation Crystal teleport guard: no, population events: logged per Divine world at its first "
-            + "new chunk", DivineFeatures.summary(false, null, null, false));
+            + "new chunk, temporary bridges: furnace sides bridged", DivineFeatures.summary(false, null, null, false, "furnace sides bridged"));
         assertEquals("DivineRPG: bosses are IBossDisplayData: yes, Vethea inventory swap setting: off, L'Heiva belt setting: on, "
             + "own Ender Scepter and Teleportation Crystal teleport guard: yes, population events: logged per Divine world at its first "
-            + "new chunk", DivineFeatures.summary(true, Boolean.FALSE, Boolean.TRUE, true));
+            + "new chunk, temporary bridges: furnace sides skipped", DivineFeatures.summary(true, Boolean.FALSE, Boolean.TRUE, true,
+                "furnace sides skipped"));
     }
 }

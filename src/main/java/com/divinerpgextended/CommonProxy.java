@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.RecipeSorter;
 
+import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
@@ -245,7 +246,8 @@ public class CommonProxy {
         com.divinerpgextended.vethea.DreamPie.register(); // Dazing Dust from Vethea plants, Dream Pie recipe, it fills 8
         com.divinerpgextended.bestiary.Bestiary.build(); // chapters - when all mobs and spawns are already recorded
 
-        DivineFeatures.detect(Loader.instance().getConfigDir()); // what the admin's DivineRPG does itself (one log line)
+        // what the admin's DivineRPG does itself and what the coremod's temporary bridges did (one log line)
+        DivineFeatures.detect(Loader.instance().getConfigDir(), Bridge.summary());
         VetheaStash.warnVetheaInventory();
         VetheaCombat.warnLheivaBelt();
     }
