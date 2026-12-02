@@ -47,6 +47,11 @@ public abstract class ColumnStructure {
         return b.getLightValue() > 0;
     }
 
+    /** Recalculate the light at a glowing block just written (after the chunks of the piece got their sky light). */
+    protected void light(World w, int x, int y, int z) {
+        w.func_147451_t(x, y, z);
+    }
+
     /** The blueprint column from outside (for checks and sealing): the same as {@link #column}. */
     public boolean columnAt(int dx, int dz, int[] col) {
         return column(dx, dz, col);
@@ -126,7 +131,7 @@ public abstract class ColumnStructure {
             ch.isLightPopulated = false;
             ch.setChunkModified();
         }
-        for (int[] l : lights) w.func_147451_t(l[0], l[1], l[2]);
+        for (int[] l : lights) light(w, l[0], l[1], l[2]);
         resend(w, changed);
         decorate(w, cx, cz, x0, z0);
     }

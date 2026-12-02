@@ -1,8 +1,6 @@
 package com.divinerpgextended.world;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
@@ -11,13 +9,12 @@ import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
-import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
-import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.twilight.ColumnStructure;
 import com.divinerpgextended.world.twilight.Voxels;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -160,44 +157,39 @@ public class WorldGenThrone implements IWorldGenerator {
 
     // ---------------------------------------------------------------- writing to chunks
 
+    /**
+     * The Throne as a {@link ColumnStructure}: a piece is written into the chunk storage, gets its sky light, waits for the server to finish
+     * its light and reaches the players who already have the chunk like the pieces of the other column structures. Its lamps and braziers
+     * get their light through {@link WorldGenThrone#relight}, which waits for missing neighbor chunks instead of skipping the lamp.
+     */
+    static final class Shape extends ColumnStructure {
+
+        @Override
+        protected Block block(int code, int meta) {
+            return WorldGenThrone.block(code);
+        }
+
+        @Override
+        protected boolean column(int dx, int dz, int[] col) {
+            return WorldGenThrone.column(dx, dz, col);
+        }
+
+        @Override
+        protected boolean lit(Block b) {
+            return b.getLightValue() > 0 || b == ModBlocks.brazier;
+        }
+
+        @Override
+        protected void light(World w, int x, int y, int z) {
+            relight(w, x, y, z);
+        }
+    }
+
+    static final Shape SHAPE = new Shape();
+
     private static void buildSlice(World w, int cx, int cz, int x0, int z0) {
-        Set<Chunk> touched = new HashSet<Chunk>();
-        List<int[]> lights = new ArrayList<int[]>();
-        List<int[]> changed = new ArrayList<int[]>(); // written into chunk storage: players who already have the chunk must be told (as in ColumnStructure)
+        SHAPE.buildSlice(w, cx, cz, x0, z0);
         int[] col = new int[256 * 2];
-        for (int x = x0; x < x0 + 16; x++) {
-            for (int z = z0; z < z0 + 16; z++) {
-                int dx = x - cx, dz = z - cz;
-                if (!column(dx, dz, col)) continue;
-                Chunk ch = w.getChunkFromBlockCoords(x, z);
-                touched.add(ch);
-                ExtendedBlockStorage[] arr = ch.getBlockStorageArray();
-                for (int y = 1; y < 250; y++) {
-                    int code = col[y * 2];
-                    if (code == KEEP) continue;
-                    Block b = block(code);
-                    int meta = col[y * 2 + 1];
-                    if (w.getBlock(x, y, z)
-                        .hasTileEntity(w.getBlockMetadata(x, y, z))) w.removeTileEntity(x, y, z);
-                    ExtendedBlockStorage s = arr[y >> 4];
-                    if (s == null) {
-                        if (b == Blocks.air) continue;
-                        s = arr[y >> 4] = new ExtendedBlockStorage(y >> 4 << 4, !w.provider.hasNoSky);
-                    }
-                    s.func_150818_a(x & 15, y & 15, z & 15, b);
-                    s.setExtBlockMetadata(x & 15, y & 15, z & 15, meta);
-                    changed.add(new int[] { x, y, z });
-                    if (b.getLightValue() > 0 || b == ModBlocks.brazier) lights.add(new int[] { x, y, z });
-                }
-            }
-        }
-        for (Chunk ch : touched) {
-            ch.generateSkylightMap();
-            ch.isLightPopulated = false; // the server finishes the light before sending the chunk, as for ColumnStructure pieces
-            ch.setChunkModified();
-        }
-        for (int[] l : lights) relight(w, l[0], l[1], l[2]);
-        com.divinerpgextended.world.twilight.ColumnStructure.resend(w, changed);
         // light of lamps of neighboring, already built pieces: here it was computed from the old blocks (stone where there is now a passage) - again
         for (int x = x0 - 15; x < x0 + 31; x++) {
             for (int z = z0 - 15; z < z0 + 31; z++) {
