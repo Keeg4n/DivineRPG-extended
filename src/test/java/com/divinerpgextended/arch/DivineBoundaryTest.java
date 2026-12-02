@@ -1,0 +1,104 @@
+package com.divinerpgextended.arch;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.junit.Test;
+
+import com.divinerpgextended.arch.SourceTree.Source;
+import com.divinerpgextended.asm.DreCorePlugin;
+import com.divinerpgextended.asm.Dump;
+
+/**
+ * Where the add-on reaches into DivineRPG, pinned. DivineRPG runs unmodified next to the add-on and has no hooks into it: a private
+ * Divine member the add-on needs is a line in the DivineRPG section of the access transformer (then tools/divine_dev_jar.sh rebuilds
+ * the dev jar), and a coremod patch on a Divine class needs the owner's approval and a section in docs/asm-patches.md. Every such
+ * entry is listed here, so a new one is a conscious edit of this test, made in the same commit.
+ */
+public class DivineBoundaryTest {
+
+    static final File AT = new File("src/main/resources/META-INF/divinerpgextended_at.cfg");
+
+    /** The DivineRPG lines of the access transformer (comments and extra spaces removed). */
+    static final List<String> DIVINE_AT = Arrays.asList(
+        "public net.divinerpg.items.base.ItemProjectileShooter ammo",
+        "public net.divinerpg.items.base.ItemProjectileShooter uses",
+        "public net.divinerpg.items.base.ItemProjectileShooter delay",
+        "public net.divinerpg.items.base.ItemProjectileShooter soundName",
+        "public net.divinerpg.entities.base.EntityDivineArrow inGround",
+        "public net.divinerpg.entities.base.EntityDivineArrow ticksInGround",
+        "public net.divinerpg.entities.base.EntityHeatSeekingProjectile target",
+        "public net.divinerpg.entities.vanilla.projectile.EntityShooterBullet damage",
+        "public net.divinerpg.utils.events.ArcanaHelper player",
+        "public net.divinerpg.items.base.ItemDivineArmor unbreakable",
+        "public net.divinerpg.items.base.ItemDivineArmor fullReduction",
+        "public net.divinerpg.items.base.ItemDivineArmor damageReduction",
+        "public net.divinerpg.utils.recipes.RecipesInfusionTable$InfusionRecipe",
+        "public net.divinerpg.utils.recipes.RecipesInfusionTable$InfusionRecipe lumpCount");
+
+    /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods. */
+    static final List<String> TRANSFORMERS = Arrays.asList("CameraTransformer", "WaterTransformer", "SpawnTransformer", "AmmoTransformer",
+        "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer", "AreaBreakTransformer",
+        "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer", "MorphModelTransformer", "MoverTransformer");
+
+    /** "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). None: Divine is not patched. */
+    static final List<String> DIVINE_PATCH_TARGETS = Collections.emptyList();
+
+    /** The DivineRPG lines of the access transformer as they are now. */
+    static List<String> divineAtLines() throws IOException {
+        List<String> out = new ArrayList<String>();
+        for (String line : Files.readAllLines(AT.toPath(), StandardCharsets.UTF_8)) {
+            String l = line.replaceAll("#.*", "").trim().replaceAll("\\s+", " ");
+            String[] w = l.split(" ");
+            if (w.length >= 2 && w[1].startsWith("net.divinerpg.")) out.add(l);
+        }
+        return out;
+    }
+
+    @Test
+    public void accessTransformerDivineLines() throws IOException {
+        List<String> now = divineAtLines();
+        Set<String> added = new LinkedHashSet<String>(now), removed = new LinkedHashSet<String>(DIVINE_AT);
+        added.removeAll(DIVINE_AT);
+        removed.removeAll(now);
+        if (!added.isEmpty() || !removed.isEmpty()) {
+            fail("The DivineRPG lines of " + AT + " changed: update DivineBoundaryTest.DIVINE_AT in the same commit (and run "
+                + "tools/divine_dev_jar.sh).\n  added: " + added + "\n  removed: " + removed);
+        }
+    }
+
+    @Test
+    public void coremodTransformers() {
+        List<String> now = new ArrayList<String>();
+        for (String name : new DreCorePlugin().getASMTransformerClass()) {
+            if (!name.startsWith(Dump.class.getName())) now.add(name.substring(name.lastIndexOf('.') + 1));
+        }
+        assertEquals("the coremod's transformers changed: a new patch needs a reason (few patches is an admin's requirement), a section "
+            + "in docs/asm-patches.md and its line here", TRANSFORMERS, now);
+    }
+
+    @Test
+    public void divinePatchTargets() throws IOException {
+        List<String> now = new ArrayList<String>();
+        for (Source s : SourceTree.all()) {
+            if (!s.path.startsWith("asm/") || s.path.startsWith("asm/hooks/")) continue;
+            for (int[] lit : MetricsRatchetTest.literals(s)) {
+                String text = s.code.substring(lit[0] + 1, lit[1]);
+                if (text.contains("net.divinerpg") || text.contains("net/divinerpg")) now.add(s.className() + ": " + text);
+            }
+        }
+        assertEquals("the coremod names DivineRPG classes: a patch on Divine needs the owner's approval, a section in docs/asm-patches.md "
+            + "and its line in DivineBoundaryTest.DIVINE_PATCH_TARGETS", DIVINE_PATCH_TARGETS, now);
+    }
+}
