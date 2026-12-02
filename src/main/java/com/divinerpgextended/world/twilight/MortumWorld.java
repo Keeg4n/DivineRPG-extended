@@ -231,7 +231,7 @@ public class MortumWorld {
                 if (!w.getBlock(x, bed, z).isOpaqueCube()) w.setBlock(x, bed, z, tw.dirt(), 0, 2);
                 for (int y = bed + 1; y <= SEA; y++) w.setBlock(x, y, z, ModBlocks.lethe, 0, 2);
                 // tunnel vault: higher toward the middle of the riverbed, uneven (smooth noise), not a flat ceiling
-                int head = HEAD + (int) Math.round((1 - a / WIDTH) * 3 + MortumArenas.Spire.smooth(x, z, 4, 31) * 2.5 - 0.6);
+                int head = HEAD + (int) Math.round((1 - a / WIDTH) * 3 + MortumSpire.smooth(x, z, 4, 31) * 2.5 - 0.6);
                 for (int y = SEA + 1; y <= SEA + head; y++)
                     if (!w.isAirBlock(x, y, z) && w.getBlock(x, y, z) != Blocks.bedrock) w.setBlock(x, y, z, Blocks.air, 0, 2);
                 if (soft(w, x, SEA + head + 1, z)) w.setBlock(x, SEA + head + 1, z, Blocks.air, 0, 2); // a bush with no support
