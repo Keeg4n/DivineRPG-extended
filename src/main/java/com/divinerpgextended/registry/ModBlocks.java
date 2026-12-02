@@ -2,6 +2,7 @@ package com.divinerpgextended.registry;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraftforge.fluids.Fluid;
 
 import com.divinerpgextended.block.BlockBossAltar;
 import com.divinerpgextended.block.BlockBrazier;
@@ -139,7 +140,7 @@ public final class ModBlocks {
         lethe = new com.divinerpgextended.block.BlockLethe(letheFluid, true); // since 0.99.111 the river flows like Lethe from a bucket (both blocks stay for old worlds)
         GameRegistry.registerBlock(lethe, "lethe");
         if (letheFluid.getBlock() == null) letheFluid.setBlock(lethe);
-        letheFlowing = new com.divinerpgextended.block.BlockLethe(letheFluid, true); // from a bucket - it flows
+        letheFlowing = new com.divinerpgextended.block.BlockLethe(standIn(letheFluid), true); // from a bucket - it flows
         GameRegistry.registerBlock(letheFlowing, "letheFlowing");
         ModItems.letheBucket = new com.divinerpgextended.item.ItemLetheBucket();
         GameRegistry.registerItem(ModItems.letheBucket, "letheBucket");
@@ -217,5 +218,15 @@ public final class ModBlocks {
                 .setBlockName("dre.gateStone." + w.key()).setBlockTextureName("divinerpgextended:gate_stone_" + w.key());
             GameRegistry.registerBlock(gateStone[w.meta], "gateStone_" + w.key());
         }
+    }
+
+    /**
+     * An unregistered copy of a fluid's name and the numbers a fluid block reads from it, for a second block of the same fluid. Forge's
+     * BlockFluidBase links the fluid it is built with to itself (Fluid.setBlock), and FML warns on every start when the fluid is already
+     * linked to another block. The block still is of the registered fluid: it finds it by name (BlockFluidBase.getFluid).
+     */
+    private static Fluid standIn(Fluid f) {
+        return new Fluid(f.getName()).setLuminosity(f.getLuminosity()).setDensity(f.getDensity()).setTemperature(f.getTemperature())
+            .setViscosity(f.getViscosity());
     }
 }
