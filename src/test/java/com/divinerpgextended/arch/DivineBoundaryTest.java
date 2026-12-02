@@ -66,7 +66,9 @@ public class DivineBoundaryTest {
         "public net.divinerpg.items.base.ItemModBow sound",
         "public net.divinerpg.items.arcana.ItemLaVekor arcana",
         "public net.divinerpg.items.base.ItemThrowable damage",
-        "public net.divinerpg.items.arcana.ItemArcanaPotion amountToAdd");
+        "public net.divinerpg.items.arcana.ItemArcanaPotion amountToAdd",
+        "public net.divinerpg.blocks.base.portal.BlockModPortal dimensionID",
+        "public net.divinerpg.blocks.base.portal.BlockModPortal blockFrame");
 
     /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG (Arcana, Goggles). */
     static final List<String> TRANSFORMERS = Arrays.asList(

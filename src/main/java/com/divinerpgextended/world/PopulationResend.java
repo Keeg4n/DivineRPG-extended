@@ -5,11 +5,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.management.PlayerManager;
 import net.minecraft.world.IWorldAccess;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.divinerpgextended.realm.Realm;
-
-
 
 /**
  * Eden and Wildwood: when population of a new chunk puts blocks (lakes, flowers, ore, crowns) into a neighboring chunk that the
@@ -30,15 +29,19 @@ public class PopulationResend implements IWorldAccess {
         return Realm.EDEN.is(dim) || Realm.WILDWOOD.is(dim);
     }
 
-    /** Populations of Eden and Wildwood chunks in progress (their chunk providers mark them): only their blocks are resent whole. */
+    /**
+     * Populations of Eden and Wildwood chunks in progress, between Forge's PopulateChunkEvent.Pre and Post: only their blocks are resent
+     * whole. DivineRPG 1.4.1.5's Eden and Wildwood providers post neither, so there nothing is marked and their population reaches the
+     * players block by block, as in plain DivineRPG; a DivineRPG build whose providers post the events (like vanilla) gets the whole sections.
+     */
     private static int populating;
 
-    public static void begin() {
-        populating++;
+    public static void onPre(PopulateChunkEvent.Pre e) {
+        if (!e.world.isRemote && applies(e.world.provider.dimensionId)) populating++;
     }
 
-    public static void end() {
-        if (populating > 0) populating--;
+    public static void onPost(PopulateChunkEvent.Post e) {
+        if (!e.world.isRemote && applies(e.world.provider.dimensionId) && populating > 0) populating--;
     }
 
     public static class Installer {

@@ -71,7 +71,8 @@ public class PackageRulesTest {
         "item/ItemWandererArmor.java -> client.ModelWandererArmor",
         "magic/ItemArcanePotion.java -> client.TooltipShift",
         "station/GuiHandler.java -> client.GuiAccessories",
-        "station/GuiHandler.java -> client.GuiArcaneBrewer");
+        "station/GuiHandler.java -> client.GuiArcaneBrewer",
+        "station/GuiHandler.java -> client.GuiInfusion");
 
     private static final Pattern IMPORT = Pattern.compile("^\\s*import\\s+(?:static\\s+)?com\\.divinerpgextended\\.([\\w.]+?)(\\.\\*)?\\s*;",
         Pattern.MULTILINE);

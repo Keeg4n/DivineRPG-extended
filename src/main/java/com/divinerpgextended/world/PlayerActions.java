@@ -59,6 +59,7 @@ import com.divinerpgextended.portal.PortalFrames;
 import com.divinerpgextended.portal.TeleportGuard;
 import com.divinerpgextended.station.AltarLogic;
 import com.divinerpgextended.vethea.DiskThrow;
+import com.divinerpgextended.vethea.Infusion;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -102,6 +103,7 @@ public class PlayerActions {
             WorldGates::onInteract,
             IceikaCombat::onClick,
             AltarLogic.Open::onInteract,
+            Infusion.Open::onInteract,
             ClockGuard::onInteract,
             DivineRPGExtended.proxy::interactClient); // client-only clicks (ClientProxy)
     }
@@ -227,7 +229,8 @@ public class PlayerActions {
     public void placeBlock(BlockEvent.PlaceEvent e) {
         Steps.run(e,
             TorchWards::onPlace,
-            IceikaDecor.Events::onPlace);
+            IceikaDecor.Events::onPlace,
+            FurnaceRoles::onPlace);
     }
 
     @SubscribeEvent

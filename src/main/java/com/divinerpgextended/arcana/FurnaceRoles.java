@@ -32,6 +32,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.world.ChunkEvent;
+import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.DreUtil;
@@ -161,7 +163,7 @@ public class FurnaceRoles {
         /** [doubling, speed] for reading only: the same as {@link #at}, without building a key string. */
         int[] peek(int x, int y, int z) {
             if (byPos == null) {
-                byPos = new java.util.HashMap<Long, int[]>();
+                byPos = new HashMap<Long, int[]>();
                 for (Object k : data.func_150296_c()) {
                     int[] a = data.getIntArray((String) k);
                     if (a.length != 2) continue;
@@ -239,27 +241,63 @@ public class FurnaceRoles {
     private static final Map<TileEntity, ItemStack> LAST_IN = new WeakHashMap<TileEntity, ItemStack>(), LAST_OUT = new WeakHashMap<TileEntity, ItemStack>();
 
     /**
-     * Divine furnaces that ticked in the current tick of their world, in tick order (the order of the world's tile entity list), by
-     * dimension. Filled by {@link #ticked}, emptied at the end of the world tick: the world's whole tile entity list is not walked.
+     * The Divine furnaces (TileEntityModFurnace with the Extractor, TileEntityInfiniteFurnace) loaded in each server world: found in a chunk
+     * when it loads, when a player places one, and by a walk over the world's tile entities every {@link #RESCAN} ticks (furnaces put
+     * there by a structure, a command or another mod, which no event announces); dropped when their chunk unloads or they turn invalid
+     * (broken). Loaded furnaces tick every world tick, so this is the set DivineRPG's furnaces ticked in, without walking the world's
+     * whole tile entity list every tick.
      */
-    private static final Map<Integer, Set<TileEntity>> TICKED = new HashMap<Integer, Set<TileEntity>>();
+    private static final Map<World, Set<TileEntity>> KNOWN = new WeakHashMap<World, Set<TileEntity>>();
+    static final int RESCAN = 200;
 
-    /** From updateEntity of the Divine furnaces (TileEntityModFurnace, TileEntityInfiniteFurnace, TileEntityExtractor), both sides. */
-    public static void ticked(TileEntity te) {
-        World w = te.getWorldObj();
-        if (w == null || w.isRemote) return;
-        Set<TileEntity> s = TICKED.get(w.provider.dimensionId);
-        if (s == null) TICKED.put(w.provider.dimensionId, s = new LinkedHashSet<TileEntity>());
-        s.add(te);
+    private static Set<TileEntity> known(World w) {
+        Set<TileEntity> s = KNOWN.get(w);
+        if (s == null) KNOWN.put(w, s = new LinkedHashSet<TileEntity>());
+        return s;
     }
 
+    public static void onChunkLoad(ChunkEvent.Load e) {
+        if (e.world.isRemote) return;
+        for (Object o : e.getChunk().chunkTileEntityMap.values()) if (isFurnace((TileEntity) o)) known(e.world).add((TileEntity) o);
+    }
+
+    public static void onChunkUnload(ChunkEvent.Unload e) {
+        Set<TileEntity> s = e.world.isRemote ? null : KNOWN.get(e.world);
+        if (s == null || s.isEmpty()) return;
+        for (Object o : e.getChunk().chunkTileEntityMap.values()) s.remove(o);
+    }
+
+    /** A player placed a block: a Divine furnace is known from now on (if the placement is undone, the furnace turns invalid and is dropped). */
+    public static void onPlace(BlockEvent.PlaceEvent e) {
+        if (e.world.isRemote) return;
+        TileEntity te = e.world.getTileEntity(e.x, e.y, e.z);
+        if (te != null && isFurnace(te)) known(e.world).add(te);
+    }
+
+    public static void onWorldUnload(WorldEvent.Unload e) {
+        KNOWN.remove(e.world);
+    }
+
+    /** The known set becomes exactly the Divine furnaces among the world's loaded tile entities. */
+    private static void rescan(World w) {
+        Set<TileEntity> s = new LinkedHashSet<TileEntity>();
+        for (Object o : w.loadedTileEntityList) if (isFurnace((TileEntity) o) && !((TileEntity) o).isInvalid()) s.add((TileEntity) o);
+        if (s.isEmpty()) KNOWN.remove(w);
+        else KNOWN.put(w, s);
+    }
+
+    /** At the end of the world tick, after the furnaces ticked: speed modules, then the bonus for what each smelted since the last tick. */
     public static void onWorldTick(TickEvent.WorldTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.world.isRemote) return;
-        Set<TileEntity> ticked = TICKED.remove(e.world.provider.dimensionId);
-        if (ticked != null) {
+        Set<TileEntity> furnaces = KNOWN.get(e.world);
+        if (furnaces != null) {
             Modules mods = null;
-            for (TileEntity te : ticked) {
-                if (te.getWorldObj() != e.world || !isFurnace(te) || te.isInvalid()) continue;
+            for (Iterator<TileEntity> it = furnaces.iterator(); it.hasNext();) {
+                TileEntity te = it.next();
+                if (te.getWorldObj() != e.world || te.isInvalid()) {
+                    it.remove();
+                    continue;
+                }
                 if (mods == null) mods = Modules.get(e.world);
                 int[] a = mods.peek(te.xCoord, te.yCoord, te.zCoord);
                 if (a[1] > 0) speedUp(te, a[1]);
@@ -278,7 +316,10 @@ public class FurnaceRoles {
                 remember(LAST_OUT, te, inv.getStackInSlot(outSlot(te)));
             }
         }
-        if (e.world.getTotalWorldTime() % 200 == 0) cleanup(e.world);
+        if (e.world.getTotalWorldTime() % RESCAN == 0) {
+            cleanup(e.world);
+            rescan(e.world);
+        }
     }
 
     /** Snapshot of a slot: a copy, unless the one from the last tick is the same (no new copy every tick of an idle furnace). */

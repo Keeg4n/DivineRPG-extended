@@ -7,6 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
@@ -14,6 +15,7 @@ import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Boss lairs of the twilight dimensions - they hang above the islands on their own patch of land, the spot is computed from the seed (one per
@@ -171,12 +173,25 @@ public class WorldGenNests implements IWorldGenerator {
 
     /**
      * Above the Skythern temple island the sky is open, and the surface there is the temple itself: Skythern trees (they are planted at the height of
-     * the surface) would grow on the colonnade and the cornice. They don't belong here.
+     * the surface) would grow on the colonnade and the cornice. They don't belong here - within {@link Temple#R_ISLAND} + 10 of the center.
+     * Through Forge's DecorateBiomeEvent.Decorate TREE (block coordinates of the chunk corner, as vanilla's BiomeDecorator), for a DivineRPG
+     * build whose Skythern provider posts it; DivineRPG 1.4.1.5 posts none, then the trees grow and the temple's own build and
+     * {@link ColumnStructure#clean} clear what stands in its open sky. The event names only the chunk: its trees stand up to 23 blocks from
+     * the middle of its population area (chunk * 16 + rand(16), 8 further in a build that shifts them), so that much more counts.
      */
-    public static boolean templeIsland(World w, int x, int z) {
-        if (!Realm.SKYTHERN.is(w)) return false;
-        int[] c = nearest(w.getSeed(), w.provider.dimensionId, x, z);
-        return c != null && (x - c[0]) * (x - c[0]) + (z - c[2]) * (z - c[2]) <= (Temple.R_ISLAND + 10) * (Temple.R_ISLAND + 10);
+    public static final class TempleGuard {
+
+        static final int ISLAND = Temple.R_ISLAND + 10, SPAN = 23;
+
+        private TempleGuard() {}
+
+        public static void onDecorate(DecorateBiomeEvent.Decorate e) {
+            if (e.type != DecorateBiomeEvent.Decorate.EventType.TREE || !Realm.SKYTHERN.is(e.world)) return;
+            int x = e.chunkX + 16, z = e.chunkZ + 16;
+            int[] c = nearest(e.world.getSeed(), e.world.provider.dimensionId, x, z);
+            if (c != null && (x - c[0]) * (x - c[0]) + (z - c[2]) * (z - c[2]) <= (ISLAND + SPAN) * (ISLAND + SPAN))
+                e.setResult(Event.Result.DENY);
+        }
     }
 
     public static ColumnStructure shape(TwilightWorld tw, int[] c) {

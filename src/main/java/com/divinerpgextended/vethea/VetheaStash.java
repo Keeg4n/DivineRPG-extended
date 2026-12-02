@@ -6,65 +6,29 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.EnumChatFormatting;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
-import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.PlayerData;
-import com.divinerpgextended.core.Trace;
 
-import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * Divine's separate Vethea inventory is not needed for the nightmare (foreign items already work in reverse), and it is unreliable itself:
- * on entering and leaving, the inventory is saved in one copy and loaded from another, old copies are not erased, and the nightmare
- * bed has a shared field on the block. The addon disables it ({@link #disableDivineSwap}) and once returns what Divine
- * managed to lock away.
+ * DivineRPG's separate Vethea inventory (the Nightmare Bed and the Vethea portal swap the inventory into the player's persisted data) is
+ * DivineRPG's own business: the add-on does not touch the swap or the copies it keeps. The nightmare does not need the swap (foreign items
+ * already work in reverse in Vethea), so a server running the nightmare turns the swap off in DivineRPG (a setting of DivineRPG builds
+ * that have it); with the swap on, the nightmare still works, only with the Vethea inventory the swap hands out.
  * <p>
- * Which copy is real: outside Vethea the live inventory is the normal one, so "VetheaInv" holds Vethean items, and
- * "OverworldInv" is an old copy already handed out (we do not touch it, otherwise a dupe). In Vethea it is the opposite. What did not fit waits in
- * "dre_stash" and is handed out when room frees up.
+ * What is left here: items that older versions of the add-on (which returned DivineRPG's locked copies once) left waiting in the
+ * player's data under {@link #STASH} are handed out when room frees up.
  */
 public class VetheaStash {
 
-    private static final Logger LOG = LogManager.getLogger("divinerpgextended");
     private static final String STASH = "dre_stash";
-
-    /**
-     * Whether DivineRPG's separate Vethea inventory is in use (the Nightmare Bed and the Vethea portal swap the inventory into a saved
-     * copy): only when the nightmare of DivineRPG Extended is turned off.
-     */
-    public static boolean divineSwap() {
-        return !Config.vetheaNightmare;
-    }
-
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (!e.player.worldObj.isRemote) migrate(e.player);
-    }
 
     public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 40 != 0) return;
         if (e.player.isDead || e.player.getHealth() <= 0) return;
         NBTTagCompound ps = PlayerData.peek(e.player);
         if (ps.hasKey(STASH)) give(e.player, ps);
-    }
-
-    /** Return Divine's locked copy at once (once), remove both Divine copies. */
-    private static void migrate(EntityPlayer p) {
-        if (divineSwap()) return; // the separate inventory is enabled deliberately - we do not interfere
-        NBTTagCompound ps = PlayerData.peek(p);
-        if (!ps.hasKey("VetheaInv") && !ps.hasKey("OverworldInv")) return;
-        String real = Realm.VETHEA.is(p.dimension) ? "OverworldInv" : "VetheaInv";
-        NBTTagList locked = ps.getTagList(real, 10);
-        ps.removeTag("VetheaInv");
-        ps.removeTag("OverworldInv");
-        int n = give(p, locked);
-        LOG.info("Vethea: {} - from the separate Divine inventory ({}), {} stacks returned", p.getCommandSenderName(), real, n);
-        if (Trace.on(p)) Trace.note(p, "Divine inventory: returned " + n + " stacks from " + real);
-        if (n > 0) DreUtil.say(p, EnumChatFormatting.LIGHT_PURPLE, "dre.vethea.stash_done");
     }
 
     /**

@@ -40,6 +40,7 @@ import com.divinerpgextended.perk.OverHealth;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.RelicEffects;
+import com.divinerpgextended.portal.PortalEntry;
 import com.divinerpgextended.trinket.DoubleJump;
 import com.divinerpgextended.trinket.TrinketEffects;
 import com.divinerpgextended.vethea.NightmareBaubles;
@@ -87,6 +88,7 @@ public class Ticks {
         RangedRoles.onBowTick(e);
         BlockBurrow.Convert.onTick(e);
         WorldGates.onPlayerTick(e);
+        PortalEntry.onTick(e); // after WorldGates: its pause before a closed world comes first
         OverHealth.onTick(e);
         IceikaCombat.onPlayerTick(e);
         ColdHandler.onPlayerTick(e);

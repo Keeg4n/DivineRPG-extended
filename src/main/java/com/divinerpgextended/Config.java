@@ -405,7 +405,7 @@ public class Config {
         lowRankNoDrops = cfg.getBoolean("lowRankNoDrops", Configuration.CATEGORY_GENERAL, lowRankNoDrops,
             "A Divine mob killed by a player below the required rank drops no loot or experience (it can be killed, but not farmed)");
         warnVetheaInventory = cfg.getBoolean("warnVetheaInventory", Configuration.CATEGORY_GENERAL,
-            warnVetheaInventory, "Warn in the log if the separate Vethea inventory is enabled in Divine");
+            warnVetheaInventory, "While the Vethea nightmare is on, remind in the log to turn DivineRPG's separate Vethea inventory off in DivineRPG's config");
         String fish = "fishing";
         fishingRelics = cfg.getBoolean("fishingRelics", fish, fishingRelics,
             "Fishing relics: a rare catch like the Nightmare Drill in Vethea. false - not caught at all");
