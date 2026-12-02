@@ -6,6 +6,7 @@ import static org.junit.Assert.fail;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
@@ -19,6 +20,8 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 import net.minecraft.launchwrapper.IClassTransformer;
+import net.minecraft.launchwrapper.Launch;
+import net.minecraft.launchwrapper.LaunchClassLoader;
 
 import org.apache.commons.io.IOUtils;
 import org.junit.BeforeClass;
@@ -41,16 +44,20 @@ import org.objectweb.asm.tree.analysis.BasicVerifier;
  * <p>
  * Jars come from the {@code dre.testJars} path list (jars or folders, searched recursively; Gradle sets it from {@code -PtestJars},
  * by default {@code libs}), each checked on its own. Targets in Minecraft and Forge are not checked: the coremod sees them with
- * obfuscated names that only a running game has, and 1.7.10 no longer changes.
+ * obfuscated names that only a running game has, and 1.7.10 no longer changes. The DivineRPG targets are checked against the real
+ * DivineRPG jar (the modpack's mods folder); the Goggles patch, which applies only with Thaumcraft, is expected when a scanned jar has it.
  */
 public class TransformerTargetsTest {
 
     /** Transformer (simple name) -> classes it must change in every scanned jar that has them. */
     private static final Map<String, List<String>> TARGETS = new LinkedHashMap<String, List<String>>();
+    /** Patches its target only when Thaumcraft is installed (it asks the launch class loader). */
+    private static final String GOGGLES = "GogglesTransformer";
 
     static {
         // DivineRPG
         need("ArcanaTransformer", "net.divinerpg.utils.events.ArcanaHelper", "net.divinerpg.utils.events.ClientTicker", "net.divinerpg.client.ArcanaRenderer");
+        need(GOGGLES, "net.divinerpg.items.base.ItemDivineArmor");
         // other mods of the modpack
         need("AreaBreakTransformer", "WayofTime.alchemicalWizardry.common.items.BoundPickaxe", "WayofTime.alchemicalWizardry.common.items.BoundAxe",
             "WayofTime.alchemicalWizardry.common.items.BoundShovel", "vazkii.botania.common.item.equipment.tool.ToolCommons",
@@ -78,6 +85,10 @@ public class TransformerTargetsTest {
     @BeforeClass
     public static void runChain() throws Exception {
         for (String p : System.getProperty("dre.testJars", "libs").split(File.pathSeparator)) collect(new File(p));
+        // the Goggles patch asks the launch class loader whether Thaumcraft is installed: here it sees the scanned jars
+        List<URL> urls = new ArrayList<URL>();
+        for (File j : JARS) urls.add(j.toURI().toURL());
+        Launch.classLoader = new LaunchClassLoader(urls.toArray(new URL[0]));
         for (String name : new DreCorePlugin().getASMTransformerClass()) {
             if (name.startsWith(Dump.class.getName())) continue;
             CHAIN.add((IClassTransformer) Class.forName(name).newInstance());
@@ -206,10 +217,12 @@ public class TransformerTargetsTest {
         List<String> missed = new ArrayList<String>();
         StringBuilder report = new StringBuilder();
         Set<String> seen = new TreeSet<String>();
+        boolean thaumcraft = Launch.classLoader.getResource("thaumcraft/api/IGoggles.class") != null;
         for (File jar : PRESENT.keySet()) {
             Map<String, Set<String>> changed = CHANGED.get(jar);
             int n = 0;
             for (Map.Entry<String, List<String>> t : TARGETS.entrySet()) {
+                if (GOGGLES.equals(t.getKey()) && !thaumcraft) continue; // built-in goggles exist only with Thaumcraft
                 for (String cls : t.getValue()) {
                     if (!has(jar, cls)) continue;
                     seen.add(t.getKey() + " " + cls);
