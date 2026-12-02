@@ -23,8 +23,8 @@ import net.minecraftforge.event.entity.player.ArrowNockEvent;
 
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
-import com.divinerpgextended.perk.Ammo;
-import com.divinerpgextended.perk.RelicEffects;
+import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.weapon.RelicEffects;
 import com.divinerpgextended.world.twilight.WorldWeather;
 
 import cpw.mods.fml.relauncher.Side;
@@ -33,7 +33,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Storm Bow (Wildwood reliquary): shoots like Divine's Wildwood bow (the same Wildwood arrows and damage 6-16), does not
  * break. In a Wildwood downpour (and in any rain) every arrow strikes the target with lightning, otherwise - every {@link #EVERY}-th: lightning at
- * the point of impact and +{@link #BONUS} damage to the target ({@link com.divinerpgextended.perk.RelicEffects}).
+ * the point of impact and +{@link #BONUS} damage to the target ({@link com.divinerpgextended.weapon.RelicEffects}).
  */
 public class ItemStormBow extends ItemBow {
 

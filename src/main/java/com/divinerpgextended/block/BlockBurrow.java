@@ -13,7 +13,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;

@@ -36,7 +36,7 @@ import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.client.GuiBestiary;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
-import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;

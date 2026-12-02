@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.entity.EntityRockfall;
-import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.weapon.MeleeRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**

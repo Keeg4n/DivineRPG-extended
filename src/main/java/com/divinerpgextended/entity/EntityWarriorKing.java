@@ -24,7 +24,7 @@ import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 

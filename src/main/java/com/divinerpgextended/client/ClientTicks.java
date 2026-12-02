@@ -1,9 +1,9 @@
 package com.divinerpgextended.client;
 
 import com.divinerpgextended.block.BlockDreamWater;
-import com.divinerpgextended.boss.EnderGear;
-import com.divinerpgextended.perk.Satiety;
+import com.divinerpgextended.gear.EnderGear;
 import com.divinerpgextended.trinket.DoubleJump;
+import com.divinerpgextended.wanderer.Satiety;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;

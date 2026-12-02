@@ -39,10 +39,10 @@ import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.dummy.DummyGhost;
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;

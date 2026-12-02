@@ -105,7 +105,7 @@ public final class TwilightCrafts {
 
     /**
      * The previous world's set of the chain (before Eden - divine): no longer goes into the armor craft, at home it gives a half-step
-     * ({@link com.divinerpgextended.perk.HomeArmor}).
+     * ({@link com.divinerpgextended.gear.HomeArmor}).
      */
     public static Item[] prevArmor(TwilightWorld w) {
         if (w == TwilightWorld.EDEN) return DivineSet.DIVINE.pieces();

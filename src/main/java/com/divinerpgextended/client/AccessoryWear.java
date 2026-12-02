@@ -23,9 +23,9 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.accessory.WearData;
 import com.divinerpgextended.core.ItemData;
-import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 /**
  * Accessories are visible on the body: items from the sockets of worn armor are drawn over the player model (and other

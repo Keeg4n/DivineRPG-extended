@@ -3,7 +3,7 @@ package com.divinerpgextended.asm.hooks;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.Item;
 
-import com.divinerpgextended.perk.Ammo;
+import com.divinerpgextended.ranged.Ammo;
 
 /** Calls from the vanilla bow patched by {@link com.divinerpgextended.asm.AmmoTransformer}: the same rules as DivineRPG's shooters ({@link Ammo}). */
 public final class AmmoHooks {

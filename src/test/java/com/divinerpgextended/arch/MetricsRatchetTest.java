@@ -447,7 +447,7 @@ public class MetricsRatchetTest {
             while (m.find()) todo.add(new Object[] { s, m.end(), SourceTree.blockEnd(s.bare, m.end()), depth });
         }
 
-        /** The add-on files a qualifier names ("perk.RangedRoles.", "AnvilWork.Events.", "...proxy." - both proxies). */
+        /** The add-on files a qualifier names ("ranged.RangedRoles.", "AnvilWork.Events.", "...proxy." - both proxies). */
         private static List<Source> resolve(Source from, String qualifier) throws IOException {
             List<String> seg = new ArrayList<String>();
             for (String p : qualifier.split("\\.")) if (!p.trim().isEmpty()) seg.add(p.trim());

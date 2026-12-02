@@ -9,8 +9,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.boss.AyeracoHorde;
-import com.divinerpgextended.boss.EnderColors;
-import com.divinerpgextended.boss.EnderGear;
+import com.divinerpgextended.gear.EnderColors;
+import com.divinerpgextended.gear.EnderGear;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

@@ -22,7 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Soul Harvest (Mortum reliquary): a sword on Divine's Mortum material, does not break. Each kill with it gives a soul (up to {@link #MAX}),
  * each soul is +{@link #PER_SOUL} damage; without kills souls dissipate one per {@link #DECAY_TICKS} ticks. At a full supply
  * the next hit spends all souls on a soul blast: {@link #BLAST_SHARE} of the hit's damage to all mobs around (radius
- * {@link #BLAST_RADIUS}), does not touch players or other people's pets ({@link com.divinerpgextended.perk.RelicEffects}).
+ * {@link #BLAST_RADIUS}), does not touch players or other people's pets ({@link com.divinerpgextended.weapon.RelicEffects}).
  */
 public class ItemSoulHarvest extends ItemSword {
 

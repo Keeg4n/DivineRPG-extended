@@ -46,11 +46,11 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.cold.ColdHandler;
-import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.magic.ArcanaReserve;
-import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.progress.ProgressSpawns;
+import com.divinerpgextended.ranged.Ammo;
 import com.divinerpgextended.vethea.Nightmare;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

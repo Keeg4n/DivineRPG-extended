@@ -27,7 +27,7 @@ import com.divinerpgextended.boss.ArenaCalm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.VetheaFloors;

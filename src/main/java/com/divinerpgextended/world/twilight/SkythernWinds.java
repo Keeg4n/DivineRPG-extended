@@ -16,8 +16,8 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.entity.mini.EntityMiniBoss;
-import com.divinerpgextended.perk.ArmorSets;
-import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.gear.ArmorSets;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.Nightmare;
 

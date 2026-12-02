@@ -21,10 +21,10 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemTomahawk;
 import com.divinerpgextended.magic.AnchorSummons;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModItems;
 
 /**

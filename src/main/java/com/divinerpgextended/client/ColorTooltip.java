@@ -13,11 +13,11 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.boss.KingRace;
-import com.divinerpgextended.perk.ColdMobs;
-import com.divinerpgextended.perk.ColorGear;
-import com.divinerpgextended.perk.CorruptedGear;
-import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.cold.ColdMobs;
+import com.divinerpgextended.gear.ColorGear;
+import com.divinerpgextended.gear.CorruptedGear;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.weapon.MeleeRoles;
 import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -49,14 +49,14 @@ public class ColorTooltip {
         if (ColdMobs.isHellWeapon(it)) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal("dre.tooltip.hell_vs_cold"));
         if (e.itemStack.getItem() == VanillaItemsWeapons.bedrockSword) e.toolTip.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.tooltip.bedrock_sword"));
         if (e.itemStack.getItem() == VanillaItemsWeapons.bedrockMaul) e.toolTip.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.tooltip.bedrock_maul"));
-        // Nether ranged weapons - the role ({@link com.divinerpgextended.boss.NetherArsenal})
+        // Nether ranged weapons - the role ({@link com.divinerpgextended.ranged.NetherArsenal})
         if (it == VanillaItemsWeapons.ghastCannon) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal("dre.tooltip.ghast_cannon"));
         if (it == VanillaItemsWeapons.maelstrom) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal("dre.tooltip.maelstrom"));
         if (it == VanillaItemsWeapons.ghastCannon || it == VanillaItemsWeapons.maelstrom)
             e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal(it == VanillaItemsWeapons.ghastCannon ? "dre.tooltip.reload_ghast" : "dre.tooltip.reload_maelstrom"));
         if (it == IceikaItems.soundOfMusic) e.toolTip.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.tooltip.sound_of_music"));
         if (it == IceikaItems.soundOfCarols) e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.tooltip.sound_of_carols"));
-        // corruption items - darkness items ({@link com.divinerpgextended.perk.CorruptedGear})
+        // corruption items - darkness items ({@link com.divinerpgextended.gear.CorruptedGear})
         if (CorruptedGear.tool(it)) e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal("dre.tooltip.corrupted_tool"));
         if (CorruptedGear.weapon(it)) e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal("dre.tooltip.corrupted_weapon"));
         // against the King of Scorchers ({@link com.divinerpgextended.boss.KingRace})

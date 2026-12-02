@@ -27,6 +27,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.entity.ThroneCombat;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.world.ScorcherPit;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;

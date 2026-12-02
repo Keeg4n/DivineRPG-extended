@@ -111,9 +111,9 @@ import com.divinerpgextended.magic.EntitySummonFrost;
 import com.divinerpgextended.magic.EntitySummonScorcher;
 import com.divinerpgextended.magic.EntitySummonShark;
 import com.divinerpgextended.magic.EntitySummonSlime;
-import com.divinerpgextended.perk.FrostBite;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.DoubleJump;
+import com.divinerpgextended.weapon.FrostBite;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;

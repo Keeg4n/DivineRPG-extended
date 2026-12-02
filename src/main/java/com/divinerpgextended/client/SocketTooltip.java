@@ -19,8 +19,8 @@ import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.magic.ArcaneSummons;
-import com.divinerpgextended.perk.Ammo;
-import com.divinerpgextended.perk.Scythe;
+import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.weapon.Scythe;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

@@ -10,7 +10,7 @@ import net.minecraft.world.chunk.storage.AnvilChunkLoader;
 import net.minecraft.world.chunk.storage.IChunkLoader;
 import net.minecraft.world.gen.ChunkProviderServer;
 
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 import com.divinerpgextended.world.twilight.WorldGenTwilightFeatures;
 

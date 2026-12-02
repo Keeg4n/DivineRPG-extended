@@ -22,8 +22,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import com.divinerpgextended.DreTab;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.client.TorchFX;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.progress.ProgressSpawns;
 import com.divinerpgextended.registry.ModBlocks;
 

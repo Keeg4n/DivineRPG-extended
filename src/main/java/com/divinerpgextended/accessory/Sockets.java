@@ -15,12 +15,12 @@ import net.minecraft.nbt.NBTTagList;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.ItemData;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 /**
  * Accessory sockets in armor. Only the Wanderer Anvil ({@link com.divinerpgextended.station.AnvilLogic}) inserts and removes them:

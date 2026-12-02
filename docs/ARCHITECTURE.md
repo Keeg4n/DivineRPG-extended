@@ -189,7 +189,7 @@ sees Divine as a library and works through Forge events, the access transformer 
   `vethea/VetheaCombat`) follow it. See "Temporary bridges" in `docs/asm-patches.md`.
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
-  bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `perk/ArmorSets` applies
+  bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `gear/ArmorSets` applies
   every full-set bonus. When it is not found, a warning is logged and the add-on's set steps stand down, so Divine's own numbers
   apply and nothing counts twice. `DivineBoundaryTest.DIVINE_HANDLERS_OFF` lists the Divine handlers taken off.
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
@@ -216,7 +216,7 @@ sees Divine as a library and works through Forge events, the access transformer 
 ## Bukkit
 
 On a hybrid server the add-on asks the region and claim plugins before its own block placing and removal, weapon and armor effects
-on players and peaceful creatures, and fast teleports (`perk/Protection`, `portal/TeleportGuard`). It never needs Bukkit to build or
+on players and peaceful creatures, and fast teleports (`claims/Protection`, `claims/TeleportGuard`). It never needs Bukkit to build or
 run: `compat/Bukkit` chooses one route at the first question (`Bukkit.Route`) and logs it in postInit ("Claims: ..."):
 
 | Route | When | How |
@@ -266,7 +266,7 @@ A static collection is only a cache. When its key (or element) is a World, an En
 in memory, so it is either weak or swept:
 
 - weak: `new WeakHashMap<...>()`, `new MapMaker().weakKeys().makeMap()`, `Collections.newSetFromMap(new WeakHashMap<...>())`;
-- swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `perk/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
+- swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `weapon/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
   `AnchorSummons`, `AyeracoHorde`, `WatcherHunt`), of `ClientProxy.worldUnloadClient` (`FrostBite.CLIENT`, `DoubleJump` carpets,
   `GuiBestiary` models) or of the logout listeners of `PlayerSessions`.
 
@@ -317,8 +317,8 @@ client/. `PackageRulesTest` lists today's exceptions; the list only shrinks.
 not the full name in the code. `MetricsRatchetTest` counts the full names left (`fqn_names`); there are thousands from older code,
 and the number only goes down.
 
-**Protected regions.** A mechanic that breaks or places blocks, hits an area or teleports asks `perk/Protection` (`canBuild`,
-`canBreak`, `spare`) or `portal/TeleportGuard` first.
+**Protected regions.** A mechanic that breaks or places blocks, hits an area or teleports asks `claims/Protection` (`canBuild`,
+`canBreak`, `spare`) or `claims/TeleportGuard` first.
 
 ## The ratchet
 

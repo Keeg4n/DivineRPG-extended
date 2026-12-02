@@ -9,13 +9,13 @@ import net.minecraft.util.StatCollector;
 
 import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.item.ArmorCore;
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.AnvilLogic;
-import com.divinerpgextended.world.ArmorTier;
+import com.divinerpgextended.wanderer.ArmorCore;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ArmorTier;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;

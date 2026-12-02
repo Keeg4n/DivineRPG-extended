@@ -14,15 +14,15 @@ import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.halite.Halite;
-import com.divinerpgextended.item.ArmorCore;
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
-import com.divinerpgextended.perk.Ammo;
-import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.ranged.Ammo;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.ArmorTier;
+import com.divinerpgextended.wanderer.ArmorCore;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ArmorTier;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
+import com.divinerpgextended.wanderer.Perk;
 
 /**
  * Rules of the Wanderer Anvil. Slots: 0-3 armor, 4-7 donor (parts in any order), 8 fuel.
@@ -31,7 +31,7 @@ import com.divinerpgextended.world.ArmorTier;
  * <li>Wanderer set + final set in the donor + this set's plate in the fuel -> new core (the same set with other fuel is a regular perk, if any);</li>
  * <li>Wanderer set R(n) + armor set of the next world tier -> R(n+1) (tempering R2-R7);</li>
  * <li>Wanderer set R7 + Crown property set (Angelic, Vemos, Korma) + Spirit of the Universe -> R8 with this Crown (for Lady Luna); on R8 the same
- * set with arlemite changes the Crown ({@link com.divinerpgextended.item.ArmorCrown});</li>
+ * set with arlemite changes the Crown ({@link com.divinerpgextended.wanderer.ArmorCrown});</li>
  * <li>Wanderer set + perk donor set -> perk into a free slot;</li>
  * <li>any armor parts with sockets + accessories in the donor -> accessories are embedded ({@link Sockets}), the price is experience levels;
  * a click on an occupied socket - the accessory comes out into a free donor slot (free);</li>

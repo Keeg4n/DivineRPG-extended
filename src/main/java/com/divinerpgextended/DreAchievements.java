@@ -28,12 +28,12 @@ import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.Rod;
-import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;

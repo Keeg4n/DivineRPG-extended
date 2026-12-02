@@ -123,7 +123,7 @@ public class Accessories implements IInventory {
         return Sockets.wears(p, t);
     }
 
-    /** Client: something lies in the old slots of its own player (sent by the server, {@link com.divinerpgextended.perk.RangedRoles.QuiverSync}). */
+    /** Client: something lies in the old slots of its own player (sent by the server, {@link com.divinerpgextended.ranged.RangedRoles.QuiverSync}). */
     public static boolean clientLeftovers;
 
     /** Something is left in the old slots (the tab is visible until it is taken out). */

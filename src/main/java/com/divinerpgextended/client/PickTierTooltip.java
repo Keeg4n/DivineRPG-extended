@@ -5,8 +5,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.perk.MiningTiers;
-import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.mining.MiningTiers;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

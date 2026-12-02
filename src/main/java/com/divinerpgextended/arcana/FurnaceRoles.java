@@ -37,7 +37,7 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;

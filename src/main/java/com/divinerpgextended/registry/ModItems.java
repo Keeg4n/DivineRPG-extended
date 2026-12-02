@@ -88,7 +88,6 @@ import com.divinerpgextended.item.ItemTomahawk;
 import com.divinerpgextended.item.ItemTrophy;
 import com.divinerpgextended.item.ItemTsunamiBow;
 import com.divinerpgextended.item.ItemTwilightMaterial;
-import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.item.ItemWandererClock;
 import com.divinerpgextended.item.ItemWandererEgg;
 import com.divinerpgextended.item.ItemWorldKey;
@@ -106,6 +105,7 @@ import com.divinerpgextended.magic.ItemArcanePotion;
 import com.divinerpgextended.magic.ItemMageStaff;
 import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.vethea.DreamItem;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;

@@ -21,7 +21,7 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.perk.MiningGuard;
+import com.divinerpgextended.mining.MiningGuard;
 import com.divinerpgextended.progress.ProgressSync;
 
 import cpw.mods.fml.relauncher.Side;
@@ -95,7 +95,7 @@ public class ItemArcanePick extends ItemPickaxe {
 
     /**
      * Unbreakable Arcana blocks are breakable, but only with this pickaxe (BreakSpeed, BreakEvent). Their hardness stays infinite, as
-     * in Divine: other diggers and pistons do not take them; the player's breaking sees {@link #HARDNESS} ({@link com.divinerpgextended.perk.MiningGuard}).
+     * in Divine: other diggers and pistons do not take them; the player's breaking sees {@link #HARDNESS} ({@link com.divinerpgextended.mining.MiningGuard}).
      */
     public static void makeBreakable() {
         for (Block b : locked()) {

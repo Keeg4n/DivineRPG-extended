@@ -5,9 +5,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.core.Net;
-import com.divinerpgextended.perk.Ammo;
-import com.divinerpgextended.perk.AmmoLoad;
-import com.divinerpgextended.perk.ThrowStack;
+import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.ranged.AmmoLoad;
+import com.divinerpgextended.ranged.ThrowStack;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

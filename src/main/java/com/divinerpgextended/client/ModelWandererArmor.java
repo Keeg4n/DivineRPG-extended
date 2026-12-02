@@ -19,8 +19,8 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 /**
  * Wanderer armor look by tier R1-R7, the first tier core and the Crown R8: mesh and atlas from tools/wanderer_armor.py. The pose is like the player's armor (ModelBiped

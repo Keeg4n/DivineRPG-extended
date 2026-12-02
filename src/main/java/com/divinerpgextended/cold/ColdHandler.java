@@ -29,13 +29,13 @@ import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
-import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.magic.ArcaneEffects;
-import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.trinket.TrinketEffects;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.Perk;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

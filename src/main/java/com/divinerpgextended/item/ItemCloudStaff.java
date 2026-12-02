@@ -15,8 +15,8 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.block.BlockCloud;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.ItemData;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -26,7 +26,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Cloud Staff (Skythern reliquary): right click - a 3 x 3 cloud platform for {@link BlockCloud#TEMP_TICKS} ticks (30 s) under
  * the feet (in the air - catches a fall), and if the ground underfoot is solid - {@link #AHEAD} blocks forward at floor level (a bridge across a
  * chasm). Clouds are placed only into emptiness and only where the player may build (someone else's claim - no,
- * {@link com.divinerpgextended.perk.Protection#canBuild}); falling onto a cloud does not hurt. Cooldown {@link #COOLDOWN} ticks
+ * {@link com.divinerpgextended.claims.Protection#canBuild}); falling onto a cloud does not hurt. Cooldown {@link #COOLDOWN} ticks
  * (a bar on the item).
  */
 public class ItemCloudStaff extends Item {

@@ -20,7 +20,7 @@ import net.minecraftforge.common.util.EnumHelper;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.item.ToolInfo;
-import com.divinerpgextended.perk.MiningGuard;
+import com.divinerpgextended.mining.MiningGuard;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

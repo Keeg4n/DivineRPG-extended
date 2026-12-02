@@ -134,7 +134,7 @@ public class DivineBoundaryTest {
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full
-     * names: the armor set handler (perk/ArmorSets).
+     * names: the armor set handler (gear/ArmorSets).
      */
     static final List<String> DIVINE_HANDLERS_OFF = Arrays.asList("net.divinerpg.utils.events.EventArmorFullSet");
 

@@ -13,7 +13,7 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 /**
- * Breaking by a player takes the real durability of protected blocks ({@link com.divinerpgextended.perk.MiningGuard}): in
+ * Breaking by a player takes the real durability of protected blocks ({@link com.divinerpgextended.mining.MiningGuard}): in
  * ForgeHooks.blockStrength the Block.getBlockHardness read is replaced with a MiningGuard.real call. This is the only read of
  * durability in the method; there are no other calls with such arguments there, so the name is not checked (it differs between the environment and the game).
  */
@@ -35,7 +35,7 @@ public class MiningGuardTransformer implements IClassTransformer, Opcodes {
                     if (in.getOpcode() != INVOKEVIRTUAL) continue;
                     MethodInsnNode c = (MethodInsnNode) in;
                     if (!c.desc.matches("\\(L[^;]+;III\\)F")) continue;
-                    MethodInsnNode rep = new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/perk/MiningGuard", "real",
+                    MethodInsnNode rep = new MethodInsnNode(INVOKESTATIC, "com/divinerpgextended/mining/MiningGuard", "real",
                         "(Lnet/minecraft/block/Block;Lnet/minecraft/world/World;III)F", false);
                     m.instructions.set(c, rep);
                     in = rep;

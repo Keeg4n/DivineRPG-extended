@@ -7,9 +7,9 @@ import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.DreTab;
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 import codechicken.nei.ItemList;
 import codechicken.nei.ItemSorter;

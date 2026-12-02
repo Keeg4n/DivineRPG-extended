@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.boss.BossMinions;
-import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.world.twilight.MortumAfterlife;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

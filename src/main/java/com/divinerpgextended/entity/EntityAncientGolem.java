@@ -25,8 +25,8 @@ import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.HomeArmor;
-import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.gear.HomeArmor;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 

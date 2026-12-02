@@ -7,7 +7,7 @@ import net.minecraft.world.World;
 
 /**
  * Weapon lightning (Strike Serenade, Storm Sword, Storm Bow): hits enemies and other players where PvP is allowed, but not the one who summoned it
- * ({@link com.divinerpgextended.perk.EarlyWeapons#onStruck}),
+ * ({@link com.divinerpgextended.weapon.EarlyWeapons#onStruck}),
  * does not burn loot and experience on the ground and does not ignite blocks. Minecraft lightning places fire in the constructor and on every flash
  * - we look at where there was no fire before it and put out the new one in the same place.
  */

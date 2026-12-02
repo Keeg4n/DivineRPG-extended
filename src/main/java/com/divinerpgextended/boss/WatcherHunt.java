@@ -30,6 +30,7 @@ import net.minecraftforge.event.world.WorldEvent;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.entity.EntityWatcherEye;
 import com.divinerpgextended.entity.ThroneCombat;
+import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.world.ScorcherPit;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
@@ -73,7 +74,7 @@ public class WatcherHunt {
 
     /** The weapons best for hitting the Watcher at point blank: End swords (of any color) and Bedrock sword and maul. */
     public static boolean ramBreaker(Item i) {
-        return com.divinerpgextended.perk.EnderGear.enderSword(new ItemStack(i)) || i == VanillaItemsWeapons.bedrockSword
+        return com.divinerpgextended.weapon.EnderGear.enderSword(new ItemStack(i)) || i == VanillaItemsWeapons.bedrockSword
             || i == VanillaItemsWeapons.bedrockMaul;
     }
 

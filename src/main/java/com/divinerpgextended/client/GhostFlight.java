@@ -3,9 +3,9 @@ package com.divinerpgextended.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.vethea.Nightmare;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;

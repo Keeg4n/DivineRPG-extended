@@ -23,8 +23,8 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.realm.Realm;
 
 /**

@@ -20,11 +20,11 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.entity.EntityRockfall;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.perk.HomeArmor;
-import com.divinerpgextended.perk.MeleeRoles;
-import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.PerkEffects;
+import com.divinerpgextended.weapon.MeleeRoles;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

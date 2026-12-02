@@ -26,11 +26,11 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
-import com.divinerpgextended.item.ArmorCrown;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.eventhandler.Event;
 

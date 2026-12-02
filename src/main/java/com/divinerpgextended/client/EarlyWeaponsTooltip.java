@@ -11,8 +11,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.perk.EarlyWeapons;
-import com.divinerpgextended.perk.ThrowStack;
+import com.divinerpgextended.ranged.ThrowStack;
+import com.divinerpgextended.weapon.EarlyWeapons;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

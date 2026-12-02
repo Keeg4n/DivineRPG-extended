@@ -15,8 +15,8 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.perk.FrostBite;
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.weapon.FrostBite;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -28,7 +28,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * body.</li>
  * <li>Stars of the star staffs fall at the point under the aim and miss a walking mob: they slide toward the nearest enemy within
  * {@link #STAR_R} blocks of the landing point.</li>
- * <li>Ice Serenade: hostile mobs near the impact point freeze at once ({@link com.divinerpgextended.perk.FrostBite#freezeNow}).</li>
+ * <li>Ice Serenade: hostile mobs near the impact point freeze at once ({@link com.divinerpgextended.weapon.FrostBite#freezeNow}).</li>
  * <li>LaVecor Grenade: in Divine only an explosion with no damage to nearby creatures; now also an arcane hit {@link #GRENADE_DMG} within
  * {@link #GRENADE_R} blocks.</li>
  * </ul>

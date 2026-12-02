@@ -12,7 +12,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 
 /**
  * Ice shard of Frost ({@link EntitySummonFrost}): flies straight, arcane damage and slowness ({@link #SLOW} ticks) on hit; no explosion, does

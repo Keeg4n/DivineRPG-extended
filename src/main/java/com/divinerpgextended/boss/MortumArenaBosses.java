@@ -41,8 +41,8 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.entity.EntityShadowBolt;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.MortumArenas;
 

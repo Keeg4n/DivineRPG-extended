@@ -23,7 +23,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.eventhandler.Event;

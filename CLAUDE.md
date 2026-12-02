@@ -50,8 +50,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Network messages are registered only in core/Net; a new one takes a free number.
 - Client-only code lives in client/ (and @SideOnly); common code reaches it through the proxy.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
-- A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (perk/Protection,
-  portal/TeleportGuard). Valuable item and progress actions go to audit/Audit.
+- A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (claims/Protection,
+  claims/TeleportGuard). Valuable item and progress actions go to audit/Audit.
 - Bukkit only through compat/, BukkitEventsLib first: compat/BukkitEventsLib is the only class that names RedServer's library or the
   Bukkit API (compileOnly, never bundled; the Magic client has neither), only compat/Bukkit calls it, on its LIBRARY route, with game
   types, boolean or Object in the signatures (BukkitBoundaryTest). Reflection in compat/Bukkit is the fallback for hybrid servers

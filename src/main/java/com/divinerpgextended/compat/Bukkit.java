@@ -20,7 +20,7 @@ import cpw.mods.fml.common.Loader;
  * when it is installed ({@link BukkitEventsLib}, the only class that names the library or the Bukkit API, loaded only on that route),
  * otherwise the add-on's own reflection below. The WorldGuard pvp flag and {@link HawkEye} are plugin APIs the library does not cover:
  * reflection on both routes. A question either answers or throws, and the caller decides what an action it cannot check means: the
- * claim checks ({@link com.divinerpgextended.perk.Protection}, {@link com.divinerpgextended.portal.TeleportGuard}) refuse it, the audit
+ * claim checks ({@link com.divinerpgextended.claims.Protection}, {@link com.divinerpgextended.claims.TeleportGuard}) refuse it, the audit
  * ({@link HawkEye}) stops writing to the plugin.
  */
 public final class Bukkit {
@@ -150,7 +150,7 @@ public final class Bukkit {
 
     /**
      * The claim checks can be asked: a hybrid server with the library, or one whose Bukkit side answers to reflection (looked up once).
-     * Otherwise only the Forge checks remain ({@link com.divinerpgextended.perk.Protection}).
+     * Otherwise only the Forge checks remain ({@link com.divinerpgextended.claims.Protection}).
      */
     public static synchronized boolean claims() {
         if (claimsChecked) return claims;

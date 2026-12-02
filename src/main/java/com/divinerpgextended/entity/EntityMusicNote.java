@@ -4,7 +4,7 @@ import net.divinerpg.entities.iceika.projectile.EntityMusic;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.boss.NetherArsenal;
+import com.divinerpgextended.ranged.NetherArsenal;
 
 /**
  * The Sound of Music's note as the add-on fires it ({@link NetherArsenal#onMusicUse}): DivineRPG's note (damage, particles, look) that

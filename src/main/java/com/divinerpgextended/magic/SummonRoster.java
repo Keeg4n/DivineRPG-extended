@@ -15,7 +15,7 @@ import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.claims.Protection;
 
 /**
  * One family of summons ({@link AnchorSummons}, the ghosts of {@link ArcaneSummons}): each owner's live summons in call order and the target

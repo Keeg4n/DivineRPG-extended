@@ -40,6 +40,9 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.gear.EnderColors;
+import com.divinerpgextended.gear.EnderGear;
+import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
 import cpw.mods.fml.common.gameevent.TickEvent;

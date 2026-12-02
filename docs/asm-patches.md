@@ -35,15 +35,15 @@ Everything else the add-on does with DivineRPG goes through Forge events, the ac
 
 Divine items the add-on changes go through events (`rules/PlayerActions`): on the server the add-on denies the
 Divine use (`useItem = DENY`) and performs it itself with Divine's logic where its rules differ - loaded ammo of shooters,
-bows, the Corrupted Cannon and La Vekor (`perk/AmmoShots`), music weapons and their notes (`boss/NetherArsenal`), throws
-from gathered stacks (`perk/ThrowStack`), Vethea disks (`vethea/DiskThrow`), the Strike Serenade's lightning
-(`perk/WeaponLightning`), the attractor (`world/twilight/SeaWeapons`); the Ender Scepter and the Teleportation Crystal are
-denied when their destination is pinned or protected (`portal/TeleportGuard`); the Storm Sword's ring is struck by the
+bows, the Corrupted Cannon and La Vekor (`ranged/AmmoShots`), music weapons and their notes (`ranged/NetherArsenal`), throws
+from gathered stacks (`ranged/ThrowStack`), Vethea disks (`vethea/DiskThrow`), the Strike Serenade's lightning
+(`weapon/WeaponLightning`), the attractor (`world/twilight/SeaWeapons`); the Ender Scepter and the Teleportation Crystal are
+denied when their destination is pinned or protected (`claims/TeleportGuard`); the Storm Sword's ring is struck by the
 add-on and Divine's own spend for it refused (through the arcana patch); the arcana potion is drinkable at a full bar and
 gives an effect (`magic/ArcanaRules`).
 
 DivineRPG's armor set handler (`EventArmorFullSet`) is taken off the Forge bus in postInit instead of being patched
-(`perk/ArmorSets.replaceDivine`, through the access transformer line on `EventBus.listeners`): `perk/ArmorSets` applies every
+(`gear/ArmorSets.replaceDivine`, through the access transformer line on `EventBus.listeners`): `gear/ArmorSets` applies every
 full-set bonus (hurt, attack, jump, Eden ore drops), so Divine's shared-fields bug in that class no longer runs. When the handler
 is not found, a warning is logged and the add-on's set steps stand down.
 

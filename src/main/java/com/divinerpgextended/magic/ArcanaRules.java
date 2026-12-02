@@ -17,10 +17,10 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.dummy.DummyGhost;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.Perk;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;

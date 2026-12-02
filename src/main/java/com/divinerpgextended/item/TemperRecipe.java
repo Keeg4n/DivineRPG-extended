@@ -20,8 +20,8 @@ import com.divinerpgextended.world.twilight.TwilightWorld;
  * <li>a dimension armor piece + 2 first materials of the dimension + 2 third ones + a world stone;</li>
  * <li>a dimension bow + 3 first materials (for Eden - sun feathers) + a world stone.</li>
  * </ul>
- * The item is the same, but with the dreTempered marker and a glow. The tempered set and bow - see {@link com.divinerpgextended.perk.HomeArmor}
- * and {@link com.divinerpgextended.perk.HomingArrows}.
+ * The item is the same, but with the dreTempered marker and a glow. The tempered set and bow - see {@link com.divinerpgextended.gear.HomeArmor}
+ * and {@link com.divinerpgextended.ranged.HomingArrows}.
  */
 public class TemperRecipe implements IRecipe {
 

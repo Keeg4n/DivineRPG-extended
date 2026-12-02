@@ -44,8 +44,8 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.Protection;
 
 
 /**

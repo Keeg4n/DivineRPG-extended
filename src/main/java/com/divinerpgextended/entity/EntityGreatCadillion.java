@@ -34,7 +34,7 @@ import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;

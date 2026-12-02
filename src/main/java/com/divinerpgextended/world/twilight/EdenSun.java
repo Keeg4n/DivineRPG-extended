@@ -14,12 +14,12 @@ import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.perk.HomeArmor;
-import com.divinerpgextended.perk.Perk;
-import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.Perk;
+import com.divinerpgextended.wanderer.PerkEffects;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

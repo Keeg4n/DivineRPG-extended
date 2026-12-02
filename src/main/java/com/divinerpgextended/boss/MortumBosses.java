@@ -42,7 +42,7 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.entity.EntityShadowBolt;
-import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.MortumArenas;
 import com.google.common.collect.Multimap;

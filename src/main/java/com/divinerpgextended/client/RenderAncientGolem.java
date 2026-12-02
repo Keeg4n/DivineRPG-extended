@@ -13,7 +13,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.entity.EntityAncientGolem;
-import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

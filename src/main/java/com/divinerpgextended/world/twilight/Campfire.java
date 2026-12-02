@@ -11,8 +11,8 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.block.BlockBrazier;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.PlayerData;
-import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

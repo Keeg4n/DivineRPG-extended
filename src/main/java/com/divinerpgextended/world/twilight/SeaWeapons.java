@@ -25,10 +25,10 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.entity.EntityAttractorPull;
 import com.divinerpgextended.entity.mini.EntityMiniBoss;
-import com.divinerpgextended.perk.PerkEffects;
-import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.wanderer.PerkEffects;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
