@@ -9,6 +9,7 @@ import net.divinerpg.client.render.EntityResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
@@ -32,7 +33,11 @@ import com.divinerpgextended.boss.ProgressSync;
  */
 public class MilestoneBadge extends GuiButton {
 
-    private static final int ID = 2402, SIZE = 16;
+    private static final int ID = 2402;
+    /** The face: a third of a 16-pixel item icon, in GUI pixels. */
+    private static final float SIZE = 16F / 3F;
+    /** The hover area in GUI pixels, larger than the face: a small target is hard to point at. */
+    private static final int HOVER = 8;
 
     /** A w x h texel area (u, v) of the texture, put at (dx, dy) texels of the face, mirrored like a mirrored model part. */
     private static final class Piece {
@@ -51,7 +56,7 @@ public class MilestoneBadge extends GuiButton {
         }
     }
 
-    /** A face of texels x texels drawn into SIZE x SIZE, tinted like the boss renderer tints the model. */
+    /** A face of texels x texels, tinted like the boss renderer tints the model. */
     private static final class Face {
 
         final ResourceLocation tex;
@@ -111,7 +116,7 @@ public class MilestoneBadge extends GuiButton {
     private static MilestoneBadge badge;
 
     private MilestoneBadge() {
-        super(ID, 0, 0, SIZE, SIZE, "");
+        super(ID, 0, 0, HOVER, HOVER, "");
         enabled = false; // clicks pass by
     }
 
@@ -128,7 +133,7 @@ public class MilestoneBadge extends GuiButton {
         b.visible = gui instanceof GuiInventory;
         if (!b.visible) return;
         GuiInventory inv = (GuiInventory) gui;
-        b.xPosition = inv.guiLeft + 27; // the frame with the model is 26..77 x 8..78
+        b.xPosition = inv.guiLeft + 27; // the frame with the model is 26..77 x 8..78; the face is one pixel further in
         b.yPosition = inv.guiTop + 9;
     }
 
@@ -138,15 +143,22 @@ public class MilestoneBadge extends GuiButton {
         if (!visible) return;
         field_146123_n = mx >= xPosition && my >= yPosition && mx < xPosition + width && my < yPosition + height;
         Milestone last = Milestone.last(ProgressSync.clientMask());
-        draw(FACES.get(last != null ? last : Milestone.CARCINUS), last != null ? 1F : 0.3F);
+        int scale = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight).getScaleFactor();
+        // whole screen pixels per texel of an 8-texel face, so the pixel art stays sharp at any GUI scale
+        int px = 8 * Math.max(1, Math.round(SIZE * scale / 8));
+        draw(FACES.get(last != null ? last : Milestone.CARCINUS), last != null ? 1F : 0.3F, scale, px);
     }
 
-    private void draw(Face f, float shade) {
+    /** The face px x px screen pixels at one GUI pixel in from the corner of the button. */
+    private void draw(Face f, float shade, int scale, int px) {
         Minecraft.getMinecraft().getTextureManager().bindTexture(f.tex);
         GL11.glEnable(GL11.GL_BLEND);
         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
         GL11.glColor4f(f.r * shade, f.g * shade, f.b * shade, 1F);
-        int s = SIZE / f.texels;
+        GL11.glPushMatrix();
+        GL11.glTranslatef(xPosition + 1, yPosition + 1, 0F);
+        GL11.glScalef(1F / scale, 1F / scale, 1F);
+        double s = (double) px / f.texels;
         Tessellator t = Tessellator.instance;
         t.startDrawingQuads();
         for (Piece p : f.pieces) {
@@ -156,13 +168,14 @@ public class MilestoneBadge extends GuiButton {
                 u0 = u1;
                 u1 = k;
             }
-            int x0 = xPosition + p.dx * s, y0 = yPosition + p.dy * s, x1 = x0 + p.w * s, y1 = y0 + p.h * s;
+            double x0 = p.dx * s, y0 = p.dy * s, x1 = x0 + p.w * s, y1 = y0 + p.h * s;
             t.addVertexWithUV(x0, y1, zLevel, u0, v1);
             t.addVertexWithUV(x1, y1, zLevel, u1, v1);
             t.addVertexWithUV(x1, y0, zLevel, u1, v0);
             t.addVertexWithUV(x0, y0, zLevel, u0, v0);
         }
         t.draw();
+        GL11.glPopMatrix();
         GL11.glColor4f(1F, 1F, 1F, 1F);
         GL11.glDisable(GL11.GL_BLEND);
     }
