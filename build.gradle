@@ -30,17 +30,21 @@ archivesBaseName = project.archives_base_name
 minecraft {
     version = project.minecraft_version + "-" + project.forge_version
     runDir = "run"
+    // Tags.VERSION is the mod version
+    replace "@EXT_VERSION@", project.version
+    replaceIn "com/divinerpgextended/Tags.java"
 }
 
 dependencies {
-    // Original DivineRPG: only needed to compile (in game the mod is installed alongside)
-    compileOnly files("libs/DivineRPG-1.4.2.3.jar")
-    // NEI (GTNH) and CodeChickenCore: only to compile the integration, in game NEI is installed separately
-    compileOnly files("libs/NotEnoughItems-2.8.160-GTNH.jar", "libs/CodeChickenCore-1.4.22.jar")
+    // DivineRPG 1.4.1.5 as in the Magic modpack: only needed to compile (in game the mod is installed alongside). The dev jar holds
+    // the classes of Keeg4n/DivineRPG at 56bf38b55 (upstream 1.4.1.5 with stable MCP names); libs/ is not in git
+    compileOnly files("libs/DivineRPG-1.4.1.5-dev.jar")
+    // NEI (GTNH) with CodeChickenCore and Thaumcraft: only to compile the integrations, in game they are installed separately
+    compileOnly files("libs/NotEnoughItems-2.8.160-GTNH.jar", "libs/CodeChickenCore-1.4.22.jar", "libs/Thaumcraft-1.7.10-4.2.3.5.jar")
 
     // unit tests (src/test): run without the game
     testImplementation 'junit:junit:4.13.2'
-    testImplementation files("libs/DivineRPG-1.4.2.3.jar")
+    testImplementation files("libs/DivineRPG-1.4.1.5-dev.jar")
 }
 
 repositories {
@@ -73,10 +77,12 @@ tasks.withType(JavaCompile) {
     options.encoding = "UTF-8"
 }
 
-// coremod: bytecode patches, see com.divinerpgextended.asm and docs/asm-patches.md
+// coremod: bytecode patches, see com.divinerpgextended.asm and docs/asm-patches.md; FMLAT - the access transformer in META-INF
+// (members of Minecraft, Forge and DivineRPG the add-on uses directly)
 jar {
     manifest {
         attributes 'FMLCorePlugin': 'com.divinerpgextended.asm.DreCorePlugin',
-            'FMLCorePluginContainsFMLMod': 'true'
+            'FMLCorePluginContainsFMLMod': 'true',
+            'FMLAT': 'divinerpgextended_at.cfg'
     }
 }
