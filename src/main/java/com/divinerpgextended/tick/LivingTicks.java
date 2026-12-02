@@ -2,7 +2,9 @@ package com.divinerpgextended.tick;
 
 import com.divinerpgextended.boss.Boss;
 import net.divinerpg.entities.base.EntityDivineRPGBoss;
+import net.divinerpg.entities.base.EntityDivineRPGTameable;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
+import net.divinerpg.entities.twilight.EntityMoonWolf;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.IBossDisplayData;
@@ -11,6 +13,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.divinerpgextended.arcana.ArcanaMerchants;
+import com.divinerpgextended.arcana.PetTraining;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
@@ -22,6 +25,7 @@ import com.divinerpgextended.perk.FrostBite;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Scythe;
 import com.divinerpgextended.perk.SetPerks;
+import com.divinerpgextended.world.twilight.MoonWolfHealth;
 import com.divinerpgextended.world.twilight.SkythernWinds;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -59,6 +63,8 @@ public class LivingTicks {
         if (Steps.live(e) && Boss.isBoss(m)) BossArena.onUpdate(e);
         if (Steps.live(e) && player) ColorGear.onUpdate(e);
         if (Steps.live(e) && m instanceof EntityDivineRPGVillager) ArcanaMerchants.onUpdate(e); // a summoned merchant leaves
+        if (Steps.live(e) && m instanceof EntityDivineRPGTameable) PetTraining.onUpdate(e); // trained pets' skills
+        if (Steps.live(e) && m instanceof EntityMoonWolf) MoonWolfHealth.onUpdate(e); // a tamed one keeps its wild health
         if (Steps.live(e)) BossMinions.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }

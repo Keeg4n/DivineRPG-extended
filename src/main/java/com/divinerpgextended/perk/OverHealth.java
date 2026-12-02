@@ -1,8 +1,13 @@
 package com.divinerpgextended.perk;
 
+import net.divinerpg.entities.twilight.EntityBunny;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
+import com.divinerpgextended.core.EntityClicks;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
@@ -30,4 +35,21 @@ public class OverHealth {
         }
     }
 
+    /**
+     * EntityInteractEvent step (LOWEST, where Divine's interact comes next): a pet bunny eats meat while its health is below its
+     * maximum. From 20 up it is fed here exactly as Divine's EntityBunny.interact feeds it below 20, on both sides as there.
+     */
+    public static void onFeed(EntityInteractEvent e) {
+        if (!(e.target instanceof EntityBunny)) return;
+        EntityBunny b = (EntityBunny) e.target;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack held = p.inventory.getCurrentItem();
+        if (!b.isTamed() || held == null || !(held.getItem() instanceof ItemFood) || !((ItemFood) held.getItem()).isWolfsFavoriteMeat()) return;
+        if (b.getHealth() < 20.0F || b.getHealth() >= b.getMaxHealth()) return; // below 20 Divine feeds it itself
+        if (!p.capabilities.isCreativeMode) --held.stackSize;
+        b.heal(((ItemFood) held.getItem()).func_150905_g(held));
+        if (held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
+        EntityClicks.answer(e);
+        if (Trace.on(p)) Trace.note(p, "Bunny fed above 20: " + b.getHealth() + "/" + b.getMaxHealth());
+    }
 }

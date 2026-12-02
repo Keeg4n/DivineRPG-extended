@@ -45,6 +45,7 @@ import com.divinerpgextended.perk.EarlyWeapons;
 import com.divinerpgextended.perk.IceikaCombat;
 import com.divinerpgextended.perk.MeleeRoles;
 import com.divinerpgextended.perk.MiningTiers;
+import com.divinerpgextended.perk.OverHealth;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
@@ -132,7 +133,9 @@ public class PlayerActions {
     /** What is left of the click after every other listener is the entity's own interact: the add-on's answers in its place. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void interactEntityLowest(EntityInteractEvent e) {
-        Steps.run(e, DivineMerchants::onInteract);
+        Steps.run(e,
+            DivineMerchants::onInteract,
+            OverHealth::onFeed);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
