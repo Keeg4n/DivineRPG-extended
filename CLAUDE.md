@@ -21,7 +21,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Never edit DivineRPG, and never make it call the add-on.
 - A private or protected Divine member: add a line to the DivineRPG section of
   src/main/resources/META-INF/divinerpgextended_at.cfg, run `tools/divine_dev_jar.sh` (rebuilds libs/DivineRPG-1.4.1.5-dev.jar)
-  and add the line to DivineBoundaryTest.DIVINE_AT. No reflection into Divine.
+  and add the line to DivineBoundaryTest.DIVINE_AT. No reflection into Divine. A Divine field that shadows a Minecraft field has its
+  SRG name in Divine's release jar: write that name, with the source name first in the comment (`field_70254_i # inGround`).
 - No ASM patch on a Divine class without the owner's approval; each one is listed in docs/asm-patches.md and in DivineBoundaryTest.
 - Do not re-implement pure Divine bug fixes in the add-on: report them for the admin.
 - Replacing a Divine item's action (deny the use, do it ourselves) copies Divine's logic faithfully, on both sides where the client
@@ -57,8 +58,11 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
   DivineRPG-1.4.1.5-dev.jar, NotEnoughItems-2.8.160-GTNH.jar, CodeChickenCore-1.4.22.jar and Thaumcraft-1.7.10-4.2.3.5.jar.
 - The dev jar: `tools/divine_dev_jar.sh [DivineRPG clone, default ~/mc/divinerpg]` compiles clean DivineRPG 1.4.1.5
   (Keeg4n/DivineRPG at 56bf38b55) with the AT's DivineRPG lines applied. Rerun it after every change to those lines.
-- Build with tests: `./gradlew --no-daemon build -PtestJars=<modpack mods folder>`; the jar is in build/libs. -PtestJars feeds
-  TransformerTargetsTest (default libs/). One class: `./gradlew --no-daemon test --tests '*PackageRulesTest'`.
+- Build with tests: `./gradlew --no-daemon build -PtestJars=/root/mc/server-pack/mods:/root/mc/divfix-jars` (the modpack's mods
+  folder with plain DivineRPG 1.4.1.5, and the folder with the DivineRPG build of the redserver fixes); the jar is in build/libs.
+  -PtestJars feeds TransformerTargetsTest (default libs/): every jar with DivineRPG classes is checked on its own - the two Divine
+  patches apply and verify, and every DivineRPG line of the AT names a member it has. One class:
+  `./gradlew --no-daemon test --tests '*PackageRulesTest'`.
 - On the shared dev machine wrap every Gradle build and server run in `flock /tmp/dre-heavy.lock ...`.
 - When MetricsRatchetTest prints "lower <key> to <n>", write <n> into src/test/resources/arch/ratchet.properties.
 - Smoke on the modpack: copy ~/mc/server-pack (Forge server with the RedServer Magic mods and the pack's DivineRPG 1.4.1.5) into a

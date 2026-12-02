@@ -112,7 +112,9 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   build does itself (see below). Uses only core (and the mod's logger, a listed exception).
 - `asm` - the coremod: `DreCorePlugin` lists 14 transformers (8 on Minecraft and Forge, 6 on other mods), `asm/hooks` holds the
   static methods the patched code calls, `Dump` writes the changed classes with `-Ddre.asm.dump=true`. `docs/asm-patches.md`
-  describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars`.
+  describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar
+  with DivineRPG classes (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply
+  and verify there, and every DivineRPG line of the access transformer must name a member it has.
 - `debug` - /dredebug: per-player traces in chat and CSV logs (`logs/dre-debug`). Its listeners go on the buses only while someone
   has it on (`Debug.listen`); the features feed it through `core/Trace`. The state snapshots read feature state (listed exceptions).
 - `nei` - NEI pages (fishing, crates, trades, anvil, brewing, infusion), classic and GTNH NEI.
