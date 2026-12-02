@@ -8,6 +8,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.world.twilight.WorldGenNests;
@@ -43,16 +44,19 @@ public class WorldRules {
         com.divinerpgextended.magic.AnchorSummons.onWorldUnload(e);
         com.divinerpgextended.boss.AyeracoHorde.onWorldUnload(e);
         com.divinerpgextended.boss.WatcherHunt.onWorldUnload(e);
+        FurnaceRoles.onWorldUnload(e);
     }
 
     @SubscribeEvent
     public void chunkLoad(ChunkEvent.Load e) {
         ChunkScan.onLoad(e); // one pass: torches (TorchWards), old Apalachia rails (BlockSkyRail.Adopt), Dream Water (DreamWaterWorlds)
+        FurnaceRoles.onChunkLoad(e); // the chunk's tile entities: Divine furnaces
     }
 
     @SubscribeEvent
     public void chunkUnload(ChunkEvent.Unload e) {
         TorchWards.onChunkUnload(e);
+        FurnaceRoles.onChunkUnload(e);
     }
 
     @SubscribeEvent

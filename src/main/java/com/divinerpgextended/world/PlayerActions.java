@@ -187,7 +187,8 @@ public class PlayerActions {
     public void placeBlock(BlockEvent.PlaceEvent e) {
         Steps.run(e,
             TorchWards::onPlace,
-            IceikaDecor.Events::onPlace);
+            IceikaDecor.Events::onPlace,
+            FurnaceRoles::onPlace);
     }
 
     @SubscribeEvent
