@@ -18,6 +18,8 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
@@ -28,8 +30,9 @@ import com.divinerpgextended.world.WorldGenOuterLairs;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * The Watcher in his lair ({@link WatcherVault}) is an eye that is hit from afar. Instead of his behavior from Divine:
- * EntityTheWatcher.onLivingUpdate runs {@link #act}, the fight state lives in the boss ({@link EntityTheWatcher#hunt}).
+ * The Watcher in his lair ({@link WatcherVault}) is an eye that is hit from afar. Instead of his behavior from Divine: his turn runs
+ * {@link #act} ({@link #onUpdate}) and holds Divine's drift and shot back through their public counters, the fight state is kept per
+ * boss ({@link #state}).
  * <ul>
  * <li>First phase: hangs above the hall and watches the nearest fighter. If he sees one - charges a shot ({@link #CHARGE} ticks, a
  * beam stretches, the aim freezes a third before the shot). While charging, the eye is open: projectiles hit him twice as hard. If the fighter hid
@@ -118,6 +121,32 @@ public class WatcherHunt {
     }
 
     // ---------------------------------------------------------------- turn
+
+    /**
+     * Divine's drift and shot are held back through their counters while he is in the lair: the course change waits this many ticks, the
+     * shot counter (it fires at 20) restarts from Divine's own post-shot value every turn. Out of the lair both resume within seconds.
+     */
+    static final int HOLD_COURSE = 10, HOLD_SHOT = -40;
+
+    /**
+     * The Watcher's turn (a step of LivingTicks, on the server; it runs before Divine's onLivingUpdate of the tick, as it did from its
+     * start): in his lair he flies and shoots by {@link #act}, and Divine's own drift (the waypoint course) and shot never come due.
+     * Divine's AI nudge toward its spawn point stays, as it did.
+     */
+    public static void onUpdate(LivingUpdateEvent e) {
+        if (!(e.entityLiving instanceof EntityTheWatcher)) return;
+        EntityTheWatcher w = (EntityTheWatcher) e.entityLiving;
+        if (!lair(w)) return;
+        act(w);
+        w.courseChangeCooldown = HOLD_COURSE;
+        w.attackCounter = HOLD_SHOT;
+    }
+
+    /** The transition roar: invulnerable (a step of Combat, before the other hit rules). */
+    public static void onAttack(LivingAttackEvent e) {
+        if (e.entityLiving instanceof EntityTheWatcher && !e.entityLiving.worldObj.isRemote && e.source != DamageSource.outOfWorld
+            && roaring((EntityTheWatcher) e.entityLiving)) e.setCanceled(true);
+    }
 
     /** The Watcher in his lair (on the server): his own flight and shot from Divine are disabled. */
     public static boolean lair(EntityTheWatcher w) {
@@ -412,7 +441,7 @@ public class WatcherHunt {
         return s.charge > 0 || s.wind > 0;
     }
 
-    /** The transition roar: invulnerable (from EntityTheWatcher.attackEntityFrom). */
+    /** The transition roar: invulnerable ({@link #onAttack}). */
     public static boolean roaring(EntityTheWatcher w) {
         return state(w).roar > 0;
     }

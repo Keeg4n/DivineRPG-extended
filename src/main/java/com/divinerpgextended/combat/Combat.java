@@ -88,6 +88,7 @@ public class Combat {
             ArcanePhases::onAttack,
             HiveSwarm::onAttack,
             LunaFight::onAttack,
+            WatcherHunt::onAttack,
             ArcanaCombat::onAttack,
             FrostBite::onAttack,
             AyeracoHorde::onAttack,

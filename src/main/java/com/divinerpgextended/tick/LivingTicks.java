@@ -16,6 +16,7 @@ import com.divinerpgextended.boss.KingRace;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
+import com.divinerpgextended.boss.WatcherHunt;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.magic.ArcanePhases;
 import com.divinerpgextended.perk.AquatoothEffects;
@@ -71,6 +72,7 @@ public class LivingTicks {
         if (Steps.live(e) && divineBoss) HiveSwarm.onUpdate(e);
         if (Steps.live(e) && divineBoss) LunaFight.onUpdate(e);
         if (Steps.live(e) && divineBoss) KingRace.onUpdate(e);
+        if (Steps.live(e) && divineBoss) WatcherHunt.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }
