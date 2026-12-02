@@ -24,6 +24,7 @@ import com.divinerpgextended.boss.ClockGuard;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
+import com.divinerpgextended.boss.NetherArsenal;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.cold.ColdHandler;
@@ -100,7 +101,8 @@ public class PlayerActions {
             FurnaceRoles::onUse,
             // DivineRPG items used by the add-on's rules, last, once every other rule has had its say: a refusal first, then the uses
             // the add-on performs itself (Divine's use denied on the server; the client cannot deny and is set to show the server's result)
-            AmmoShots::onUse);
+            AmmoShots::onUse,
+            NetherArsenal::onMusicUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
