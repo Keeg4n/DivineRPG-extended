@@ -108,8 +108,8 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
   client hooks, tooltip, model and particle helpers).
 - `compat` - other mods and server plugins the add-on never links against: `Bukkit` (claims, PvP flag, teleports on a hybrid
-  server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries. Uses only core (and the mod's logger, a listed
-  exception).
+  server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `DivineFeatures` - what the admin's DivineRPG
+  build does itself (see below). Uses only core (and the mod's logger, a listed exception).
 - `asm` - the coremod: `DreCorePlugin` lists 14 transformers (8 on Minecraft and Forge, 6 on other mods), `asm/hooks` holds the
   static methods the patched code calls, `Dump` writes the changed classes with `-Ddre.asm.dump=true`. `docs/asm-patches.md`
   describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars`.
@@ -168,6 +168,12 @@ sees Divine as a library and works through Forge events, the access transformer 
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
   Iceika chunk providers do not post PopulateChunkEvent (Vethea and Mortum do), so population after them is an `IWorldGenerator`
   (`world/Generators`). Divine's bosses do not implement `IBossDisplayData`: `Boss.isBoss` also accepts `EntityDivineRPGBoss`.
+- **Divine builds with fixes.** The admin may take any subset of the fixes of Keeg4n/DivineRPG redserver-fixes (FIXES-REDSERVER.md
+  there). `compat/DivineFeatures` finds in postInit, without reflection, what his build does itself and logs it as one line ("DivineRPG:
+  bosses are IBossDisplayData: ..."): bosses as `IBossDisplayData`, Divine's Vethea inventory and L'Heiva belt settings (read from
+  config/DivineRPG.cfg, never written), its own teleport guard for the Ender Scepter and the Teleportation Crystal (the add-on then
+  checks only the ender pin), and, per Divine world at its first new chunk, whether its provider posts the population events. The
+  startup notes about the Vethea swap and L'Heiva's belt follow these settings.
 - **Replacing a Divine action.** Denying the use of a Divine item and doing it ourselves is allowed; the replacement copies Divine's
   logic (projectile, damage, sounds, cooldown, durability) on both sides where the client would predict otherwise. Taking over a
   Divine entity's update (cancelling LivingUpdateEvent) only when no other way exists.

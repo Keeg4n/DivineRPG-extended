@@ -18,7 +18,9 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.core.Trace;
 
 
@@ -207,5 +209,21 @@ public class VetheaCombat {
         @SuppressWarnings("unchecked")
         List<Entity> list = e.getAffectedEntities();
         for (Iterator<Entity> it = list.iterator(); it.hasNext();) if (it.next() instanceof EntityItem) it.remove();
+    }
+
+    /**
+     * Startup note (postInit, after {@link DivineFeatures#detect}): the weaknesses decide what hurts L'Heiva, so she is meant to be beaten
+     * without the Band of Heiva Hunting. Divine decides that in its own damage code; a build with the setting (fix 7f40c93c4) turns the belt
+     * check off in its config, plain 1.4.1.5 always checks the belt.
+     */
+    public static void warnLheivaBelt() {
+        Boolean belt = DivineFeatures.lheivaBelt();
+        if (belt == null) {
+            DivineRPGExtended.LOG.info("This DivineRPG has no setting for L'Heiva's belt check: players still need a Band of Heiva Hunting "
+                + "in their inventory to hurt her");
+        } else if (belt) {
+            DivineRPGExtended.LOG.warn("DivineRPG: set {} - DivineRPG Extended's Vethea rules expect L'Heiva to be beaten without the Band "
+                + "of Heiva Hunting", DivineFeatures.line(DivineFeatures.VETHEA_MOBS, DivineFeatures.LHEIVA_BELT, false));
+        }
     }
 }
