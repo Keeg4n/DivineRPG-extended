@@ -10,7 +10,9 @@ import net.divinerpg.entities.twilight.EntityDensos;
 import net.divinerpg.entities.twilight.EntityEternalArcher;
 import net.divinerpg.entities.twilight.EntityReyvor;
 import net.divinerpg.entities.twilight.EntitySoulFiend;
+import net.divinerpg.entities.twilight.EntitySoulSpider;
 import net.divinerpg.entities.twilight.EntityVamacheron;
+import net.divinerpg.entities.twilight.projectile.EntitySoulFiendProjectile;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -23,7 +25,11 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.twilight.MortumArenas;
@@ -128,7 +134,46 @@ public class MortumArenaBosses {
         if (v instanceof EntityVamacheron && v.getEntityData().getInteger(STUNNED) > 0) e.ammount *= 2;
     }
 
-    /** From a twin's onDeath: the living brother is enraged and raises the fallen one in REVIVE ticks (once). */
+    /**
+     * The arena bosses' turns (a step of LivingTicks, on the server; it runs before Divine's own onLivingUpdate of the boss, as the turns
+     * did from inside it): the twins' duel, the archer's volleys and rains, the Soul Fiend's graves, Vamacheron's charge.
+     */
+    public static void onUpdate(LivingUpdateEvent e) {
+        EntityLivingBase m = e.entityLiving;
+        if (twin(m)) twinTurn((EntityLiving) m);
+        else if (m instanceof EntityEternalArcher) archerTurn((EntityEternalArcher) m);
+        else if (m instanceof EntitySoulFiend) fiendTurn((EntityLiving) m);
+        else if (m instanceof EntityVamacheron) vamacheronTurn((EntityLiving) m);
+    }
+
+    /** A twin outside his duel and the Soul Fiend with living souls are not hurt (a step of Combat, before the other hit rules). */
+    public static void onAttack(LivingAttackEvent e) {
+        EntityLivingBase v = e.entityLiving;
+        if ((twin(v) || v instanceof EntitySoulFiend) && !v.worldObj.isRemote && shielded((EntityLiving) v, e.source)) e.setCanceled(true);
+    }
+
+    /** A twin fell (a step of Combat): his brother is enraged and raises him. */
+    public static void onDeath(LivingDeathEvent e) {
+        if (twin(e.entityLiving) && !e.entityLiving.worldObj.isRemote) twinDied(e.entityLiving);
+    }
+
+    /**
+     * In his own arena the Soul Fiend raises souls from the graves, so the soul spiders his Divine projectile drops on landing do not
+     * appear there (a step of EntityRules). They are told by the projectile that spawns them in its impact: it is still in the world, at
+     * the very spot of the spider, and its thrower is the Fiend.
+     */
+    public static void onJoin(EntityJoinWorldEvent e) {
+        if (e.world.isRemote || !(e.entity instanceof EntitySoulSpider) || e.entity.getEntityData().hasKey(SOUL)) return;
+        Entity s = e.entity;
+        for (Object o : e.world.getEntitiesWithinAABB(EntitySoulFiendProjectile.class, s.boundingBox.expand(1, 1, 1))) {
+            EntitySoulFiendProjectile p = (EntitySoulFiendProjectile) o;
+            if (Math.abs(p.posX - s.posX) + Math.abs(p.posY - s.posY) + Math.abs(p.posZ - s.posZ) > 1.0E-3) continue;
+            if (p.getThrower() != null && arena(p.getThrower())) e.setCanceled(true);
+            return;
+        }
+    }
+
+    /** A twin died ({@link #onDeath}): the living brother is enraged and raises the fallen one in REVIVE ticks (once). */
     public static void twinDied(EntityLivingBase v) {
         if (!arena(v)) return;
         EntityLivingBase b = brother(v, 64);
@@ -161,7 +206,7 @@ public class MortumArenaBosses {
         return t;
     }
 
-    // ---------------------------------------------------------------- boss turn (server, from the bosses' onLivingUpdate)
+    // ---------------------------------------------------------------- boss turn (server, from {@link #onUpdate})
 
     static EntityPlayer target(EntityLiving m, double r) {
         if (m.getAttackTarget() instanceof EntityPlayer) return (EntityPlayer) m.getAttackTarget();
@@ -551,7 +596,7 @@ public class MortumArenaBosses {
     }
 
     /**
-     * From attackEntityFrom of the twins and the Soul Fiend: true - the hit does not land. While at least one of his souls is alive, the
+     * For a hit on the twins and the Soul Fiend ({@link #onAttack}): true - the hit does not land. While at least one of his souls is alive, the
      * Soul Fiend is invulnerable. A twin outside his duel can't be hurt.
      */
     public static boolean shielded(EntityLiving v, DamageSource source) {

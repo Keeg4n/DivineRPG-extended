@@ -81,6 +81,7 @@ public class Combat {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void attackHigh(LivingAttackEvent e) {
         Steps.run(e,
+            MortumArenaBosses::onAttack, // the hit rules of Divine bosses come first: they refuse a hit before anything counts it
             ArcanaCombat::onAttack,
             FrostBite::onAttack,
             AyeracoHorde::onAttack,
@@ -192,7 +193,8 @@ public class Combat {
             AnvilWork.Events::onDeath,
             WarGeneral::onDeath,
             VetheaFloors::onDeath,
-            DreAchievements.Handler::onKill);
+            DreAchievements.Handler::onKill,
+            MortumArenaBosses::onDeath);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

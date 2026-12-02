@@ -13,6 +13,7 @@ import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.LairSummons;
+import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.ColorGear;
@@ -47,6 +48,7 @@ public class LivingTicks {
             return;
         }
         boolean living = m instanceof EntityLiving, player = m instanceof EntityPlayer;
+        boolean divineBoss = m instanceof EntityDivineRPGBoss;
         if (Steps.live(e)) AquatoothEffects.onUpdate(e);
         if (Steps.live(e) && living) FrostBite.onUpdate(e);
         if (Steps.live(e) && living) Scythe.onUpdate(e);
@@ -57,6 +59,8 @@ public class LivingTicks {
         if (Steps.live(e) && Boss.isBoss(m)) BossArena.onUpdate(e);
         if (Steps.live(e) && player) ColorGear.onUpdate(e);
         if (Steps.live(e)) BossMinions.onUpdate(e);
+        // the fights the add-on gives Divine bosses: their turns run after the rules above, right before Divine's own onLivingUpdate
+        if (Steps.live(e) && divineBoss) MortumArenaBosses.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }
