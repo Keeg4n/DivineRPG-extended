@@ -52,15 +52,33 @@ public class DivineBoundaryTest {
         "public net.divinerpg.entities.vanilla.EntityAyeraco attacks",
         "public net.divinerpg.entities.vanilla.EntityAyeraco moveX",
         "public net.divinerpg.entities.vanilla.EntityAyeraco moveZ",
-        "public net.divinerpg.entities.vanilla.EntityAyeracoRed healTick");
+        "public net.divinerpg.entities.vanilla.EntityAyeracoRed healTick",
+        "public net.divinerpg.items.base.ItemProjectileShooter damage",
+        "public net.divinerpg.items.base.ItemProjectileShooter projectileTex",
+        "public net.divinerpg.items.base.ItemProjectileShooter hasParticle",
+        "public net.divinerpg.items.base.ItemProjectileShooter fx",
+        "public net.divinerpg.items.base.ItemModBow arrow",
+        "public net.divinerpg.items.base.ItemModBow arrowTex",
+        "public net.divinerpg.items.base.ItemModBow damageMin",
+        "public net.divinerpg.items.base.ItemModBow damageMax",
+        "public net.divinerpg.items.base.ItemModBow unbreakable",
+        "public net.divinerpg.items.base.ItemModBow needArrow",
+        "public net.divinerpg.items.base.ItemModBow sound",
+        "public net.divinerpg.items.arcana.ItemLaVekor arcana",
+        "public net.divinerpg.items.base.ItemThrowable damage",
+        "public net.divinerpg.items.arcana.ItemArcanaPotion amountToAdd");
 
-    /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods. */
-    static final List<String> TRANSFORMERS = Arrays.asList("CameraTransformer", "WaterTransformer", "SpawnTransformer", "AmmoTransformer",
-        "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer", "AreaBreakTransformer",
-        "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer", "MorphModelTransformer", "MoverTransformer");
+    /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG (Arcana, Goggles). */
+    static final List<String> TRANSFORMERS = Arrays.asList(
+        "CameraTransformer", "WaterTransformer", "SpawnTransformer", "AmmoTransformer",
+        "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
+        "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
+        "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer");
 
-    /** "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). None: Divine is not patched. */
-    static final List<String> DIVINE_PATCH_TARGETS = Collections.emptyList();
+    /** "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's approval: the arcana maximum and prices, the Goggles of Revealing interfaces. */
+    static final List<String> DIVINE_PATCH_TARGETS = Arrays.asList(
+        "ArcanaTransformer: net.divinerpg.utils.events.ArcanaHelper", "ArcanaTransformer: net.divinerpg.utils.events.ClientTicker",
+        "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer", "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
 
     /** The DivineRPG lines of the access transformer as they are now. */
     static List<String> divineAtLines() throws IOException {

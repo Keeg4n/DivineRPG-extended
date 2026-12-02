@@ -26,6 +26,7 @@ import com.divinerpgextended.boss.ClockGuard;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
+import com.divinerpgextended.boss.NetherArsenal;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.cold.ColdHandler;
@@ -40,6 +41,8 @@ import com.divinerpgextended.item.ItemLetheBucket;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.item.RecipeWandererDye;
 import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.magic.ArcanaRules;
+import com.divinerpgextended.perk.AmmoShots;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.CorruptedGear;
 import com.divinerpgextended.perk.EarlyWeapons;
@@ -50,13 +53,18 @@ import com.divinerpgextended.perk.OverHealth;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
+import com.divinerpgextended.perk.ThrowStack;
+import com.divinerpgextended.perk.WeaponLightning;
 import com.divinerpgextended.portal.PortalFrames;
+import com.divinerpgextended.portal.TeleportGuard;
 import com.divinerpgextended.station.AltarLogic;
+import com.divinerpgextended.vethea.DiskThrow;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
 import com.divinerpgextended.world.twilight.SkythernWinds;
+import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
@@ -102,7 +110,17 @@ public class PlayerActions {
     public void interactLowest(PlayerInteractEvent e) {
         Steps.run(e,
             EarlyWeapons::onUse,
-            FurnaceRoles::onUse);
+            FurnaceRoles::onUse,
+            // DivineRPG items used by the add-on's rules, last, once every other rule has had its say: a refusal first, then the uses
+            // the add-on performs itself (Divine's use denied on the server; the client cannot deny and is set to show the server's result)
+            TeleportGuard::onItemUse,
+            AmmoShots::onUse,
+            NetherArsenal::onMusicUse,
+            ThrowStack::onUse,
+            DiskThrow::onUse,
+            WeaponLightning::onUse,
+            SeaWeapons::onAttractorUse,
+            ArcanaRules::onPotionUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
@@ -119,7 +137,9 @@ public class PlayerActions {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void attackEntityLowest(AttackEntityEvent e) {
-        Steps.run(e, MeleeRoles::onSwing);
+        Steps.run(e,
+            MeleeRoles::onSwing,
+            WeaponLightning::onAttack); // right before the weapon's own hit effect
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -231,18 +251,22 @@ public class PlayerActions {
     public void useFinish(PlayerUseItemEvent.Finish e) {
         ColdHandler.onEat(e);
         Nightmare.onEaten(e);
+        ArcanaRules.onPotionDrunk(e);
     }
 
     @SubscribeEvent
     public void arrowNock(ArrowNockEvent e) {
-        Steps.run(e, RangedRoles::onNock);
+        Steps.run(e,
+            RangedRoles::onNock,
+            AmmoShots::onNock);
     }
 
     @SubscribeEvent
     public void arrowLoose(ArrowLooseEvent e) {
         Steps.run(e,
             MortumBosses::onLoose,
-            RangedRoles::onLoose);
+            RangedRoles::onLoose,
+            AmmoShots::onLoose);
     }
 
     @SubscribeEvent

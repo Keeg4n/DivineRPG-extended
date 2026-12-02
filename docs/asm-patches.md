@@ -16,6 +16,22 @@ To see what the coremod did to a class, start the game with `-Ddre.asm.dump=true
 changed is written to `asm-dump/` of the game directory as `<class>.orig.class` (as it came) and `<class>.class` (after the
 patches); `javap -c` or any decompiler shows the difference. `-Ddre.asm.dump=<directory>` writes elsewhere.
 
+## DivineRPG patches (unmodified DivineRPG 1.4.1.5)
+
+| Transformer | Target | Why no event can do it |
+|---|---|---|
+| ArcanaTransformer | `ArcanaHelper.updateAllBars`, `ArcanaHelper.useBar`, client `ClientTicker.tickClient`, `ArcanaRenderer.onTickRender` | the bar is capped at a 200 written into the code (reserve above 200: `ArcanaReserve`), and every Divine item spends through `useBar` at its fixed price (prices, cooldowns, recovery pause: `ArcanaRules`, owner = the item in hand, the Angelic flight by its price) |
+| GogglesTransformer | `ItemDivineArmor` (only with Thaumcraft) | Thaumcraft finds goggles by item interfaces (`IRevealer`, `IGoggles`, `IVisDiscountGear`), an interface cannot be added by an event |
+
+Divine items the add-on changes otherwise go through events (`world/PlayerActions`): on the server the add-on denies the
+Divine use (`useItem = DENY`) and performs it itself with Divine's logic where its rules differ - loaded ammo of shooters,
+bows, the Corrupted Cannon and La Vekor (`perk/AmmoShots`), music weapons and their notes (`boss/NetherArsenal`), throws
+from gathered stacks (`perk/ThrowStack`), Vethea disks (`vethea/DiskThrow`), the Strike Serenade's lightning
+(`perk/WeaponLightning`), the attractor (`world/twilight/SeaWeapons`); the Ender Scepter and the Teleportation Crystal are
+denied when their destination is pinned or protected (`portal/TeleportGuard`); the Storm Sword's ring is struck by the
+add-on and Divine's own spend for it refused (through the arcana patch); the arcana potion is drinkable at a full bar and
+gives an effect (`magic/ArcanaRules`).
+
 ## DivineRPG bug fixes
 
 In this tree (branch `extended-for-rs` of https://github.com/Keeg4n/DivineRPG) DivineRPG 1.4.1.5 and the add-on are built into

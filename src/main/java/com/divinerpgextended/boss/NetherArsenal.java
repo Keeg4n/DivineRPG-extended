@@ -4,6 +4,9 @@ package com.divinerpgextended.boss;
 import net.divinerpg.entities.iceika.projectile.EntityCarol;
 import net.divinerpg.entities.iceika.projectile.EntityMusic;
 import net.divinerpg.entities.vanilla.projectile.EntityShooterBullet;
+import net.divinerpg.items.iceika.ItemMusicShooter;
+import net.divinerpg.libs.Sounds;
+import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
@@ -24,6 +27,13 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.entity.EntityCarolNote;
+import com.divinerpgextended.entity.EntityMusicNote;
+
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Nether ranged weapons - each has its own role.
@@ -110,8 +120,8 @@ public class NetherArsenal {
     // ---------------------------------------------------------------- music weapons
 
     /**
-     * From ItemMusicShooter: a music weapon fires no more than once per {@link #MUSIC_EVERY} ticks; an extra click does nothing (no shot,
-     * no sound, no charge spent).
+     * A music weapon fires no more than once per {@link #MUSIC_EVERY} ticks; an extra click does nothing (no shot, no sound, no charge
+     * spent).
      */
     public static boolean musicReady(EntityPlayer p) {
         long now = p.worldObj.getTotalWorldTime(), last = p.getEntityData().getLong(LAST_NOTE);
@@ -120,7 +130,41 @@ public class NetherArsenal {
         return true;
     }
 
-    /** From the notes' onUpdate (server): a note bouncing off a block in its way this tick (no more than {@link #BOUNCES} times). */
+    /**
+     * Right click into the air with the Sound of Music or of Carols (server): the shot is the add-on's - Divine's ItemMusicShooter shot
+     * (note, sound, one charge) with the fire rate of {@link #musicReady} and the add-on's notes ({@link EntityMusicNote},
+     * {@link EntityCarolNote}). Divine's shot is server-only, so the client has nothing to predict.
+     */
+    public static void onMusicUse(PlayerInteractEvent e) {
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.world.isRemote || e.useItem == Event.Result.DENY) return;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack s = p.getHeldItem();
+        if (s == null || !(s.getItem() instanceof ItemMusicShooter)) return;
+        e.useItem = Event.Result.DENY;
+        if (!musicReady(p)) return;
+        World w = e.world;
+        if (s.getItem() == IceikaItems.soundOfCarols) {
+            w.spawnEntityInWorld(new EntityCarolNote(w, p));
+            w.playSoundAtEntity(p, Sounds.soundOfCarols.getPrefixedName(), 1, 1);
+        } else {
+            w.spawnEntityInWorld(new EntityMusicNote(w, p));
+            w.playSoundAtEntity(p, Sounds.soundOfMusic.getPrefixedName(), 1, 1);
+        }
+        s.damageItem(1, p);
+        DreUtil.usedUp(p, s);
+    }
+
+    /**
+     * Each tick of an add-on note (server): it bounces ({@link #bounce}) and dies after {@link #NOTE_LIFE} ticks - without gravity (the
+     * add-on's change) a note shot into the sky never hits anything; Divine's falling notes always came down.
+     */
+    public static void noteTick(EntityThrowable n) {
+        if (n.worldObj.isRemote) return;
+        bounce(n.worldObj, n);
+        if (n.ticksExisted > NOTE_LIFE) n.setDead();
+    }
+
+    /** A note bouncing off a block in its way this tick (no more than {@link #BOUNCES} times). */
     public static void bounce(World w, EntityThrowable n) {
         int b = n.getEntityData().getInteger(BOUNCED);
         if (b >= BOUNCES) return;

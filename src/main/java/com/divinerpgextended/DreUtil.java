@@ -93,4 +93,12 @@ public final class DreUtil {
         }
         DivineRPGExtended.LOG.info("Recipes removed: " + item.getUnlocalizedName() + ": " + removed);
     }
+
+    /**
+     * After an item use the add-on performed itself in place of a denied Divine use: an item worn out or thrown to nothing leaves the
+     * hand with the destroy event, as the game's own use does (the add-on spills loaded ammo on it).
+     */
+    public static void usedUp(EntityPlayer p, ItemStack s) {
+        if (s != null && s.stackSize <= 0 && p.getHeldItem() == s) p.destroyCurrentEquippedItem();
+    }
 }

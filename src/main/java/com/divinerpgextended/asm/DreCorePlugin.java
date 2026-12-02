@@ -16,7 +16,9 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
  * <li>other mods of the modpack: area breaking through the break event ({@link AreaBreakTransformer}), silent Baubles accessories in the
  * dream ({@link BaublesTransformer}), Twilight Forest biomes kept out of Overworld mutations ({@link BiomeMutationTransformer}), the
  * Blood Magic Gaia ritual ({@link BiomeRitualTransformer}), Morph models of Divine mobs ({@link MorphModelTransformer}), spawners that
- * may be moved but not mined ({@link MoverTransformer}).</li>
+ * may be moved but not mined ({@link MoverTransformer});</li>
+ * <li>DivineRPG, where no event can do it: the arcana reserve above 200 and spending by the add-on's rules ({@link ArcanaTransformer}:
+ * ArcanaHelper and its client bar), Thaumcraft interfaces of built-in goggles on its armor ({@link GogglesTransformer}).</li>
  * </ul>
  * TransformerTargetsTest checks every patch against the real jars; see extended/docs/asm-patches.md.
  */
@@ -36,6 +38,8 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
             // other mods of the modpack
             AreaBreakTransformer.class.getName(), BaublesTransformer.class.getName(), BiomeMutationTransformer.class.getName(),
             BiomeRitualTransformer.class.getName(), MorphModelTransformer.class.getName(), MoverTransformer.class.getName(),
+            // DivineRPG
+            ArcanaTransformer.class.getName(), GogglesTransformer.class.getName(),
             Dump.After.class.getName() };
     }
 

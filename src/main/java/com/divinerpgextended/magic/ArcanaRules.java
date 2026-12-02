@@ -2,16 +2,27 @@ package com.divinerpgextended.magic;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
+import net.divinerpg.items.arcana.ItemArcanaPotion;
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.trinket.Trinket;
 
+import cpw.mods.fml.common.eventhandler.Event;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
 /**
- * The addon's arcana rules. All arcana spends from Divine's code arrive here (via
- * {@link net.divinerpg.utils.events.ArcanaHelper}) with the name of the calling class:
+ * The addon's arcana rules. All arcana spends from Divine's code arrive here (ArcanaHelper.useBar is patched,
+ * {@link com.divinerpgextended.asm.ArcanaTransformer}) with the name of their owner ({@link #owner}: the item in hand or the Angelic flight):
  * <ul>
  * <li>weapon price and cooldown - from the {@link #SPECS} table (Divine weapons without their own pause fired every tick);</li>
  * <li>not enough arcana - nothing is spent and the recovery delay is not reset (in Divine it was reset);</li>
@@ -82,7 +93,7 @@ public final class ArcanaRules {
     /** The price of this spend by the addon's rules (before the Korma discount). */
     public static float cost(String owner, float divineCost) {
         String s = simple(owner);
-        if ("EventArmorTick".equals(s)) return divineCost * ANGELIC;
+        if (FLIGHT_OWNER.equals(s)) return divineCost * ANGELIC;
         if ("ItemStaffStarlight".equals(s)) return divineCost >= 20 ? STARLIGHT_STAFF : STARLIGHT;
         Spec sp = SPECS.get(s);
         return sp != null && sp.cost >= 0 ? sp.cost : divineCost;
@@ -98,12 +109,63 @@ public final class ArcanaRules {
         return p != null && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.VEMOS);
     }
 
-    /** Arcana spend from Divine's code (instead of ArcanaHelper.useBar). */
+    /** Divine's arcana price of the Angelic set's flight: half a point twice a tick (EventArmorTick); no Divine item costs less than 5. */
+    static final float FLIGHT_COST = 0.5F;
+    static final String FLIGHT_OWNER = "EventArmorTick";
+
+    /**
+     * Who spends arcana in Divine's code (ArcanaHelper.useBar, through the arcana patch): the Angelic set's flight by its price, otherwise
+     * the item in the player's hand - every Divine arcana item spends in its own use (right click, hit, release), while held. The name is
+     * the first class up the item's class line that the rules know, otherwise the item's own class.
+     */
+    public static String owner(EntityPlayer p, float divineCost) {
+        if (p == null) return "";
+        if (divineCost == FLIGHT_COST && Gear.wears(p, DivineSet.ANGELIC)) return FLIGHT_OWNER;
+        ItemStack s = p.getHeldItem();
+        return s == null ? "" : ownerOf(s.getItem().getClass());
+    }
+
+    /** The owner name of an item class: the first class up its line the rules know (price, cooldown, sword), otherwise its own. */
+    static String ownerOf(Class<?> item) {
+        for (Class<?> c = item; c != null && c != Item.class; c = c.getSuperclass())
+            if (SPECS.containsKey(c.getSimpleName()) || swordSpend(c.getSimpleName())) return c.getSimpleName();
+        return item.getSimpleName();
+    }
+
+    /** Spends the add-on made ahead of Divine code that asks for them right after (the Storm Sword's ring): player -> owner. Server only. */
+    private static final Map<EntityPlayer, String> PAID = new WeakHashMap<EntityPlayer, String>();
+
+    /** The add-on has already made p's spend for owner: Divine's own ask for it, next in the same use, is refused. Server only. */
+    public static void paidAhead(EntityPlayer p, String owner) {
+        PAID.put(p, owner);
+    }
+
+    /** End of the server tick: a spend made ahead that Divine did not ask for (its use was cancelled) is forgotten. */
+    public static void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase == TickEvent.Phase.END) PAID.clear();
+    }
+
+    /**
+     * ArcanaHelper.useBar as patched ({@link com.divinerpgextended.asm.ArcanaTransformer}): every arcana spend of Divine's code, by the
+     * rules of its {@link #owner}; a spend the add-on already made ahead ({@link #paidAhead}) is refused.
+     */
+    public static boolean divineSpend(ArcanaHelper h, float divineCost) {
+        if (h == null) return false;
+        EntityPlayer p = player(h);
+        String owner = owner(p, divineCost);
+        if (p != null && !p.worldObj.isRemote && !PAID.isEmpty() && owner.equals(PAID.get(p))) {
+            PAID.remove(p);
+            return false;
+        }
+        return useBar(h, divineCost, owner);
+    }
+
+    /** Arcana spend by the add-on's rules: Divine's code (through {@link #divineSpend}) and the add-on's own spends name their owner. */
     public static boolean useBar(ArcanaHelper h, float divineCost, String owner) {
         if (h == null) return false;
         EntityPlayer p = player(h);
         String s = simple(owner);
-        boolean armor = "EventArmorTick".equals(s);
+        boolean armor = FLIGHT_OWNER.equals(s);
         float c = cost(owner, divineCost);
         if (!armor && korma(p)) c *= KORMA_DISCOUNT;
         if (!armor) c *= ArcaneEffects.costFactor(p); // Composure
@@ -118,7 +180,7 @@ public final class ArcanaRules {
         }
         if (h.getBarValue() < c) return false; // not enough - we do not touch the recovery delay
         int was = h.regenDelay;
-        if (!h.useBar(c)) return false; // Divine sets its own pause of 50 ticks - we replace it below
+        h.removeValue(c); // Divine's spend (useBar itself comes here through the patch); its pause of 50 ticks is replaced below
         h.regenDelay = flowSpend(s) && swordFlow(p) ? was : delay(p);
         if (key != null) {
             if (LAST_USE.size() > 5000) LAST_USE.clear();
@@ -153,11 +215,38 @@ public final class ArcanaRules {
         return com.divinerpgextended.accessory.Accessories.wears(p, Trinket.CLARITY_CRYSTAL) ? DELAY_CLARITY : DELAY;
     }
 
+    /**
+     * An arcana potion is drunk even at a full bar (in the add-on it is an effect, drunk in advance); Divine refuses it at exactly 200.
+     * Right click into the air, both sides (the client draws the drinking).
+     */
+    public static void onPotionUse(PlayerInteractEvent e) {
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.useItem == Event.Result.DENY) return;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack s = p.getHeldItem();
+        if (s != null && s.getItem() instanceof ItemArcanaPotion && !p.isUsingItem()) p.setItemInUse(s, s.getMaxItemUseDuration());
+    }
+
+    /**
+     * An arcana potion drunk (server): Divine has just added its arcana (ItemArcanaPotion.onEaten, in the same call) - it is taken back and
+     * the potion gives the "Arcana Regeneration" effect instead ({@link #forceRegen}).
+     */
+    public static void onPotionDrunk(PlayerUseItemEvent.Finish e) {
+        EntityPlayer p = e.entityPlayer;
+        if (p.worldObj.isRemote || e.item == null || !(e.item.getItem() instanceof ItemArcanaPotion)) return;
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
+        if (h == null) return;
+        float amount = ((ItemArcanaPotion) e.item.getItem()).amountToAdd;
+        h.setBarValue(h.getBarValue() - amount);
+        forceRegen(h, amount, POTION_OWNER);
+    }
+
+    static final String POTION_OWNER = "ItemArcanaPotion";
+
     /** Instant arcana from Divine's code: for potions - the "Arcana Regeneration" effect, the rest as before. */
     public static void forceRegen(ArcanaHelper h, float amount, String owner) {
         if (h == null) return;
         EntityPlayer p = player(h);
-        if (p != null && "ItemArcanaPotion".equals(simple(owner))) {
+        if (p != null && POTION_OWNER.equals(simple(owner))) {
             if (!p.worldObj.isRemote) buff(p, amount >= 200 ? 3 : 2, amount >= 200 ? BUFF_TICKS_STRONG : BUFF_TICKS);
             return;
         }

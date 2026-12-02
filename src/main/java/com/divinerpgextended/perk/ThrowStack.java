@@ -1,12 +1,23 @@
 package com.divinerpgextended.perk;
 
+import java.util.Random;
+
+import net.divinerpg.entities.vanilla.projectile.EntityShooterBullet;
+import net.divinerpg.entities.vanilla.projectile.EntityVileStorm;
+import net.divinerpg.items.base.ItemThrowable;
+import net.divinerpg.items.vanilla.ItemVileStorm;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.ItemData;
+
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Divine throwable weapons (shurikens, Sneaky Hurricane, twilight slicers) accumulate in a single item up to {@link #MAX}: in
@@ -14,21 +25,24 @@ import com.divinerpgextended.core.ItemData;
  * (two or more); there are no items inside, nothing to dupe.
  * <ul>
  * <li>sneak and right-click - gather into the item in hand all identical ones from the inventory ({@link #gather});</li>
- * <li>a throw spends one of the number ({@link #consume}, called from Divine's throws:
- * {@link net.divinerpg.items.base.ItemThrowable}, {@link net.divinerpg.items.vanilla.ItemVileStorm});</li>
+ * <li>a throw spends one of the number ({@link #onUse}: the throw of {@link ItemThrowable} and {@link ItemVileStorm} from a gathered
+ * stack is the add-on's);</li>
  * <li>identical ones picked up from the ground add themselves to the gathered stack ({@link #absorb});</li>
- * <li>a gathered stack does not merge with others (stack limit 1), the number is on the icon.</li>
+ * <li>a gathered stack does not merge with others (its own mark, {@link #mark}), the number is on the icon.</li>
  * </ul>
  */
 public final class ThrowStack {
 
     public static final String COUNT = "dreThrown";
+    /** The gathered stack's own mark ({@link #mark}). */
+    static final String ID = "dreThrownId";
     public static final int MAX = 256;
+    private static final Random RAND = new Random();
 
     private ThrowStack() {}
 
     public static boolean is(Item i) {
-        return i instanceof net.divinerpg.items.base.ItemThrowable || i instanceof net.divinerpg.items.vanilla.ItemVileStorm;
+        return i instanceof ItemThrowable || i instanceof ItemVileStorm;
     }
 
     public static boolean is(ItemStack s) {
@@ -51,11 +65,20 @@ public final class ThrowStack {
     public static void setTotal(ItemStack s, int n) {
         if (n >= 2) {
             ItemData.setInt(s, COUNT, n);
+            mark(s);
             s.stackSize = 1;
             return;
         }
-        ItemData.strip(s, COUNT);
+        ItemData.strip(s, COUNT, ID);
         s.stackSize = Math.max(0, n);
+    }
+
+    /**
+     * A gathered stack gets its own random {@link #ID}: two gathered stacks never have equal data, so the game never merges them
+     * (their numbers would be lost). It stands in for a stack limit of 1, which DivineRPG's items do not give.
+     */
+    static void mark(ItemStack s) {
+        if (count(s) > 0 && !ItemData.has(s, ID)) ItemData.setLong(s, ID, RAND.nextLong());
     }
 
     /** Remove n pieces: from the number of a gathered stack or from an ordinary stack (an ordinary one does not become gathered). */
@@ -72,17 +95,47 @@ public final class ThrowStack {
         else s.stackSize--;
     }
 
-    /** Stack limit: gathered - 1 (does not merge with others), ordinary - as the item has. */
-    public static int limit(Item item, ItemStack s) {
-        return count(s) > 0 ? 1 : item.getItemStackLimit();
+    /**
+     * A throw from a gathered stack (right click into the air): Divine's throw takes one item off the stack, which here is the whole
+     * number. The server denies Divine's throw and throws itself, one from the number ({@link #throwOne}); the client, which cannot deny
+     * without the throw never reaching the server, takes one from the number and adds the one item Divine's throw will take, so it shows
+     * what the server will send. Ordinary stacks and creative mode - Divine's throw as is.
+     */
+    public static void onUse(PlayerInteractEvent e) {
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.useItem == Event.Result.DENY) return;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack s = p.getHeldItem();
+        if (!is(s) || count(s) <= 0 || p.capabilities.isCreativeMode) return;
+        if (p.worldObj.isRemote) {
+            predict(s);
+            return;
+        }
+        e.useItem = Event.Result.DENY;
+        throwOne(s, p.worldObj, p);
+        DreUtil.usedUp(p, s);
     }
 
-    /** Fits for gathering into held: the same item and subtype, without its own data (except the number). */
+    /** The client's side of a throw from a gathered stack: one from the number, plus the item Divine's client throw takes off the stack. */
+    static void predict(ItemStack s) {
+        setTotal(s, count(s) - 1);
+        s.stackSize++;
+    }
+
+    /** ItemThrowable / ItemVileStorm.onItemRightClick on the server, one piece taken from the gathered number. */
+    static void throwOne(ItemStack s, World w, EntityPlayer p) {
+        consume(s);
+        w.playSoundAtEntity(p, "random.bow", 1, 1);
+        Item i = s.getItem();
+        w.spawnEntityInWorld(i instanceof ItemThrowable ? new EntityShooterBullet(w, p, ((ItemThrowable) i).damage, i) : new EntityVileStorm(w, p));
+    }
+
+    /** Fits for gathering into held: the same item and subtype, without its own data (except the number and its mark). */
     static boolean same(ItemStack held, ItemStack s) {
         if (s == null || s == held || s.getItem() != held.getItem() || s.getItemDamage() != held.getItemDamage() || s.stackSize <= 0) return false;
         if (!s.hasTagCompound()) return true;
         NBTTagCompound t = (NBTTagCompound) s.getTagCompound().copy();
         t.removeTag(COUNT);
+        t.removeTag(ID);
         return t.hasNoTags();
     }
 

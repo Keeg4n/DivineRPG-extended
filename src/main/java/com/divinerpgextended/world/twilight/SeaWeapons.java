@@ -5,6 +5,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.divinerpg.items.arcana.ItemAttractor;
+import net.divinerpg.libs.Sounds;
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -19,11 +22,14 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.entity.EntityAttractorPull;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.Protection;
 
+import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -148,10 +154,30 @@ public class SeaWeapons {
     }
 
     /**
-     * Divine attractor ({@link net.divinerpg.entities.arcana.projectile.EntityAttractor}): pulls toward the thrower as in Divine, but a player - only where
+     * Right click into the air with the Arcanium Attractor (server): Divine's ItemAttractor shot (arcana, sound, projectile), the projectile
+     * being the add-on's {@link EntityAttractorPull}, whose pull is {@link #attract}. Divine's shot is server-only, the client has nothing to
+     * predict.
+     */
+    public static void onAttractorUse(PlayerInteractEvent e) {
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.world.isRemote || e.useItem == Event.Result.DENY) return;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack s = p.getHeldItem();
+        if (s == null || !(s.getItem() instanceof ItemAttractor)) return;
+        e.useItem = Event.Result.DENY;
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
+        if (h == null || !h.useBar(ATTRACTOR_ARCANA)) return; // the price follows ArcanaRules
+        e.world.playSoundAtEntity(p, Sounds.reflector.getPrefixedName(), 1.0F, 1.0F);
+        e.world.spawnEntityInWorld(new EntityAttractorPull(e.world, p));
+    }
+
+    /** Divine's arcana price of the attractor (ItemAttractor). */
+    static final float ATTRACTOR_ARCANA = 20;
+
+    /**
+     * Divine attractor ({@link EntityAttractorPull}): pulls toward the thrower as in Divine, but a player - only where
      * PvP is allowed, and the push reaches the player's client (in Divine players were not pulled).
      */
-    public static void attract(Entity t, double x, double y, double z, net.minecraft.entity.projectile.EntityThrowable a) {
+    public static void attract(Entity t, double x, double y, double z, EntityThrowable a) {
         EntityLivingBase by = a.getThrower();
         if (by == t) return;
         if (t instanceof EntityLivingBase) {

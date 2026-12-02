@@ -181,7 +181,7 @@ public class RangedRoles {
         if (held.getItemDamage() != 0) held.setItemDamage(0); // phasers worn out before they stopped breaking
         fixCooldown(held);
         boolean inf = infiniteDust(p, held);
-        // DivineRPG's shooters take dust from the weapon's loaded ammo themselves (Ammo.canShoot / spendShot)
+        // dust loaded into the weapon and the blitz's dust per shot: AmmoShots fires that shot itself (Divine knows only the inventory)
         shooter(held.getItem()).ammo = inf ? null : d;
         ARMED.add(held.getItem());
     }
@@ -294,8 +294,8 @@ public class RangedRoles {
     }
 
     /**
-     * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). Other shooters and bows
-     * take their cartridge themselves - first from the weapon's loaded ammo, then from the inventory ({@link Ammo#canShoot}, {@link Ammo#spendShot}).
+     * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). The cartridge is then
+     * taken first from the weapon's loaded ammo, then from the inventory: {@link AmmoShots} (later in the same event) fires such a shot itself.
      */
     public static void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
         if (e.world.isRemote || e.action == net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
@@ -343,6 +343,7 @@ public class RangedRoles {
                 inv[i] = null;
                 continue;
             }
+            ThrowStack.mark(s); // a stack gathered before the mark existed
             storm |= Ammo.oldStorm(s);
             borrowed |= Ammo.borrowed(s);
         }
