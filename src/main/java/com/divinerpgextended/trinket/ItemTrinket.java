@@ -8,9 +8,17 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.accessory.Sockets;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -28,7 +36,7 @@ public class ItemTrinket extends Item {
         setMaxDamage(0);
         setMaxStackSize(1);
         setUnlocalizedName("dre.trinket");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** Trinket.values() clones the array on every call; of() runs per tooltip line and per drawn accessory. */
@@ -81,19 +89,19 @@ public class ItemTrinket extends Item {
     }
 
     /** "Embeds into boots at the Wanderer Anvil: 20 lvl." - also for Divine accessory items. */
-    public static net.minecraft.util.IChatComponent howTo(ItemStack s) {
-        return new net.minecraft.util.ChatComponentTranslation("dre.trinket.how", partNames(com.divinerpgextended.accessory.Sockets.parts(s)),
-            com.divinerpgextended.accessory.Sockets.levels(s));
+    public static IChatComponent howTo(ItemStack s) {
+        return new ChatComponentTranslation("dre.trinket.how", partNames(Sockets.parts(s)),
+            Sockets.levels(s));
     }
 
     /** Armor part names by bits: "helmet or chestplate". */
-    public static net.minecraft.util.IChatComponent partNames(int mask) {
-        net.minecraft.util.IChatComponent out = new net.minecraft.util.ChatComponentText("");
+    public static IChatComponent partNames(int mask) {
+        IChatComponent out = new ChatComponentText("");
         boolean first = true;
         for (int i = 0; i < 4; i++) {
             if ((mask & 1 << i) == 0) continue;
-            if (!first) out.appendSibling(new net.minecraft.util.ChatComponentTranslation("dre.sockets.or"));
-            out.appendSibling(new net.minecraft.util.ChatComponentTranslation("dre.sockets.part." + i));
+            if (!first) out.appendSibling(new ChatComponentTranslation("dre.sockets.or"));
+            out.appendSibling(new ChatComponentTranslation("dre.sockets.part." + i));
             first = false;
         }
         return out;
@@ -101,7 +109,7 @@ public class ItemTrinket extends Item {
 
     /** Right-click with the item in hand - a hint where and how it embeds. */
     @Override
-    public ItemStack onItemRightClick(ItemStack s, net.minecraft.world.World w, EntityPlayer p) {
+    public ItemStack onItemRightClick(ItemStack s, World w, EntityPlayer p) {
         if (!w.isRemote) p.addChatMessage(howTo(s));
         return s;
     }

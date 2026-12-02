@@ -8,14 +8,16 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.boss.ProgressSpawns;
 
 /**
  * Boss loot: the Mortum bosses have no finished halite items (Divine drops them - we remove them). Each player nearby
@@ -52,12 +54,12 @@ public class HaliteDrops {
         if (v.worldObj.isRemote) return;
         Boss b = Boss.of(v);
         if (mortum(b)) for (Iterator<EntityItem> it = e.drops.iterator(); it.hasNext();) if (halite(it.next().getEntityItem().getItem())) it.remove();
-        if (b == Boss.TWINS && com.divinerpgextended.boss.MortumArenaBosses.brotherAlive(v)) return;
-        if (v.getEntityData().getBoolean(com.divinerpgextended.boss.MortumArenaBosses.REVIVED)) return; // picked up by the brother - no trophies
+        if (b == Boss.TWINS && MortumArenaBosses.brotherAlive(v)) return;
+        if (v.getEntityData().getBoolean(MortumArenaBosses.REVIVED)) return; // picked up by the brother - no trophies
         boolean ayeraco = lastAyeraco(v);
         if (b == null && !ayeraco) return;
         for (EntityPlayer p : near(v)) {
-            if (!com.divinerpgextended.boss.ProgressSpawns.bossReady(p, v)) continue; // did not reach this boss - no share
+            if (!ProgressSpawns.bossReady(p, v)) continue; // did not reach this boss - no share
             List<ItemStack> share = ayeraco ? java.util.Collections.singletonList(Halite.own(Halite.spark(Halite.Spark.AYERACO), p)) : Halite.share(p, b, v.worldObj.rand);
             for (ItemStack s : share) {
                 EntityItem it = new EntityItem(v.worldObj, v.posX, v.posY + 1, v.posZ, s);

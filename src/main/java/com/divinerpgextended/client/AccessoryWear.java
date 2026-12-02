@@ -19,6 +19,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.accessory.WearData;
 import com.divinerpgextended.core.ItemData;
@@ -44,7 +45,7 @@ public class AccessoryWear {
     private static final Map<EntityPlayer, Worn> WORN = new WeakHashMap<EntityPlayer, Worn>();
 
     public static void onRender(RenderPlayerEvent.Specials.Post e) {
-        if (!com.divinerpgextended.Config.accessoriesOnBody) return;
+        if (!Config.accessoriesOnBody) return;
         EntityPlayer p = e.entityPlayer;
         if (p.isInvisible()) return;
         Worn w = wornCached(p);

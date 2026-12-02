@@ -5,6 +5,7 @@ import net.minecraft.entity.player.EntityPlayer;
 
 import com.divinerpgextended.item.ArmorCrown;
 import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
@@ -28,7 +29,7 @@ public class GhostFlight {
             ours = false;
             return;
         }
-        boolean ghost = ArmorData.equippedCrown(p) == ArmorCrown.FLIGHT && !com.divinerpgextended.vethea.Nightmare.inVethea(p);
+        boolean ghost = ArmorData.equippedCrown(p) == ArmorCrown.FLIGHT && !Nightmare.inVethea(p);
         float now = p.capabilities.getFlySpeed();
         if (ghost && Math.abs(now - BASE) < 1e-4F) { // and again, if the server sent abilities with the normal speed
             p.capabilities.setFlySpeed(GHOST);

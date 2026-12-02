@@ -11,9 +11,12 @@ import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Sockets;
+import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.item.ArmorCore;
+import com.divinerpgextended.item.ArmorCrown;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.perk.Ammo;
@@ -155,7 +158,7 @@ public final class AnvilLogic {
 
     /** Payment for tempering to R8: Spirit of the Universe. */
     public static ItemStack r8Fuel() {
-        return com.divinerpgextended.halite.Halite.spirit(com.divinerpgextended.halite.Halite.Spirit.UNIVERSE);
+        return Halite.spirit(Halite.Spirit.UNIVERSE);
     }
 
     private static boolean bossMissing(EntityPlayer player, Boss boss) {
@@ -322,7 +325,7 @@ public final class AnvilLogic {
         int tier = ArmorData.tier(first);
         List<Perk> perks = ArmorData.perks(first);
         ArmorCore core = ArmorData.core(first);
-        com.divinerpgextended.item.ArmorCrown crown = ArmorData.crown(first);
+        ArmorCrown crown = ArmorData.crown(first);
         for (int i = 1; i < 4; i++) {
             ItemStack s = inv.getStackInSlot(ARMOR + i);
             if (ArmorData.tier(s) != tier || ArmorData.core(s) != core || ArmorData.crown(s) != crown || !ArmorData.perks(s)
@@ -331,7 +334,7 @@ public final class AnvilLogic {
         if (anyNull(donor)) return new Result(Status.NEED_DONOR, 0);
 
         // Crown R8: Crown property set (Angelic, Vemos, Korma) - tempering R7 into R8 for Lady Luna and Spirit of the Universe, on R8 - Crown change
-        com.divinerpgextended.item.ArmorCrown wantCrown = com.divinerpgextended.item.ArmorCrown.ofSet(donor);
+        ArmorCrown wantCrown = ArmorCrown.ofSet(donor);
         if (wantCrown != null) {
             if (tier == 7) {
                 if (bossMissing(player, Boss.LADY_LUNA)) return new Result(Status.NEED_BOSS, Boss.LADY_LUNA.ordinal());
@@ -413,7 +416,7 @@ public final class AnvilLogic {
             if (acc == null) return false;
             inv.setInventorySlotContents(DONOR + d, acc); // then into the donor
             inv.markDirty();
-            com.divinerpgextended.audit.Audit.log(player, "Sockets", "removed " + acc.getDisplayName() + " from " + armor.getDisplayName());
+            Audit.log(player, "Sockets", "removed " + acc.getDisplayName() + " from " + armor.getDisplayName());
             return true;
         }
         return false;
@@ -432,7 +435,7 @@ public final class AnvilLogic {
                 ItemStack s = inv.getStackInSlot(ARMOR + i);
                 if (s == null || ArmorData.owner(s) == null) continue;
                 ArmorData.unbind(s);
-                com.divinerpgextended.audit.Audit.log(player, "Wanderer", "binding removed " + s.getDisplayName());
+                Audit.log(player, "Wanderer", "binding removed " + s.getDisplayName());
             }
             inv.markDirty();
             return true;
@@ -444,7 +447,7 @@ public final class AnvilLogic {
                 ItemStack armor = inv.getStackInSlot(ARMOR + pl.target[d]), acc = inv.getStackInSlot(DONOR + d);
                 inv.setInventorySlotContents(DONOR + d, null); // first from the donor
                 Sockets.insert(armor, acc); // then into the armor
-                com.divinerpgextended.audit.Audit.log(player, "Sockets", "inserted " + acc.getDisplayName() + " into " + armor.getDisplayName());
+                Audit.log(player, "Sockets", "inserted " + acc.getDisplayName() + " into " + armor.getDisplayName());
             }
             if (!player.capabilities.isCreativeMode) player.addExperienceLevel(-pl.levels);
             inv.markDirty();
@@ -453,7 +456,7 @@ public final class AnvilLogic {
         if (r.status == Status.READY_UNLOAD) {
             ItemStack w = inv.getStackInSlot(FUEL);
             int n = Ammo.unload(player, w);
-            com.divinerpgextended.audit.Audit.log(player, "Ammo", "unloaded " + n + " from " + w.getDisplayName());
+            Audit.log(player, "Ammo", "unloaded " + n + " from " + w.getDisplayName());
             inv.markDirty();
             return n > 0;
         }
@@ -477,14 +480,14 @@ public final class AnvilLogic {
             for (int i = 0; i < 4; i++) ArmorData.setTier(inv.getStackInSlot(ARMOR + i), r.param);
             inv.decrStackSize(FUEL, Config.upgradeTwilightFuelCount);
         } else if (r.status == Status.READY_R8) {
-            com.divinerpgextended.item.ArmorCrown c = com.divinerpgextended.item.ArmorCrown.values()[r.param];
+            ArmorCrown c = ArmorCrown.values()[r.param];
             for (int i = 0; i < 4; i++) {
                 ArmorData.setTier(inv.getStackInSlot(ARMOR + i), 8);
                 ArmorData.setCrown(inv.getStackInSlot(ARMOR + i), c);
             }
             inv.decrStackSize(FUEL, Config.upgradeR8Spirits);
         } else if (r.status == Status.READY_CROWN) {
-            com.divinerpgextended.item.ArmorCrown c = com.divinerpgextended.item.ArmorCrown.values()[r.param];
+            ArmorCrown c = ArmorCrown.values()[r.param];
             for (int i = 0; i < 4; i++) ArmorData.setCrown(inv.getStackInSlot(ARMOR + i), c);
             inv.decrStackSize(FUEL, Config.perkFuelArlemiteIngots);
         } else if (r.status == Status.READY_CORE) {

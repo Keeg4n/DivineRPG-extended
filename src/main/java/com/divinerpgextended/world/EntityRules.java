@@ -2,12 +2,12 @@ package com.divinerpgextended.world;
 
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
+import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
-import net.minecraftforge.event.entity.living.EnderTeleportEvent;
 
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.PetTraining;

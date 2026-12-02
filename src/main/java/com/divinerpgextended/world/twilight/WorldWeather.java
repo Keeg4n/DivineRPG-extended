@@ -1,9 +1,9 @@
 package com.divinerpgextended.world.twilight;
 
+import net.divinerpg.entities.twilight.EntityApalachiaGolem;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -16,7 +16,6 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
@@ -25,6 +24,7 @@ import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.MeleeRoles;
 import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -89,7 +89,7 @@ public class WorldWeather extends WorldSavedData {
     }
 
     /** Open sky overhead. */
-    public static boolean open(net.minecraft.entity.Entity e) {
+    public static boolean open(Entity e) {
         return e.worldObj.canBlockSeeTheSky(MathHelper.floor_double(e.posX), MathHelper.floor_double(e.posY) + 1, MathHelper.floor_double(e.posZ));
     }
 
@@ -188,12 +188,12 @@ public class WorldWeather extends WorldSavedData {
 
         /** Stone Skin of Apalachia golems: they are not knocked back. Further the attribute is stored in the mob itself. */
         public static void onJoin(EntityJoinWorldEvent e) {
-            if (!e.world.isRemote && e.entity instanceof net.divinerpg.entities.twilight.EntityApalachiaGolem)
+            if (!e.world.isRemote && e.entity instanceof EntityApalachiaGolem)
                 ((EntityLiving) e.entity).getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(1.0);
         }
 
         public static void onHurt(LivingHurtEvent e) {
-            if (e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof net.divinerpg.entities.twilight.EntityApalachiaGolem) || !(e.source.getEntity() instanceof EntityPlayer)
+            if (e.entityLiving.worldObj.isRemote || !(e.entityLiving instanceof EntityApalachiaGolem) || !(e.source.getEntity() instanceof EntityPlayer)
                 || e.source.getSourceOfDamage() != e.source.getEntity()) return;
             if (MeleeRoles.kind(((EntityPlayer) e.source.getEntity()).getHeldItem()) == MeleeRoles.Kind.MAUL) e.ammount *= MAUL_VS_GOLEM;
         }

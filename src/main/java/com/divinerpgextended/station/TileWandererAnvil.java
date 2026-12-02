@@ -9,6 +9,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 
+import com.divinerpgextended.audit.Audit;
+
 /**
  * Wanderer Anvil in the world: a place for the model and distance checks. Stores no items - work slots belong to each window
  * ({@link AnvilWork}). Before 0.99.69 items lay in the block itself: such items are handed to whoever first opens the anvil,
@@ -43,7 +45,7 @@ public class TileWandererAnvil extends TileEntity {
     public void releaseLegacy(EntityPlayer p) {
         List<ItemStack> out = takeLegacy();
         for (ItemStack s : out) AnvilWork.give(p, s);
-        if (!out.isEmpty()) com.divinerpgextended.audit.Audit.log(p, "Anvil", "returned items that were left in the anvil from an old version: " + out.size());
+        if (!out.isEmpty()) Audit.log(p, "Anvil", "returned items that were left in the anvil from an old version: " + out.size());
     }
 
     @Override

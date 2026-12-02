@@ -15,6 +15,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
+import com.divinerpgextended.item.TemperRecipe;
+
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -42,7 +44,7 @@ public class HomingArrows {
         EntityDivineArrow a = (EntityDivineArrow) e.entity;
         if (a.shootingEntity instanceof EntityPlayer && twilightBow(((EntityPlayer) a.shootingEntity).getHeldItem())) {
             arrows.add(a);
-            if (com.divinerpgextended.item.TemperRecipe.tempered(((EntityPlayer) a.shootingEntity).getHeldItem())) strong.add(a);
+            if (TemperRecipe.tempered(((EntityPlayer) a.shootingEntity).getHeldItem())) strong.add(a);
         }
     }
 

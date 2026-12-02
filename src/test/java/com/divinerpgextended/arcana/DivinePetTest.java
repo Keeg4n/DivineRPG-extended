@@ -8,6 +8,8 @@ import org.junit.Test;
 import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcaneMinion;
 import com.divinerpgextended.magic.EntityArcaneWraith;
+import com.divinerpgextended.magic.EntitySummonCrab;
+import com.divinerpgextended.magic.EntitySummonShark;
 
 public class DivinePetTest {
 
@@ -29,7 +31,7 @@ public class DivinePetTest {
     public void minionsAreTheSummonsAndTheGhost() {
         assertTrue(ArcaneMinion.class.isAssignableFrom(AnchorSummons.Summon.class));
         assertTrue(ArcaneMinion.class.isAssignableFrom(EntityArcaneWraith.class));
-        assertTrue(ArcaneMinion.class.isAssignableFrom(com.divinerpgextended.magic.EntitySummonShark.class));
-        assertTrue(ArcaneMinion.class.isAssignableFrom(com.divinerpgextended.magic.EntitySummonCrab.class));
+        assertTrue(ArcaneMinion.class.isAssignableFrom(EntitySummonShark.class));
+        assertTrue(ArcaneMinion.class.isAssignableFrom(EntitySummonCrab.class));
     }
 }

@@ -16,18 +16,19 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
+import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.Vec3;
 import net.minecraft.util.StatCollector;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.BossMinions;
 
 /**
  * Snow Glacon: throws Frost Charges, summons small Glacons and flying Frosts (no more than six
@@ -192,7 +193,7 @@ public class EntitySnowGlacon extends EntityDreBoss {
     private void summon(EntityLiving mob, double up) {
         mob.setLocationAndAngles(posX + (rand.nextDouble() - 0.5) * 4, posY + up, posZ + (rand.nextDouble() - 0.5) * 4,
             rand.nextFloat() * 360, 0);
-        com.divinerpgextended.boss.BossMinions.mark(mob, this);
+        BossMinions.mark(mob, this);
         worldObj.spawnEntityInWorld(mob);
     }
 

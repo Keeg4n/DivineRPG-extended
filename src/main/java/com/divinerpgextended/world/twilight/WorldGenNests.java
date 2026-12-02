@@ -9,10 +9,12 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.entity.EntityWindLord;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.WhiteStone;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.eventhandler.Event;
@@ -237,7 +239,7 @@ public class WorldGenNests implements IWorldGenerator {
         if (code >= WOOL && code < WOOL + 16) return Blocks.wool;
         if (code >= FLOWER && code < FLOWER + FLOWERS) return flower(w, code - FLOWER);
         switch (code) {
-            case QZ: case QZ_CHISEL: case QZ_PILLAR: return com.divinerpgextended.world.WhiteStone.block(); // milk stone, not quartz (1.1.5)
+            case QZ: case QZ_CHISEL: case QZ_PILLAR: return WhiteStone.block(); // milk stone, not quartz (1.1.5)
             case QSLAB: case QSLAB_TOP: return Blocks.stone_slab;
             case YELLOW: case ORANGE: case SKYBLUE: return Blocks.stained_hardened_clay;
             case LOG_X: case LOG_Z: return w.log();
@@ -256,8 +258,8 @@ public class WorldGenNests implements IWorldGenerator {
         if (code >= WOOL && code < WOOL + 16) return code - WOOL;
         switch (code) {
             case QZ_CHISEL: case QZ_PILLAR: return 0;
-            case QSLAB: return com.divinerpgextended.world.WhiteStone.SLAB; // smooth stone slabs instead of quartz
-            case QSLAB_TOP: return com.divinerpgextended.world.WhiteStone.SLAB_TOP;
+            case QSLAB: return WhiteStone.SLAB; // smooth stone slabs instead of quartz
+            case QSLAB_TOP: return WhiteStone.SLAB_TOP;
             case YELLOW: return 4;
             case ORANGE: return 1;
             case SKYBLUE: return 3;
@@ -1050,7 +1052,7 @@ public class WorldGenNests implements IWorldGenerator {
         @Override
         protected Block block(int code, int meta) {
             switch (code) {
-                case MARBLE: return com.divinerpgextended.world.WhiteStone.block();
+                case MARBLE: return WhiteStone.block();
                 case LADDER: return Blocks.ladder;
                 case CLOUD: return ModBlocks.cloud;
                 case SLAB: return Blocks.stone_slab;
@@ -1111,9 +1113,9 @@ public class WorldGenNests implements IWorldGenerator {
             Voxels v = new Voxels(WorldGenNests::extraMeta);
             for (int i = 0; i < 4; i++) {
                 double a = Math.PI / 4 + Math.PI / 2 * i;
-                int px = (int) Math.round(Math.cos(a) * com.divinerpgextended.entity.EntityWindLord.TOTEM_R);
-                int pz = (int) Math.round(Math.sin(a) * com.divinerpgextended.entity.EntityWindLord.TOTEM_R);
-                int ph = com.divinerpgextended.entity.EntityWindLord.HEIGHTS[i];
+                int px = (int) Math.round(Math.cos(a) * EntityWindLord.TOTEM_R);
+                int pz = (int) Math.round(Math.sin(a) * EntityWindLord.TOTEM_R);
+                int ph = EntityWindLord.HEIGHTS[i];
                 ellipsoid(v, px, TOP + ph - 0.6, pz, 4.6, 1.6, 4.6, Voxels.of(CLOUD_B), 0, 0, TOP + ph);
                 for (int x = px - 1; x <= px + 1; x++) for (int z = pz - 1; z <= pz + 1; z++) v.put(x, TOP + ph, z, CLOUD_B); // the totem pad
                 v.put(px, TOP + ph - 2, pz, GLOW);

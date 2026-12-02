@@ -1,10 +1,13 @@
 package com.divinerpgextended.arcana;
 
-import io.netty.buffer.ByteBuf;
+import com.divinerpgextended.client.GuiMemoryCrystal;
+import com.divinerpgextended.magic.ArcanaReserve;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /** Memory Crystal network: the server opens a window with portraits, the client asks to summon a merchant. */
 public final class MerchantMessages {
@@ -37,7 +40,7 @@ public final class MerchantMessages {
 
         @Override
         public IMessage onMessage(ArcanaMax msg, MessageContext ctx) {
-            com.divinerpgextended.magic.ArcanaReserve.clientMax = msg.max;
+            ArcanaReserve.clientMax = msg.max;
             return null;
         }
     }
@@ -71,7 +74,7 @@ public final class MerchantMessages {
 
         @Override
         public IMessage onMessage(Open msg, MessageContext ctx) {
-            com.divinerpgextended.client.GuiMemoryCrystal.open(msg.met, msg.unlocked);
+            GuiMemoryCrystal.open(msg.met, msg.unlocked);
             return null;
         }
     }

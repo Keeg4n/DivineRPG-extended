@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -32,7 +34,7 @@ public class ItemWorldKey extends Item {
         setMaxDamage(0);
         setMaxStackSize(16);
         setUnlocalizedName("dre.worldKey");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     public static TwilightWorld world(ItemStack s) {
@@ -76,8 +78,8 @@ public class ItemWorldKey extends Item {
 
     /** Craft: any of the four Arcana keys and 4 world stones in a cross. */
     public static void recipes(Item key) {
-        Item[] arcana = { net.divinerpg.utils.items.ArcanaItems.sludgeKey, net.divinerpg.utils.items.ArcanaItems.ancientKey,
-            net.divinerpg.utils.items.ArcanaItems.soulKey, net.divinerpg.utils.items.ArcanaItems.degradedKey };
+        Item[] arcana = { ArcanaItems.sludgeKey, ArcanaItems.ancientKey,
+            ArcanaItems.soulKey, ArcanaItems.degradedKey };
         for (TwilightWorld w : TwilightWorld.values()) for (Item a : arcana)
             if (a != null && w.gem() != null) GameRegistry.addRecipe(new ItemStack(key, 1, w.meta), " G ", "GKG", " G ", 'G', w.gem(), 'K', a);
     }

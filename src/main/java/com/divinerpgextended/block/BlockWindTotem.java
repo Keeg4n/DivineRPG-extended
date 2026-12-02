@@ -7,6 +7,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -40,7 +41,7 @@ public class BlockWindTotem extends Block {
     @Override
     public void updateTick(World w, int x, int y, int z, Random r) {
         if (w.isRemote) return;
-        if (w.getEntitiesWithinAABB(EntityWindLord.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48)).isEmpty())
+        if (w.getEntitiesWithinAABB(EntityWindLord.class, AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48)).isEmpty())
             w.setBlockToAir(x, y, z);
     }
 
@@ -71,7 +72,7 @@ public class BlockWindTotem extends Block {
     public boolean onBlockActivated(World w, int x, int y, int z, EntityPlayer p, int side, float hx, float hy, float hz) {
         if (w.isRemote) return true;
         if (w.getBlockMetadata(x, y, z) == 1) return true;
-        for (Object o : w.getEntitiesWithinAABB(EntityWindLord.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48))) {
+        for (Object o : w.getEntitiesWithinAABB(EntityWindLord.class, AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48))) {
             ((EntityWindLord) o).startCharge(x, y, z, p);
             return true;
         }

@@ -4,12 +4,19 @@ import net.divinerpg.entities.vanilla.EntityFrost;
 import net.divinerpg.entities.vanilla.EntityGlacon;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.entity.EntityLichKing;
+import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.entity.ThroneCombat;
+import com.divinerpgextended.entity.mini.EntityBlizzardSnowman;
+import com.divinerpgextended.entity.mini.EntityBlizzardSpruce;
 
 
 /**
@@ -21,12 +28,12 @@ public class ColdMobs {
 
     /** Cold: Glacons, Frosts, hostile Iceika mobs, bosses and helpers of the Frozen Throne. */
     public static boolean isCold(Entity e) {
-        if (e instanceof EntityGlacon || e instanceof EntityFrost || e instanceof com.divinerpgextended.entity.EntitySnowGlacon
-            || e instanceof com.divinerpgextended.entity.EntityFrostColossus || e instanceof com.divinerpgextended.entity.EntityLichKing) return true;
+        if (e instanceof EntityGlacon || e instanceof EntityFrost || e instanceof EntitySnowGlacon
+            || e instanceof EntityFrostColossus || e instanceof EntityLichKing) return true;
         if (e == null) return false;
-        if (e instanceof com.divinerpgextended.entity.mini.EntityBlizzardSpruce || e instanceof com.divinerpgextended.entity.mini.EntityBlizzardSnowman) return true;
-        if (e.getEntityData().getBoolean(com.divinerpgextended.entity.ThroneCombat.MINION_TAG)) return true;
-        return e instanceof net.minecraft.entity.monster.IMob && e.getClass().getName().startsWith("net.divinerpg.entities.iceika.");
+        if (e instanceof EntityBlizzardSpruce || e instanceof EntityBlizzardSnowman) return true;
+        if (e.getEntityData().getBoolean(ThroneCombat.MINION_TAG)) return true;
+        return e instanceof IMob && e.getClass().getName().startsWith("net.divinerpg.entities.iceika.");
     }
 
     private static boolean isHellWeapon(EntityPlayer p) {

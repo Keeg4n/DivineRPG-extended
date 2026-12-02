@@ -11,6 +11,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
@@ -75,6 +76,6 @@ public enum ArcanaMerchant {
     }
 
     public EntityDivineRPGVillager create(World w) {
-        return com.divinerpgextended.DreUtil.newEntity(type, w);
+        return DreUtil.newEntity(type, w);
     }
 }

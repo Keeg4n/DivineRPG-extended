@@ -2,10 +2,13 @@ package com.divinerpgextended.client;
 
 import java.util.List;
 
+import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.vethea.Infusion;
 import com.divinerpgextended.vethea.VetheaCombat;
 import com.divinerpgextended.vethea.WeaponKind;
@@ -37,9 +40,9 @@ public class InfusionTooltip {
         }
         WeaponKind k = WeaponKind.ofItem(e.itemStack);
         if (k != null) e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.weapon_kind." + k.key()));
-        if (com.divinerpgextended.accessory.Accessories.divineAccessory(e.itemStack))
-            e.toolTip.add(EnumChatFormatting.GOLD + com.divinerpgextended.trinket.ItemTrinket.howTo(e.itemStack).getUnformattedText());
-        if (e.itemStack.getItem() == net.divinerpg.utils.items.VetheaItems.heivaBelt)
+        if (Accessories.divineAccessory(e.itemStack))
+            e.toolTip.add(EnumChatFormatting.GOLD + ItemTrinket.howTo(e.itemStack).getUnformattedText());
+        if (e.itemStack.getItem() == VetheaItems.heivaBelt)
             e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.heiva_rhythm",
                 (int) (VetheaCombat.RHYTHM_STEP * 100), (int) (VetheaCombat.RHYTHM_STEP * VetheaCombat.RHYTHM_MAX * 100)));
         if (Infusion.tempered(e.itemStack)) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal("dre.tooltip.wings_tempered"));

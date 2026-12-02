@@ -1,7 +1,5 @@
 package com.divinerpgextended.perk;
 
-import io.netty.buffer.ByteBuf;
-
 import java.util.List;
 
 import net.divinerpg.entities.vanilla.EntityCrab;
@@ -9,37 +7,55 @@ import net.divinerpg.entities.vanilla.EntityKingCrab;
 import net.divinerpg.entities.vanilla.EntityLiopleurodon;
 import net.divinerpg.entities.vanilla.EntityShark;
 import net.divinerpg.entities.vanilla.EntityWhale;
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.magic.ArcanaCombat;
+import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /** Effects of perks and the core of the full Wanderer armor set, and bonuses of Divine's water sets (Kraken, Aquastrive). */
 public class PerkEffects {
@@ -63,15 +79,15 @@ public class PerkEffects {
      * as before, peaceful and neutral ones get no bonus.
      */
     public static float divineMelee(EntityLivingBase target) {
-        if (target.getCreatureAttribute() == net.minecraft.entity.EnumCreatureAttribute.UNDEAD) return CORE_DIVINE_UNDEAD;
-        return target instanceof IMob || target instanceof net.minecraft.entity.boss.IBossDisplayData || target instanceof EntityPlayer
-            || target instanceof com.divinerpgextended.dummy.EntityTrainingDummy ? CORE_DIVINE_MELEE : 0;
+        if (target.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD) return CORE_DIVINE_UNDEAD;
+        return target instanceof IMob || target instanceof IBossDisplayData || target instanceof EntityPlayer
+            || target instanceof EntityTrainingDummy ? CORE_DIVINE_MELEE : 0;
     }
 
     /** Core of the worn set; in the dream (Vethea nightmare) foreign sets are silent, and so is the core. */
     private static ArmorCore core(EntityPlayer p) {
         ArmorCore c = ArmorCore.worn(p);
-        return c == null || com.divinerpgextended.vethea.Nightmare.active(p) ? null : c;
+        return c == null || Nightmare.active(p) ? null : c;
     }
 
     /** Aquatic creatures for the Kraken bonus. */
@@ -96,7 +112,7 @@ public class PerkEffects {
                 event.setCanceled(true);
                 return;
             }
-            if ((c == ArmorCore.BEDROCK || c == ArmorCore.ENDER) && event.source.isExplosion() && com.divinerpgextended.boss.BossProgress.has(player, com.divinerpgextended.boss.Boss.WATCHER)) {
+            if ((c == ArmorCore.BEDROCK || c == ArmorCore.ENDER) && event.source.isExplosion() && BossProgress.has(player, Boss.WATCHER)) {
                 event.setCanceled(true);
                 return;
             }
@@ -133,7 +149,7 @@ public class PerkEffects {
             ArmorCore c = core(a);
             // the arcane hit of Arcana swords and the hits of summons come "from the player", but that is not their melee: no core bonus (before 0.99.120 +6 applied to them too)
             if (c == ArmorCore.DIVINE && event.source.getSourceOfDamage() == a && !event.source.isProjectile() && !event.source.isMagicDamage()
-                && !com.divinerpgextended.magic.ArcanaCombat.arcaneHit(event.source)) event.ammount += divineMelee(event.entityLiving);
+                && !ArcanaCombat.arcaneHit(event.source)) event.ammount += divineMelee(event.entityLiving);
             if (event.source.isProjectile()) {
                 if (c == ArmorCore.CORRUPTED) event.ammount *= CORE_CORRUPTED_RANGED;
                 if (ArmorData.hasEquippedPerk(a, Perk.MARKSMAN)) event.ammount *= MARKSMAN;
@@ -171,9 +187,9 @@ public class PerkEffects {
      * be removed, it could be a real potion. Hitting, eating and looking around are allowed.
      */
     public static void stance(EntityPlayer p) {
-        net.minecraft.entity.ai.attributes.IAttributeInstance kb = p.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.knockbackResistance);
-        net.minecraft.entity.ai.attributes.AttributeModifier cur = kb.getModifier(STANCE_ID);
-        boolean on = (Gear.wears(p, DivineSet.BEDROCK) || ArmorCore.worn(p) == ArmorCore.BEDROCK) && !com.divinerpgextended.vethea.Nightmare.active(p);
+        IAttributeInstance kb = p.getEntityAttribute(SharedMonsterAttributes.knockbackResistance);
+        AttributeModifier cur = kb.getModifier(STANCE_ID);
+        boolean on = (Gear.wears(p, DivineSet.BEDROCK) || ArmorCore.worn(p) == ArmorCore.BEDROCK) && !Nightmare.active(p);
         double[] s = STANCE.get(p);
         if (!on) {
             if (s != null) STANCE.remove(p);
@@ -190,7 +206,7 @@ public class PerkEffects {
         } else s[3]++;
         int ticks = (int) s[3], first = Config.bedrockStanceTicks[0], second = Config.bedrockStanceTicks[1];
         boolean firm = ticks >= first;
-        if (firm && cur == null) kb.applyModifier(new net.minecraft.entity.ai.attributes.AttributeModifier(STANCE_ID, "dre.stance", 1, 0));
+        if (firm && cur == null) kb.applyModifier(new AttributeModifier(STANCE_ID, "dre.stance", 1, 0));
         else if (!firm && cur != null) kb.removeModifier(cur);
         if (!firm) return;
         if (ticks == first || ticks == second) p.worldObj.playSoundAtEntity(p, "dig.stone", 0.8F, ticks == second ? 0.6F : 0.8F);
@@ -199,7 +215,7 @@ public class PerkEffects {
 
     /** Ore: by Forge ore dictionary or by name, like Divine ores. Slag, logs and sand also smelt, but they are not ore. */
     static boolean isOre(ItemStack s) {
-        for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(s)) if (net.minecraftforge.oredict.OreDictionary.getOreName(id).startsWith("ore")) return true;
+        for (int id : OreDictionary.getOreIDs(s)) if (OreDictionary.getOreName(id).startsWith("ore")) return true;
         Object name = Item.itemRegistry.getNameForObject(s.getItem());
         if (!(name instanceof String)) return false;
         String n = ((String) name).substring(((String) name).indexOf(':') + 1);
@@ -207,21 +223,21 @@ public class PerkEffects {
     }
 
     /** Infernal armor: a full Inferno or Netherite set - ore has a chance to drop already smelted, one to one, as from a furnace. */
-    public static void onHarvest(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
+    public static void onHarvest(BlockEvent.HarvestDropsEvent e) {
         EntityPlayer p = e.harvester;
-        if (p == null || e.world.isRemote || e.isSilkTouching || !(Gear.wears(p, DivineSet.INFERNO) || Gear.wears(p, DivineSet.NETHERITE)) || com.divinerpgextended.vethea.Nightmare.active(p)) return;
+        if (p == null || e.world.isRemote || e.isSilkTouching || !(Gear.wears(p, DivineSet.INFERNO) || Gear.wears(p, DivineSet.NETHERITE)) || Nightmare.active(p)) return;
         boolean any = false;
         for (int i = 0; i < e.drops.size(); i++) {
             ItemStack s = e.drops.get(i);
             if (s == null || !isOre(s)) continue;
-            ItemStack smelted = net.minecraft.item.crafting.FurnaceRecipes.smelting().getSmeltingResult(s);
+            ItemStack smelted = FurnaceRecipes.smelting().getSmeltingResult(s);
             if (smelted == null || e.world.rand.nextDouble() >= Config.netherSmeltChance) continue;
             ItemStack out = smelted.copy();
             out.stackSize = smelted.stackSize * s.stackSize;
             e.drops.set(i, out);
             any = true;
         }
-        if (any && e.world instanceof net.minecraft.world.WorldServer) ((net.minecraft.world.WorldServer) e.world).func_147487_a("flame", e.x + 0.5, e.y + 0.5, e.z + 0.5, 8, 0.25, 0.25, 0.25, 0.01);
+        if (any && e.world instanceof WorldServer) ((WorldServer) e.world).func_147487_a("flame", e.x + 0.5, e.y + 0.5, e.z + 0.5, 8, 0.25, 0.25, 0.25, 0.01);
     }
 
     private static final String ANGEL = "dreAngelFlight";
@@ -229,7 +245,7 @@ public class PerkEffects {
     /** Angelic Flight: while a set with the perk is worn (not in the dream) you can fly; take it off and flight is removed. */
     private static void angelFlight(EntityPlayer p) {
         boolean on = ArmorData.equippedTier(p) > 0 && ArmorData.hasEquippedPerk(p, Perk.ANGEL_FLIGHT)
-            && !com.divinerpgextended.vethea.Nightmare.inVethea(p);
+            && !Nightmare.inVethea(p);
         boolean given = p.getEntityData().getBoolean(ANGEL);
         if (on && !p.capabilities.allowFlying) {
             p.capabilities.allowFlying = true;
@@ -248,7 +264,7 @@ public class PerkEffects {
 
     /** DivineRPG arcana regeneration. */
     private static void arcana(EntityPlayer p, float amount) {
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
         if (h != null) h.regen(amount);
     }
 
@@ -277,9 +293,9 @@ public class PerkEffects {
     public static void onWalkSpeed(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         // on a client only its own player walks by these values: other players are moved by positions from the server
-        if (p.worldObj.isRemote && p != com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer()) return;
+        if (p.worldObj.isRemote && p != DivineRPGExtended.proxy.clientPlayer()) return;
         highStep(p);
-        if (ArmorData.equippedTier(p) == 0 || com.divinerpgextended.vethea.Nightmare.inVethea(p)) return;
+        if (ArmorData.equippedTier(p) == 0 || Nightmare.inVethea(p)) return;
         float mult = 1F;
         if (ArmorCore.worn(p) == ArmorCore.SHADOW) mult = (float) shadowSpeed(p.worldObj.isRemote);
         if (ArmorData.hasEquippedPerk(p, Perk.SWIFTNESS)) mult = Math.max(mult, SWIFT_SPEED);
@@ -291,7 +307,7 @@ public class PerkEffects {
      * we set ourselves: the step can also be held by items of other mods (Thaumcraft boots, Botania belt).
      */
     private static void highStep(EntityPlayer p) {
-        if (ArmorData.hasEquippedPerk(p, Perk.SWIFTNESS) && !com.divinerpgextended.vethea.Nightmare.inVethea(p)) {
+        if (ArmorData.hasEquippedPerk(p, Perk.SWIFTNESS) && !Nightmare.inVethea(p)) {
             if (p.stepHeight < HIGH_STEP) {
                 p.stepHeight = HIGH_STEP;
                 p.getEntityData().setBoolean(STEP_TAG, true);

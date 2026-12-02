@@ -5,6 +5,8 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
+import com.divinerpgextended.audit.Audit;
+
 /**
  * Window of the old slots (before 0.99.67): 6 accessory slots and 9 ammo slots - take only, putting in is not allowed; below is the viewer's
  * inventory. Both the player and an admin (/dreinv) can view; in view mode the slots are not touched. The window closes
@@ -77,7 +79,7 @@ public class ContainerAccessories extends Container {
                 String now = name(acc.getStackInSlot(i));
                 if (!now.equals(before[i])) {
                     String owner = acc.player != null ? acc.player.getCommandSenderName() : "?";
-                    com.divinerpgextended.audit.Audit.log(p, "Accessory", (acc.player == p ? "" : "for " + owner + " ") + (i < Accessories.SIZE ? "slot " + (i + 1) : "ammo " + (i - Accessories.SIZE + 1)) + ": " + before[i]
+                    Audit.log(p, "Accessory", (acc.player == p ? "" : "for " + owner + " ") + (i < Accessories.SIZE ? "slot " + (i + 1) : "ammo " + (i - Accessories.SIZE + 1)) + ": " + before[i]
                         + " > " + now);
                 }
             }

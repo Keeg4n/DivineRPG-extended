@@ -2,13 +2,14 @@ package com.divinerpgextended.world;
 
 import java.util.Random;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -39,8 +40,8 @@ public class ArcanaFountain implements IWorldGenerator {
     /** A room without chests and spawners (stashes and boss lairs are not touched). */
     static boolean plain(World w, int x0, int y0, int z0) {
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) for (int y = y0; y < y0 + H; y++)
-            if (w.getTileEntity(x, y, z) != null || w.getBlock(x, y, z) == net.divinerpg.utils.blocks.ArcanaBlocks.dramixAltar
-                || w.getBlock(x, y, z) == net.divinerpg.utils.blocks.ArcanaBlocks.parasectaAltar) return false;
+            if (w.getTileEntity(x, y, z) != null || w.getBlock(x, y, z) == ArcanaBlocks.dramixAltar
+                || w.getBlock(x, y, z) == ArcanaBlocks.parasectaAltar) return false;
         return true;
     }
 
@@ -48,8 +49,8 @@ public class ArcanaFountain implements IWorldGenerator {
     public static boolean build(World w, int x0, int y0, int z0) {
         if (y0 < floorY(0) || !plain(w, x0, y0, z0)) return false; // below the first floor is a void, the hall would hang under the map
         Block floor = w.getBlock(x0 + 8, y0, z0 + 8);
-        if (floor.isAir(w, x0 + 8, y0, z0 + 8)) floor = net.divinerpg.utils.blocks.ArcanaBlocks.ancientTile;
-        Block rim = net.divinerpg.utils.blocks.ArcanaBlocks.ancientBrick, lamp = net.divinerpg.utils.blocks.ArcanaBlocks.dungenLamp;
+        if (floor.isAir(w, x0 + 8, y0, z0 + 8)) floor = ArcanaBlocks.ancientTile;
+        Block rim = ArcanaBlocks.ancientBrick, lamp = ArcanaBlocks.dungenLamp;
         // inside - empty, an even floor (passages in the walls are not touched)
         for (int x = x0 + IN0; x <= x0 + IN1; x++) for (int z = z0 + IN0; z <= z0 + IN1; z++) {
             w.setBlock(x, y0, z, floor, 0, 2);

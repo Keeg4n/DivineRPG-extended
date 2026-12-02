@@ -4,13 +4,16 @@ import java.nio.FloatBuffer;
 import java.util.HashSet;
 import java.util.Set;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelMinecart;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.BufferUtils;
@@ -134,16 +137,16 @@ public class RenderSkyCart extends Render {
             if (pushed.remove(e.entityPlayer)) GL11.glPopMatrix();
         }
 
-        private static final Set<net.minecraft.entity.EntityLivingBase> mobs = new HashSet<net.minecraft.entity.EntityLivingBase>();
+        private static final Set<EntityLivingBase> mobs = new HashSet<EntityLivingBase>();
 
         /** Fraction of the frame tick (the mob event does not have it, so it is read from the game timer). */
         private static float partialTicks() {
-            return net.minecraft.client.Minecraft.getMinecraft().timer.renderPartialTicks;
+            return Minecraft.getMinecraft().timer.renderPartialTicks;
         }
 
         /** A mob in the cart is rotated together with it in the same way (drawn from e.x, e.y, e.z - the point of its feet). */
-        public static void onMobPre(net.minecraftforge.client.event.RenderLivingEvent.Pre e) {
-            net.minecraft.entity.EntityLivingBase m = e.entity;
+        public static void onMobPre(RenderLivingEvent.Pre e) {
+            EntityLivingBase m = e.entity;
             if (m instanceof EntityPlayer || !(m.ridingEntity instanceof EntitySkyCart)) return;
             EntitySkyCart c = (EntitySkyCart) m.ridingEntity;
             float pt = partialTicks();
@@ -163,7 +166,7 @@ public class RenderSkyCart extends Render {
             mobs.add(m);
         }
 
-        public static void onMobPost(net.minecraftforge.client.event.RenderLivingEvent.Post e) {
+        public static void onMobPost(RenderLivingEvent.Post e) {
             if (mobs.remove(e.entity)) GL11.glPopMatrix();
         }
     }

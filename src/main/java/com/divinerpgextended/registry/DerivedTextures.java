@@ -11,6 +11,8 @@ import java.util.Map;
 
 import javax.imageio.ImageIO;
 
+import com.divinerpgextended.DivineRPGExtended;
+
 /**
  * Textures made from DivineRPG textures (recolors and rework) are not in the jar: the DivineRPG license does not allow
  * moving its resources into other projects. Instead of images there are {@link #FILE} tables: from which texture of the installed
@@ -74,7 +76,7 @@ public final class DerivedTextures {
                     m.put(rc.out, rc);
                 }
             } catch (IOException ex) {
-                com.divinerpgextended.DivineRPGExtended.LOG.warn("Could not read texture recipes: " + ex);
+                DivineRPGExtended.LOG.warn("Could not read texture recipes: " + ex);
             } finally {
                 try {
                     in.close();

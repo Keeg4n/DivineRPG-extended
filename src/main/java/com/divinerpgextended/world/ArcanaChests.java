@@ -13,13 +13,16 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
 import com.divinerpgextended.block.TileLockedChest;
+import com.divinerpgextended.magic.ArcaneEffect;
+import com.divinerpgextended.magic.ItemArcanePotion;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.world.twilight.Reliquaries;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -236,7 +239,7 @@ public class ArcanaChests implements IWorldGenerator {
                 out.add(st(ArcanaItems.dungeonTokens, n(r, 5, 12)));
                 break;
             default: // world reliquaries
-                out.addAll(com.divinerpgextended.world.twilight.Reliquaries.loot(k, r));
+                out.addAll(Reliquaries.loot(k, r));
                 break;
         }
         for (java.util.Iterator<ItemStack> it = out.iterator(); it.hasNext();) if (it.next().getItem() == null) it.remove();
@@ -244,9 +247,9 @@ public class ArcanaChests implements IWorldGenerator {
     }
 
     private static ItemStack arcanePotion(Random r) {
-        List<com.divinerpgextended.magic.ArcaneEffect> ok = new ArrayList<com.divinerpgextended.magic.ArcaneEffect>();
-        for (com.divinerpgextended.magic.ArcaneEffect e : com.divinerpgextended.magic.ArcaneEffect.values()) if (!e.removed()) ok.add(e);
-        com.divinerpgextended.magic.ArcaneEffect e = ok.get(r.nextInt(ok.size()));
-        return com.divinerpgextended.magic.ItemArcanePotion.of(e, e.leveled() && r.nextInt(10) < 3, false, false);
+        List<ArcaneEffect> ok = new ArrayList<ArcaneEffect>();
+        for (ArcaneEffect e : ArcaneEffect.values()) if (!e.removed()) ok.add(e);
+        ArcaneEffect e = ok.get(r.nextInt(ok.size()));
+        return ItemArcanePotion.of(e, e.leveled() && r.nextInt(10) < 3, false, false);
     }
 }

@@ -2,13 +2,26 @@ package com.divinerpgextended.perk;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.monster.EntitySpider;
+import net.minecraft.entity.IEntityOwnable;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.MathHelper;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.BlockSnapshot;
+import net.minecraftforge.event.world.BlockEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.compat.Bukkit;
+import com.divinerpgextended.entity.EntityTomahawk;
+import com.divinerpgextended.halite.Halite;
+import com.divinerpgextended.item.ItemPetWhistle;
 
 /**
  * Protected regions with PvP disabled: addon weapon and armor effects (ignite, poison, slowness, wave, damage reflection) do not affect
@@ -26,7 +39,7 @@ public final class Protection {
     private static boolean warnedBuild, warnedBreak, warnedHit;
 
     private static void warn(String what, Throwable t) {
-        com.divinerpgextended.DivineRPGExtended.LOG.warn("Claims: " + what + " cannot be checked - it is refused everywhere (" + t + ")");
+        DivineRPGExtended.LOG.warn("Claims: " + what + " cannot be checked - it is refused everywhere (" + t + ")");
     }
 
     /** Spawn protection and adventure mode. */
@@ -43,8 +56,8 @@ public final class Protection {
         if (p == null || !vanillaEdit(p, x, y, z)) return false;
         if (p.worldObj.isRemote) return true;
         if (!Bukkit.claims()) {
-            net.minecraftforge.event.world.BlockEvent.PlaceEvent ev = new net.minecraftforge.event.world.BlockEvent.PlaceEvent(
-                net.minecraftforge.common.util.BlockSnapshot.getBlockSnapshot(p.worldObj, x, y, z), p.worldObj.getBlock(x, y - 1, z), p);
+            BlockEvent.PlaceEvent ev = new BlockEvent.PlaceEvent(
+                BlockSnapshot.getBlockSnapshot(p.worldObj, x, y, z), p.worldObj.getBlock(x, y - 1, z), p);
             return !post(ev);
         }
         try {
@@ -65,7 +78,7 @@ public final class Protection {
         if (p.worldObj.isRemote) return true;
         if (p.worldObj.isAirBlock(x, y, z)) return canBuild(p, x, y, z);
         if (!Bukkit.claims()) {
-            net.minecraftforge.event.world.BlockEvent.BreakEvent ev = new net.minecraftforge.event.world.BlockEvent.BreakEvent(x, y, z, p.worldObj,
+            BlockEvent.BreakEvent ev = new BlockEvent.BreakEvent(x, y, z, p.worldObj,
                 p.worldObj.getBlock(x, y, z), p.worldObj.getBlockMetadata(x, y, z), p);
             return !post(ev);
         }
@@ -94,13 +107,13 @@ public final class Protection {
     }
 
     /** An item on the ground may be pulled or brought to the player: not someone else's boss loot share, not out of someone else's region. */
-    public static boolean mayFetch(EntityPlayer p, net.minecraft.entity.item.EntityItem it) {
-        String own = com.divinerpgextended.halite.Halite.owner(it.getEntityItem());
+    public static boolean mayFetch(EntityPlayer p, EntityItem it) {
+        String own = Halite.owner(it.getEntityItem());
         if (own != null && !own.equals(p.getUniqueID().toString())) return false;
         String vanillaOwner = it.func_145798_i();
         if (vanillaOwner != null && !vanillaOwner.isEmpty() && !vanillaOwner.equals(p.getCommandSenderName()) && it.lifespan - it.age > 200) return false;
-        return canBuildCached(p, net.minecraft.util.MathHelper.floor_double(it.posX), net.minecraft.util.MathHelper.floor_double(it.posY),
-            net.minecraft.util.MathHelper.floor_double(it.posZ));
+        return canBuildCached(p, MathHelper.floor_double(it.posX), MathHelper.floor_double(it.posY),
+            MathHelper.floor_double(it.posZ));
     }
 
     /** Placing a block in place of another one: both. */
@@ -113,7 +126,7 @@ public final class Protection {
         boolean was = probing;
         probing = true;
         try {
-            return net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev);
+            return MinecraftForge.EVENT_BUS.post(ev);
         } finally {
             probing = was;
         }
@@ -132,17 +145,17 @@ public final class Protection {
     public static EntityPlayer playerOf(Entity a) {
         for (int i = 0; i < 3 && a != null; i++) {
             if (a instanceof EntityPlayer) return (EntityPlayer) a;
-            EntityPlayer pet = com.divinerpgextended.item.ItemPetWhistle.owner(a); // tamed Divine pets (owner by name), ghosts, arcana summons
+            EntityPlayer pet = ItemPetWhistle.owner(a); // tamed Divine pets (owner by name), ghosts, arcana summons
             if (pet != null) return pet;
             Entity next = null;
-            if (a instanceof net.minecraft.entity.IEntityOwnable) {
-                Entity o = ((net.minecraft.entity.IEntityOwnable) a).getOwner();
+            if (a instanceof IEntityOwnable) {
+                Entity o = ((IEntityOwnable) a).getOwner();
                 next = o;
             }
-            if (next == null && a instanceof net.minecraft.entity.projectile.EntityThrowable) next = ((net.minecraft.entity.projectile.EntityThrowable) a).getThrower();
-            if (next == null && a instanceof net.minecraft.entity.projectile.EntityArrow) next = ((net.minecraft.entity.projectile.EntityArrow) a).shootingEntity;
-            if (next == null && a instanceof net.minecraft.entity.projectile.EntityFireball) next = ((net.minecraft.entity.projectile.EntityFireball) a).shootingEntity;
-            if (next == null && a instanceof com.divinerpgextended.entity.EntityTomahawk) next = ((com.divinerpgextended.entity.EntityTomahawk) a).owner();
+            if (next == null && a instanceof EntityThrowable) next = ((EntityThrowable) a).getThrower();
+            if (next == null && a instanceof EntityArrow) next = ((EntityArrow) a).shootingEntity;
+            if (next == null && a instanceof EntityFireball) next = ((EntityFireball) a).shootingEntity;
+            if (next == null && a instanceof EntityTomahawk) next = ((EntityTomahawk) a).owner();
             a = next;
         }
         return null;

@@ -11,8 +11,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -32,7 +33,7 @@ public class ItemTwilightMaterial extends Item {
         setMaxDamage(0);
         setMaxStackSize(seal ? 16 : 64);
         setUnlocalizedName(seal ? "dre.sanctumSeal" : "dre.twilightMaterial");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private int count() {

@@ -2,6 +2,10 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.entities.twilight.EntityVerek;
+import net.divinerpg.libs.Sounds;
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -10,16 +14,21 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
-import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.world.twilight.WorldGenNests;
 
 /**
  * Wildwood Ancient Golem, guardian of the grove - a constructor boss. The body is made of parts with their own health: the right and left arms,
@@ -152,12 +161,12 @@ public class EntityAncientGolem extends EntityGroveGuardian {
             if (part == CORE) clang(hit, src.getEntity());
             return false;
         }
-        if (src.getEntity() instanceof EntityPlayer && com.divinerpgextended.perk.HomeArmor.wears((EntityPlayer) src.getEntity(), TwilightWorld.WILDWOOD, false))
+        if (src.getEntity() instanceof EntityPlayer && HomeArmor.wears((EntityPlayer) src.getEntity(), TwilightWorld.WILDWOOD, false))
             amount *= TRACKER_BONUS;
         answerArcher(src);
-        int rk = com.divinerpgextended.perk.RangedRoles.kind(src.getSourceOfDamage());
-        if (rk == com.divinerpgextended.perk.RangedRoles.PHASER) amount *= PHASER_BONUS; // breakthrough by parts
-        if (rk == com.divinerpgextended.perk.RangedRoles.SLICER && lashTarget != null) cutVine();
+        int rk = RangedRoles.kind(src.getSourceOfDamage());
+        if (rk == RangedRoles.PHASER) amount *= PHASER_BONUS; // breakthrough by parts
+        if (rk == RangedRoles.SLICER && lashTarget != null) cutVine();
         amount = Math.min(amount, partHp[part]);
         float before = getHealth();
         boolean ok = super.attackEntityFrom(src, amount);
@@ -173,7 +182,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         worldObj.playSoundAtEntity(this, "random.anvil_land", 0.6F, 1.6F);
         if (who instanceof EntityPlayer && worldObj.getTotalWorldTime() - clangHint > 200) { // no more than once per 10 s
             clangHint = worldObj.getTotalWorldTime();
-            ((EntityPlayer) who).addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.golem_clang"));
+            ((EntityPlayer) who).addChatMessage(new ChatComponentTranslation("dre.chat.golem_clang"));
         }
         if (at != null) ((WorldServer) worldObj).func_147487_a("crit", at.xCoord, at.yCoord, at.zCoord, 6, 0.2, 0.2, 0.2, 0.2);
     }
@@ -185,7 +194,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         if (firstBroken() < 0) dataWatcher.updateObject(DW_FIRST, Byte.valueOf((byte) part));
         worldObj.playSoundAtEntity(this, "random.break", 2.0F, 0.5F);
         worldObj.playSoundAtEntity(this, "dig.wood", 2.0F, 0.6F);
-        int logId = net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodLogs);
+        int logId = Block.getIdFromBlock(TwilightBlocks.wildwoodLogs);
         double y = part == LEGS ? posY + 1 : posY + height * 0.7;
         ((WorldServer) worldObj).func_147487_a("blockcrack_" + logId + "_0", posX, y, posZ, 60, 1.2, 0.8, 1.2, 0.2);
         if (part == LEGS) {
@@ -198,8 +207,8 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         String key = coreOpen() ? "dre.chat.golem_core" : part == LEGS ? "dre.chat.golem_legs"
             : broken(ARM_R) && broken(ARM_L) ? "dre.chat.golem_arms" : part == ARM_R ? "dre.chat.golem_arm_r" : "dre.chat.golem_arm_l";
         for (EntityPlayer p : players(30)) {
-            net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation(key);
-            m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.GREEN);
+            ChatComponentTranslation m = new ChatComponentTranslation(key);
+            m.getChatStyle().setColor(EnumChatFormatting.GREEN);
             p.addChatMessage(m);
         }
         String[] names = { "right arm", "left arm", "legs" };
@@ -224,7 +233,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
             getNavigator().clearPathEntity();
             rotationYaw += (rand.nextFloat() - 0.5F) * 10; // sways
             if (stagger % 4 == 0) ((WorldServer) worldObj).func_147487_a("blockcrack_"
-                + net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodLogs) + "_0", posX, posY + height * 0.5, posZ, 10, 1, 1, 1, 0.1);
+                + Block.getIdFromBlock(TwilightBlocks.wildwoodLogs) + "_0", posX, posY + height * 0.5, posZ, 10, 1, 1, 1, 0.1);
             return;
         }
         EntityLivingBase t = getAttackTarget();
@@ -262,7 +271,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
             boolean pack = coreOpen() && !armsFirst();
             packTimer = pack ? 140 : 240;
             int want = pack ? 4 : 2;
-            for (int i = 0; i < 2 && addsAlive() < want; i++) summon(net.divinerpg.entities.twilight.EntityVerek.class, 5);
+            for (int i = 0; i < 2 && addsAlive() < want; i++) summon(EntityVerek.class, 5);
             worldObj.playSoundAtEntity(this, "mob.wolf.howl", 2.0F, 0.6F);
         }
     }
@@ -276,7 +285,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
     private void stomp() {
         stompTimer = 160 + rand.nextInt(60);
         worldObj.playSoundAtEntity(this, "random.explode", 1.5F, 0.5F);
-        int dirt = net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodDirt);
+        int dirt = Block.getIdFromBlock(TwilightBlocks.wildwoodDirt);
         ((WorldServer) worldObj).func_147487_a("blockcrack_" + dirt + "_0", posX, posY + 0.2, posZ, 80, 4, 0.1, 4, 0.3);
         for (EntityPlayer p : players(7)) {
             if (!p.onGround || p.getDistanceSqToEntity(this) > 64) continue;
@@ -291,14 +300,14 @@ public class EntityAncientGolem extends EntityGroveGuardian {
      * throws out anyone, and the spring falls asleep for {@link #SPRING_SLEEP}.
      */
     private void springs() {
-        int[] home = com.divinerpgextended.boss.LairSummons.home(this);
+        int[] home = LairSummons.home(this);
         if (home == null) return;
         long now = worldObj.getTotalWorldTime();
         WorldServer ws = (WorldServer) worldObj;
         java.util.Set<Integer> seen = new java.util.HashSet<Integer>();
         List<EntityPlayer> near = players(30);
         for (int i = 0; i < 4; i++) {
-            int[] s = com.divinerpgextended.world.twilight.WorldGenNests.spring(i);
+            int[] s = WorldGenNests.spring(i);
             double sx = home[0] + s[0] + 0.5, sz = home[2] + s[1] + 0.5, sy = home[1] - 0.5;
             boolean awake = now >= springWake[i];
             if (awake && ticksExisted % 10 == 0) ws.func_147487_a("splash", sx, sy + 0.6, sz, 6, 0.6, 0.1, 0.6, 0);
@@ -309,7 +318,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
                 Integer t0 = inSpring.get(p.getEntityId());
                 int t = t0 == null ? 0 : t0 + 1;
                 inSpring.put(p.getEntityId(), t);
-                if (t % 5 == 0 && com.divinerpgextended.perk.HomeArmor.wears(p, TwilightWorld.WILDWOOD, false)) {
+                if (t % 5 == 0 && HomeArmor.wears(p, TwilightWorld.WILDWOOD, false)) {
                     p.heal(SPRING_HEAL);
                     ws.func_147487_a("heart", p.posX, p.posY + 1.8, p.posZ, 1, 0.3, 0.2, 0.3, 0);
                 }
@@ -349,7 +358,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         double dx = t.posX - b.posX, dz = t.posZ - b.posZ, dy = t.posY + 0.5 - b.posY, d = Math.sqrt(dx * dx + dz * dz);
         b.setThrowableHeading(dx, dy + d * 0.35, dz, (float) (0.9 + d * 0.035), 2.0F);
         worldObj.spawnEntityInWorld(b);
-        int dirt = net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodDirt);
+        int dirt = Block.getIdFromBlock(TwilightBlocks.wildwoodDirt);
         ((WorldServer) worldObj).func_147487_a("blockcrack_" + dirt + "_0", posX, posY + 0.3, posZ, 30, 1.5, 0.2, 1.5, 0.2);
         worldObj.playSoundAtEntity(this, "dig.gravel", 2.0F, 0.5F);
         worldObj.playSoundAtEntity(this, "mob.irongolem.throw", 2.0F, 0.5F);
@@ -437,7 +446,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
 
     @Override
     protected String getLivingSound() {
-        return net.divinerpg.libs.Sounds.getSoundName(net.divinerpg.libs.Sounds.growlHurt);
+        return Sounds.getSoundName(Sounds.growlHurt);
     }
 
     @Override

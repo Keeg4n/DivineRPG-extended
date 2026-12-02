@@ -3,14 +3,27 @@ package com.divinerpgextended.world.twilight;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.block.Block;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityChest;
+import net.minecraft.tileentity.TileEntityMobSpawner;
+import net.minecraft.tileentity.TileEntitySkull;
+import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.WhiteStone;
 
 /**
  * Mortum boss arenas: each crystal has its own, the boss can be summoned only on it. In each Mortum square
@@ -131,7 +144,7 @@ public final class MortumArenas {
      * Arenas built before 0.99.96 in places hang over a cave: the floor layer under the walls and stands was not filled. When a player is
      * nearby, only such places are filled according to the blueprint of the same arena - once per server run. How many blocks were filled.
      */
-    public static int heal(net.minecraft.entity.player.EntityPlayer p) {
+    public static int heal(EntityPlayer p) {
         World w = p.worldObj;
         if (!Realm.MORTUM.is(w)) return 0;
         int[] c = nearest(w, p.posX, p.posZ);
@@ -195,7 +208,7 @@ public final class MortumArenas {
      */
     public static int[] summonBlock(World w, Type t, int[] c) {
         int top = WorldGenNests.MORTUM_TOP;
-        if (t == Type.KAROT) return new int[] { c[0], w.getBlock(c[0], top + 1, c[2]) == com.divinerpgextended.registry.ModBlocks.arenaAltar ? top + 1 : top, c[2] };
+        if (t == Type.KAROT) return new int[] { c[0], w.getBlock(c[0], top + 1, c[2]) == ModBlocks.arenaAltar ? top + 1 : top, c[2] };
         if (t == Type.ARCHER) return new int[] { c[0], top + Gallery.DAIS_H, c[2] - (Gallery.HZ - 4) }; // in front of the throne seat (plate at HZ - 1)
         return null;
     }
@@ -211,7 +224,7 @@ public final class MortumArenas {
     }
 
     /** What the focus glows with. */
-    public static net.minecraft.block.Block focusBlock() {
+    public static Block focusBlock() {
         return Blocks.glowstone;
     }
 
@@ -336,7 +349,7 @@ public final class MortumArenas {
         @Override
         protected Block block(int code, int meta) {
             switch (skin(code)) {
-                case DDBRICK: return net.divinerpg.utils.blocks.VetheaBlocks.blackKarosBricks;
+                case DDBRICK: return VetheaBlocks.blackKarosBricks;
                 case DBRICK: return Blocks.stonebrick;
                 case ABRICK: return Blocks.nether_brick;
                 case ASTONE: return Blocks.stonebrick;
@@ -349,13 +362,13 @@ public final class MortumArenas {
                 case MINI: return Blocks.stonebrick;
                 case DIVBRICK: return Blocks.nether_brick;
                 case VLAMP: return Blocks.glowstone;
-                case MPLANK: return net.divinerpg.utils.blocks.TwilightBlocks.mortumPlanks;
+                case MPLANK: return TwilightBlocks.mortumPlanks;
                 case NSTAIR: return Blocks.nether_brick_stairs;
-                case BRAMBLE: return net.divinerpg.utils.blocks.TwilightBlocks.demonBrambles;
-                case EYEPLANT: return net.divinerpg.utils.blocks.TwilightBlocks.eyePlant;
-                case GLOWBONE: return net.divinerpg.utils.blocks.TwilightBlocks.purpleGlowbone;
+                case BRAMBLE: return TwilightBlocks.demonBrambles;
+                case EYEPLANT: return TwilightBlocks.eyePlant;
+                case GLOWBONE: return TwilightBlocks.purpleGlowbone;
                 case BRICK: case CHISEL: case MOSSY: case CRACKED: return Blocks.stonebrick;
-                case BONE: case PILLAR: case BONE_CHISEL: return com.divinerpgextended.world.WhiteStone.block(); // milk stone, not quartz (1.1.5)
+                case BONE: case PILLAR: case BONE_CHISEL: return WhiteStone.block(); // milk stone, not quartz (1.1.5)
                 case MIRROR: return Blocks.stained_glass;
                 case OBSIDIAN: return Blocks.obsidian;
                 case SLAB: case SLAB_TOP: return Blocks.stone_slab;
@@ -366,7 +379,7 @@ public final class MortumArenas {
                 case NETHER: return Blocks.nether_brick;
                 case BARS: return Blocks.iron_bars;
                 case NETHERITE: return bricks(Blocks.nether_brick);
-                case QUARTZ: case QUARTZ_CHISEL: return com.divinerpgextended.world.WhiteStone.block();
+                case QUARTZ: case QUARTZ_CHISEL: return WhiteStone.block();
                 case PURPLE_GLASS: return Blocks.stained_glass;
                 case NSLAB: return Blocks.stone_slab;
                 case DARKSTONE: return bricks(Blocks.nether_brick);
@@ -387,7 +400,7 @@ public final class MortumArenas {
                 case MIRROR: return 15;
                 case SLAB: return 5;
                 case SLAB_TOP: return 13;
-                case QSLAB: return com.divinerpgextended.world.WhiteStone.SLAB; // smooth stone slab instead of quartz
+                case QSLAB: return WhiteStone.SLAB; // smooth stone slab instead of quartz
                 case PURPLE_GLASS: return 10;
                 case NETHERITE: return BRICKS_NETHERITE;
                 case DARKSTONE: return BRICKS_DARKSTONE;
@@ -409,7 +422,7 @@ public final class MortumArenas {
 
         /** Arena altar: the boss crystal is used here (there are no longer boss statues on arenas). */
         static void altar(World w, int cx, int cz, int x0, int z0, int dx, int y, int dz) {
-            place(w, cx, cz, x0, z0, dx, y, dz, com.divinerpgextended.registry.ModBlocks.arenaAltar, 0);
+            place(w, cx, cz, x0, z0, dx, y, dz, ModBlocks.arenaAltar, 0);
         }
 
         /** Whether the column is part of the structure (without passages). */
@@ -1276,7 +1289,7 @@ public final class MortumArenas {
         protected Block block(int code, int meta) {
             if (code == FOCUS) return Blocks.glowstone;
             if (code == BOOKS) return Blocks.bookshelf;
-            if (code == WorldGenNests.WATER) return com.divinerpgextended.registry.ModBlocks.lethe;
+            if (code == WorldGenNests.WATER) return ModBlocks.lethe;
             return super.block(code, meta);
         }
 
@@ -1596,25 +1609,25 @@ public final class MortumArenas {
 
         static void skull(World w, int cx, int cz, int x0, int z0, int dx, int y, int dz, int rot) {
             if (!place(w, cx, cz, x0, z0, dx, y, dz, Blocks.skull, 1)) return;
-            net.minecraft.tileentity.TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
-            if (te instanceof net.minecraft.tileentity.TileEntitySkull) ((net.minecraft.tileentity.TileEntitySkull) te).func_145903_a(rot * 3 % 16);
+            TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
+            if (te instanceof TileEntitySkull) ((TileEntitySkull) te).func_145903_a(rot * 3 % 16);
         }
 
         static void chest(World w, int cx, int cz, int x0, int z0, int dx, int y, int dz, int count) {
             if (!place(w, cx, cz, x0, z0, dx, y, dz, Blocks.chest, 0)) return;
-            net.minecraft.tileentity.TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
-            if (te instanceof net.minecraft.tileentity.TileEntityChest)
-                net.minecraft.util.WeightedRandomChestContent.generateChestContents(new java.util.Random(cx * 31L + y * 7L + cz), TwilightLoot.dungeon(TwilightWorld.MORTUM),
-                    (net.minecraft.tileentity.TileEntityChest) te, count);
+            TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
+            if (te instanceof TileEntityChest)
+                WeightedRandomChestContent.generateChestContents(new java.util.Random(cx * 31L + y * 7L + cz), TwilightLoot.dungeon(TwilightWorld.MORTUM),
+                    (TileEntityChest) te, count);
         }
 
         static void spawner(World w, int cx, int cz, int x0, int z0, int dx, int y, int dz, TwilightWorld tw) {
-            if (!com.divinerpgextended.Config.dungeonSpawners || !place(w, cx, cz, x0, z0, dx, y, dz, Blocks.mob_spawner, 0)) return;
-            net.minecraft.tileentity.TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
-            Class<? extends net.minecraft.entity.EntityLiving>[] mobs = tw.mobs();
-            String name = (String) net.minecraft.entity.EntityList.classToStringMapping.get(mobs[Math.abs(dx * 7 + y) % mobs.length]);
-            if (te instanceof net.minecraft.tileentity.TileEntityMobSpawner && name != null)
-                ((net.minecraft.tileentity.TileEntityMobSpawner) te).func_145881_a().setEntityName(name);
+            if (!Config.dungeonSpawners || !place(w, cx, cz, x0, z0, dx, y, dz, Blocks.mob_spawner, 0)) return;
+            TileEntity te = w.getTileEntity(cx + dx, y, cz + dz);
+            Class<? extends EntityLiving>[] mobs = tw.mobs();
+            String name = (String) EntityList.classToStringMapping.get(mobs[Math.abs(dx * 7 + y) % mobs.length]);
+            if (te instanceof TileEntityMobSpawner && name != null)
+                ((TileEntityMobSpawner) te).func_145881_a().setEntityName(name);
         }
     }
 }

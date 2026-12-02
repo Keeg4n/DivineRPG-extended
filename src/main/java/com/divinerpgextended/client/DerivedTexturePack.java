@@ -20,7 +20,9 @@ import net.minecraft.client.resources.data.IMetadataSection;
 import net.minecraft.client.resources.data.IMetadataSerializer;
 import net.minecraft.util.ResourceLocation;
 
+import com.divinerpgextended.block.BlockLockedChest;
 import com.divinerpgextended.registry.DerivedTextures;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * A built-in resource pack with textures assembled from the textures of the installed DivineRPG ({@link DerivedTextures}).
@@ -52,7 +54,7 @@ public class DerivedTexturePack implements IResourcePack {
         byte[] b = cache.get(k);
         if (b != null) return b;
         DerivedTextures.Recipe r = DerivedTextures.recipes().get(k);
-        com.divinerpgextended.block.BlockLockedChest.Kind chest = ChestTextures.kind(k);
+        BlockLockedChest.Kind chest = ChestTextures.kind(k);
         String own = OWN.get(k); // our own picture instead of the Divine texture (summon anchors)
         if (own != null) {
             InputStream in = DerivedTexturePack.class.getResourceAsStream(own);
@@ -68,7 +70,7 @@ public class DerivedTexturePack implements IResourcePack {
             cache.put(k, b);
             return b;
         }
-        com.divinerpgextended.world.twilight.TwilightWorld keyWorld = ChestTextures.keyWorld(k);
+        TwilightWorld keyWorld = ChestTextures.keyWorld(k);
         BufferedImage img = chest != null ? ChestTextures.build(chest) : keyWorld != null ? ChestTextures.buildKey(keyWorld) : r == null ? null : DerivedTextures.build(r);
         if (img == null) throw new FileNotFoundException(k);
         ByteArrayOutputStream out = new ByteArrayOutputStream();

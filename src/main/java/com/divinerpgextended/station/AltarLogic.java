@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
+import net.divinerpg.libs.DivineRPGAchievements;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.enchantment.Enchantment;
@@ -253,7 +254,7 @@ public class AltarLogic {
             e.setCanceled(true);
             PlayerData.peek(p).removeTag(OLD_TAG);
             p.openGui(DivineRPGExtended.instance, GuiHandler.ALTAR, e.world, e.x, e.y, e.z);
-            p.triggerAchievement(net.divinerpg.libs.DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
+            p.triggerAchievement(DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
         }
     }
 }

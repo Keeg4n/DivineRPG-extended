@@ -6,10 +6,10 @@ import java.util.List;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
-import codechicken.lib.gui.GuiDraw;
-
 import com.divinerpgextended.fishing.FishingLoot.View;
 import com.divinerpgextended.vethea.Infusion;
+
+import codechicken.lib.gui.GuiDraw;
 
 /** NEI: Vethea infusion altar - boulders (how many) + template = result; Divine and addon recipes (wings, lunar weapons). */
 public class InfusionHandler extends DreHandler {

@@ -1,5 +1,6 @@
 package com.divinerpgextended.asm.hooks;
 
+import net.divinerpg.utils.config.ConfigurationHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
@@ -15,7 +16,7 @@ public final class WaterHooks {
 
     private static boolean eden() {
         Minecraft mc = Minecraft.getMinecraft();
-        return still != null && mc != null && mc.theWorld != null && mc.theWorld.provider.dimensionId == net.divinerpg.utils.config.ConfigurationHelper.eden;
+        return still != null && mc != null && mc.theWorld != null && mc.theWorld.provider.dimensionId == ConfigurationHelper.eden;
     }
 
     public static IIcon icon(Block b, int side) {

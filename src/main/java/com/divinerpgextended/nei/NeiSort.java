@@ -3,12 +3,16 @@ package com.divinerpgextended.nei;
 import java.util.Comparator;
 
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.item.ArmorCrown;
+import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.item.ItemWandererArmor;
 
 import codechicken.nei.ItemList;
 import codechicken.nei.ItemSorter;
-
-import com.divinerpgextended.DreTab;
 
 /**
  * Order of addon items in the NEI list. NEI itself sorts inside a mod by item id, and ids are handed out in the order
@@ -38,7 +42,7 @@ final class NeiSort {
         int i = 0;
         while (i < ORDER.length && ORDER[i] != tab) i++;
         int rank = NeiOrder.rank(name); // inside a tab - by meaning (1.1.21, NeiOrder), not alphabetically
-        if (s.getItem() instanceof net.minecraft.item.ItemArmor) name = armor(s, name);
+        if (s.getItem() instanceof ItemArmor) name = armor(s, name);
         return i + ":" + String.format("%03d", rank) + ":" + name;
     }
 
@@ -47,10 +51,10 @@ final class NeiSort {
      * a tier, core and Crown (R1 with each core, then R2-R7, then R8 with each Crown), for the rest - the name without the part name.
      */
     static String armor(ItemStack s, String name) {
-        int slot = ((net.minecraft.item.ItemArmor) s.getItem()).armorType;
-        if (s.getItem() instanceof com.divinerpgextended.item.ItemWandererArmor) {
-            com.divinerpgextended.item.ArmorCrown crown = com.divinerpgextended.item.ArmorData.crown(s);
-            return String.format("wanderer#%02d#%02d#%d#%d", com.divinerpgextended.item.ArmorData.tier(s), com.divinerpgextended.item.ArmorData.core(s).ordinal(),
+        int slot = ((ItemArmor) s.getItem()).armorType;
+        if (s.getItem() instanceof ItemWandererArmor) {
+            ArmorCrown crown = ArmorData.crown(s);
+            return String.format("wanderer#%02d#%02d#%d#%d", ArmorData.tier(s), ArmorData.core(s).ordinal(),
                 crown == null ? 0 : crown.ordinal() + 1, slot);
         }
         return name.replaceAll("(Helmet|Hat|Chestplate|Chest|Vest|Body|Leggings|Legs|Pants|Boots)$", "") + "#" + slot;

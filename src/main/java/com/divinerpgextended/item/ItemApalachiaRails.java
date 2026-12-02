@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -11,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -32,7 +34,7 @@ public class ItemApalachiaRails extends Item {
         this.arcana = arcana;
         setUnlocalizedName(arcana ? "dre.arcanaRails" : "dre.apalachiaRails");
         setTextureName(arcana ? "divinerpgextended:arcana_rails" : "divinerpgextended:apalachia_rails");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -44,7 +46,7 @@ public class ItemApalachiaRails extends Item {
             // under a rail on a wall - an arc (hanging on the floor), otherwise a floor rail
             Block above = w.getBlock(x, ty + 1, z);
             boolean underWall = above instanceof BlockSkyRail && BlockSkyRail.support(w.getBlockMetadata(x, ty + 1, z)).offsetY == 0;
-            if (!underWall) place = arcana ? net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails : ModBlocks.apalachiaRail;
+            if (!underWall) place = arcana ? ArcanaBlocks.arcaniteRails : ModBlocks.apalachiaRail;
         }
         ItemStack tmp = new ItemStack(place);
         if (!tmp.getItem().onItemUse(tmp, p, w, x, y, z, side, hx, hy, hz)) return false;

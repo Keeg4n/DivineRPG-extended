@@ -1,9 +1,12 @@
 package com.divinerpgextended.entity;
 
 import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
@@ -11,12 +14,11 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 
-import net.minecraft.item.Item;
-
 import com.divinerpgextended.item.ItemLairMap;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.MortumArenas;
+import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
@@ -40,7 +42,7 @@ public class EntityWanderer extends EntityVillager {
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
-        getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.maxHealth).setBaseValue(HEALTH);
+        getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(HEALTH);
     }
 
     @Override
@@ -94,7 +96,7 @@ public class EntityWanderer extends EntityVillager {
         MerchantRecipeList l = new MerchantRecipeList();
         Item gem = w.gem();
         if (w == TwilightWorld.MORTUM) { // a map to every Mortum arena
-            for (com.divinerpgextended.world.twilight.MortumArenas.Type t : com.divinerpgextended.world.twilight.MortumArenas.Type.values())
+            for (MortumArenas.Type t : MortumArenas.Type.values())
                 l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.arenaMap(t))));
         } else {
             l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.NEST)));
@@ -168,7 +170,7 @@ public class EntityWanderer extends EntityVillager {
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
         // Wanderers already standing (saved with 20 health) - up to full
-        net.minecraft.entity.ai.attributes.IAttributeInstance hp = getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.maxHealth);
+        IAttributeInstance hp = getEntityAttribute(SharedMonsterAttributes.maxHealth);
         if (hp.getBaseValue() < HEALTH) {
             hp.setBaseValue(HEALTH);
             setHealth(getMaxHealth());

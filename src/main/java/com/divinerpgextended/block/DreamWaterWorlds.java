@@ -1,18 +1,18 @@
 package com.divinerpgextended.block;
 
-import io.netty.buffer.ByteBuf;
-
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * Worlds that may hold Dream Water ({@link BlockDreamWater}): Vethea always, any other world once Dream Water is seen in it - placed or
@@ -48,7 +48,7 @@ public final class DreamWaterWorlds {
     /** Server: Dream Water is in this world - remember it and tell the players. */
     public static void mark(World w) {
         if (w.isRemote || Realm.VETHEA.is(w) || !add(w.provider.dimensionId)) return;
-        net.minecraft.server.MinecraftServer s = net.minecraft.server.MinecraftServer.getServer();
+        MinecraftServer s = MinecraftServer.getServer();
         if (s != null && s.getConfigurationManager() != null && !s.getConfigurationManager().playerEntityList.isEmpty())
             Net.CH.sendToAll(new Sync(new int[] { w.provider.dimensionId }));
     }

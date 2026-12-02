@@ -2,6 +2,8 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.entities.vanilla.EntityShark;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -18,7 +20,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.fishing.Zone;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.Biomes;
 
 /**
  * Liopleurodon, the fish boss: optional, between Apalachia and Skythern. Summoned with
@@ -88,7 +93,7 @@ public class EntityLiopleurodonBoss extends EntityDreBoss {
     }
 
     public static boolean ocean(Entity e) {
-        return com.divinerpgextended.world.Biomes.ocean(e.worldObj.getBiomeGenForCoords(MathHelper.floor_double(e.posX), MathHelper.floor_double(e.posZ)));
+        return Biomes.ocean(e.worldObj.getBiomeGenForCoords(MathHelper.floor_double(e.posX), MathHelper.floor_double(e.posZ)));
     }
 
     /** In water without gravity, light resistance; on land - like a regular mob (falls, crawls). */
@@ -217,12 +222,12 @@ public class EntityLiopleurodonBoss extends EntityDreBoss {
 
     /** Pups: Divine shark minions (no loot or experience). */
     private void fry() {
-        if (com.divinerpgextended.boss.BossMinions.count(this) >= MAX_FRY) return;
+        if (BossMinions.count(this) >= MAX_FRY) return;
         for (int i = 0; i < 3; i++) {
-            net.divinerpg.entities.vanilla.EntityShark s = new net.divinerpg.entities.vanilla.EntityShark(worldObj);
+            EntityShark s = new EntityShark(worldObj);
             s.setLocationAndAngles(posX + rand.nextGaussian() * 3, posY, posZ + rand.nextGaussian() * 3, rand.nextFloat() * 360F, 0F);
-            com.divinerpgextended.boss.BossMinions.mark(s, this);
-            com.divinerpgextended.boss.BossMinions.noXp(s);
+            BossMinions.mark(s, this);
+            BossMinions.noXp(s);
             worldObj.spawnEntityInWorld(s);
             if (getAttackTarget() != null) s.setAttackTarget(getAttackTarget());
         }
@@ -314,9 +319,9 @@ public class EntityLiopleurodonBoss extends EntityDreBoss {
 
     @Override
     protected void dropFewItems(boolean byPlayer, int looting) {
-        entityDropItem(new ItemStack(net.divinerpg.utils.items.VanillaItemsOther.liopleurodonSkull), 0.5F);
-        entityDropItem(new ItemStack(net.divinerpg.utils.items.VanillaItemsOther.liopleurodonTeeth, 4 + rand.nextInt(5 + looting)), 0.5F);
-        entityDropItem(new ItemStack(ModItems.crate, 1, com.divinerpgextended.fishing.Zone.OCEAN.ordinal()), 0.5F);
+        entityDropItem(new ItemStack(VanillaItemsOther.liopleurodonSkull), 0.5F);
+        entityDropItem(new ItemStack(VanillaItemsOther.liopleurodonTeeth, 4 + rand.nextInt(5 + looting)), 0.5F);
+        entityDropItem(new ItemStack(ModItems.crate, 1, Zone.OCEAN.ordinal()), 0.5F);
     }
 
     @Override

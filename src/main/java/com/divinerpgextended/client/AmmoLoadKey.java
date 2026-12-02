@@ -7,6 +7,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.perk.AmmoLoad;
+import com.divinerpgextended.perk.ThrowStack;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -24,7 +25,7 @@ public class AmmoLoadKey {
         EntityPlayer p = e.entityPlayer;
         if (!p.worldObj.isRemote || e.action == PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         if (p != Minecraft.getMinecraft().thePlayer || !p.isSneaking()) return;
-        if (Ammo.loadable(p) <= 0 && com.divinerpgextended.perk.ThrowStack.gatherable(p) <= 0) {
+        if (Ammo.loadable(p) <= 0 && ThrowStack.gatherable(p) <= 0) {
             if (Ammo.of(p.getHeldItem()) != null) note(p, "nothing to load with or nowhere to load - normal shot");
             return;
         }

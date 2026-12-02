@@ -7,10 +7,12 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -42,7 +44,7 @@ public class MiningTiers {
         if (s == null) return -1;
         Item i = s.getItem();
         if (i == VanillaItemsTools.divinePickaxe || i == VanillaItemsTools.divineShickaxe) return 0;
-        if (com.divinerpgextended.halite.HaliteTools.minesJungle(s)) return TwilightWorld.values().length + 1; // halite ones are above Mortum
+        if (HaliteTools.minesJungle(s)) return TwilightWorld.values().length + 1; // halite ones are above Mortum
         for (TwilightWorld w : TwilightWorld.values()) if (TwilightCrafts.tools(w)[0] == i) return w.ordinal() + 1;
         return -1;
     }
@@ -77,7 +79,7 @@ public class MiningTiers {
         double d = Math.max(0.01, Math.sqrt(dx * dx + dy * dy + dz * dz));
         x += dx / d * 0.6; y += dy / d * 0.6; z += dz / d * 0.6; // sparks on the block face toward the player
         e.entityPlayer.worldObj.playSoundEffect(x, y, z, "random.anvil_land", 0.25F, 1.8F + e.entityPlayer.worldObj.rand.nextFloat() * 0.2F);
-        ((net.minecraft.world.WorldServer) e.entityPlayer.worldObj).func_147487_a("crit", x, y, z, 4, 0.3, 0.3, 0.3, 0.15);
+        ((WorldServer) e.entityPlayer.worldObj).func_147487_a("crit", x, y, z, 4, 0.3, 0.3, 0.3, 0.15);
     }
 
     /** Safety net: instant breaking (enchantments, effects) does not go through either. */

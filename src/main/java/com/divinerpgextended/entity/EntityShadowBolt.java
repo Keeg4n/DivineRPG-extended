@@ -7,6 +7,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 /** Twilight Demon's Shadow Bolt: flies straight (no gravity), hits with magic and withers; does not break blocks. */
 public class EntityShadowBolt extends EntityThrowable {
@@ -41,7 +42,7 @@ public class EntityShadowBolt extends EntityThrowable {
             v.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, getThrower()), DAMAGE);
             v.addPotionEffect(new PotionEffect(Potion.wither.id, 50, 0));
         }
-        ((net.minecraft.world.WorldServer) worldObj).func_147487_a("portal", posX, posY, posZ, 20, 0.3, 0.3, 0.3, 0.3);
+        ((WorldServer) worldObj).func_147487_a("portal", posX, posY, posZ, 20, 0.3, 0.3, 0.3, 0.3);
         setDead();
     }
 }

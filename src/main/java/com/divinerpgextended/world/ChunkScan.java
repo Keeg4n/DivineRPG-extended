@@ -15,11 +15,11 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraftforge.event.world.ChunkDataEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.block.DreamWaterWorlds;
 import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.realm.Realm;
 
 /**
  * What the add-on looks for in a chunk when it loads, in one pass over its blocks: torches ({@link TorchWards} keeps them per chunk),

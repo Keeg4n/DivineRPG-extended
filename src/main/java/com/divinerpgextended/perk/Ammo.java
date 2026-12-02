@@ -6,14 +6,17 @@ import net.divinerpg.items.base.ItemProjectileShooter;
 import net.divinerpg.items.vanilla.ItemCorruptedCannon;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.VanillaItemsOther;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.item.ItemStormBow;
@@ -58,7 +61,7 @@ public final class Ammo {
 
     /** Infinity on a weapon: no ammo needed or spent (bows, cannons, staffs, phasers - any ranged weapon). */
     public static boolean infinity(ItemStack w) {
-        return w != null && w.isItemEnchanted() && net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.enchantment.Enchantment.infinity.effectId, w) > 0;
+        return w != null && w.isItemEnchanted() && EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, w) > 0;
     }
 
     public static int loaded(ItemStack w) {
@@ -91,11 +94,11 @@ public final class Ammo {
 
     /** How many of these cartridges go into a shot with weapon w: blitz - dust for each pellet, the rest - one. */
     public static int perShot(ItemStack w, Item a) {
-        return w != null && a != null && RangedRoles.kind(w) == RangedRoles.BLITZ && RangedRoles.dust(w.getItem()) == a ? Math.max(1, com.divinerpgextended.Config.blitzDustPerShot) : 1;
+        return w != null && a != null && RangedRoles.kind(w) == RangedRoles.BLITZ && RangedRoles.dust(w.getItem()) == a ? Math.max(1, Config.blitzDustPerShot) : 1;
     }
 
     /** Supply for shots: the loaded ammo of weapon w for this cartridge plus all such cartridges in the inventory (as inventory.hasItem sees them). */
-    public static int stock(net.minecraft.entity.player.InventoryPlayer inv, ItemStack w, Item a) {
+    public static int stock(InventoryPlayer inv, ItemStack w, Item a) {
         if (a == null) return 0;
         int n = of(w) == a ? loaded(w) : 0;
         for (ItemStack s : inv.mainInventory) if (s != null && s.getItem() == a) n += s.stackSize;
@@ -116,7 +119,7 @@ public final class Ammo {
     public static String label(EntityPlayer p, ItemStack w) {
         String thrown = ThrowStack.label(w); // a gathered stack of throwables - always a number (it is its size)
         if (thrown != null) return thrown;
-        if (p == null || w == null || !com.divinerpgextended.Config.ammoCountOnIcon) return null;
+        if (p == null || w == null || !Config.ammoCountOnIcon) return null;
         Item a = of(w);
         if (a == null) return null;
         boolean own = false;
@@ -182,7 +185,7 @@ public final class Ammo {
             got += n;
         }
         if (got > 0) {
-            if (w.getItem() instanceof com.divinerpgextended.item.ItemStormBow) w.getTagCompound().setBoolean(STORM_AMMO, true);
+            if (w.getItem() instanceof ItemStormBow) w.getTagCompound().setBoolean(STORM_AMMO, true);
             p.inventory.markDirty();
         }
         return got;
@@ -275,7 +278,7 @@ public final class Ammo {
 
     /** A Storm Bow loaded before 0.99.133 ({@link #refundOldStorm} returns its arrows). */
     static boolean oldStorm(ItemStack w) {
-        return w != null && w.getItem() instanceof com.divinerpgextended.item.ItemStormBow && loaded(w) > 0 && !w.getTagCompound().getBoolean(STORM_AMMO);
+        return w != null && w.getItem() instanceof ItemStormBow && loaded(w) > 0 && !w.getTagCompound().getBoolean(STORM_AMMO);
     }
 
     /** A cartridge borrowed for a shot before 0.99.67 and left after a failure (marked with {@link #TAG}). */

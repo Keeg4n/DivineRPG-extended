@@ -2,7 +2,9 @@ package com.divinerpgextended.world;
 
 import java.util.List;
 
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -47,14 +49,14 @@ public class WatcherVault extends ColumnStructure {
             case BRICK: return Blocks.nether_brick;
             case GLOWSTONE: return Blocks.glowstone;
             case QUARTZ: return WhiteStone.block(); // milk stone, not quartz (1.1.5)
-            case LAMP: return net.divinerpg.utils.blocks.VanillaBlocks.lamp2;
+            case LAMP: return VanillaBlocks.lamp2;
             case LAVA: return Blocks.lava;
             case SLAB: return Blocks.stone_slab;
             case CLAY: return Blocks.stained_hardened_clay;
             case GLASS: return Blocks.stained_glass;
             case FENCE: return Blocks.nether_brick_fence;
             case CLEAR: return Blocks.glass;
-            case CHECKER: return net.divinerpg.utils.blocks.VanillaBlocks.checker; // Divine black-and-white checker
+            case CHECKER: return VanillaBlocks.checker; // Divine black-and-white checker
             case FIRE: return Blocks.fire;
             default: return Blocks.air;
         }
@@ -73,7 +75,7 @@ public class WatcherVault extends ColumnStructure {
 
     @Override
     protected boolean lit(Block b) {
-        return b == Blocks.glowstone || b == Blocks.lava || b == Blocks.fire || b == net.divinerpg.utils.blocks.VanillaBlocks.lamp2;
+        return b == Blocks.glowstone || b == Blocks.lava || b == Blocks.fire || b == VanillaBlocks.lamp2;
     }
 
     /** Top of the hall at distance r from the center: a dome, lower at the walls. */
@@ -176,7 +178,7 @@ public class WatcherVault extends ColumnStructure {
                 int x = cx + dx, z = cz + dz;
                 if (r >= R && r < R + 1 && window(dx, dz, r) && !behindGlass(dx, dz, r)) {
                     for (int y = WIN_LO; y <= WIN_HI; y++)
-                        if (w.getBlock(x, y, z).getMaterial() == net.minecraft.block.material.Material.lava) {
+                        if (w.getBlock(x, y, z).getMaterial() == Material.lava) {
                             w.setBlock(x, y, z, Blocks.obsidian, 0, 2);
                             changed++;
                         }
@@ -382,7 +384,7 @@ public class WatcherVault extends ColumnStructure {
     /** Blocks the rebuild may replace: air, fire, materials of the old and new hall. */
     static boolean ours(Block b) {
         return b == Blocks.air || b == Blocks.fire || b == Blocks.netherrack || b == Blocks.soul_sand || b == Blocks.nether_brick || b == Blocks.glowstone
-            || WhiteStone.is(b) || b == Blocks.obsidian || b == Blocks.stone_slab || b == net.divinerpg.utils.blocks.VanillaBlocks.lamp2;
+            || WhiteStone.is(b) || b == Blocks.obsidian || b == Blocks.stone_slab || b == VanillaBlocks.lamp2;
     }
 
     /**

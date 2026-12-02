@@ -1,5 +1,6 @@
 package com.divinerpgextended.entity.mini;
 
+import net.divinerpg.entities.twilight.EntityEdenCori;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
@@ -67,7 +68,7 @@ public class EntityNoonCori extends EntityMiniBoss {
         steer(t.posX, t.posY + 7, t.posZ, 0.06, 0.45);
         if (!calledHelp && getHealth() < getMaxHealth() / 2) {
             calledHelp = true;
-            call(net.divinerpg.entities.twilight.EntityEdenCori.class, 2);
+            call(EntityEdenCori.class, 2);
         }
         if (--beam > WINDUP) return;
         if (worldObj instanceof WorldServer) {

@@ -31,7 +31,10 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.entity.EntityCarolNote;
+import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.entity.EntityMusicNote;
+import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.perk.Protection;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -86,8 +89,8 @@ public class NetherArsenal {
         Entity proj = e.source.getSourceOfDamage();
         if (proj instanceof EntityMusic && BossMinions.isMinion(v)) e.ammount *= MINION_MULT;
         if (proj instanceof EntityCarol) {
-            if (!com.divinerpgextended.perk.Protection.spare(e.source.getEntity(), v)) v.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
-            if (v instanceof com.divinerpgextended.entity.EntityFrostColossus || v instanceof com.divinerpgextended.entity.EntitySnowGlacon) e.ammount *= ICE_MULT;
+            if (!Protection.spare(e.source.getEntity(), v)) v.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 60, 1));
+            if (v instanceof EntityFrostColossus || v instanceof EntitySnowGlacon) e.ammount *= ICE_MULT;
         }
         // horde dragon: the ghast cannon knocks down the breath and the approach
         if (ghastCannon(e.source) && AyeracoHorde.member(v)) {

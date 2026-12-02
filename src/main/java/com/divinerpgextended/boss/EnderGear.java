@@ -1,17 +1,23 @@
 package com.divinerpgextended.boss;
 
 import net.divinerpg.utils.events.ArcanaHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.core.Net;
 import com.divinerpgextended.magic.ArcanaRules;
+import com.divinerpgextended.portal.TeleportGuard;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -81,7 +87,7 @@ public class EnderGear {
             EntityPlayerMP p = ctx.getServerHandler().playerEntity;
             if (!EnderColors.fullSet(p) || !EnderColors.sword(p.getHeldItem())) return null;
             String why = tryBlink(p);
-            if (why != null && !why.isEmpty()) com.divinerpgextended.core.Net.CH.sendTo(new Fail(why), p); // cooldown - silently: while running, double W is pressed often
+            if (why != null && !why.isEmpty()) Net.CH.sendTo(new Fail(why), p); // cooldown - silently: while running, double W is pressed often
             if (why != null) p.worldObj.playSoundAtEntity(p, "random.fizz", 0.25F, 1.8F);
             return null;
         }
@@ -116,13 +122,13 @@ public class EnderGear {
     public static String tryBlink(EntityPlayer p) {
         World w = p.worldObj;
         // an Ayeraco on this archer's void anchor in front of the eyes - step straight to it, point blank
-        net.minecraft.entity.EntityLiving prey = AyeracoHorde.anchoredFor(p);
+        EntityLiving prey = AyeracoHorde.anchoredFor(p);
         if (prey != null) {
             double dx = p.posX - prey.posX, dz = p.posZ - prey.posZ, len = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
             double gx = prey.posX + dx / len * (prey.width / 2 + 1.2), gz = prey.posZ + dz / len * (prey.width / 2 + 1.2), gy = prey.posY;
             if (fits(w, gx, gy, gz) && clear(p, gx, gy, gz)) {
                 if (com.divinerpgextended.perk.EnderGear.pinned(p)) return "dre.blink.pinned";
-                if (!com.divinerpgextended.portal.TeleportGuard.allowed(p, gx, gy, gz)) return "dre.blink.private";
+                if (!TeleportGuard.allowed(p, gx, gy, gz)) return "dre.blink.private";
                 ArcanaHelper h = ArcanaHelper.getProperties(p);
                 if (h == null) return "dre.blink.arcana";
                 if (!ArcanaRules.useBar(h, COST, "EnderBlink")) return h.getBarValue() < COST * 0.5F ? "dre.blink.arcana" : "";
@@ -158,7 +164,7 @@ public class EnderGear {
         if (!clear(p, tx, ty, tz)) return "dre.blink.wall"; // not into blocks
         if (!groundBelow(w, tx, ty, tz)) return "dre.blink.void"; // can't step into the abyss
         if (com.divinerpgextended.perk.EnderGear.pinned(p)) return "dre.blink.pinned";
-        if (!com.divinerpgextended.portal.TeleportGuard.allowed(p, tx, ty, tz)) return "dre.blink.private"; // a protected region that forbids teleports
+        if (!TeleportGuard.allowed(p, tx, ty, tz)) return "dre.blink.private"; // a protected region that forbids teleports
         ArcanaHelper h = ArcanaHelper.getProperties(p);
         if (h == null) return "dre.blink.arcana";
         if (!ArcanaRules.useBar(h, COST, "EnderBlink")) return h.getBarValue() < COST * 0.5F ? "dre.blink.arcana" : ""; // not enough arcana or on cooldown
@@ -201,7 +207,7 @@ public class EnderGear {
     static void rescue(EntityPlayer p, NBTTagCompound d) {
         d.setLong(RESCUE_AT, p.worldObj.getTotalWorldTime() + RESCUE_CD);
         double x = d.getDouble(SAFE_X), y = d.getDouble(SAFE_Y), z = d.getDouble(SAFE_Z);
-        if (!com.divinerpgextended.portal.TeleportGuard.check(p, x, y, z)) return; // a protected region forbids teleports - and rescue too
+        if (!TeleportGuard.check(p, x, y, z)) return; // a protected region forbids teleports - and rescue too
         p.motionX = p.motionY = p.motionZ = 0;
         moveTo(p, x, y, z);
         p.fallDistance = 0;
@@ -227,13 +233,13 @@ public class EnderGear {
 
         /** The line above the hotbar - the place for the record disc caption. */
         static void show(String key) {
-            net.minecraft.client.Minecraft.getMinecraft().ingameGUI.func_110326_a(net.minecraft.util.EnumChatFormatting.LIGHT_PURPLE
-                + net.minecraft.util.StatCollector.translateToLocal(key), false);
+            Minecraft.getMinecraft().ingameGUI.func_110326_a(EnumChatFormatting.LIGHT_PURPLE
+                + StatCollector.translateToLocal(key), false);
         }
 
         public static void onTick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) return;
-            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+            Minecraft mc = Minecraft.getMinecraft();
             EntityPlayer p = mc.thePlayer;
             if (p == null || mc.currentScreen != null) {
                 wasDown = false;
@@ -243,7 +249,7 @@ public class EnderGear {
             sinceTap++;
             if (down && !wasDown) {
                 if (sinceTap <= DOUBLE_TAP && EnderColors.fullSet(p) && EnderColors.sword(p.getHeldItem())) {
-                    com.divinerpgextended.core.Net.CH.sendToServer(new Blink());
+                    Net.CH.sendToServer(new Blink());
                     sinceTap = 100; // third press - a pair again
                 } else sinceTap = 0;
             }

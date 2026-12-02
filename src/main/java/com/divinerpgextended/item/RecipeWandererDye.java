@@ -10,6 +10,8 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.perk.Protection;
+
 
 /**
  * Dyeing a Wanderer armor piece in the crafting table: piece + dyes, colors mix like leather armor (and with the one already applied).
@@ -95,7 +97,7 @@ public class RecipeWandererDye implements IRecipe {
             if (s == null || !(s.getItem() instanceof ItemWandererArmor) || ArmorData.color(s) < 0) return;
             if (e.world.getBlock(e.x, e.y, e.z) != Blocks.cauldron) return;
             int level = e.world.getBlockMetadata(e.x, e.y, e.z);
-            if (level <= 0 || !com.divinerpgextended.perk.Protection.canBuild(e.entityPlayer, e.x, e.y, e.z)) return; // not someone else's cauldron
+            if (level <= 0 || !Protection.canBuild(e.entityPlayer, e.x, e.y, e.z)) return; // not someone else's cauldron
             ArmorData.clearColor(s);
             e.world.setBlockMetadataWithNotify(e.x, e.y, e.z, level - 1, 2);
             e.setCanceled(true);

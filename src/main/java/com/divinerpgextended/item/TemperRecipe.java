@@ -1,5 +1,6 @@
 package com.divinerpgextended.item;
 
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -41,11 +42,11 @@ public class TemperRecipe implements IRecipe {
 
     public static Item bow(TwilightWorld w) {
         switch (w) {
-            case EDEN: return net.divinerpg.utils.items.TwilightItemsWeapons.edenBow;
-            case WILDWOOD: return net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodBow;
-            case APALACHIA: return net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBow;
-            case SKYTHERN: return net.divinerpg.utils.items.TwilightItemsWeapons.skythernBow;
-            default: return net.divinerpg.utils.items.TwilightItemsWeapons.mortumBow;
+            case EDEN: return TwilightItemsWeapons.edenBow;
+            case WILDWOOD: return TwilightItemsWeapons.wildwoodBow;
+            case APALACHIA: return TwilightItemsWeapons.apalachiaBow;
+            case SKYTHERN: return TwilightItemsWeapons.skythernBow;
+            default: return TwilightItemsWeapons.mortumBow;
         }
     }
 

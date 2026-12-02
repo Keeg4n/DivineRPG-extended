@@ -9,6 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.entity.EntityCarcinus;
+import com.divinerpgextended.entity.mini.EntityMiniBoss;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -47,7 +48,7 @@ public class RenderScaledBoss extends RenderLiving {
     protected void preRenderCallback(EntityLivingBase entity, float partial) {
         GL11.glScalef(scale, scale, scale);
         // Carcinus darkens in his shell: it is visible that ordinary hits will not go through
-        float k = entity instanceof EntityCarcinus && ((EntityCarcinus) entity).inShell() ? 0.45F : entity instanceof com.divinerpgextended.entity.mini.EntityMiniBoss ? ((com.divinerpgextended.entity.mini.EntityMiniBoss) entity).shade() : 1.0F;
+        float k = entity instanceof EntityCarcinus && ((EntityCarcinus) entity).inShell() ? 0.45F : entity instanceof EntityMiniBoss ? ((EntityMiniBoss) entity).shade() : 1.0F;
         GL11.glColor4f(r * k, g * k, b * k, 1.0F);
     }
 

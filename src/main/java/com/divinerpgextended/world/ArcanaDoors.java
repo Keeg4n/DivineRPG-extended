@@ -3,12 +3,13 @@ package com.divinerpgextended.world;
 import java.util.Random;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDoor;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -137,7 +138,7 @@ public class ArcanaDoors implements IWorldGenerator {
                 int cx = x + dx * d + px * s, cz = z + dz * d + pz * s;
                 Block b = w.getBlock(cx, y, cz);
                 if (!b.getMaterial()
-                    .blocksMovement() || b.hasTileEntity(w.getBlockMetadata(cx, y, cz)) || b == Blocks.bedrock || b instanceof net.minecraft.block.BlockDoor
+                    .blocksMovement() || b.hasTileEntity(w.getBlockMetadata(cx, y, cz)) || b == Blocks.bedrock || b instanceof BlockDoor
                     || b.getClass().getSimpleName().contains("Door")) continue; // Arcana doors (with keys) are not broken
                 w.setBlock(cx, y, cz, Blocks.air, 0, 2);
             }

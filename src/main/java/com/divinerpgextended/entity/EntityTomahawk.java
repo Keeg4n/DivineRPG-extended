@@ -5,9 +5,12 @@ import java.util.List;
 import java.util.Set;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -20,6 +23,8 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemTomahawk;
+import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModItems;
 
 /**
@@ -146,10 +151,10 @@ public class EntityTomahawk extends Entity {
     /** The target is valid: alive, not the thrower, not yet hit, not the thrower's pet or summon, a player only where PvP is allowed. */
     private boolean valid(EntityLivingBase e) {
         if (e == owner || e.isDead || e.getHealth() <= 0 || hit.contains(e.getEntityId())) return false;
-        if (e instanceof EntityTameable && ((EntityTameable) e).getOwner() == owner || com.divinerpgextended.magic.AnchorSummons.own(owner, e)) return false;
+        if (e instanceof EntityTameable && ((EntityTameable) e).getOwner() == owner || AnchorSummons.own(owner, e)) return false;
         // players - only where PvP is allowed; villagers, animals and pets - not in someone else's region (the region does not see whose the
         // tomahawk is: it is not an arrow, the hit is not tied to the thrower)
-        return !com.divinerpgextended.perk.Protection.spare(owner, e);
+        return !Protection.spare(owner, e);
     }
 
     private void strike(EntityLivingBase t) {
@@ -175,7 +180,7 @@ public class EntityTomahawk extends Entity {
         List<?> near = worldObj.getEntitiesWithinAABB(EntityLivingBase.class, t.boundingBox.expand(CHAIN, CHAIN / 2, CHAIN));
         for (Object o : near) {
             EntityLivingBase e = (EntityLivingBase) o;
-            if (!valid(e) || !(e instanceof net.minecraft.entity.monster.IMob) && !(e instanceof net.minecraft.entity.EntityLiving && ((net.minecraft.entity.EntityLiving) e).getAttackTarget() == owner))
+            if (!valid(e) || !(e instanceof IMob) && !(e instanceof EntityLiving && ((EntityLiving) e).getAttackTarget() == owner))
                 continue;
             double d = e.getDistanceSqToEntity(t);
             if (d < best && t.canEntityBeSeen(e)) {
@@ -198,7 +203,7 @@ public class EntityTomahawk extends Entity {
     private void finish() {
         setDead();
         if (owner == null) return;
-        net.minecraft.item.Item it = item().getItem();
+        Item it = item().getItem();
         for (ItemStack s : owner.inventory.mainInventory) {
             if (s == null || s.getItem() != it || !ItemData.has(s, ItemTomahawk.OUT)) continue;
             ItemData.strip(s, ItemTomahawk.OUT); // the disc stacks with identical ones again

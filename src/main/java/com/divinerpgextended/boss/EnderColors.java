@@ -3,6 +3,7 @@ package com.divinerpgextended.boss;
 import java.util.HashMap;
 import java.util.Map;
 
+import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,6 +11,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.boss.AyeracoHorde.Hue;
+import com.divinerpgextended.item.ArmorCore;
 
 /**
  * Divine End armor colors against the Ayeraco horde: each piece of a color removes the Ayeraco aura of that color from the wearer and
@@ -35,7 +37,7 @@ public final class EnderColors {
             VanillaItemsArmor.grayEnderLegs, VanillaItemsArmor.grayEnderBoots));
         SWORDS = new java.util.HashSet<Item>(java.util.Arrays.asList(VanillaItemsWeapons.enderSword, VanillaItemsWeapons.blueEnderSword,
             VanillaItemsWeapons.grayEnderSword, VanillaItemsWeapons.greenEnderSword, VanillaItemsWeapons.redEnderSword, VanillaItemsWeapons.yellowEnderSword,
-            VanillaItemsWeapons.enderBow, net.divinerpg.utils.items.IceikaItems.enderice)); // both the End bow and the End ice sword
+            VanillaItemsWeapons.enderBow, IceikaItems.enderice)); // both the End bow and the End ice sword
     }
 
     private static void put(Hue h, Item... items) {
@@ -76,7 +78,7 @@ public final class EnderColors {
 
     /** A full End armor set (colors can be mixed). */
     public static boolean fullSet(EntityPlayer p) {
-        if (com.divinerpgextended.item.ArmorCore.worn(p) == com.divinerpgextended.item.ArmorCore.ENDER) return true; // End core in Wanderer armor
+        if (ArmorCore.worn(p) == ArmorCore.ENDER) return true; // End core in Wanderer armor
         for (int i = 0; i < 4; i++) {
             ItemStack s = p.getCurrentArmor(i);
             if (s == null || !ender(s.getItem())) return false;

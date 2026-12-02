@@ -3,8 +3,14 @@ package com.divinerpgextended.client;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.divinerpg.entities.arcana.projectile.EntityMerikMissile;
+import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.VanillaItemsArmor;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderItem;
@@ -13,8 +19,8 @@ import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
@@ -28,6 +34,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.easter.BlockSofa;
 import com.divinerpgextended.easter.Easter;
+import com.divinerpgextended.easter.EntitySeat;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -56,19 +63,19 @@ public final class EasterClient {
         if (Easter.rpg(s)) return rpg;
         if (!Easter.hev(s)) return null;
         Item i = s.getItem();
-        return i == net.divinerpg.utils.items.VanillaItemsArmor.realmiteHelmet ? (Easter.goggles(s) ? hevGoggles : hevHelmet) : i == net.divinerpg.utils.items.VanillaItemsArmor.realmiteBody ? hevChest
-            : i == net.divinerpg.utils.items.VanillaItemsArmor.realmiteLegs ? hevLegs : hevBoots;
+        return i == VanillaItemsArmor.realmiteHelmet ? (Easter.goggles(s) ? hevGoggles : hevHelmet) : i == VanillaItemsArmor.realmiteBody ? hevChest
+            : i == VanillaItemsArmor.realmiteLegs ? hevLegs : hevBoots;
     }
 
     /** The suit part by the armor item: helmet/goggles, chest, legs, boots. */
     static String piece(ItemStack s) {
-        int type = ((net.minecraft.item.ItemArmor) s.getItem()).armorType;
+        int type = ((ItemArmor) s.getItem()).armorType;
         return type == 0 ? (Easter.goggles(s) ? "goggles" : "helmet") : type == 1 ? "chest" : type == 2 ? "legs" : "boots";
     }
 
     /** The suit armor model for stands and mobs ({@link com.divinerpgextended.asm.hooks.EasterHooks}); null if not a suit. */
-    public static net.minecraft.client.model.ModelBiped armorModel(ItemStack s) {
-        if (!Easter.hev(s) || !(s.getItem() instanceof net.minecraft.item.ItemArmor)) return null;
+    public static ModelBiped armorModel(ItemStack s) {
+        if (!Easter.hev(s) || !(s.getItem() instanceof ItemArmor)) return null;
         HEV_MODEL.piece = piece(s);
         HEV_MODEL.owner = null;
         return HEV_MODEL;
@@ -80,7 +87,7 @@ public final class EasterClient {
 
     public static void init() {
         ClientRegistry.bindTileEntitySpecialRenderer(BlockSofa.TileSofa.class, new SofaRenderer());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.easter.EntitySeat.class, new Render() {
+        RenderingRegistry.registerEntityRenderingHandler(EntitySeat.class, new Render() {
 
             @Override
             public void doRender(Entity e, double x, double y, double z, float yaw, float pt) {}
@@ -97,17 +104,17 @@ public final class EasterClient {
     @SuppressWarnings("unchecked")
     public static void postInit() {
         Map<Item, IItemRenderer> custom = MinecraftForgeClient.customItemRenderers;
-        for (Item i : new Item[] { net.divinerpg.utils.items.VanillaItemsWeapons.realmiteSword, net.divinerpg.utils.items.ArcanaItems.meriksMissile,
-            net.divinerpg.utils.items.ArcanaItems.stormSword,
-            net.divinerpg.utils.items.VanillaItemsArmor.realmiteHelmet, net.divinerpg.utils.items.VanillaItemsArmor.realmiteBody,
-            net.divinerpg.utils.items.VanillaItemsArmor.realmiteLegs, net.divinerpg.utils.items.VanillaItemsArmor.realmiteBoots }) {
+        for (Item i : new Item[] { VanillaItemsWeapons.realmiteSword, ArcanaItems.meriksMissile,
+            ArcanaItems.stormSword,
+            VanillaItemsArmor.realmiteHelmet, VanillaItemsArmor.realmiteBody,
+            VanillaItemsArmor.realmiteLegs, VanillaItemsArmor.realmiteBoots }) {
             IItemRenderer prev = custom.get(i);
             MinecraftForgeClient.registerItemRenderer(i, new ItemIcons(prev));
         }
-        Render prev = (Render) RenderManager.instance.entityRenderMap.get(net.divinerpg.entities.arcana.projectile.EntityMerikMissile.class);
+        Render prev = (Render) RenderManager.instance.entityRenderMap.get(EntityMerikMissile.class);
         Render rocket = new RocketRenderer(prev);
         rocket.setRenderManager(RenderManager.instance);
-        RenderManager.instance.entityRenderMap.put(net.divinerpg.entities.arcana.projectile.EntityMerikMissile.class, rocket);
+        RenderManager.instance.entityRenderMap.put(EntityMerikMissile.class, rocket);
     }
 
     public static class Events {
@@ -129,7 +136,7 @@ public final class EasterClient {
          * event goes backwards: 3 - helmet, 0 - boots).
          */
         public static void onArmor(RenderPlayerEvent.SetArmorModel e) {
-            if (!Easter.hev(e.stack) || !(e.stack.getItem() instanceof net.minecraft.item.ItemArmor)) return;
+            if (!Easter.hev(e.stack) || !(e.stack.getItem() instanceof ItemArmor)) return;
             EasterModels.HevArmor m = HEV_MODEL;
             m.piece = piece(e.stack);
             ModelWandererArmor.pose(m, e.entityPlayer, e.partialRenderTick);
@@ -216,13 +223,13 @@ public final class EasterClient {
     /** Glow: full brightness and no shadows (true), then restore as it was (false). */
     static void glow(boolean on) {
         if (on) {
-            lastX = net.minecraft.client.renderer.OpenGlHelper.lastBrightnessX;
-            lastY = net.minecraft.client.renderer.OpenGlHelper.lastBrightnessY;
+            lastX = OpenGlHelper.lastBrightnessX;
+            lastY = OpenGlHelper.lastBrightnessY;
             lit = GL11.glIsEnabled(GL11.GL_LIGHTING);
-            net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, 240F, 240F);
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);
             GL11.glDisable(GL11.GL_LIGHTING);
         } else {
-            net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, lastX, lastY);
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lastX, lastY);
             if (lit) GL11.glEnable(GL11.GL_LIGHTING);
         }
     }

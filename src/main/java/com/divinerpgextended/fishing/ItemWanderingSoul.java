@@ -10,6 +10,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.item.ItemSoulHarvest;
 import com.divinerpgextended.registry.ModItems;
 
@@ -27,7 +28,7 @@ public class ItemWanderingSoul extends Item {
     public ItemWanderingSoul() {
         setUnlocalizedName("dre.wanderingSoul");
         setTextureName("divinerpgextended:wandering_soul");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

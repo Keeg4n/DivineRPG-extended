@@ -8,10 +8,19 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.arcana.FurnaceRoles;
+import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.boss.WatcherHunt;
 import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.core.Steps;
+import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.magic.ArcaneHoming;
+import com.divinerpgextended.perk.EarlyWeapons;
+import com.divinerpgextended.perk.EnderGear;
+import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -34,17 +43,17 @@ public class WorldRules {
     @SubscribeEvent
     public void worldUnload(WorldEvent.Unload e) {
         if (e.world.isRemote) {
-            com.divinerpgextended.DivineRPGExtended.proxy.worldUnloadClient(e);
+            DivineRPGExtended.proxy.worldUnloadClient(e);
             return;
         }
-        com.divinerpgextended.perk.RangedRoles.onWorldUnload(e);
-        com.divinerpgextended.perk.EarlyWeapons.onWorldUnload(e);
-        com.divinerpgextended.perk.EnderGear.onWorldUnload(e);
-        com.divinerpgextended.perk.MeleeRoles.onWorldUnload(e);
-        com.divinerpgextended.magic.ArcaneHoming.onWorldUnload(e);
-        com.divinerpgextended.magic.AnchorSummons.onWorldUnload(e);
-        com.divinerpgextended.boss.AyeracoHorde.onWorldUnload(e);
-        com.divinerpgextended.boss.WatcherHunt.onWorldUnload(e);
+        RangedRoles.onWorldUnload(e);
+        EarlyWeapons.onWorldUnload(e);
+        EnderGear.onWorldUnload(e);
+        MeleeRoles.onWorldUnload(e);
+        ArcaneHoming.onWorldUnload(e);
+        AnchorSummons.onWorldUnload(e);
+        AyeracoHorde.onWorldUnload(e);
+        WatcherHunt.onWorldUnload(e);
         FurnaceRoles.onWorldUnload(e);
     }
 

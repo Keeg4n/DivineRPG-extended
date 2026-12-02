@@ -1,5 +1,6 @@
 package com.divinerpgextended.world;
 
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 
@@ -16,7 +17,7 @@ public final class WhiteStone {
     public static final int SLAB = 0, SLAB_TOP = 8;
 
     public static Block block() {
-        return net.divinerpg.utils.blocks.VanillaBlocks.milkStone;
+        return VanillaBlocks.milkStone;
     }
 
     /** The structure's own white or the quartz of a structure built before 1.1.5 (for checks and rebuilds of old lairs). */

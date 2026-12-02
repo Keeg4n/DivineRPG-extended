@@ -2,6 +2,7 @@ package com.divinerpgextended.client;
 
 import java.util.List;
 
+import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.item.Item;
@@ -64,7 +65,7 @@ public class EarlyWeaponsTooltip {
             l.add(c + t("shuriken", EarlyWeapons.SERIES_WINDOW / 20, pct(EarlyWeapons.SERIES_STEP), pct(EarlyWeapons.SERIES_STEP * EarlyWeapons.SERIES_MAX)));
         else if (i == VanillaItemsWeapons.vileStorm) l.add(c + t("vile", EarlyWeapons.CLOUD_TICKS / 20));
         else if (i == VanillaItemsWeapons.serenadeOfInfusion) l.add(c + t("infusion", (int) EarlyWeapons.INFUSION_ARCANA, EarlyWeapons.INFUSION_CLARITY / 20));
-        else if (i == VanillaItemsWeapons.serenadeStriker || i == net.divinerpg.utils.items.ArcanaItems.stormSword) l.add(c + t("lightning"));
+        else if (i == VanillaItemsWeapons.serenadeStriker || i == ArcanaItems.stormSword) l.add(c + t("lightning"));
         if (ThrowStack.is(i)) {
             if (ThrowStack.count(s) > 0) l.add(EnumChatFormatting.GRAY + t("stack_count", ThrowStack.count(s), ThrowStack.MAX));
             l.add(EnumChatFormatting.GRAY + t("stack", ThrowStack.MAX));

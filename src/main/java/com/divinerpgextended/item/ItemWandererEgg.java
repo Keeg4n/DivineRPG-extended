@@ -10,6 +10,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.entity.EntityWanderer;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -28,7 +29,7 @@ public class ItemWandererEgg extends Item {
     public ItemWandererEgg() {
         setUnlocalizedName("dre.wandererEgg");
         setTextureName("spawn_egg");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** The dimension whose Wanderer can be summoned here, or null: the dimension is twilight and the biome at the point is that dimension's native biome. */

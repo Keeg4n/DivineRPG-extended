@@ -3,17 +3,25 @@ package com.divinerpgextended.dummy;
 import java.util.ArrayDeque;
 import java.util.UUID;
 
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+
+import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.magic.ArcaneSummons;
+import com.divinerpgextended.registry.ModItems;
 
 /**
  * Training Dummy. A copy of the player who placed it (or made a copy of themselves: sneak + right-click): skin, worn armor,
@@ -156,7 +164,7 @@ public class EntityTrainingDummy extends EntityLiving {
             absorb = p.getAbsorptionAmount();
             food = p.getFoodStats().getFoodLevel();
             sat = p.getFoodStats().getSaturationLevel();
-            net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+            ArcanaHelper h = ArcanaHelper.getProperties(p);
             arcana = h == null ? 0 : h.getBarValue();
             delay = h == null ? 0 : h.regenDelay;
         }
@@ -168,7 +176,7 @@ public class EntityTrainingDummy extends EntityLiving {
             // FoodStats has no server setters
             p.getFoodStats().foodLevel = food;
             p.getFoodStats().foodSaturationLevel = sat;
-            net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+            ArcanaHelper h = ArcanaHelper.getProperties(p);
             if (h != null && h.getBarValue() > arcana) h.setBarValue(arcana); // the arcana spent on a shot stays spent, the gain does not
         }
     }
@@ -203,7 +211,7 @@ public class EntityTrainingDummy extends EntityLiving {
         try {
             if (arcana < 0) arcana = snap.getFloat("Arcana");
             dealt = g.measure(s, counted, arcana, arcanaDelay);
-            net.divinerpg.utils.events.ArcanaHelper gh = net.divinerpg.utils.events.ArcanaHelper.getProperties(g);
+            ArcanaHelper gh = ArcanaHelper.getProperties(g);
             if (gh != null) {
                 arcana = gh.getBarValue();
                 arcanaDelay = g.arcanaDelay;
@@ -234,19 +242,19 @@ public class EntityTrainingDummy extends EntityLiving {
     /** The player's pets nearby (not sitting) hit the dummy while the owner hits. */
     void callPets(EntityPlayer p) {
         ownerHit = worldObj.getTotalWorldTime();
-        for (Object o : worldObj.getEntitiesWithinAABB(net.minecraft.entity.passive.EntityTameable.class, boundingBox.expand(24, 12, 24))) {
-            net.minecraft.entity.passive.EntityTameable t = (net.minecraft.entity.passive.EntityTameable) o;
+        for (Object o : worldObj.getEntitiesWithinAABB(EntityTameable.class, boundingBox.expand(24, 12, 24))) {
+            EntityTameable t = (EntityTameable) o;
             if (!t.isTamed() || t.isSitting() || !owns(p, t)) continue;
             t.setAttackTarget(this); // new AI
             t.setTarget(this); // old AI
             pets.add(t.getEntityId());
         }
-        com.divinerpgextended.magic.ArcaneSummons.mark(p, this); // ghosts of the ghost bone (a hit on the dummy does not go through the attack event)
-        com.divinerpgextended.magic.AnchorSummons.mark(p, this); // slimes, crabs, the eye, sharks
+        ArcaneSummons.mark(p, this); // ghosts of the ghost bone (a hit on the dummy does not go through the attack event)
+        AnchorSummons.mark(p, this); // slimes, crabs, the eye, sharks
     }
 
     /** Divine writes the player name into the owner field, vanilla writes the UUID. */
-    private static boolean owns(EntityPlayer p, net.minecraft.entity.passive.EntityTameable t) {
+    private static boolean owns(EntityPlayer p, EntityTameable t) {
         String n = t.func_152113_b();
         return n != null && (n.equals(p.getUniqueID().toString()) || n.equals(p.getCommandSenderName()) || n.equals(p.getDisplayName()));
     }
@@ -255,8 +263,8 @@ public class EntityTrainingDummy extends EntityLiving {
     private void releasePets() {
         for (Integer id : pets) {
             Entity e = worldObj.getEntityByID(id);
-            if (!(e instanceof net.minecraft.entity.EntityCreature)) continue;
-            net.minecraft.entity.EntityCreature c = (net.minecraft.entity.EntityCreature) e;
+            if (!(e instanceof EntityCreature)) continue;
+            EntityCreature c = (EntityCreature) e;
             if (c.getAttackTarget() == this) c.setAttackTarget(null);
             if (c.getEntityToAttack() == this) c.setTarget(null);
         }
@@ -277,14 +285,14 @@ public class EntityTrainingDummy extends EntityLiving {
         if (removed || isDead) return;
         removed = true;
         setDead();
-        ItemStack it = new ItemStack(com.divinerpgextended.registry.ModItems.trainingDummy);
+        ItemStack it = new ItemStack(ModItems.trainingDummy);
         if (!p.inventory.addItemStackToInventory(it)) entityDropItem(it, 0.5F);
     }
 
     /** Pick up the dummy: the player sneaked and hit it himself (the player's hit event, not damage). */
     public static class Pickup {
 
-        public static void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        public static void onAttack(AttackEntityEvent e) {
             if (!(e.target instanceof EntityTrainingDummy) || e.entityPlayer.worldObj.isRemote || !e.entityPlayer.isSneaking()) return;
             EntityTrainingDummy d = (EntityTrainingDummy) e.target;
             e.setCanceled(true);
@@ -409,8 +417,8 @@ public class EntityTrainingDummy extends EntityLiving {
     }
 
     @Override
-    public ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition t) {
-        return new ItemStack(com.divinerpgextended.registry.ModItems.trainingDummy);
+    public ItemStack getPickedResult(MovingObjectPosition t) {
+        return new ItemStack(ModItems.trainingDummy);
     }
 
     @Override

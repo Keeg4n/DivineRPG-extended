@@ -20,7 +20,7 @@ public final class EasterModels {
         /** Which part is drawn in this armor pass: helmet, goggles, chest, legs, boots. */
         public String piece = "chest";
         /** The main model of the player wearing the suit (null - a mob or a stand): the item in hand follows the suit's arms. */
-        public net.minecraft.client.model.ModelBiped owner;
+        public ModelBiped owner;
 
         public HevArmor() {
             super(0F);

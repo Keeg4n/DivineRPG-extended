@@ -1,13 +1,11 @@
 package com.divinerpgextended.tick;
 
-import com.divinerpgextended.boss.Boss;
 import net.divinerpg.entities.base.EntityDivineRPGBoss;
 import net.divinerpg.entities.base.EntityDivineRPGTameable;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.twilight.EntityMoonWolf;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
@@ -16,6 +14,7 @@ import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.PetTraining;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.boss.AyeracoHorde;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.KingRace;

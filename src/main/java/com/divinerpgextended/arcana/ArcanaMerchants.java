@@ -18,8 +18,9 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.fishing.FishingEvents;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -130,7 +131,7 @@ public class ArcanaMerchants {
             }
         }
         // whoever already took quests from Leorna is acquainted with her
-        if (inArcana && !ArcanaMerchant.LEORNA.met(p) && com.divinerpgextended.fishing.FishingEvents.quests(p) > 0) {
+        if (inArcana && !ArcanaMerchant.LEORNA.met(p) && FishingEvents.quests(p) > 0) {
             ArcanaMerchant.LEORNA.meet(p);
         }
         if (inArcana && p.ticksExisted % BEACON_EVERY == 0) beacon(p);

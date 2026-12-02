@@ -7,6 +7,7 @@ import java.io.InputStream;
 import javax.imageio.ImageIO;
 
 import com.divinerpgextended.block.BlockLockedChest.Kind;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * Textures of locked chests (variant B of the concepts). Built at startup from the vanilla chest and, for Arcana chests, from
@@ -168,10 +169,10 @@ public final class ChestTextures {
     public static final String KEY_PREFIX = "textures/items/worldKey_";
 
     /** The key's world by texture path (domain:path) or null. */
-    public static com.divinerpgextended.world.twilight.TwilightWorld keyWorld(String key) {
+    public static TwilightWorld keyWorld(String key) {
         if (!key.startsWith(DOMAIN + ":" + KEY_PREFIX) || !key.endsWith(".png")) return null;
         String name = key.substring((DOMAIN + ":" + KEY_PREFIX).length(), key.length() - 4);
-        for (com.divinerpgextended.world.twilight.TwilightWorld w : com.divinerpgextended.world.twilight.TwilightWorld.values()) if (w.key().equals(name)) return w;
+        for (TwilightWorld w : TwilightWorld.values()) if (w.key().equals(name)) return w;
         return null;
     }
 
@@ -179,7 +180,7 @@ public final class ChestTextures {
      * World key: the Divine ruined brick key (16 x 16 in both versions), recolored by brightness from the world's dark wood to
      * its bright color. No Divine texture - a simple key of our own drawing.
      */
-    public static BufferedImage buildKey(com.divinerpgextended.world.twilight.TwilightWorld w) throws IOException {
+    public static BufferedImage buildKey(TwilightWorld w) throws IOException {
         Kind k = Kind.of(w);
         int dark = scale(0xff000000 | rgb(k.wood), 0.55), light = 0xff000000 | rgb(k.trim);
         BufferedImage src = read("assets/divinerpg/textures/items/degradedKey.png");

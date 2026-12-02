@@ -12,17 +12,18 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
-import codechicken.lib.gui.GuiDraw;
-import codechicken.nei.PositionedStack;
-
-import com.divinerpgextended.Config;
+import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.fishing.Bait;
-import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.Fish;
+import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.FishingLoot;
 import com.divinerpgextended.fishing.FishingLoot.View;
 import com.divinerpgextended.fishing.Rod;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.vethea.DreamItem;
+
+import codechicken.lib.gui.GuiDraw;
+import codechicken.nei.PositionedStack;
 
 /** NEI: fishing rods at merchants (Leorna, Jack O Man, the Hunger) and rewards for Leorna's fish quests. */
 public class TradeHandler extends DreHandler {
@@ -99,8 +100,8 @@ public class TradeHandler extends DreHandler {
         p.result = p.add(new ItemStack(ModItems.worm), gx(3), gy(0), tierColor(View.BAIT), null, false);
         p.others.remove(p.result);
         p.noteY = gy(0) + 20;
-        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.worms.chance", (int) Math.round(com.divinerpgextended.ServerBalance.wormChance * 100),
-            (int) Math.round(com.divinerpgextended.ServerBalance.wormRainChance * 100)));
+        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.worms.chance", (int) Math.round(ServerBalance.wormChance * 100),
+            (int) Math.round(ServerBalance.wormRainChance * 100)));
         p.notes.add(StatCollector.translateToLocal("dre.nei.worms.only"));
         return p;
     }
@@ -112,9 +113,9 @@ public class TradeHandler extends DreHandler {
             trade("hunger", new ItemStack(VetheaItems.polishedPearls, 16), rod(Rod.MORTUM), rod(Rod.HUNGER)),
             trade("hunger", new ItemStack(VetheaItems.polishedPearls, FishingEvents.HEIVA_BELT_PRICE), null, new ItemStack(VetheaItems.heivaBelt)),
             trade("hunger", new ItemStack(VetheaItems.dirtyPearls, FishingEvents.WINGS_TEMPLATE_PRICE), null,
-                com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.WINGS_TEMPLATE)),
+                DreamItem.stack(DreamItem.WINGS_TEMPLATE)),
             trade("hunger", new ItemStack(VetheaItems.cleanPearls, FishingEvents.MIDNIGHT_TEMPLATE_PRICE), null,
-                com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.QUEEN_TEMPLATE)),
+                DreamItem.stack(DreamItem.QUEEN_TEMPLATE)),
             // Divine Arcana Rails in Datticon's inventory immediately become addon rails
             trade("datticon", new ItemStack(ArcanaItems.arcanium, 5), null, new ItemStack(ModItems.arcanaRails, 8)),
             quest(), worms());

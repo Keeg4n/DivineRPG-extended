@@ -13,11 +13,16 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
+import net.minecraft.util.EntityDamageSourceIndirect;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.EnderTeleportEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
 
 /**
@@ -77,20 +82,20 @@ public class EnderGear {
     }
 
     /** A player hit by another player's ender sword or ender bow arrow (where PvP is allowed) is pinned, like an enderman. */
-    static void pinPlayer(EntityPlayer v, net.minecraft.util.DamageSource s) {
+    static void pinPlayer(EntityPlayer v, DamageSource s) {
         Entity by = s.getEntity(), direct = s.getSourceOfDamage();
-        if (!(by instanceof EntityPlayer) || by == v || com.divinerpgextended.perk.Protection.spare(by, v)) return;
+        if (!(by instanceof EntityPlayer) || by == v || Protection.spare(by, v)) return;
         boolean sword = direct == by && enderSword(((EntityPlayer) by).getHeldItem());
         boolean arrow = direct instanceof EntityArrow && direct.getEntityData().getBoolean(ARROW);
         if (!sword && !arrow) return;
         boolean was = pinned(v);
         v.getEntityData().setLong(PIN, v.worldObj.getTotalWorldTime() + PIN_TICKS);
-        if (!was) v.addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.ender_pinned", PIN_TICKS / 20));
+        if (!was) v.addChatMessage(new ChatComponentTranslation("dre.chat.ender_pinned", PIN_TICKS / 20));
     }
 
     /** A vanilla enderman with nowhere to jump accepts any projectile - ender mobs are wounded only by ender bow arrows. */
-    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
-        if (!e.entityLiving.worldObj.isRemote && e.entityLiving instanceof EntityEnderman && e.source instanceof net.minecraft.util.EntityDamageSourceIndirect)
+    public static void onAttack(LivingAttackEvent e) {
+        if (!e.entityLiving.worldObj.isRemote && e.entityLiving instanceof EntityEnderman && e.source instanceof EntityDamageSourceIndirect)
             e.setCanceled(true);
     }
 
@@ -98,7 +103,7 @@ public class EnderGear {
         EntityLivingBase v = e.entityLiving;
         if (!v.worldObj.isRemote && v instanceof EntityPlayer && pinned(v)) { // Ender pearl of a pinned player
             e.setCanceled(true);
-            ((EntityPlayer) v).addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.teleport_pinned"));
+            ((EntityPlayer) v).addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
             return;
         }
         if (v.worldObj.isRemote || !(v instanceof EntityEnderman)) return;
@@ -116,7 +121,7 @@ public class EnderGear {
     }
 
     /** A world unloads: its ender bow arrows leave the list. A step of WorldRules. */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         ARROWS.removeIf(a -> a.worldObj == e.world);
     }
 

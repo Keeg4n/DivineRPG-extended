@@ -4,9 +4,9 @@ import java.util.List;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.minecraft.block.Block;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemStack;
@@ -16,6 +16,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -41,7 +42,7 @@ public class ItemIcePick extends ItemPickaxe {
         this.rime = rime;
         setUnlocalizedName(rime ? "dre.rimePick" : "dre.icePick");
         setTextureName(rime ? "divinerpgextended:rimePick" : "divinerpgextended:icePick");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private float iceikaSpeed() {
@@ -89,7 +90,7 @@ public class ItemIcePick extends ItemPickaxe {
         boolean r = super.onBlockDestroyed(stack, world, block, x, y, z, entity);
         if (!rime || world.isRemote || !inIceika(world) || !square(block) || !(entity instanceof EntityPlayer)) return r;
         EntityPlayer player = (EntityPlayer) entity;
-        if (player.isSneaking() || breaking || !(player instanceof net.minecraft.entity.player.EntityPlayerMP)) return r;
+        if (player.isSneaking() || breaking || !(player instanceof EntityPlayerMP)) return r;
         breaking = true;
         try {
         // the 3x3 plane across the view: looking up/down - horizontal, otherwise a vertical wall
@@ -118,7 +119,7 @@ public class ItemIcePick extends ItemPickaxe {
                 if (!square(other) || other.getBlockHardness(world, bx, by, bz) < 0) continue;
                 if (stack.stackSize <= 0) return r; // the pickaxe broke
                 // like a regular player hit: claims and plugins see the breaking and can forbid it
-                ((net.minecraft.entity.player.EntityPlayerMP) player).theItemInWorldManager.tryHarvestBlock(bx, by, bz);
+                ((EntityPlayerMP) player).theItemInWorldManager.tryHarvestBlock(bx, by, bz);
             }
         }
         } finally {
@@ -131,7 +132,7 @@ public class ItemIcePick extends ItemPickaxe {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean adv) {
-        com.divinerpgextended.item.ToolInfo.add(list, stack, efficiencyOnProperMaterial);
+        ToolInfo.add(list, stack, efficiencyOnProperMaterial);
         if (rime) {
             list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.tooltip.ice_pick"));
             list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.ice_pick_sneak"));

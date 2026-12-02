@@ -3,18 +3,30 @@ package com.divinerpgextended.easter;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StatCollector;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.oredict.RecipeSorter;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -45,7 +57,7 @@ public final class Easter {
 
     /** The server's switch: its config. World generation and the login message go by it. */
     public static boolean server() {
-        return com.divinerpgextended.Config.easterEggs;
+        return Config.easterEggs;
     }
 
     /** Easter eggs are on: a client follows what its server sent at login, a server (and a client before that) - {@link #server}. */
@@ -109,9 +121,9 @@ public final class Easter {
     public static final String STYLE = "DreHevGoggles";
 
     /** The suit helmet alone in the crafting grid - the same helmet in another look (Mark IV helmet <-> glasses). */
-    public static class StyleRecipe implements net.minecraft.item.crafting.IRecipe {
+    public static class StyleRecipe implements IRecipe {
 
-        static ItemStack single(net.minecraft.inventory.InventoryCrafting inv) {
+        static ItemStack single(InventoryCrafting inv) {
             ItemStack found = null;
             for (int i = 0; i < inv.getSizeInventory(); i++) {
                 ItemStack s = inv.getStackInSlot(i);
@@ -123,12 +135,12 @@ public final class Easter {
         }
 
         @Override
-        public boolean matches(net.minecraft.inventory.InventoryCrafting inv, net.minecraft.world.World w) {
+        public boolean matches(InventoryCrafting inv, World w) {
             return single(inv) != null;
         }
 
         @Override
-        public ItemStack getCraftingResult(net.minecraft.inventory.InventoryCrafting inv) {
+        public ItemStack getCraftingResult(InventoryCrafting inv) {
             ItemStack s = single(inv);
             if (s == null) return null;
             ItemStack out = s.copy();
@@ -150,7 +162,7 @@ public final class Easter {
 
     public static void registerRecipes() {
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new StyleRecipe());
-        net.minecraftforge.oredict.RecipeSorter.register("divinerpgextended:hev_style", StyleRecipe.class, net.minecraftforge.oredict.RecipeSorter.Category.SHAPELESS,
+        RecipeSorter.register("divinerpgextended:hev_style", StyleRecipe.class, RecipeSorter.Category.SHAPELESS,
             "after:minecraft:shapeless");
     }
 
@@ -189,9 +201,9 @@ public final class Easter {
     public static class Events {
 
         /** Lightning on a thrown Storm Sword: does not burn it, but transforms it into Musou no Hitotachi. */
-        public static void onLightning(net.minecraftforge.event.entity.EntityStruckByLightningEvent e) {
-            if (!(e.entity instanceof net.minecraft.entity.item.EntityItem) || e.entity.worldObj.isRemote) return;
-            net.minecraft.entity.item.EntityItem it = (net.minecraft.entity.item.EntityItem) e.entity;
+        public static void onLightning(EntityStruckByLightningEvent e) {
+            if (!(e.entity instanceof EntityItem) || e.entity.worldObj.isRemote) return;
+            EntityItem it = (EntityItem) e.entity;
             ItemStack s = it.getEntityItem();
             if (!on() || s == null || s.getItem() != ArcanaItems.stormSword) return;
             e.setCanceled(true);
@@ -199,13 +211,13 @@ public final class Easter {
             it.extinguish();
             if (awaken(s)) {
                 it.setEntityItemStack(s);
-                ((net.minecraft.world.WorldServer) it.worldObj).func_147487_a("witchMagic", it.posX, it.posY + 0.5, it.posZ, 60, 0.4, 0.6, 0.4, 0.2);
+                ((WorldServer) it.worldObj).func_147487_a("witchMagic", it.posX, it.posY + 0.5, it.posZ, 60, 0.4, 0.6, 0.4, 0.2);
             }
         }
 
         public static void onLogin(cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e) {
-            if (e.player instanceof net.minecraft.entity.player.EntityPlayerMP)
-                com.divinerpgextended.core.Net.CH.sendTo(new Toggle(server()), (net.minecraft.entity.player.EntityPlayerMP) e.player);
+            if (e.player instanceof EntityPlayerMP)
+                Net.CH.sendTo(new Toggle(server()), (EntityPlayerMP) e.player);
         }
 
         public static void onTick(TickEvent.PlayerTickEvent e) {
@@ -216,9 +228,9 @@ public final class Easter {
 
         /** Suit helmet: which look and how to change it. */
         @SuppressWarnings("unchecked")
-        public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        public static void onTooltip(ItemTooltipEvent e) {
             if (!hev(e.itemStack) || e.itemStack.getItem() != VanillaItemsArmor.realmiteHelmet) return;
-            e.toolTip.add(EnumChatFormatting.GOLD + net.minecraft.util.StatCollector.translateToLocal(goggles(e.itemStack) ? "dre.tooltip.hev_goggles" : "dre.tooltip.hev_helmet"));
+            e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(goggles(e.itemStack) ? "dre.tooltip.hev_goggles" : "dre.tooltip.hev_helmet"));
         }
 
         public static void onHurt(LivingHurtEvent e) {

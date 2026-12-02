@@ -3,6 +3,7 @@ package com.divinerpgextended.entity;
 import java.util.List;
 
 import net.divinerpg.utils.items.IceikaItems;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -21,6 +22,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
 /**
@@ -251,8 +253,8 @@ public class EntityLichKing extends EntityDreBoss {
             int x = MathHelper.floor_double(target.posX + Math.cos(a) * d), z = MathHelper.floor_double(target.posZ + Math.sin(a) * d);
             for (int y = ty + 30; y >= ty + 5; y--) {
                 if (!worldObj.isAirBlock(x, y, z) || !worldObj.isAirBlock(x, y + 1, z) || !worldObj.isAirBlock(x, y + 2, z)) continue;
-                net.minecraft.block.Block below = worldObj.getBlock(x, y - 1, z);
-                if (!below.isOpaqueCube() || below == com.divinerpgextended.registry.ModBlocks.frostIce) continue;
+                Block below = worldObj.getBlock(x, y - 1, z);
+                if (!below.isOpaqueCube() || below == ModBlocks.frostIce) continue;
                 FrostPowers.particles(worldObj, "snowshovel", posX, posY + 1, posZ, 40, 0.5, 0.1);
                 setPositionAndUpdate(x + 0.5, y, z + 0.5);
                 FrostPowers.particles(worldObj, "snowshovel", x + 0.5, y + 1, z + 0.5, 40, 0.5, 0.1);

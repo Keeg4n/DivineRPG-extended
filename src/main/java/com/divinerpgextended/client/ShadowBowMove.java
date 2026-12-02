@@ -1,5 +1,6 @@
 package com.divinerpgextended.client;
 
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.settings.GameSettings;
@@ -30,7 +31,7 @@ public class ShadowBowMove {
             EntityPlayerSP p = Minecraft.getMinecraft().thePlayer;
             if (p == null || !p.isUsingItem() || !p.isSprinting() || p.isRiding()) return;
             ItemStack u = p.getItemInUse();
-            if (u == null || u.getItem() != net.divinerpg.utils.items.VanillaItemsWeapons.shadowBow) return;
+            if (u == null || u.getItem() != VanillaItemsWeapons.shadowBow) return;
             moveStrafe *= 5F;
             moveForward *= 5F;
         }

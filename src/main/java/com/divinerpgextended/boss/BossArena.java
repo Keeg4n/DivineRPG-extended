@@ -7,8 +7,14 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import net.divinerpg.entities.vethea.EntityHiveQueen;
+import net.divinerpg.items.twilight.ItemTwilightSpawner;
+import net.divinerpg.items.vanilla.ItemCallOfTheWatcher;
+import net.divinerpg.items.vanilla.ItemHordeHorn;
+import net.divinerpg.items.vanilla.ItemInfernalFlame;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -17,12 +23,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.block.BlockBossAltar;
 import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -65,9 +73,9 @@ public class BossArena {
         long seen;
         /** Fight started: a fighter has been in the arena. */
         boolean on;
-        final net.minecraft.util.IChatComponent name;
+        final IChatComponent name;
 
-        Arena(int dim, net.minecraft.util.IChatComponent name) {
+        Arena(int dim, IChatComponent name) {
             this.dim = dim;
             this.name = name;
         }
@@ -86,7 +94,7 @@ public class BossArena {
 
     /** A boss that has an arena: Divine and addon bosses, except the Hive Queen. */
     public static boolean applies(Entity e) {
-        if (!(e instanceof EntityLiving) || e instanceof net.divinerpg.entities.vethea.EntityHiveQueen) return false;
+        if (!(e instanceof EntityLiving) || e instanceof EntityHiveQueen) return false;
         return Boss.isOwnBoss(e);
     }
 
@@ -195,9 +203,9 @@ public class BossArena {
     }
 
     /** Boss name for chat - as a translation key, so the client shows it in its own language. */
-    public static net.minecraft.util.IChatComponent name(Entity boss) {
+    public static IChatComponent name(Entity boss) {
         Boss b = Boss.of(boss);
-        String key = b != null ? b.langKey() : "entity." + net.minecraft.entity.EntityList.getEntityString(boss) + ".name";
+        String key = b != null ? b.langKey() : "entity." + EntityList.getEntityString(boss) + ".name";
         return new ChatComponentTranslation(key);
     }
 
@@ -280,7 +288,7 @@ public class BossArena {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote) return;
         ItemStack held = e.entityPlayer.getHeldItem();
         if (held == null || !summonItem(held.getItem()) || LairSummons.inLair(e.entityPlayer, held.getItem(), e.x, e.y, e.z)) return;
-        if (e.world.getBlock(e.x, e.y, e.z) instanceof com.divinerpgextended.block.BlockBossAltar) return;
+        if (e.world.getBlock(e.x, e.y, e.z) instanceof BlockBossAltar) return;
         if (clearField(e.world, e.x, e.y + 1, e.z)) return;
         e.useItem = Event.Result.DENY;
         e.setCanceled(true);
@@ -289,7 +297,7 @@ public class BossArena {
 
     /** Divine boss summon items that place the boss at the click point. */
     public static boolean summonItem(Item i) {
-        return i instanceof net.divinerpg.items.twilight.ItemTwilightSpawner || i instanceof net.divinerpg.items.vanilla.ItemCallOfTheWatcher
-            || i instanceof net.divinerpg.items.vanilla.ItemInfernalFlame || i instanceof net.divinerpg.items.vanilla.ItemHordeHorn;
+        return i instanceof ItemTwilightSpawner || i instanceof ItemCallOfTheWatcher
+            || i instanceof ItemInfernalFlame || i instanceof ItemHordeHorn;
     }
 }

@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.utils.material.ToolMaterialMod;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
@@ -11,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.entity.EntityTomahawk;
 
@@ -28,11 +30,11 @@ public class ItemTomahawk extends ItemSword {
     public static final String OUT = "dreTomahawkOut";
 
     public ItemTomahawk() {
-        super(net.divinerpg.utils.material.ToolMaterialMod.Apalachia);
+        super(ToolMaterialMod.Apalachia);
         setMaxDamage(0);
         setUnlocalizedName("dre.tomahawk");
         setTextureName("divinerpgextended:tomahawk");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -42,7 +44,7 @@ public class ItemTomahawk extends ItemSword {
 
     /** Throw damage is like a hit with this weapon. */
     public static float throwDamage() {
-        return net.divinerpg.utils.material.ToolMaterialMod.Apalachia.getDamageVsEntity() + 4.0F;
+        return ToolMaterialMod.Apalachia.getDamageVsEntity() + 4.0F;
     }
 
     /** Whether it is flying now (the marker is removed on return or after {@link EntityTomahawk#LIFE} ticks). */

@@ -5,11 +5,15 @@ import java.util.Random;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
+
+import com.divinerpgextended.world.twilight.MortumWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -95,9 +99,9 @@ public class BlockLethe extends BlockFluidClassic {
     @Override
     public void onEntityCollidedWithBlock(World w, int x, int y, int z, Entity e) {
         if (w.isRemote) return;
-        if (e instanceof EntityPlayer) com.divinerpgextended.world.twilight.MortumWorld.inLethe((EntityPlayer) e);
-        else if (e instanceof net.minecraft.entity.EntityLivingBase) com.divinerpgextended.world.twilight.MortumWorld.mobInLethe((net.minecraft.entity.EntityLivingBase) e, x, z);
-        else if (e instanceof net.minecraft.entity.item.EntityBoat) com.divinerpgextended.world.twilight.MortumWorld.boatInLethe((net.minecraft.entity.item.EntityBoat) e);
+        if (e instanceof EntityPlayer) MortumWorld.inLethe((EntityPlayer) e);
+        else if (e instanceof EntityLivingBase) MortumWorld.mobInLethe((EntityLivingBase) e, x, z);
+        else if (e instanceof EntityBoat) MortumWorld.boatInLethe((EntityBoat) e);
     }
 
     @Override

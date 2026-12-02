@@ -5,6 +5,7 @@ import net.divinerpg.entities.arcana.EntityParasecta;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -83,7 +84,7 @@ public class ArcanePhases {
         if (!(a instanceof EntityPlayer)) return true;
         EntityPlayer p = (EntityPlayer) a;
         // Arcana sword: the regular part of the hit does not land, while the arcane hit (on the next tick) does
-        net.minecraft.item.ItemStack h = p.getHeldItem();
+        ItemStack h = p.getHeldItem();
         if (source.getSourceOfDamage() == p && "player".equals(source.damageType) && h != null && ArcanaCombat.arcanaSword(h.getItem())) {
             // rhythm of regular hits: an attack comes on every click, while the boss is invulnerable for half a second after a hit
             if (boss.hurtResistantTime > boss.maxHurtResistantTime / 2 || ArcanaCombat.edgeQueued(boss)) return true;

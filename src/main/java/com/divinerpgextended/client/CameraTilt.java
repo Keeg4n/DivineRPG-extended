@@ -2,9 +2,12 @@ package com.divinerpgextended.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.entity.EntitySkyCart;
 import com.divinerpgextended.entity.SkyCartView;
 
@@ -33,7 +36,7 @@ public class CameraTilt {
         EntitySkyCart c = cart(v);
         if (c == null) {
             // in Dream Water (Vethea's hanging lakes) up and down are swapped: the picture is upside down
-            last = v != null && com.divinerpgextended.block.BlockDreamWater.inverted(v) ? 180 : 0;
+            last = v != null && BlockDreamWater.inverted(v) ? 180 : 0;
             if (last != 0) {
                 GL11.glRotated(last, 0, 0, 1);
                 // the game keeps the camera (and the point the third-person camera orbits) at eye height from the bottom of the hitbox -
@@ -70,10 +73,10 @@ public class CameraTilt {
         double dy = -Math.sin(pitch / 180F * Math.PI) * d;
         for (int k = 0; k < 8; k++) {
             float a = ((k & 1) * 2 - 1) * 0.1F, b = ((k >> 1 & 1) * 2 - 1) * 0.1F, c = ((k >> 2 & 1) * 2 - 1) * 0.1F;
-            net.minecraft.util.MovingObjectPosition hit = v.worldObj.rayTraceBlocks(net.minecraft.util.Vec3.createVectorHelper(x + a, y + b, z + c),
-                net.minecraft.util.Vec3.createVectorHelper(x - dx + a + c, y - dy + b, z - dz + c));
+            MovingObjectPosition hit = v.worldObj.rayTraceBlocks(Vec3.createVectorHelper(x + a, y + b, z + c),
+                Vec3.createVectorHelper(x - dx + a + c, y - dy + b, z - dz + c));
             if (hit != null) {
-                double h = hit.hitVec.distanceTo(net.minecraft.util.Vec3.createVectorHelper(x, y, z));
+                double h = hit.hitVec.distanceTo(Vec3.createVectorHelper(x, y, z));
                 if (h < d) d = h;
             }
         }

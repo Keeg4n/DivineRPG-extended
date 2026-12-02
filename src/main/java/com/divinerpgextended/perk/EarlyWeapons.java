@@ -5,6 +5,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import net.divinerpg.entities.vanilla.projectile.EntityCorruptedBullet;
+import net.divinerpg.entities.vanilla.projectile.EntityShooterBullet;
+import net.divinerpg.entities.vanilla.projectile.EntityVileStorm;
+import net.divinerpg.items.base.ItemModBow;
+import net.divinerpg.items.base.ItemProjectileShooter;
+import net.divinerpg.libs.Sounds;
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.divinerpg.utils.items.VanillaItemsOther;
@@ -14,6 +21,7 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityHorse;
@@ -23,11 +31,13 @@ import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
@@ -43,13 +53,24 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
+import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.oredict.OreDictionary;
 
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.compat.Thaumcraft;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.EntitySafeLightning;
+import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.magic.ArcanaReserve;
+import com.divinerpgextended.magic.ArcaneEffect;
+import com.divinerpgextended.magic.ArcaneEffects;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.trinket.TrinketEffects;
+import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
-
-import com.divinerpgextended.realm.Realm;
 
 /**
  * Overworld weapons with no use in Divine - each gets its own role (slime and eye summons - {@link com.divinerpgextended.magic.AnchorSummons},
@@ -116,11 +137,11 @@ public class EarlyWeapons {
 
     /** After items are registered: recipe and durability of the Serenade of Death, the cyclops wand without ammo (it summons now). */
     public static void postInit() {
-        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
+        DreUtil.removeRecipes(VanillaItemsWeapons.serenadeOfDeath);
         cpw.mods.fml.common.registry.GameRegistry.addRecipe(new ItemStack(VanillaItemsWeapons.serenadeOfDeath), " M ", "MSM", " M ", 'M', TwilightItemsOther.mortumGem, 'S',
-            new ItemStack(VanillaItemsWeapons.serenadeOfHealth, 1, net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE));
+            new ItemStack(VanillaItemsWeapons.serenadeOfHealth, 1, OreDictionary.WILDCARD_VALUE));
         VanillaItemsWeapons.serenadeOfDeath.setMaxDamage(DEATH_USES);
-        ((net.divinerpg.items.base.ItemProjectileShooter) VanillaItemsWeapons.cyclopsianStaff).ammo = null;
+        ((ItemProjectileShooter) VanillaItemsWeapons.cyclopsianStaff).ammo = null;
     }
 
     // ---------------- Corrupted Cannon ----------------
@@ -137,12 +158,12 @@ public class EarlyWeapons {
     public static void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote) return;
         Entity b = e.entity;
-        if (b instanceof net.divinerpg.entities.vanilla.projectile.EntityVileStorm) {
+        if (b instanceof EntityVileStorm) {
             if (((EntityThrowable) b).getThrower() instanceof EntityPlayer) STORMS.add((EntityThrowable) b);
             return;
         }
         if (b.getEntityData().hasKey(TAG)) return; // a copy of the projectile (piercing, ricochet)
-        if (b instanceof net.divinerpg.entities.vanilla.projectile.EntityShooterBullet) {
+        if (b instanceof EntityShooterBullet) {
             EntityLivingBase th = ((EntityThrowable) b).getThrower();
             ItemStack h = th instanceof EntityPlayer ? th.getHeldItem() : null;
             if (h == null) return;
@@ -175,8 +196,8 @@ public class EarlyWeapons {
      * A bow with accelerated draw: after how many ticks it is drawn fully (0 - draws normally). In Divine the draw is
      * ticks multiplied by 72000 / use duration (an integer), a full draw is 20, so everything shorter than 36001 is faster than normal.
      */
-    public static int autoDraw(net.minecraft.item.ItemStack s) {
-        if (s == null || !(s.getItem() instanceof net.minecraft.item.ItemBow)) return 0;
+    public static int autoDraw(ItemStack s) {
+        if (s == null || !(s.getItem() instanceof ItemBow)) return 0;
         int max = s.getMaxItemUseDuration();
         if (max <= 0 || max >= 72000) return 0;
         int k = 72000 / max;
@@ -189,7 +210,7 @@ public class EarlyWeapons {
      * the bow in hand visibly pulls again after every shot instead of staying fully drawn. While Shift is held the bow is an ordinary one:
      * draw and release by hand.
      */
-    public static void onBowTick(net.minecraftforge.event.entity.player.PlayerUseItemEvent.Tick e) {
+    public static void onBowTick(PlayerUseItemEvent.Tick e) {
         if (e.item == null || e.entityPlayer.isSneaking()) return;
         int full = e.item.getItem() == VanillaItemsWeapons.shadowBow ? SHADOW_AUTO : autoDraw(e.item);
         if (full <= 0) return;
@@ -235,7 +256,7 @@ public class EarlyWeapons {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote) return;
         Entity src = e.source.getSourceOfDamage(), atk = e.source.getEntity();
-        if (src instanceof net.divinerpg.entities.vanilla.projectile.EntityCorruptedBullet) {
+        if (src instanceof EntityCorruptedBullet) {
             float m = cannonDepth(((EntityThrowable) src).getThrower());
             if (m > 1F) {
                 e.ammount *= m;
@@ -334,7 +355,7 @@ public class EarlyWeapons {
         t.heal(heal);
         p.getHeldItem().damageItem(1, p);
         if (p.getHeldItem() != null && p.getHeldItem().stackSize <= 0) p.destroyCurrentEquippedItem();
-        p.worldObj.playSoundAtEntity(t, net.divinerpg.libs.Sounds.heal.getPrefixedName(), 0.7F, 1.2F);
+        p.worldObj.playSoundAtEntity(t, Sounds.heal.getPrefixedName(), 0.7F, 1.2F);
         if (p.worldObj instanceof WorldServer) ((WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height + 0.3, t.posZ, 3, 0.3, 0.1, 0.3, 0);
         if (Trace.on(t)) Trace.note(t, String.format("Healing sword: +%.1f health", heal));
     }
@@ -346,7 +367,7 @@ public class EarlyWeapons {
         EntityLivingBase v = e.entityLiving;
         Entity src = e.source.getSourceOfDamage();
         if (v.worldObj.isRemote || src == null || !"fury".equals(src.getEntityData().getString(TAG)) || v instanceof EntityPlayer
-            || v instanceof com.divinerpgextended.magic.AnchorSummons.Summon || RangedRoles.bossAdd(v)) return;
+            || v instanceof AnchorSummons.Summon || RangedRoles.bossAdd(v)) return;
         java.util.Random r = v.worldObj.rand;
         if (r.nextFloat() < FURY_NUGGET) e.drops.add(new EntityItem(v.worldObj, v.posX, v.posY + 0.5, v.posZ, new ItemStack(Items.gold_nugget)));
         if (r.nextFloat() < FURY_COIN) e.drops.add(new EntityItem(v.worldObj, v.posX, v.posY + 0.5, v.posZ, new ItemStack(VanillaItemsOther.shadowCoins)));
@@ -355,7 +376,7 @@ public class EarlyWeapons {
     // ---------------- Sneaky Hurricane ----------------
 
     /** A world unloads: its hurricanes and poison clouds leave the lists. A step of WorldRules. */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         World w = e.world;
         STORMS.removeIf(s -> s.worldObj == w);
         CLOUDS.removeIf(c -> c.w == w);
@@ -392,9 +413,9 @@ public class EarlyWeapons {
     static int poisonCloud(Cloud c) {
         int n = 0;
         for (Object o : c.w.getEntitiesWithinAABB(EntityLiving.class,
-            net.minecraft.util.AxisAlignedBB.getBoundingBox(c.x - CLOUD_R, c.y - 1.5, c.z - CLOUD_R, c.x + CLOUD_R, c.y + 2, c.z + CLOUD_R))) {
+            AxisAlignedBB.getBoundingBox(c.x - CLOUD_R, c.y - 1.5, c.z - CLOUD_R, c.x + CLOUD_R, c.y + 2, c.z + CLOUD_R))) {
             EntityLiving m = (EntityLiving) o;
-            if (!(m instanceof IMob) || m == c.owner || m instanceof com.divinerpgextended.magic.AnchorSummons.Summon || m.getDistanceSq(c.x, c.y, c.z) > CLOUD_R * CLOUD_R + 4) continue;
+            if (!(m instanceof IMob) || m == c.owner || m instanceof AnchorSummons.Summon || m.getDistanceSq(c.x, c.y, c.z) > CLOUD_R * CLOUD_R + 4) continue;
             if (m instanceof EntityTameable && ((EntityTameable) m).isTamed()) continue;
             m.addPotionEffect(new PotionEffect(Potion.poison.id, 30, 1));
             n++;
@@ -420,7 +441,7 @@ public class EarlyWeapons {
             if (h.getItemDamage() >= h.getMaxDamage()) h.setItemDamage(h.getMaxDamage() - 1); // old serenades with Divine durability (500)
             if (!p.capabilities.isCreativeMode) h.damageItem(1, p);
             if (h.stackSize <= 0) p.destroyCurrentEquippedItem();
-            p.worldObj.playSoundAtEntity(p, net.divinerpg.libs.Sounds.heal.getPrefixedName(), 1F, 1F);
+            p.worldObj.playSoundAtEntity(p, Sounds.heal.getPrefixedName(), 1F, 1F);
             return;
         }
         if (h.getItem() == VanillaItemsWeapons.serenadeOfInfusion && !p.worldObj.isRemote && e.useItem != Event.Result.DENY && !e.isCanceled()) infuse(p);
@@ -428,9 +449,9 @@ public class EarlyWeapons {
 
     /** Serenade of Infusion: +{@link #INFUSION_ARCANA} arcana and Clarity for {@link #INFUSION_CLARITY} ticks. */
     public static void infuse(EntityPlayer p) {
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
-        if (h != null) h.setBarValue(Math.min(com.divinerpgextended.magic.ArcanaReserve.max(p), h.getBarValue() + INFUSION_ARCANA));
-        com.divinerpgextended.magic.ArcaneEffects.apply(p, com.divinerpgextended.magic.ArcaneEffect.CLARITY, 1, INFUSION_CLARITY);
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
+        if (h != null) h.setBarValue(Math.min(ArcanaReserve.max(p), h.getBarValue() + INFUSION_ARCANA));
+        ArcaneEffects.apply(p, ArcaneEffect.CLARITY, 1, INFUSION_CLARITY);
     }
 
     /**
@@ -441,7 +462,7 @@ public class EarlyWeapons {
     public static void onDeath(LivingDeathEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.source == DamageSource.outOfWorld) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
-        if (Realm.VETHEA.is(p.dimension) || com.divinerpgextended.trinket.TrinketEffects.ankhReady(p)) return;
+        if (Realm.VETHEA.is(p.dimension) || TrinketEffects.ankhReady(p)) return;
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             if (inv[i] == null || inv[i].getItem() != VanillaItemsWeapons.serenadeOfDeath) continue;
@@ -451,7 +472,7 @@ public class EarlyWeapons {
             p.setHealth(p.getMaxHealth());
             p.extinguish();
             p.addPotionEffect(new PotionEffect(Potion.regeneration.id, DEATH_REGEN_TICKS, 1));
-            p.worldObj.playSoundAtEntity(p, net.divinerpg.libs.Sounds.serenade.getPrefixedName(), 1F, 0.8F);
+            p.worldObj.playSoundAtEntity(p, Sounds.serenade.getPrefixedName(), 1F, 0.8F);
             if (p.worldObj instanceof WorldServer) ((WorldServer) p.worldObj).func_147487_a("heart", p.posX, p.posY + 1.2, p.posZ, 12, 0.5, 0.5, 0.5, 0);
             ChatComponentTranslation c = new ChatComponentTranslation("dre.chat.serenade_death");
             c.getChatStyle().setColor(EnumChatFormatting.GOLD);
@@ -468,20 +489,20 @@ public class EarlyWeapons {
      * loot, zombie pigmen from pigs, or witches from villagers). Later, easter eggs with the storm sword in lightning.
      */
     public static void onStruck(EntityStruckByLightningEvent e) {
-        if (!(e.lightning instanceof com.divinerpgextended.entity.EntitySafeLightning) || ((com.divinerpgextended.entity.EntitySafeLightning) e.lightning).boss) return;
+        if (!(e.lightning instanceof EntitySafeLightning) || ((EntitySafeLightning) e.lightning).boss) return;
         Entity t = e.entity;
-        if (t instanceof net.minecraft.entity.player.EntityPlayer) { // other players - where PvP is allowed, yourself - never
-            net.minecraft.entity.player.EntityPlayer by = ((com.divinerpgextended.entity.EntitySafeLightning) e.lightning).caster;
+        if (t instanceof EntityPlayer) { // other players - where PvP is allowed, yourself - never
+            EntityPlayer by = ((EntitySafeLightning) e.lightning).caster;
             if (by == null || by == t || Protection.spare(by, t)) e.setCanceled(true);
             return;
         }
-        boolean foe = t instanceof EntityLiving && (t instanceof IMob || t instanceof net.minecraft.entity.boss.IBossDisplayData)
-            && !(t instanceof EntityTameable && ((EntityTameable) t).isTamed()) && !(t instanceof com.divinerpgextended.magic.AnchorSummons.Summon);
+        boolean foe = t instanceof EntityLiving && (t instanceof IMob || t instanceof IBossDisplayData)
+            && !(t instanceof EntityTameable && ((EntityTameable) t).isTamed()) && !(t instanceof AnchorSummons.Summon);
         if (!foe) e.setCanceled(true);
         // in the dream: a weapon with lightning is not Vethean - until completion the lightning does not hit dream mobs near the player
-        else if (com.divinerpgextended.vethea.Nightmare.inVetheaWorld(t.worldObj) && t.getClass().getName().startsWith("net.divinerpg.entities.vethea.")) {
-            net.minecraft.entity.player.EntityPlayer near = t.worldObj.getClosestPlayer(e.lightning.posX, e.lightning.posY, e.lightning.posZ, 64);
-            if (near != null && com.divinerpgextended.vethea.Nightmare.active(near)) e.setCanceled(true);
+        else if (Nightmare.inVetheaWorld(t.worldObj) && t.getClass().getName().startsWith("net.divinerpg.entities.vethea.")) {
+            EntityPlayer near = t.worldObj.getClosestPlayer(e.lightning.posX, e.lightning.posY, e.lightning.posZ, 64);
+            if (near != null && Nightmare.active(near)) e.setCanceled(true);
         }
     }
 
@@ -509,21 +530,21 @@ public class EarlyWeapons {
 
     /** Divine ranged weapons (bows, shooters, cannons, La Vekor), except Vethea. */
     public static boolean divineRanged(ItemStack s) {
-        if (s == null || s.getItem() == VanillaItemsWeapons.cyclopsianStaff || com.divinerpgextended.vethea.Nightmare.vethean(s)) return false;
+        if (s == null || s.getItem() == VanillaItemsWeapons.cyclopsianStaff || Nightmare.vethean(s)) return false;
         Item i = s.getItem();
         String id = Item.itemRegistry.getNameForObject(i);
         if (id == null || !id.startsWith("divinerpg:")) return false;
-        return i instanceof net.divinerpg.items.base.ItemModBow || i instanceof net.divinerpg.items.base.ItemProjectileShooter || Ammo.of(s) != null;
+        return i instanceof ItemModBow || i instanceof ItemProjectileShooter || Ammo.of(s) != null;
     }
 
     /** Thaumcraft Repair (null - no Thaumcraft). */
     public static Enchantment tcRepair() {
-        return com.divinerpgextended.compat.Thaumcraft.repairEnchantment();
+        return Thaumcraft.repairEnchantment();
     }
 
     /** Whether this enchantment book can go on a Divine ranged weapon: Infinity - if it has ammo, Durability and Repair - if it breaks. */
     static boolean allowed(Enchantment en, ItemStack s) {
-        if (en == Enchantment.infinity) return Ammo.of(s) != null || s.getItem() instanceof net.divinerpg.items.base.ItemModBow;
+        if (en == Enchantment.infinity) return Ammo.of(s) != null || s.getItem() instanceof ItemModBow;
         if (en == Enchantment.unbreaking || en == tcRepair() && en != null) return s.isItemStackDamageable();
         return false;
     }
@@ -570,7 +591,7 @@ public class EarlyWeapons {
         for (int i = 0; i < 9; i++) {
             ItemStack s = p.inventory.mainInventory[i];
             if (s == null || !s.isItemDamaged() || !divineRanged(s) || EnchantmentHelper.getEnchantmentLevel(r.effectId, s) <= 0) continue;
-            if (!com.divinerpgextended.compat.Thaumcraft.repair(s, p)) return; // a different Thaumcraft - no repair
+            if (!Thaumcraft.repair(s, p)) return; // a different Thaumcraft - no repair
         }
     }
 }

@@ -5,6 +5,8 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.boss.Boss;
+
 /**
  * Eye of the Cyclops Wand ({@link AnchorSummons}): a companion over the owner's head - flies through blocks, like the ghost, hits
  * weakest of all summons, but each hit knocks the enemy back from the owner ({@link AnchorSummons#EYE_PUSH}; bosses - weaker,
@@ -54,7 +56,7 @@ public class EntitySummonEye extends EntitySummonShark {
         }
         double res = t.getEntityAttribute(SharedMonsterAttributes.knockbackResistance) == null ? 0
             : t.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).getAttributeValue();
-        boolean boss = com.divinerpgextended.boss.Boss.isBoss(t);
+        boolean boss = Boss.isBoss(t);
         double p = AnchorSummons.EYE_PUSH * Math.max(0, 1 - res) * (boss ? AnchorSummons.EYE_PUSH_BOSS : 1);
         if (p <= 0) return 0;
         t.motionX += dx / len * p;

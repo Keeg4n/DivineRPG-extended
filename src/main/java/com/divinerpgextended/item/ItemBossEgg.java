@@ -2,10 +2,11 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Facing;
@@ -13,7 +14,17 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.entity.*;
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.entity.EntityAncientDramcryx;
+import com.divinerpgextended.entity.EntityAncientGolem;
+import com.divinerpgextended.entity.EntityCarcinus;
+import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.entity.EntityGreatCadillion;
+import com.divinerpgextended.entity.EntityLichKing;
+import com.divinerpgextended.entity.EntityLiopleurodonBoss;
+import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.entity.EntityWarriorKing;
+import com.divinerpgextended.entity.EntityWindLord;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -57,7 +68,7 @@ public class ItemBossEgg extends Item {
          * Liopleurodon boss is registered as LioBoss.
          */
         public String entityName() {
-            Object n = net.minecraft.entity.EntityList.classToStringMapping.get(cls);
+            Object n = EntityList.classToStringMapping.get(cls);
             if (n instanceof String && ((String) n).indexOf('.') >= 0) return ((String) n).substring(((String) n).indexOf('.') + 1);
             return cls.getSimpleName().substring("Entity".length());
         }
@@ -81,7 +92,7 @@ public class ItemBossEgg extends Item {
     /** The boss from the egg at a point (null - failed). */
     public static EntityLiving spawn(World w, ItemStack s, double x, double y, double z) {
         Boss b = boss(s);
-        EntityLiving e = com.divinerpgextended.DreUtil.newEntity(b.cls, w);
+        EntityLiving e = DreUtil.newEntity(b.cls, w);
         if (e == null) return null;
         if (b.variant >= 0) ((EntityGreatCadillion) e).setVariant(TwilightWorld.grove(b.variant).meta);
         e.setLocationAndAngles(x, y, z, w.rand.nextFloat() * 360.0F, 0.0F);

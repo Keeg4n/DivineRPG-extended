@@ -1,5 +1,6 @@
 package com.divinerpgextended.entity.mini;
 
+import net.divinerpg.entities.twilight.EntityVerek;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -54,7 +55,7 @@ public class EntityOldVerek extends EntityMiniBoss {
             howls++;
             worldObj.playSoundAtEntity(this, "mob.wolf.howl", 2.0F, 0.7F);
             tell("dre.chat.mini.old_verek_howl");
-            call(net.divinerpg.entities.twilight.EntityVerek.class, 2);
+            call(EntityVerek.class, 2);
             return true;
         }
         return false;

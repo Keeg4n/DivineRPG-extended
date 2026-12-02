@@ -11,6 +11,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DreTab;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -26,7 +28,7 @@ public class ItemFurnaceModule extends Item {
         setMaxDamage(0);
         setMaxStackSize(16);
         setUnlocalizedName("dre.furnaceModule");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private static int type(ItemStack s) {

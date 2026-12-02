@@ -1,27 +1,45 @@
 package com.divinerpgextended.block;
 
-import com.divinerpgextended.boss.Boss;
 import java.util.ArrayList;
 import java.util.Random;
 
+import net.divinerpg.entities.vanilla.EntityAncientEntity;
+import net.divinerpg.entities.vanilla.EntityAyeraco;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossArena;
+import com.divinerpgextended.boss.LairSummons;
+import com.divinerpgextended.entity.EntityAncientDramcryx;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.entity.EntityGroveGuardian;
 import com.divinerpgextended.entity.EntityLichKing;
 import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.entity.FrostPowers;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.LairDomes;
+import com.divinerpgextended.world.WorldGenJungleLair;
+import com.divinerpgextended.world.WorldGenThrone;
+import com.divinerpgextended.world.WorldGenTomb;
+import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -44,7 +62,7 @@ public class BlockBossAltar extends Block {
     private static final String[] FACES = { "carcinus", "glacon", "throne", "tomb", "nest", "jungle", null };
     private final int type;
     @SideOnly(Side.CLIENT)
-    private net.minecraft.util.IIcon side, top;
+    private IIcon side, top;
 
     public BlockBossAltar(int type) {
         super(Material.rock);
@@ -55,12 +73,12 @@ public class BlockBossAltar extends Block {
         setBlockName(NAMES[type]);
         // ice altars are bright so they do not get lost among ice and frozen stone
         setBlockTextureName(TEXTURES[type]);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerBlockIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
+    public void registerBlockIcons(IIconRegister reg) {
         if (FACES[type] == null) {
             super.registerBlockIcons(reg);
             return;
@@ -72,7 +90,7 @@ public class BlockBossAltar extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public net.minecraft.util.IIcon getIcon(int s, int meta) {
+    public IIcon getIcon(int s, int meta) {
         if (FACES[type] == null) return super.getIcon(s, meta);
         return s <= 1 ? top : side;
     }
@@ -121,12 +139,12 @@ public class BlockBossAltar extends Block {
      * {@link com.divinerpgextended.world.twilight.WorldGenNests#ALTAR_DZ} blocks north of the center).
      */
     private boolean nest(World world, int x, int y, int z, EntityPlayer player) {
-        com.divinerpgextended.world.twilight.TwilightWorld w = null;
-        for (com.divinerpgextended.world.twilight.TwilightWorld c : com.divinerpgextended.world.twilight.TwilightWorld.GROVES) {
+        TwilightWorld w = null;
+        for (TwilightWorld c : TwilightWorld.GROVES) {
             if (c.dimension() == world.provider.dimensionId) w = c;
         }
         if (w == null) return true;
-        net.minecraft.util.AxisAlignedBB area = net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 24, z - 48, x + 48, y + 24, z + 48);
+        AxisAlignedBB area = AxisAlignedBB.getBoundingBox(x - 48, y - 24, z - 48, x + 48, y + 24, z + 48);
         if (!Boss.within(world, area).isEmpty()) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_busy"));
             return true;
@@ -137,21 +155,21 @@ public class BlockBossAltar extends Block {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_cost", 1, need.getDisplayName()));
             return true;
         }
-        net.minecraft.entity.EntityLiving boss = com.divinerpgextended.entity.EntityGroveGuardian.create(world, w);
-        com.divinerpgextended.world.twilight.TwilightWorld tw = w;
-        int dzOff = com.divinerpgextended.world.twilight.WorldGenNests.altarDz(tw);
+        EntityLiving boss = EntityGroveGuardian.create(world, w);
+        TwilightWorld tw = w;
+        int dzOff = WorldGenNests.altarDz(tw);
         // on the mound the center is taken by the mound - the King stands on the floor beside the altar, past the stairs
-        boolean mound = tw == com.divinerpgextended.world.twilight.TwilightWorld.APALACHIA;
+        boolean mound = tw == TwilightWorld.APALACHIA;
         boss.setLocationAndAngles(x + 0.5 + (mound ? 4 : 0), y - 1, z + 0.5 + (mound ? 3 : dzOff), 0, 0);
-        if (!com.divinerpgextended.boss.BossArena.roomFor(boss)) { // the spawn spot has been built over
+        if (!BossArena.roomFor(boss)) { // the spawn spot has been built over
             player.addChatMessage(new ChatComponentTranslation("dre.chat.summon_blocked"));
             return true;
         }
         if (!player.capabilities.isCreativeMode) held.stackSize--;
-        com.divinerpgextended.boss.LairSummons.leash(boss, x, y - 1, z + dzOff, com.divinerpgextended.world.twilight.WorldGenNests.leashRadius(tw));
+        LairSummons.leash(boss, x, y - 1, z + dzOff, WorldGenNests.leashRadius(tw));
         world.spawnEntityInWorld(boss);
         world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "mob.wither.spawn", 0.6F, 0.8F);
-        com.divinerpgextended.audit.Audit.log(player, "Summon", "Grove Guardian (" + w.key() + ") at the nest altar");
+        Audit.log(player, "Summon", "Grove Guardian (" + w.key() + ") at the nest altar");
         return true;
     }
 
@@ -169,9 +187,9 @@ public class BlockBossAltar extends Block {
             }
             held = new ItemStack(horn);
         }
-        net.minecraft.util.AxisAlignedBB area = net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 64, y - 32, z - 64, x + 64, y + 48, z + 64);
-        for (Object o : world.getEntitiesWithinAABB(net.divinerpg.entities.vanilla.EntityAyeraco.class, area))
-            if (((net.minecraft.entity.Entity) o).isEntityAlive()) {
+        AxisAlignedBB area = AxisAlignedBB.getBoundingBox(x - 64, y - 32, z - 64, x + 64, y + 48, z + 64);
+        for (Object o : world.getEntitiesWithinAABB(EntityAyeraco.class, area))
+            if (((Entity) o).isEntityAlive()) {
                 player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_busy"));
                 return true;
             }
@@ -201,10 +219,10 @@ public class BlockBossAltar extends Block {
         if (world.isRemote) return true;
         if (type == NEST) return nest(world, x, y, z, player);
         if (type == AYERACO) return horde(world, x, y, z, player);
-        Class<? extends EntityLiving> bossClass = type == JUNGLE ? com.divinerpgextended.entity.EntityAncientDramcryx.class : type == CARCINUS ? EntityCarcinus.class
+        Class<? extends EntityLiving> bossClass = type == JUNGLE ? EntityAncientDramcryx.class : type == CARCINUS ? EntityCarcinus.class
             : type == THRONE ? EntityFrostColossus.class
-                : type == TOMB ? net.divinerpg.entities.vanilla.EntityAncientEntity.class : EntitySnowGlacon.class;
-        net.minecraft.util.AxisAlignedBB area = net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 24, z - 48,
+                : type == TOMB ? EntityAncientEntity.class : EntitySnowGlacon.class;
+        AxisAlignedBB area = AxisAlignedBB.getBoundingBox(x - 48, y - 24, z - 48,
             x + 48, y + 24, z + 48);
         if (!world.getEntitiesWithinAABB(bossClass, area)
             .isEmpty()
@@ -220,37 +238,37 @@ public class BlockBossAltar extends Block {
             return true;
         }
         int[] leashAt = null;
-        EntityLiving boss = type == JUNGLE ? new com.divinerpgextended.entity.EntityAncientDramcryx(world) : type == CARCINUS ? new EntityCarcinus(world)
+        EntityLiving boss = type == JUNGLE ? new EntityAncientDramcryx(world) : type == CARCINUS ? new EntityCarcinus(world)
             : type == THRONE ? new EntityFrostColossus(world)
-                : type == TOMB ? new net.divinerpg.entities.vanilla.EntityAncientEntity(world) : new EntitySnowGlacon(world);
+                : type == TOMB ? new EntityAncientEntity(world) : new EntitySnowGlacon(world);
         if (type == JUNGLE) {
             // the altar is at the north edge of the dais, the Ancient Dramcryx stands in the center of the hall
-            int dz = com.divinerpgextended.world.WorldGenJungleLair.ALTAR_DZ;
+            int dz = WorldGenJungleLair.ALTAR_DZ;
             boss.setLocationAndAngles(x + 0.5, y - 1, z + 0.5 + dz, 0, 0);
-            leashAt = new int[] { x, y - 1, z + dz, com.divinerpgextended.world.WorldGenJungleLair.BOSS_R - 2 };
+            leashAt = new int[] { x, y - 1, z + dz, WorldGenJungleLair.BOSS_R - 2 };
         } else if (type == TOMB) {
             // the altar is on the dais at the east wall of the burial hall, the entity stands in the center of the hall
-            boss.setLocationAndAngles(x + 0.5 - com.divinerpgextended.world.WorldGenTomb.ALTAR_DX,
-                y - com.divinerpgextended.world.WorldGenTomb.ALTAR_DY + 1, z + 0.5, 270, 0);
+            boss.setLocationAndAngles(x + 0.5 - WorldGenTomb.ALTAR_DX,
+                y - WorldGenTomb.ALTAR_DY + 1, z + 0.5, 270, 0);
         } else if (type == THRONE) {
             // the altar stands on the dais at the throne (north), the Colossus rises in the center of the arena
-            boss.setLocationAndAngles(x + 0.5, y - com.divinerpgextended.world.WorldGenThrone.ALTAR_DY,
-                z + 0.5 - com.divinerpgextended.world.WorldGenThrone.ALTAR_DZ, 180, 0);
+            boss.setLocationAndAngles(x + 0.5, y - WorldGenThrone.ALTAR_DY,
+                z + 0.5 - WorldGenThrone.ALTAR_DZ, 180, 0);
             // the arena is the whole dome up to the wall (the Lich King inherits it); before 0.99.126 - only up to the pylons, and the player was pushed back in the middle of the hall
-            com.divinerpgextended.boss.BossArena.set(boss, x, y - com.divinerpgextended.world.WorldGenThrone.ALTAR_DY,
-                z - com.divinerpgextended.world.WorldGenThrone.ALTAR_DZ, com.divinerpgextended.world.WorldGenThrone.R - 3);
+            BossArena.set(boss, x, y - WorldGenThrone.ALTAR_DY,
+                z - WorldGenThrone.ALTAR_DZ, WorldGenThrone.R - 3);
         } else {
             boss.setLocationAndAngles(x + 0.5, y + 1, z + 0.5, world.rand.nextFloat() * 360, 0);
             // the Glacon stands on the altar in the center of the nest: the arena is the whole cave dome up to the wall (before - only the lake, pushing back before the wall)
-            if (type == SNOW_GLACON) com.divinerpgextended.boss.BossArena.set(boss, x, y - 3, z, com.divinerpgextended.world.LairDomes.G_R - 3);
+            if (type == SNOW_GLACON) BossArena.set(boss, x, y - 3, z, LairDomes.G_R - 3);
         }
-        if (!com.divinerpgextended.boss.BossArena.roomFor(boss)) { // the spawn spot has been built over
+        if (!BossArena.roomFor(boss)) { // the spawn spot has been built over
             player.addChatMessage(new ChatComponentTranslation("dre.chat.summon_blocked"));
             return true;
         }
         if (!player.capabilities.isCreativeMode) held.stackSize -= costCount();
-        if (leashAt != null) com.divinerpgextended.boss.LairSummons.leash(boss, leashAt[0], leashAt[1], leashAt[2], leashAt[3]);
-        if (type == THRONE) com.divinerpgextended.entity.FrostPowers.tell(boss, "dre.chat.colossus_rises");
+        if (leashAt != null) LairSummons.leash(boss, leashAt[0], leashAt[1], leashAt[2], leashAt[3]);
+        if (type == THRONE) FrostPowers.tell(boss, "dre.chat.colossus_rises");
         world.spawnEntityInWorld(boss);
         world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "mob.wither.spawn", 0.6F, type == CARCINUS ? 0.5F : 1.4F);
         return true;

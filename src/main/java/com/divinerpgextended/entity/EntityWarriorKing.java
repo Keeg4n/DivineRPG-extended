@@ -2,21 +2,31 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.entities.twilight.EntityApalachiaCadillion;
+import net.divinerpg.entities.twilight.EntityApalachiaGolem;
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.BossDamage;
+import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.world.twilight.WorldGenNests;
 
 /**
  * Warrior King of Apalachia, the grove guardian - an escalation boss: three encounters in a row. When he falls he does not die but kneels
@@ -51,8 +61,8 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         setSize(1.4F, 4.2F);
         tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0D, false));
         // the blade is for looks only: an empty modifier list - the blade's damage is not added to the King's damage
-        ItemStack blade = new ItemStack(net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBlade);
-        ItemData.tag(blade).setTag("AttributeModifiers", new net.minecraft.nbt.NBTTagList());
+        ItemStack blade = new ItemStack(TwilightItemsWeapons.apalachiaBlade);
+        ItemData.tag(blade).setTag("AttributeModifiers", new NBTTagList());
         setCurrentItemOrArmor(0, blade);
         applyRound(0);
     }
@@ -93,14 +103,14 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         dataWatcher.updateObject(DW_ROUND, Byte.valueOf((byte) r));
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(baseHealth() * HEALTH[r]);
         getEntityAttribute(SharedMonsterAttributes.attackDamage)
-            .setBaseValue(com.divinerpgextended.boss.BossDamage.cadillionRawDamage(world().meta) * DAMAGE[r]);
+            .setBaseValue(BossDamage.cadillionRawDamage(world().meta) * DAMAGE[r]);
         setHealth(getMaxHealth());
     }
 
     @Override
     public boolean attackEntityFrom(DamageSource src, float amount) {
         if (kneeling() > 0 && src != DamageSource.outOfWorld) return false;
-        if (windup >= 0 && com.divinerpgextended.perk.RangedRoles.kind(src.getSourceOfDamage()) == com.divinerpgextended.perk.RangedRoles.SLICER) {
+        if (windup >= 0 && RangedRoles.kind(src.getSourceOfDamage()) == RangedRoles.SLICER) {
             windup = -1; // wind-up interrupted - no wave
             worldObj.playSoundAtEntity(this, "random.anvil_land", 1.0F, 1.8F);
             Trace.noteNear(this, 40, "King: swing interrupted by the slicer");
@@ -185,10 +195,10 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         }
         if (round() >= 2 && --retinueTimer <= 0) {
             retinueTimer = 260;
-            Class<?>[] kinds = { net.divinerpg.entities.twilight.EntityApalachiaGolem.class, net.divinerpg.entities.twilight.EntityApalachiaCadillion.class };
+            Class<?>[] kinds = { EntityApalachiaGolem.class, EntityApalachiaCadillion.class };
             for (int i = 0; i < 2 && addsAlive() < 3; i++) {
                 @SuppressWarnings("unchecked")
-                Class<? extends net.minecraft.entity.EntityLiving> k = (Class<? extends net.minecraft.entity.EntityLiving>) kinds[rand.nextInt(kinds.length)];
+                Class<? extends EntityLiving> k = (Class<? extends EntityLiving>) kinds[rand.nextInt(kinds.length)];
                 summon(k, 5);
             }
             worldObj.playSoundAtEntity(this, "mob.wither.idle", 1.0F, 1.6F);
@@ -201,8 +211,8 @@ public class EntityWarriorKing extends EntityGroveGuardian {
      * at the height of the lower tier 3 blocks from the center - inside the summit).
      */
     private void climbTier() {
-        int[] home = com.divinerpgextended.boss.LairSummons.home(this);
-        int[] tierH = com.divinerpgextended.world.twilight.WorldGenNests.TIER_H;
+        int[] home = LairSummons.home(this);
+        int[] tierH = WorldGenNests.TIER_H;
         if (home == null || round() >= tierH.length) return;
         int tx = home[0] + 4, tz = home[2];
         if (worldObj.isAirBlock(tx, home[1] + tierH[1] - 1, tz)) return; // not a mound - no tiers
@@ -219,7 +229,7 @@ public class EntityWarriorKing extends EntityGroveGuardian {
 
     /** Jump behind the target's back: in an arc over it, on landing - a circular blade strike. */
     private void leapBehind(EntityLivingBase t) {
-        net.minecraft.util.Vec3 look = t.getLookVec();
+        Vec3 look = t.getLookVec();
         double lx = look.xCoord, lz = look.zCoord, ll = Math.max(0.01, Math.sqrt(lx * lx + lz * lz));
         double bx = t.posX - lx / ll * 3, bz = t.posZ - lz / ll * 3;
         double dx = bx - posX, dz = bz - posZ;

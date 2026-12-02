@@ -5,12 +5,15 @@ import java.util.ArrayList;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.network.play.server.S1DPacketEntityEffect;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.vethea.Nightmare;
 
 /**
  * Antidote: the full Divine jungle set and the "Poison Resistance" perk on Wanderer armor (the donor is the same set). Poison does not
@@ -30,7 +33,7 @@ public final class Antidote {
         return is(p, 0, VanillaItemsArmor.jungleBoots) && is(p, 1, VanillaItemsArmor.jungleLegs) && is(p, 2, VanillaItemsArmor.jungleBody) && is(p, 3, VanillaItemsArmor.jungleHelmet);
     }
 
-    private static boolean is(EntityPlayer p, int slot, net.minecraft.item.Item item) {
+    private static boolean is(EntityPlayer p, int slot, Item item) {
         ItemStack s = p.inventory.armorItemInSlot(slot);
         return s != null && item != null && s.getItem() == item;
     }
@@ -51,13 +54,13 @@ public final class Antidote {
             PotionEffect pe = (PotionEffect) o;
             int id = pe.getPotionID();
             Potion po = id >= 0 && id < Potion.potionTypes.length ? Potion.potionTypes[id] : null;
-            if (po == null || po.isInstant() || id == Potion.poison.id || !com.divinerpgextended.vethea.Nightmare.bad(po)) continue;
+            if (po == null || po.isInstant() || id == Potion.poison.id || !Nightmare.bad(po)) continue;
             int left = pe.getDuration() - extra;
             if (left <= 0) p.removePotionEffect(id);
             else {
                 pe.duration = left;
                 if (p instanceof EntityPlayerMP)
-                    ((EntityPlayerMP) p).playerNetServerHandler.sendPacket(new net.minecraft.network.play.server.S1DPacketEntityEffect(p.getEntityId(), pe));
+                    ((EntityPlayerMP) p).playerNetServerHandler.sendPacket(new S1DPacketEntityEffect(p.getEntityId(), pe));
             }
             n++;
         }

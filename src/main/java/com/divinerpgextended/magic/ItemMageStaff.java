@@ -15,6 +15,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -38,7 +40,7 @@ public class ItemMageStaff extends Item {
         setHasSubtypes(true);
         setMaxStackSize(1);
         setUnlocalizedName("dre.mageStaff");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         setFull3D();
     }
 

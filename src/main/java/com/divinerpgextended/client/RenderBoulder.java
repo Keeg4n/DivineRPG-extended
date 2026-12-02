@@ -1,5 +1,6 @@
 package com.divinerpgextended.client;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -16,9 +17,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class RenderBoulder extends Render {
 
     private final RenderBlocks blocks = new RenderBlocks();
-    private final net.minecraft.block.Block block;
+    private final Block block;
 
-    public RenderBoulder(net.minecraft.block.Block block) {
+    public RenderBoulder(Block block) {
         this.block = block;
         shadowSize = 0.6F;
     }

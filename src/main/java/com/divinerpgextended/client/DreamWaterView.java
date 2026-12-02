@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MovementInput;
@@ -65,8 +66,8 @@ public class DreamWaterView {
     public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.START || !p.worldObj.isRemote || p != Minecraft.getMinecraft().thePlayer) return;
-        if (p instanceof net.minecraft.client.entity.EntityPlayerSP) {
-            net.minecraft.client.entity.EntityPlayerSP sp = (net.minecraft.client.entity.EntityPlayerSP) p;
+        if (p instanceof EntityPlayerSP) {
+            EntityPlayerSP sp = (EntityPlayerSP) p;
             if (sp.movementInput != null && !(sp.movementInput instanceof FlipInput)) sp.movementInput = new FlipInput(sp.movementInput, p);
         }
         boolean inv = BlockDreamWater.inverted(p);

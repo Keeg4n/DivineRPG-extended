@@ -10,6 +10,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.divinerpgextended.DivineRPGExtended;
+
 /**
  * Accessory placement on the body (tools/concepts/acc_export.py -> {@link #FILE}): for each accessory and armor profile - parts
  * on the ModelBiped bones in model pixels (y down). A box (c) is a colored cube, possibly rotated around a point; a flat
@@ -78,7 +80,7 @@ public final class WearData {
                 else rows.add(f);
             }
         } catch (IOException ex) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Accessory fit not read: " + ex);
+            DivineRPGExtended.LOG.warn("Accessory fit not read: " + ex);
         } finally {
             try {
                 in.close();

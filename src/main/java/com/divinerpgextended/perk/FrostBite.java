@@ -1,8 +1,5 @@
 package com.divinerpgextended.perk;
 
-import com.divinerpgextended.boss.Boss;
-import io.netty.buffer.ByteBuf;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
@@ -19,7 +16,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -34,12 +30,15 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * Frostbite from ice weapons (Iceika swords and maul, Frossivence, Frost Sword; ice bows, cannons and the snow shuriken):

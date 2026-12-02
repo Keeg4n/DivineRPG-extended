@@ -9,16 +9,20 @@ import net.minecraft.block.BlockCarrot;
 import net.minecraft.block.BlockMelon;
 import net.minecraft.block.BlockStem;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.common.EnumPlantType;
+import net.minecraftforge.common.IPlantable;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
+import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
@@ -50,8 +54,8 @@ public final class DreamCrops {
          * held it: dried out or trampled farmland did not break the carrot.
          */
         @Override
-        public net.minecraftforge.common.EnumPlantType getPlantType(net.minecraft.world.IBlockAccess w, int x, int y, int z) {
-            return net.minecraftforge.common.EnumPlantType.Crop;
+        public EnumPlantType getPlantType(IBlockAccess w, int x, int y, int z) {
+            return EnumPlantType.Crop;
         }
 
         @Override
@@ -99,7 +103,7 @@ public final class DreamCrops {
             setStepSound(soundTypeWood);
             setBlockName("dre.dreamMelon");
             setBlockTextureName("divinerpgextended:dream_melon");
-            setCreativeTab(net.minecraft.creativetab.CreativeTabs.tabBlock);
+            setCreativeTab(CreativeTabs.tabBlock);
         }
 
         @Override
@@ -134,8 +138,8 @@ public final class DreamCrops {
 
         /** Planting, like a vanilla melon stem (see Carrot.getPlantType). */
         @Override
-        public net.minecraftforge.common.EnumPlantType getPlantType(net.minecraft.world.IBlockAccess w, int x, int y, int z) {
-            return net.minecraftforge.common.EnumPlantType.Crop;
+        public EnumPlantType getPlantType(IBlockAccess w, int x, int y, int z) {
+            return EnumPlantType.Crop;
         }
 
         @Override
@@ -177,12 +181,12 @@ public final class DreamCrops {
             ItemStack held = p.getHeldItem();
             if (held == null || held.getItem() != VetheaItems.dreamCarrot) return;
             World w = p.worldObj;
-            if (!w.isAirBlock(e.x, e.y + 1, e.z) || !w.getBlock(e.x, e.y, e.z).canSustainPlant(w, e.x, e.y, e.z, net.minecraftforge.common.util.ForgeDirection.UP,
-                (net.minecraftforge.common.IPlantable) ModBlocks.dreamCarrots)) return;
+            if (!w.isAirBlock(e.x, e.y + 1, e.z) || !w.getBlock(e.x, e.y, e.z).canSustainPlant(w, e.x, e.y, e.z, ForgeDirection.UP,
+                (IPlantable) ModBlocks.dreamCarrots)) return;
             p.getEntityData().setLong(TICK, w.getTotalWorldTime());
             if (w.isRemote) return;
             if (e.useItem == cpw.mods.fml.common.eventhandler.Event.Result.DENY || !p.canPlayerEdit(e.x, e.y + 1, e.z, 1, held)
-                || !com.divinerpgextended.perk.Protection.canBuild(p, e.x, e.y + 1, e.z)) return; // not in someone else's garden
+                || !Protection.canBuild(p, e.x, e.y + 1, e.z)) return; // not in someone else's garden
             w.setBlock(e.x, e.y + 1, e.z, ModBlocks.dreamCarrots);
             if (!p.capabilities.isCreativeMode && --held.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
             e.setCanceled(true);

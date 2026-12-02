@@ -12,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -27,7 +28,7 @@ public class ItemGuardianHeart extends Item {
         setMaxDamage(0);
         setMaxStackSize(16);
         setUnlocalizedName("dre.guardianHeart");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

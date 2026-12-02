@@ -12,9 +12,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.ProgressSync;
+import com.divinerpgextended.dummy.DummyGhost;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -101,12 +106,12 @@ public final class ArcanaRules {
 
     /** Full Korma set. */
     public static boolean korma(EntityPlayer p) {
-        return p != null && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.KORMA);
+        return p != null && Gear.wears(p, DivineSet.KORMA);
     }
 
     /** Full Vemos set. */
     public static boolean vemos(EntityPlayer p) {
-        return p != null && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.VEMOS);
+        return p != null && Gear.wears(p, DivineSet.VEMOS);
     }
 
     /** Divine's arcana price of the Angelic set's flight: half a point twice a tick (EventArmorTick); no Divine item costs less than 5. */
@@ -205,14 +210,14 @@ public final class ArcanaRules {
 
     /** Full Korma set, the Arcana Flow perk or the R8 arcana Crown: Arcana sword hits and summon upkeep do not stop arcana recovery. */
     public static boolean swordFlow(EntityPlayer p) {
-        return p != null && (korma(p) || com.divinerpgextended.item.ArmorData.hasEquippedPerk(p, com.divinerpgextended.perk.Perk.ARCANA_FLOW));
+        return p != null && (korma(p) || ArmorData.hasEquippedPerk(p, Perk.ARCANA_FLOW));
     }
 
     /** Recovery delay after a spend. */
     public static int delay(EntityPlayer p) {
         if (p == null || p.worldObj.isRemote) return DELAY;
         if (buffMult(p) > 0) return 0;
-        return com.divinerpgextended.accessory.Accessories.wears(p, Trinket.CLARITY_CRYSTAL) ? DELAY_CLARITY : DELAY;
+        return Accessories.wears(p, Trinket.CLARITY_CRYSTAL) ? DELAY_CLARITY : DELAY;
     }
 
     /**
@@ -276,7 +281,7 @@ public final class ArcanaRules {
     public static float stage(EntityPlayer p) {
         if (p == null) return 1.0F;
         int n = 0;
-        for (Boss b : STAGE) if (com.divinerpgextended.boss.ProgressSync.has(p, b)) n++; // on the client - by the mask sent over
+        for (Boss b : STAGE) if (ProgressSync.has(p, b)) n++; // on the client - by the mask sent over
         return 1.0F + PER_BOSS * n;
     }
 
@@ -284,12 +289,12 @@ public final class ArcanaRules {
 
     /** The share of incoming arcane damage that arcana takes, and the arcana price per unit of damage. */
     public static float shieldShare(EntityPlayer p) {
-        float s = com.divinerpgextended.accessory.Accessories.wears(p, Trinket.ARCANE_WARD) ? 0.75F : 0.6F;
+        float s = Accessories.wears(p, Trinket.ARCANE_WARD) ? 0.75F : 0.6F;
         return vemos(p) ? s + 0.1F : s;
     }
 
     public static float shieldCost(EntityPlayer p) {
-        return com.divinerpgextended.accessory.Accessories.wears(p, Trinket.ARCANE_WARD) ? 1.0F : 2.0F;
+        return Accessories.wears(p, Trinket.ARCANE_WARD) ? 1.0F : 2.0F;
     }
 
     /** Deduct part of the arcane damage from arcana. @return the damage that will reach health */
@@ -298,7 +303,7 @@ public final class ArcanaRules {
         if (h == null || amount <= 0) return amount;
         float per = shieldCost(p), want = amount * shieldShare(p), can = h.getBarValue() / per, took = Math.min(want, can);
         if (took <= 0) return amount;
-        if (p instanceof com.divinerpgextended.dummy.DummyGhost) com.divinerpgextended.dummy.DummyGhost.setBar(h, h.getBarValue() - took * per);
+        if (p instanceof DummyGhost) DummyGhost.setBar(h, h.getBarValue() - took * per);
         else h.setBarValue(h.getBarValue() - took * per);
         h.regenDelay = Math.max(h.regenDelay, delay(p));
         return amount - took;

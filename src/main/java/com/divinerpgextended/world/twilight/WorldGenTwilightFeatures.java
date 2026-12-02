@@ -4,9 +4,11 @@ import java.util.Random;
 
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.util.WeightedRandomChestContent;
@@ -14,6 +16,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.entity.EntityWanderer;
+import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -122,7 +128,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
             int target = dist <= 0 ? base : (int) Math.round(base + (s0 - base) * dist / (double) (margin + 1));
             if (target == s0) continue;
             Block over = w.getBlock(px, s0 + 1, pz);
-            if (target < s0 && dist > 0 && !(over.isAir(w, px, s0 + 1, pz) || over.getMaterial().isReplaceable() || over.getMaterial() == net.minecraft.block.material.Material.plants))
+            if (target < s0 && dist > 0 && !(over.isAir(w, px, s0 + 1, pz) || over.getMaterial().isReplaceable() || over.getMaterial() == Material.plants))
                 continue; // there is a tree or structure around on the bump - it must not be cut
             if (target > s0) {
                 for (int y = s0; y <= target; y++) w.setBlock(px, y, pz, y == target ? tw.grass() : tw.dirt(), 0, 2);
@@ -203,7 +209,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
         w.setBlock(x + 1, floor + 4, z + 1, tw.lamp(), tw.lampMeta(), 2);
         w.setBlock(x + 7, floor + 4, z + 7, tw.lamp(), tw.lampMeta(), 2);
         // spawner of a world mob (if enabled in the config)
-        if (com.divinerpgextended.Config.dungeonSpawners) w.setBlock(x + 4, floor, z + 4, Blocks.mob_spawner, 0, 2);
+        if (Config.dungeonSpawners) w.setBlock(x + 4, floor, z + 4, Blocks.mob_spawner, 0, 2);
         if (w.getTileEntity(x + 4, floor, z + 4) instanceof TileEntityMobSpawner) {
             Class<? extends EntityLiving>[] mobs = tw.mobs();
             String name = (String) EntityList.classToStringMapping.get(mobs[r.nextInt(mobs.length)]);
@@ -280,11 +286,11 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
         chest(w, r, x + 1, base + 1, z + 3, TwilightLoot.ruins(tw), 3 + r.nextInt(3));
         if (tw == TwilightWorld.APALACHIA) sealIn(w, x + 1, base + 1, z + 3, tw); // Apalachia islands are thin, dungeons are few - the seal is in the ruins too
         // campfire with seats
-        w.setBlock(x + 6, base, z + 3, com.divinerpgextended.registry.ModBlocks.brazier, 1, 2);
+        w.setBlock(x + 6, base, z + 3, ModBlocks.brazier, 1, 2);
         w.setBlock(x + 6, base + 1, z + 1, tw.log(), 8, 2);
         w.setBlock(x + 6, base + 1, z + 5, tw.log(), 8, 2);
         // Wanderer
-        com.divinerpgextended.entity.EntityWanderer t = new com.divinerpgextended.entity.EntityWanderer(w);
+        EntityWanderer t = new EntityWanderer(w);
         t.setHome(tw);
         t.setLocationAndAngles(x + 5.5, base + 1, z + 3.5, 90, 0);
         w.spawnEntityInWorld(t);
@@ -410,7 +416,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
     static void sealIn(World w, int x, int y, int z, TwilightWorld tw) {
         if (tw == TwilightWorld.MORTUM || !(w.getTileEntity(x, y, z) instanceof TileEntityChest)) return;
         TileEntityChest c = (TileEntityChest) w.getTileEntity(x, y, z);
-        net.minecraft.item.ItemStack seal = new net.minecraft.item.ItemStack(com.divinerpgextended.registry.ModItems.sanctumSeal, 1, tw.meta);
+        ItemStack seal = new ItemStack(ModItems.sanctumSeal, 1, tw.meta);
         for (int i = 0; i < c.getSizeInventory(); i++) {
             if (c.getStackInSlot(i) == null) {
                 c.setInventorySlotContents(i, seal);
@@ -429,7 +435,7 @@ public class WorldGenTwilightFeatures implements IWorldGenerator {
 
     static void spawn(World w, Random r, TwilightWorld tw, int x, int y, int z) {
         Class<? extends EntityLiving>[] mobs = tw.surfaceMobs(); // guards stand under the open sky
-        EntityLiving m = com.divinerpgextended.DreUtil.newEntity(mobs[r.nextInt(mobs.length)], w);
+        EntityLiving m = DreUtil.newEntity(mobs[r.nextInt(mobs.length)], w);
         if (m == null) return; // the mob has no (World) constructor - no guards
         m.setLocationAndAngles(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
         m.func_110163_bv(); // guards do not despawn

@@ -9,10 +9,10 @@ import net.divinerpg.entities.arcana.EntityCaptianMerik;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.iceika.EntityWorkshopMerchant;
-import net.divinerpg.entities.iceika.EntityWorkshopTinkerer;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -27,6 +27,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.registry.ModItems;
 
 
@@ -59,7 +60,7 @@ public class AccessorySources {
      * body (at; null - at the player), marked with an owner - only they can pick it up, invulnerable, like all boss loot.
      * @return the dropped item (null - did not drop)
      */
-    public static EntityItem reward(EntityPlayer p, Trinket t, net.minecraft.entity.Entity at) {
+    public static EntityItem reward(EntityPlayer p, Trinket t, Entity at) {
         if (t == null || p.worldObj.isRemote) return null;
         NBTTagCompound ps = PlayerData.get(p);
         long got = ps.getLong(GOT), bit = 1L << t.ordinal();
@@ -70,8 +71,8 @@ public class AccessorySources {
         }
         if (Trace.on(p)) Trace.note(p, "Accessory " + t.name().toLowerCase() + ": dropped" + (first ? " (first win)" : " (repeat, 10%)"));
         ps.setLong(GOT, got | bit);
-        ItemStack s = com.divinerpgextended.halite.Halite.own(stack(t), p);
-        net.minecraft.entity.Entity src = at != null && at.worldObj == p.worldObj ? at : p;
+        ItemStack s = Halite.own(stack(t), p);
+        Entity src = at != null && at.worldObj == p.worldObj ? at : p;
         EntityItem it = new EntityItem(p.worldObj, src.posX, src.posY + 1, src.posZ, s);
         it.delayBeforeCanPickup = 10;
         NBTTagCompound tag = new NBTTagCompound();

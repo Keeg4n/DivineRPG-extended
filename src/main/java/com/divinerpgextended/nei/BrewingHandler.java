@@ -3,15 +3,19 @@ package com.divinerpgextended.nei;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
-
-import codechicken.lib.gui.GuiDraw;
 
 import com.divinerpgextended.fishing.FishingLoot.View;
 import com.divinerpgextended.magic.ArcaneEffect;
 import com.divinerpgextended.magic.ItemArcanePotion;
+import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.registry.ModItems;
+
+import codechicken.lib.gui.GuiDraw;
 
 /**
  * NEI: Arcane Brewing Stand. One page per potion: water bottle + ingredient = potion, below - what it does and
@@ -64,7 +68,7 @@ public class BrewingHandler extends DreHandler {
 
     @Override
     public void loadCraftingRecipes(ItemStack result) {
-        if (result == null || result.getItem() != com.divinerpgextended.registry.ModItems.arcanePotion || ArcaneEffect.of(result.getItemDamage()).removed()) return;
+        if (result == null || result.getItem() != ModItems.arcanePotion || ArcaneEffect.of(result.getItemDamage()).removed()) return;
         arecipes.add(page(ArcaneEffect.of(result.getItemDamage())));
     }
 
@@ -78,8 +82,8 @@ public class BrewingHandler extends DreHandler {
         }
         // water bottle, boosters and fuel - all potions
         boolean any = s.getItem() == Items.potionitem && s.getItemDamage() == 0 || s.getItem() == Items.glowstone_dust || s.getItem() == Items.redstone
-            || s.getItem() == Items.gunpowder || s.getItem() == net.divinerpg.utils.items.ArcanaItems.arcanium
-            || s.getItem() == net.minecraft.item.Item.getItemFromBlock(com.divinerpgextended.registry.ModBlocks.arcaneBrewer);
+            || s.getItem() == Items.gunpowder || s.getItem() == ArcanaItems.arcanium
+            || s.getItem() == Item.getItemFromBlock(ModBlocks.arcaneBrewer);
         if (any) arecipes.addAll(pages());
     }
 

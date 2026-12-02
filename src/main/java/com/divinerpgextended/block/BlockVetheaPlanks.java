@@ -1,7 +1,10 @@
 package com.divinerpgextended.block;
 
+import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+
+import com.divinerpgextended.DreTab;
 
 /**
  * Planks from Vethea wood (Divine's Vethea logs have no planks): a plank in 4 from a log, in the ore dictionary as plankWood - from them
@@ -20,10 +23,10 @@ public class BlockVetheaPlanks extends Block {
 
         public Block log() {
             switch (this) {
-                case HYREWOOD: return net.divinerpg.utils.blocks.VetheaBlocks.hyrewood;
-                case FIREWOOD: return net.divinerpg.utils.blocks.VetheaBlocks.firewood;
-                case MINTWOOD: return net.divinerpg.utils.blocks.VetheaBlocks.mintwood;
-                default: return net.divinerpg.utils.blocks.VetheaBlocks.dreamWoodLog;
+                case HYREWOOD: return VetheaBlocks.hyrewood;
+                case FIREWOOD: return VetheaBlocks.firewood;
+                case MINTWOOD: return VetheaBlocks.mintwood;
+                default: return VetheaBlocks.dreamWoodLog;
             }
         }
     }
@@ -39,6 +42,6 @@ public class BlockVetheaPlanks extends Block {
         setHarvestLevel("axe", 0);
         setBlockName("dre.vetheaPlanks." + wood.key());
         setBlockTextureName("divinerpgextended:vethea_planks_" + wood.key());
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 }

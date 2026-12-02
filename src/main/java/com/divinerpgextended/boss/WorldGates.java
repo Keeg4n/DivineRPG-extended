@@ -25,9 +25,10 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -164,7 +165,7 @@ public class WorldGates {
         if (locked != null) {
             p.timeUntilPortal = 20; // the Divine portal will not transfer until the pause ends
             if (p.ticksExisted % 60 == 0) p.addChatMessage(refusal(p, locked));
-            if (locked == Chapter.ARCANA) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.lockedPortal);
+            if (locked == Chapter.ARCANA) DreAchievements.give(p, DreAchievements.lockedPortal);
         } else if (p.ticksExisted % 20 == 0 && p.onGround) {
             SAFE.put(p.getUniqueID(), new double[] { p.dimension, p.posX, p.posY, p.posZ });
         }

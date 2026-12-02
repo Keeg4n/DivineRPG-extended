@@ -12,6 +12,8 @@ import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -28,7 +30,7 @@ public class BlockTrapFloor extends Block {
         setHardness(0.8F);
         setStepSound(soundTypePiston);
         setBlockName("dre.trapFloor");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityOtherPlayerMP;
 import net.minecraft.client.model.ModelBiped;
@@ -11,11 +12,14 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderBiped;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.mojang.authlib.GameProfile;
 
@@ -47,7 +51,7 @@ public class RenderTrainingDummy extends RenderBiped {
             r.doRender(t, x, y, z, yaw, pt);
         } catch (Throwable ex) { // another mod's player renderer did not accept the double - then the old model
             broken = true;
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Dummy: player render failed, drawing with a simple model: " + ex);
+            DivineRPGExtended.LOG.warn("Dummy: player render failed, drawing with a simple model: " + ex);
             drawFallback(e, x, y, z, yaw, pt);
             return;
         }
@@ -131,11 +135,11 @@ public class RenderTrainingDummy extends RenderBiped {
     }
 
     @Override
-    protected void passSpecialRender(net.minecraft.entity.EntityLivingBase e, double x, double y, double z) {
+    protected void passSpecialRender(EntityLivingBase e, double x, double y, double z) {
         EntityTrainingDummy d = (EntityTrainingDummy) e;
         if (d.lastHit() <= 0 && d.dps() <= 0) {
             // the "Hit me" hint - only when the dummy is being looked at
-            net.minecraft.util.MovingObjectPosition mo = net.minecraft.client.Minecraft.getMinecraft().objectMouseOver;
+            MovingObjectPosition mo = Minecraft.getMinecraft().objectMouseOver;
             if (mo == null || mo.entityHit != e) return;
             func_147906_a(e, EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.dummy.idle"), x, y, z, 16);
             return;

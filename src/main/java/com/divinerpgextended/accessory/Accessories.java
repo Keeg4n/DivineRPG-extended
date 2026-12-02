@@ -5,21 +5,25 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
+import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.common.DimensionManager;
 
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-
-import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.vethea.VetheaFloors;
+
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
  * Player accessories. They work built into the worn armor ({@link Sockets}); here are also the old accessory and ammo slots (before 0.99.67): nothing
@@ -114,8 +118,8 @@ public class Accessories implements IInventory {
     /** Whether such an accessory is built into the worn armor. In Vethea only the Vethean ones work. */
     public static boolean wears(EntityPlayer p, Trinket t) {
         if (p == null || p.worldObj.isRemote) return false;
-        if (!t.vethean() && com.divinerpgextended.Config.vetheaNightmare
-            && Realm.VETHEA.is(p.dimension) && !com.divinerpgextended.vethea.VetheaFloors.allBosses(p)) return false;
+        if (!t.vethean() && Config.vetheaNightmare
+            && Realm.VETHEA.is(p.dimension) && !VetheaFloors.allBosses(p)) return false;
         return Sockets.wears(p, t);
     }
 
@@ -130,11 +134,11 @@ public class Accessories implements IInventory {
 
     /** Divine items worn in the accessory slot (rather than working from the inventory): Heiva Belt, Miner's Amulet. */
     public static boolean divineAccessory(ItemStack s) {
-        return s != null && (s.getItem() == net.divinerpg.utils.items.VetheaItems.heivaBelt || s.getItem() == net.divinerpg.utils.items.VetheaItems.minersAmulet);
+        return s != null && (s.getItem() == VetheaItems.heivaBelt || s.getItem() == VetheaItems.minersAmulet);
     }
 
     /** Whether a Divine accessory item is built into the worn armor. */
-    public static boolean wearsItem(EntityPlayer p, net.minecraft.item.Item item) {
+    public static boolean wearsItem(EntityPlayer p, Item item) {
         if (p == null || p.worldObj.isRemote) return false;
         return Sockets.wearsItem(p, item);
     }

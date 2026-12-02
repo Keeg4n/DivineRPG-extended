@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.utils.material.ToolMaterialMod;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -11,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
 
 import cpw.mods.fml.relauncher.Side;
@@ -29,11 +31,11 @@ public class ItemSoulHarvest extends ItemSword {
     public static final float PER_SOUL = 0.02F, BLAST_SHARE = 0.5F, BLAST_RADIUS = 4F;
 
     public ItemSoulHarvest() {
-        super(net.divinerpg.utils.material.ToolMaterialMod.Mortum);
+        super(ToolMaterialMod.Mortum);
         setMaxDamage(0);
         setUnlocalizedName("dre.soulHarvest");
         setTextureName("divinerpgextended:soul_harvest");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

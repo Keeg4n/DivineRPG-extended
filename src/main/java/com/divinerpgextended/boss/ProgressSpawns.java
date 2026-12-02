@@ -1,29 +1,66 @@
 package com.divinerpgextended.boss;
 
-import net.minecraft.util.MathHelper;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import net.divinerpg.entities.vanilla.*;
+import net.divinerpg.entities.vanilla.EntityAridWarrior;
+import net.divinerpg.entities.vanilla.EntityAyeraco;
+import net.divinerpg.entities.vanilla.EntityCaveCrawler;
+import net.divinerpg.entities.vanilla.EntityCaveclops;
+import net.divinerpg.entities.vanilla.EntityCyclops;
+import net.divinerpg.entities.vanilla.EntityDesertCrawler;
+import net.divinerpg.entities.vanilla.EntityEnderSpider;
+import net.divinerpg.entities.vanilla.EntityEnderTriplets;
+import net.divinerpg.entities.vanilla.EntityEnderWatcher;
+import net.divinerpg.entities.vanilla.EntityEnthralledDramcryx;
+import net.divinerpg.entities.vanilla.EntityFrost;
+import net.divinerpg.entities.vanilla.EntityGlacon;
+import net.divinerpg.entities.vanilla.EntityHellPig;
+import net.divinerpg.entities.vanilla.EntityHellSpider;
+import net.divinerpg.entities.vanilla.EntityJungleBat;
+import net.divinerpg.entities.vanilla.EntityJungleDramcryx;
+import net.divinerpg.entities.vanilla.EntityJungleSpider;
+import net.divinerpg.entities.vanilla.EntityKobblin;
+import net.divinerpg.entities.vanilla.EntityLiopleurodon;
+import net.divinerpg.entities.vanilla.EntityMiner;
+import net.divinerpg.entities.vanilla.EntityPumpkinSpider;
+import net.divinerpg.entities.vanilla.EntityRotatick;
+import net.divinerpg.entities.vanilla.EntitySaguaroWorm;
+import net.divinerpg.entities.vanilla.EntityScorcher;
+import net.divinerpg.entities.vanilla.EntityShark;
+import net.divinerpg.entities.vanilla.EntityTheEye;
+import net.divinerpg.entities.vanilla.EntityTheGrue;
+import net.divinerpg.entities.vanilla.EntityWhale;
+import net.divinerpg.entities.vanilla.EntityWildfire;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IMerchant;
+import net.minecraft.entity.INpc;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.bestiary.Bestiary;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.halite.RecipeTwilightSpirit;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -203,16 +240,16 @@ public class ProgressSpawns {
     // ---------------------------------------------------------------- mobs of other Divine worlds in the Overworld, and bosses
 
     /** The Divine world the mob is from, by the class package (Twilight - by the bestiary chapter); null - Overworld, Nether, End or not Divine. */
-    public static com.divinerpgextended.bestiary.Bestiary.Chapter home(Entity e) {
+    public static Bestiary.Chapter home(Entity e) {
         String c = e.getClass().getName();
         if (!c.startsWith("net.divinerpg.entities.")) return null;
-        if (c.contains(".iceika.")) return com.divinerpgextended.bestiary.Bestiary.Chapter.ICEIKA;
-        if (c.contains(".arcana.")) return com.divinerpgextended.bestiary.Bestiary.Chapter.ARCANA;
-        if (c.contains(".vethea.")) return com.divinerpgextended.bestiary.Bestiary.Chapter.VETHEA;
+        if (c.contains(".iceika.")) return Bestiary.Chapter.ICEIKA;
+        if (c.contains(".arcana.")) return Bestiary.Chapter.ARCANA;
+        if (c.contains(".vethea.")) return Bestiary.Chapter.VETHEA;
         if (!c.contains(".twilight.")) return null;
-        String name = net.minecraft.entity.EntityList.getEntityString(e);
-        com.divinerpgextended.bestiary.Bestiary.Chapter ch = name == null ? null : com.divinerpgextended.bestiary.Bestiary.chapterOf(name);
-        return ch != null ? ch : com.divinerpgextended.bestiary.Bestiary.Chapter.EDEN;
+        String name = EntityList.getEntityString(e);
+        Bestiary.Chapter ch = name == null ? null : Bestiary.chapterOf(name);
+        return ch != null ? ch : Bestiary.Chapter.EDEN;
     }
 
     static boolean bossLike(Entity e) {
@@ -223,10 +260,10 @@ public class ProgressSpawns {
      * A mob of another Divine world that ended up in the Overworld (spawner, egg, portal): the world the player must reach for
      * this mob to notice him and drop something. Bosses (decided by {@link BossTracker}), merchants and tamed ones - null.
      */
-    public static com.divinerpgextended.bestiary.Bestiary.Chapter foreign(Entity e) {
+    public static Bestiary.Chapter foreign(Entity e) {
         if (e == null || e.worldObj == null || !Realm.OVERWORLD.is(e.worldObj) || !Config.foreignMobsByStage || !(e instanceof EntityLiving)) return null;
-        if (bossLike(e) || e instanceof net.minecraft.entity.IMerchant || e instanceof net.minecraft.entity.INpc) return null;
-        if (e instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable) e).isTamed()) return null;
+        if (bossLike(e) || e instanceof IMerchant || e instanceof INpc) return null;
+        if (e instanceof EntityTameable && ((EntityTameable) e).isTamed()) return null;
         return home(e);
     }
 
@@ -236,7 +273,7 @@ public class ProgressSpawns {
     /** Vethea: the bosses of the Spirit of the Universe sparks besides the Mortum ones (Ayeraco is not recorded as a victory). */
     static final Boss[] VETHEA_NEED = { Boss.ANCIENT_ENTITY, Boss.JUNGLE_KING, Boss.KING_OF_SCORCHERS, Boss.DRAMIX, Boss.PARASECTA };
     /** How many different Mortum bosses Vethea needs - as many as sparks in the Twilight Spirit. */
-    static final int VETHEA_MORTUM = com.divinerpgextended.halite.RecipeTwilightSpirit.NEED;
+    static final int VETHEA_MORTUM = RecipeTwilightSpirit.NEED;
 
     static int mortumBosses(EntityPlayer p) {
         return mortumBosses(BossProgress.mask(p));
@@ -259,7 +296,7 @@ public class ProgressSpawns {
      * the next Twilight world - after the guardian of the previous one (its gear opens the portal), Vethea - when the Spirit of the Universe bosses are defeated
      * ({@link #VETHEA_NEED} and three different Mortum bosses). Portals and the Nightmare Bed let in by the same rule ({@link WorldGates}).
      */
-    public static boolean reached(EntityPlayer p, com.divinerpgextended.bestiary.Bestiary.Chapter ch) {
+    public static boolean reached(EntityPlayer p, Bestiary.Chapter ch) {
         switch (ch) {
             case ICEIKA: return rank(p) >= 1;
             case EDEN: case ARCANA: return BossProgress.has(p, Boss.WATCHER);
@@ -273,7 +310,7 @@ public class ProgressSpawns {
     }
 
     /** Whom to defeat first to reach the world (translation key). */
-    public static String needKey(com.divinerpgextended.bestiary.Bestiary.Chapter ch) {
+    public static String needKey(Bestiary.Chapter ch) {
         switch (ch) {
             case ICEIKA: return Boss.CARCINUS.langKey();
             case EDEN: case ARCANA: return Boss.WATCHER.langKey();
@@ -289,7 +326,7 @@ public class ProgressSpawns {
     public static boolean ready(EntityPlayer p, Entity mob) {
         int t = tier(mob);
         if (t > 0) return rank(p) >= t;
-        com.divinerpgextended.bestiary.Bestiary.Chapter ch = foreign(mob);
+        Bestiary.Chapter ch = foreign(mob);
         return ch == null || reached(p, ch);
     }
 
@@ -300,7 +337,7 @@ public class ProgressSpawns {
     public static boolean bossReady(EntityPlayer p, Entity boss) {
         if (boss == null || boss.worldObj == null || !gated(boss.worldObj)) return true;
         Boss b = Boss.of(boss);
-        if (boss instanceof com.divinerpgextended.entity.EntityFrostColossus) b = Boss.LICH_KING; // the Lich King's companion: his stage
+        if (boss instanceof EntityFrostColossus) b = Boss.LICH_KING; // the Lich King's companion: his stage
         if (b == null) return !(boss instanceof EntityAyeraco) || rank(p) >= 3; // the Ayeraco horde in the End - after the Ancient Entity
         return b.stage != null ? reached(p, b.stage) : rank(p) >= b.rank;
     }
@@ -308,7 +345,7 @@ public class ProgressSpawns {
     /** Whom to defeat before this boss (translation key; null - no conditions). */
     public static String bossNeedKey(Entity boss) {
         Boss b = Boss.of(boss);
-        if (boss instanceof com.divinerpgextended.entity.EntityFrostColossus) b = Boss.LICH_KING;
+        if (boss instanceof EntityFrostColossus) b = Boss.LICH_KING;
         if (b == null) return boss instanceof EntityAyeraco ? Boss.ANCIENT_ENTITY.langKey() : null;
         if (b.stage != null) return needKey(b.stage);
         int r = b.rank;
@@ -326,8 +363,8 @@ public class ProgressSpawns {
         // Divine's Ender Watcher drops nothing half of the time, and its eye is needed to summon the Watcher - at least one set
         if (event.entityLiving instanceof EntityEnderWatcher && event.recentlyHit && event.drops.isEmpty() && !event.entityLiving.worldObj.isRemote) {
             EntityLivingBase w = event.entityLiving;
-            event.drops.add(new net.minecraft.entity.item.EntityItem(w.worldObj, w.posX, w.posY, w.posZ, new net.minecraft.item.ItemStack(net.divinerpg.utils.items.VanillaItemsOther.enderShards, 2)));
-            event.drops.add(new net.minecraft.entity.item.EntityItem(w.worldObj, w.posX, w.posY, w.posZ, new net.minecraft.item.ItemStack(net.divinerpg.utils.items.VanillaItemsOther.watchingEye, 1)));
+            event.drops.add(new EntityItem(w.worldObj, w.posX, w.posY, w.posZ, new ItemStack(VanillaItemsOther.enderShards, 2)));
+            event.drops.add(new EntityItem(w.worldObj, w.posX, w.posY, w.posZ, new ItemStack(VanillaItemsOther.watchingEye, 1)));
         }
     }
 }

@@ -2,6 +2,7 @@ package com.divinerpgextended.magic;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.NBTTagCompound;
@@ -10,6 +11,8 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+
+import com.divinerpgextended.perk.Protection;
 
 /**
  * Ice shard of Frost ({@link EntitySummonFrost}): flies straight, arcane damage and slowness ({@link #SLOW} ticks) on hit; no explosion, does
@@ -50,8 +53,8 @@ public class EntityFrostShard extends EntityThrowable {
     /** Whether the shard flies through: everything except its target and hostile mobs, and anything a claim protects from the owner. */
     public boolean passes(Entity e) {
         if (owner == null || e == owner || e instanceof ArcaneMinion) return true;
-        if (e != target && !(e instanceof net.minecraft.entity.monster.IMob)) return true;
-        return com.divinerpgextended.perk.Protection.spare(owner, e);
+        if (e != target && !(e instanceof IMob)) return true;
+        return Protection.spare(owner, e);
     }
 
     @Override

@@ -1,12 +1,19 @@
 package com.divinerpgextended.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 
@@ -78,19 +85,19 @@ public class ModelWandererArmor extends ModelBiped {
      * The pose of a player's armor straight from the player, the same way RenderPlayer poses its own models: swing, riding, item in hand,
      * blocking, drawn bow, sneaking. Not copied from the main model - other mods may leave its fields in another state.
      */
-    public static void pose(ModelBiped m, net.minecraft.entity.player.EntityPlayer p, float partial) {
+    public static void pose(ModelBiped m, EntityPlayer p, float partial) {
         if (m instanceof ModelWandererArmor) ((ModelWandererArmor) m).owner = null;
         m.onGround = p.getSwingProgress(partial);
         m.isRiding = p.isRiding();
         m.isChild = p.isChild();
-        net.minecraft.item.ItemStack held = p.inventory.getCurrentItem();
+        ItemStack held = p.inventory.getCurrentItem();
         m.heldItemLeft = 0;
         m.heldItemRight = held != null ? 1 : 0;
         m.aimedBow = false;
         if (held != null && p.getItemInUseCount() > 0) {
-            net.minecraft.item.EnumAction a = held.getItemUseAction();
-            if (a == net.minecraft.item.EnumAction.block) m.heldItemRight = 3;
-            else if (a == net.minecraft.item.EnumAction.bow) m.aimedBow = true;
+            EnumAction a = held.getItemUseAction();
+            if (a == EnumAction.block) m.heldItemRight = 3;
+            else if (a == EnumAction.bow) m.aimedBow = true;
         }
         m.isSneak = p.isSneaking();
     }
@@ -179,7 +186,7 @@ public class ModelWandererArmor extends ModelBiped {
         copy(from.bipedLeftArm, to.bipedLeftArm);
     }
 
-    private static void copy(net.minecraft.client.model.ModelRenderer a, net.minecraft.client.model.ModelRenderer b) {
+    private static void copy(ModelRenderer a, ModelRenderer b) {
         b.rotateAngleX = a.rotateAngleX;
         b.rotateAngleY = a.rotateAngleY;
         b.rotateAngleZ = a.rotateAngleZ;
@@ -211,13 +218,13 @@ public class ModelWandererArmor extends ModelBiped {
 
         /** An empty skin: the body is not drawn, while everything held on its bones (the item in hand, accessories) stays in place. */
         private static final ResourceLocation CLEAR = new ResourceLocation(D, "textures/entity/clear_skin.png");
-        private static net.minecraft.client.entity.AbstractClientPlayer hidden;
+        private static AbstractClientPlayer hidden;
         private static ResourceLocation saved;
 
         /** Full Wraith set (Crown of Flight R8). */
-        static boolean ghost(net.minecraft.entity.player.EntityPlayer p) {
+        static boolean ghost(EntityPlayer p) {
             for (int i = 0; i < 4; i++) {
-                net.minecraft.item.ItemStack s = p.getCurrentArmor(i);
+                ItemStack s = p.getCurrentArmor(i);
                 if (s == null || !(s.getItem() instanceof ItemWandererArmor) || !ItemWandererArmor.translucent(ItemWandererArmor.look(s))) return false;
             }
             return true;
@@ -228,8 +235,8 @@ public class ModelWandererArmor extends ModelBiped {
          * skin is an empty texture (the body is nothing, instead of hiding the model parts: the item in hand and accessories are held on their bones).
          */
         public static void onPre(RenderPlayerEvent.Pre e) {
-            if (!(e.entityPlayer instanceof net.minecraft.client.entity.AbstractClientPlayer) || !ghost(e.entityPlayer)) return;
-            hidden = (net.minecraft.client.entity.AbstractClientPlayer) e.entityPlayer;
+            if (!(e.entityPlayer instanceof AbstractClientPlayer) || !ghost(e.entityPlayer)) return;
+            hidden = (AbstractClientPlayer) e.entityPlayer;
             saved = hidden.locationSkin;
             hidden.locationSkin = CLEAR;
         }
@@ -246,13 +253,13 @@ public class ModelWandererArmor extends ModelBiped {
          * night, in light and in darkness) - the armor came out overlit. We set the light by the stand's own position: the fake player stands
          * in render coordinates (world minus camera).
          */
-        static void standLight(net.minecraft.entity.player.EntityPlayer steve) {
+        static void standLight(EntityPlayer steve) {
             if (steve.worldObj == null) return;
-            int x = net.minecraft.util.MathHelper.floor_double(steve.posX + net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.staticPlayerX);
-            int y = net.minecraft.util.MathHelper.floor_double(steve.posY + net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.staticPlayerY);
-            int z = net.minecraft.util.MathHelper.floor_double(steve.posZ + net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.staticPlayerZ);
+            int x = MathHelper.floor_double(steve.posX + TileEntityRendererDispatcher.staticPlayerX);
+            int y = MathHelper.floor_double(steve.posY + TileEntityRendererDispatcher.staticPlayerY);
+            int z = MathHelper.floor_double(steve.posZ + TileEntityRendererDispatcher.staticPlayerZ);
             int b = Math.max(steve.worldObj.getLightBrightnessForSkyBlocks(x, y, z, 0), steve.worldObj.getLightBrightnessForSkyBlocks(x, y + 1, z, 0));
-            net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, b % 65536, b / 65536);
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, b % 65536, b / 65536);
         }
 
         public static void onArmor(RenderPlayerEvent.SetArmorModel e) {

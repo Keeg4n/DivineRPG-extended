@@ -11,6 +11,7 @@ import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import org.apache.logging.log4j.LogManager;
@@ -44,7 +45,7 @@ public final class TeleportGuard {
 
     /** Whether the server allows a fast teleport of the player from the current point to (x, y, z). */
     public static boolean allowed(EntityPlayer p, double x, double y, double z) {
-        if (!(p instanceof EntityPlayerMP) || p instanceof net.minecraftforge.common.util.FakePlayer) return true;
+        if (!(p instanceof EntityPlayerMP) || p instanceof FakePlayer) return true;
         if (!Bukkit.present()) return true; // pure Forge: no region plugins
         try {
             return Bukkit.teleport((EntityPlayerMP) p, x, y, z);

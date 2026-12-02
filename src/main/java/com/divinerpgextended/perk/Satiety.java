@@ -1,5 +1,6 @@
 package com.divinerpgextended.perk;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
@@ -66,7 +67,7 @@ public class Satiety {
         private static int real = -1;
 
         public static void onTick(TickEvent.ClientTickEvent e) {
-            EntityPlayer p = net.minecraft.client.Minecraft.getMinecraft().thePlayer;
+            EntityPlayer p = Minecraft.getMinecraft().thePlayer;
             if (e.phase == TickEvent.Phase.START) {
                 real = -1;
                 if (p == null || p.getFoodStats().getFoodLevel() > 6 || !has(p)) return;

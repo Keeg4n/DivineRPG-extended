@@ -6,6 +6,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.compat.DivineFeatures;
+import com.divinerpgextended.vethea.VetheaLakes;
+import com.divinerpgextended.world.twilight.CloudIslands;
+import com.divinerpgextended.world.twilight.Reliquaries;
+import com.divinerpgextended.world.twilight.WorldGenNests;
+import com.divinerpgextended.world.twilight.WorldGenTwilightFeatures;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -27,13 +32,13 @@ public final class Generators {
         add(50, DivineFeatures::onGenerate, new WorldGenLairs(), new WorldGenJungleLair());
         add(55, new WorldGenTomb());
         add(60, new WorldGenThrone());
-        add(62, new com.divinerpgextended.world.twilight.WorldGenNests());
-        add(64, new com.divinerpgextended.world.twilight.WorldGenTwilightFeatures());
-        add(66, new com.divinerpgextended.world.twilight.Reliquaries.Ships()); // Skythern ships with the Skythern reliquary
-        add(67, new com.divinerpgextended.world.twilight.CloudIslands()); // cloud islands with a pond (fishing in the clouds)
+        add(62, new WorldGenNests());
+        add(64, new WorldGenTwilightFeatures());
+        add(66, new Reliquaries.Ships()); // Skythern ships with the Skythern reliquary
+        add(67, new CloudIslands()); // cloud islands with a pond (fishing in the clouds)
         add(70, new ArcanaDoors());
         // three worlds: Iceika ore and decor, Vethea lakes, Arcana fountain halls
-        add(100, new IceikaDecor(), new com.divinerpgextended.vethea.VetheaLakes(), new ArcanaFountain());
+        add(100, new IceikaDecor(), new VetheaLakes(), new ArcanaFountain());
         add(101, new IceikaXmasTree());
         add(110, new ArcanaChests()); // after the fountain halls: the hall rebuilds the room
         // on top of chunk population, after lakes and other things from other mods: the overworld lair domes, the Nether and End lairs

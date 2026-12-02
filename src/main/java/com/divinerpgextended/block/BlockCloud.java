@@ -4,8 +4,13 @@ import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
+import com.divinerpgextended.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -25,7 +30,7 @@ public class BlockCloud extends Block {
         setLightOpacity(1);
         setBlockName("dre.cloud");
         setBlockTextureName("divinerpgextended:cloud");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -46,7 +51,7 @@ public class BlockCloud extends Block {
     }
 
     @Override
-    public void onFallenUpon(net.minecraft.world.World w, int x, int y, int z, net.minecraft.entity.Entity e, float dist) {
+    public void onFallenUpon(World w, int x, int y, int z, Entity e, float dist) {
         e.fallDistance = 0;
     }
 
@@ -57,12 +62,12 @@ public class BlockCloud extends Block {
 
     /** Silk Touch does not take a temporary cloud: a cloud of the Cloud Staff came out as a permanent block - 9 free blocks every 40 s. */
     @Override
-    public boolean canSilkHarvest(net.minecraft.world.World w, net.minecraft.entity.player.EntityPlayer p, int x, int y, int z, int meta) {
+    public boolean canSilkHarvest(World w, EntityPlayer p, int x, int y, int z, int meta) {
         return meta != TEMP;
     }
 
     @Override
-    public void updateTick(net.minecraft.world.World w, int x, int y, int z, Random r) {
+    public void updateTick(World w, int x, int y, int z, Random r) {
         if (w.getBlockMetadata(x, y, z) == TEMP) w.setBlockToAir(x, y, z);
     }
 }

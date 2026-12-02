@@ -3,6 +3,7 @@ package com.divinerpgextended.world.twilight;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.divinerpg.entities.twilight.EntitySkythernArcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityMob;
@@ -11,11 +12,13 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.entity.mini.EntityMiniBoss;
 import com.divinerpgextended.perk.ArmorSets;
 import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -67,7 +70,7 @@ public class SkythernWinds {
     }
 
     private static boolean special(Entity e) {
-        return com.divinerpgextended.boss.Boss.isBoss(e) || e instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(e) != null || BossMinions.isMinion(e);
+        return Boss.isBoss(e) || e instanceof EntityMiniBoss || Boss.of(e) != null || BossMinions.isMinion(e);
     }
 
     /** A deferred gust; knockback resistance 1.0 (Stone Wall, indestructibility) holds in place, as with the Wind Lord. */
@@ -100,7 +103,7 @@ public class SkythernWinds {
 
     /** A leap toward the target if it is higher or far; the arc is calculated for weak gravity and air damping. true - jumped. */
     public static boolean leap(EntityMob m) {
-        if (m instanceof net.divinerpg.entities.twilight.EntitySkythernArcher || special(m)) return false;
+        if (m instanceof EntitySkythernArcher || special(m)) return false;
         Entity t = m.getEntityToAttack() != null ? m.getEntityToAttack() : m.getAttackTarget();
         if (!(t instanceof EntityPlayer) || !t.isEntityAlive()) return false;
         double dx = t.posX - m.posX, dy = t.posY - m.posY, dz = t.posZ - m.posZ, far = Math.sqrt(dx * dx + dz * dz);

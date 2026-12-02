@@ -2,6 +2,7 @@ package com.divinerpgextended.halite;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.ItemData;
@@ -91,7 +92,7 @@ public final class Halite {
 
     /** Mark the loot: only this player can pick it up. */
     public static ItemStack own(ItemStack s, EntityPlayer p) {
-        net.minecraft.nbt.NBTTagCompound o = new net.minecraft.nbt.NBTTagCompound();
+        NBTTagCompound o = new NBTTagCompound();
         o.setString("id", p.getUniqueID().toString());
         o.setString("name", p.getCommandSenderName());
         ItemData.setCompound(s, OWNER, o);
@@ -100,12 +101,12 @@ public final class Halite {
 
     /** Whose loot (null - nobody's). */
     public static String owner(ItemStack s) {
-        net.minecraft.nbt.NBTTagCompound o = ItemData.getCompound(s, OWNER);
+        NBTTagCompound o = ItemData.getCompound(s, OWNER);
         return o != null ? o.getString("id") : null;
     }
 
     public static String ownerName(ItemStack s) {
-        net.minecraft.nbt.NBTTagCompound o = ItemData.getCompound(s, OWNER);
+        NBTTagCompound o = ItemData.getCompound(s, OWNER);
         return o != null ? o.getString("name") : null;
     }
 

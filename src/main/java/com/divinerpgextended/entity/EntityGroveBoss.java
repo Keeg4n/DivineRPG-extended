@@ -9,6 +9,8 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -30,7 +32,7 @@ public abstract class EntityGroveBoss extends EntityDreBoss {
 
     /** The attacker stands outside the grove glade (shooting from afar) - no damage. */
     public boolean outOfLair(Entity attacker) {
-        int[] home = com.divinerpgextended.boss.LairSummons.home(this);
+        int[] home = LairSummons.home(this);
         if (home == null || !(attacker instanceof EntityPlayer)) return false;
         double dx = attacker.posX - home[0] - 0.5, dz = attacker.posZ - home[2] - 0.5;
         return dx * dx + dz * dz > (home[3] + 4) * (home[3] + 4) || attacker.posY < home[1] - 4;
@@ -64,7 +66,7 @@ public abstract class EntityGroveBoss extends EntityDreBoss {
     protected void addMinion(EntityLiving m, String tag) {
         m.setAttackTarget(getAttackTarget());
         m.getEntityData().setInteger(tag, getEntityId());
-        com.divinerpgextended.boss.BossMinions.mark(m, this);
+        BossMinions.mark(m, this);
         worldObj.spawnEntityInWorld(m);
         ((WorldServer) worldObj).func_147487_a("portal", m.posX, m.posY + 1, m.posZ, 20, 0.5, 0.8, 0.5, 0.1);
     }

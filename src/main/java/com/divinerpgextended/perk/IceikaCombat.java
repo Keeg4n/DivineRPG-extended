@@ -1,22 +1,32 @@
 package com.divinerpgextended.perk;
 
+import net.divinerpg.entities.iceika.projectile.EntityFractiteShot;
 import net.divinerpg.utils.items.IceikaItems;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.world.Explosion;
+import net.minecraft.world.World;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.EntityFrostCharge;
+import com.divinerpgextended.entity.EntityIcicle;
 import com.divinerpgextended.entity.FrostPowers;
+import com.divinerpgextended.entity.ThroneCombat;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
-import com.divinerpgextended.entity.ThroneCombat;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -71,9 +81,9 @@ public class IceikaCombat {
      * use, but while the sword is already "in hand" (block), repeated clicks do not trigger the start - in the Colossus fight healing went
      * without a cooldown. Each real healing adds hypothermia.
      */
-    public static void onClick(net.minecraftforge.event.entity.player.PlayerInteractEvent event) {
+    public static void onClick(PlayerInteractEvent event) {
         EntityPlayer p = event.entityPlayer;
-        if (event.action != net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.RIGHT_CLICK_AIR || p.worldObj.isRemote) return;
+        if (event.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || p.worldObj.isRemote) return;
         ItemStack s = p.getHeldItem();
         if (s == null || s.getItem() != IceikaItems.frossivence) return;
         NBTTagCompound d = p.getEntityData();
@@ -102,22 +112,22 @@ public class IceikaCombat {
      * item within twice its strength, so a Fractite firing into a fight blew up the drops and a dead player's things. Each of
      * them explodes before setDead, so the projectile is still alive at the explosion point.
      */
-    public static void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
+    public static void onDetonate(ExplosionEvent.Detonate e) {
         if (e.world.isRemote || !iceBlast(e.world, e.explosion)) return;
         for (java.util.Iterator<Entity> it = e.getAffectedEntities().iterator(); it.hasNext();) {
             Entity en = it.next();
-            if (en instanceof net.minecraft.entity.item.EntityItem || en instanceof net.minecraft.entity.item.EntityXPOrb) it.remove();
+            if (en instanceof EntityItem || en instanceof EntityXPOrb) it.remove();
         }
     }
 
     /** The explosion comes from an ice projectile: a live one sits at its center. */
-    public static boolean iceBlast(net.minecraft.world.World w, net.minecraft.world.Explosion ex) {
-        net.minecraft.util.AxisAlignedBB box = net.minecraft.util.AxisAlignedBB.getBoundingBox(ex.explosionX - 1, ex.explosionY - 1, ex.explosionZ - 1,
+    public static boolean iceBlast(World w, Explosion ex) {
+        AxisAlignedBB box = AxisAlignedBB.getBoundingBox(ex.explosionX - 1, ex.explosionY - 1, ex.explosionZ - 1,
             ex.explosionX + 1, ex.explosionY + 1, ex.explosionZ + 1);
         for (Object o : w.getEntitiesWithinAABB(Entity.class, box)) {
             Entity en = (Entity) o;
-            if (!en.isDead && (en instanceof net.divinerpg.entities.iceika.projectile.EntityFractiteShot
-                || en instanceof com.divinerpgextended.entity.EntityFrostCharge || en instanceof com.divinerpgextended.entity.EntityIcicle)) return true;
+            if (!en.isDead && (en instanceof EntityFractiteShot
+                || en instanceof EntityFrostCharge || en instanceof EntityIcicle)) return true;
         }
         return false;
     }

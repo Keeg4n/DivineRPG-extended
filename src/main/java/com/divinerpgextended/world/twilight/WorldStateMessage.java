@@ -1,10 +1,10 @@
 package com.divinerpgextended.world.twilight;
 
-import io.netty.buffer.ByteBuf;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /** Server -> client: player overheating (0-100) and the weather phase of their world. */
 public class WorldStateMessage implements IMessage {

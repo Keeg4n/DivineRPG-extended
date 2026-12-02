@@ -12,9 +12,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import cpw.mods.fml.common.IWorldGenerator;
-
 import com.divinerpgextended.realm.Realm;
+
+import cpw.mods.fml.common.IWorldGenerator;
 
 /**
  * The Iceika New Year tree is a rare find (about one per {@link #RARITY} chunks): a spruce of frozen log and brittle

@@ -4,15 +4,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.divinerpg.utils.events.ArcanaHelper;
+import net.divinerpg.utils.items.IceikaItems;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StatCollector;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.WorldEvent;
+
+import com.divinerpgextended.dummy.EntityTrainingDummy;
+import com.divinerpgextended.item.ArmorCrown;
+import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -81,7 +99,7 @@ public class AnchorSummons {
 
     /** Summoner: a full Korma set or the R8 arcana Crown - one more of each summon. */
     public static boolean summoner(EntityPlayer p) {
-        return p != null && (ArcanaRules.korma(p) || com.divinerpgextended.item.ArmorData.equippedCrown(p) == com.divinerpgextended.item.ArmorCrown.ARCANA);
+        return p != null && (ArcanaRules.korma(p) || ArmorData.equippedCrown(p) == ArmorCrown.ARCANA);
     }
 
     /** How many summons of a kind the player holds. */
@@ -91,8 +109,8 @@ public class AnchorSummons {
 
     /** Dismiss a summon (owner right click, whistle): sparks and sound. */
     public static void dismiss(Entity e) {
-        if (e.worldObj instanceof net.minecraft.world.WorldServer)
-            ((net.minecraft.world.WorldServer) e.worldObj).func_147487_a("witchMagic", e.posX, e.posY + e.height / 2, e.posZ, 16, e.width * 0.4, e.height * 0.4, e.width * 0.4, 0.05);
+        if (e.worldObj instanceof WorldServer)
+            ((WorldServer) e.worldObj).func_147487_a("witchMagic", e.posX, e.posY + e.height / 2, e.posZ, 16, e.width * 0.4, e.height * 0.4, e.width * 0.4, 0.05);
         e.worldObj.playSoundAtEntity(e, "random.pop", 0.5F, 0.6F);
         e.setDead();
     }
@@ -134,13 +152,13 @@ public class AnchorSummons {
 
     public static Kind kind(Item i) {
         if (i == null) return null;
-        if (i == net.divinerpg.utils.items.VanillaItemsWeapons.slimeSword) return Kind.SLIME;
-        if (i == net.divinerpg.utils.items.VanillaItemsWeapons.cyclopsianStaff) return Kind.EYE;
-        if (i == net.divinerpg.utils.items.VanillaItemsWeapons.crabAnchor) return Kind.CRAB;
-        if (i == net.divinerpg.utils.items.VanillaItemsWeapons.liopleurodonAnchor) return Kind.SHARK;
-        if (i == com.divinerpgextended.registry.ModItems.scorcherBrand) return Kind.SCORCHER;
-        if (i == com.divinerpgextended.registry.ModItems.ayeracoPrism) return Kind.AYERACO;
-        if (i == net.divinerpg.utils.items.IceikaItems.soundOfCarols) return Kind.FROST;
+        if (i == VanillaItemsWeapons.slimeSword) return Kind.SLIME;
+        if (i == VanillaItemsWeapons.cyclopsianStaff) return Kind.EYE;
+        if (i == VanillaItemsWeapons.crabAnchor) return Kind.CRAB;
+        if (i == VanillaItemsWeapons.liopleurodonAnchor) return Kind.SHARK;
+        if (i == ModItems.scorcherBrand) return Kind.SCORCHER;
+        if (i == ModItems.ayeracoPrism) return Kind.AYERACO;
+        if (i == IceikaItems.soundOfCarols) return Kind.FROST;
         return null;
     }
 
@@ -172,7 +190,7 @@ public class AnchorSummons {
      * A world unloads: its summons and ghosts leave their owners' lists (owners stay on the lists, as with {@link SummonRoster#present}). A step of
      * WorldRules.
      */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         ROSTER.worldUnload(e.world);
         ArcaneSummons.ROSTER.worldUnload(e.world);
     }
@@ -243,9 +261,9 @@ public class AnchorSummons {
      * A hit on a summon that goes through: from another player (or their summons), where PvP is allowed. Nothing else hurts the summon -
      * mobs, fire, falling and the owner himself.
      */
-    public static boolean rivalHit(EntityPlayer owner, net.minecraft.util.DamageSource s) {
+    public static boolean rivalHit(EntityPlayer owner, DamageSource s) {
         Entity by = s.getEntity();
-        return by instanceof EntityPlayer && owner != null && by != owner && !com.divinerpgextended.perk.Protection.spare(by, owner);
+        return by instanceof EntityPlayer && owner != null && by != owner && !Protection.spare(by, owner);
     }
 
     /**
@@ -278,11 +296,11 @@ public class AnchorSummons {
         double bd = r * r;
         for (Object x : o.worldObj.getEntitiesWithinAABB(EntityLiving.class, o.boundingBox.expand(r, r / 2 + 2, r))) {
             EntityLiving m = (EntityLiving) x;
-            if (!m.isEntityAlive() || !(m instanceof net.minecraft.entity.monster.IMob) || m instanceof ArcaneMinion
-                || m instanceof com.divinerpgextended.dummy.EntityTrainingDummy) continue;
-            if (m instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable) m).isTamed()) continue;
-            if (m instanceof net.minecraft.entity.monster.EntityPigZombie && ((net.minecraft.entity.monster.EntityPigZombie) m).getEntityToAttack() == null) continue;
-            if (m instanceof net.minecraft.entity.monster.EntityEnderman && !((net.minecraft.entity.monster.EntityEnderman) m).isScreaming()) continue;
+            if (!m.isEntityAlive() || !(m instanceof IMob) || m instanceof ArcaneMinion
+                || m instanceof EntityTrainingDummy) continue;
+            if (m instanceof EntityTameable && ((EntityTameable) m).isTamed()) continue;
+            if (m instanceof EntityPigZombie && ((EntityPigZombie) m).getEntityToAttack() == null) continue;
+            if (m instanceof EntityEnderman && !((EntityEnderman) m).isScreaming()) continue;
             double d = m.getDistanceSqToEntity(o);
             if (d < bd && o.canEntityBeSeen(m)) {
                 bd = d;
@@ -313,13 +331,13 @@ public class AnchorSummons {
     }
 
     /** Tooltip of the summoning anchors. */
-    public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+    public static void onTooltip(ItemTooltipEvent e) {
         Kind k = e.itemStack == null ? null : kind(e.itemStack.getItem());
         if (k == null) return;
         if (k == Kind.FROST) while (e.toolTip.size() > 1) e.toolTip.remove(1); // the Sound of Carols no longer shoots notes: Divine's damage lines would lie
-        e.toolTip.add(net.minecraft.util.EnumChatFormatting.LIGHT_PURPLE + net.minecraft.util.StatCollector.translateToLocalFormatted("dre.tooltip.summon_" + k.name().toLowerCase(),
+        e.toolTip.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocalFormatted("dre.tooltip.summon_" + k.name().toLowerCase(),
             (int) k.upkeep, cap(e.entityPlayer, k)));
-        e.toolTip.add(net.minecraft.util.EnumChatFormatting.GRAY + net.minecraft.util.StatCollector.translateToLocalFormatted("dre.tooltip.summon_stats",
+        e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.summon_stats",
             String.format("%.0f", damage(e.entityPlayer, k)), (int) k.aggro));
     }
 

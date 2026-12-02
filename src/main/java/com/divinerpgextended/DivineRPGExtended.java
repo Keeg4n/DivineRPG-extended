@@ -3,7 +3,16 @@ package com.divinerpgextended;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.divinerpgextended.accessory.CommandDreInv;
+import com.divinerpgextended.boss.CommandDreBoss;
+import com.divinerpgextended.boss.CommandDreRank;
 import com.divinerpgextended.cold.CommandBlizzard;
+import com.divinerpgextended.debug.CommandDreDebug;
+import com.divinerpgextended.entity.mini.CommandMiniBoss;
+import com.divinerpgextended.perk.CommandFlySpeed;
+import com.divinerpgextended.perk.DreEnchants;
+import com.divinerpgextended.perk.MiningGuard;
+import com.divinerpgextended.world.twilight.CommandWorldWeather;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -45,15 +54,15 @@ public class DivineRPGExtended {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
-        com.divinerpgextended.perk.MiningGuard.apply();
+        MiningGuard.apply();
         event.registerServerCommand(new CommandBlizzard());
-        event.registerServerCommand(new com.divinerpgextended.world.twilight.CommandWorldWeather());
-        event.registerServerCommand(new com.divinerpgextended.entity.mini.CommandMiniBoss());
-        event.registerServerCommand(new com.divinerpgextended.boss.CommandDreBoss());
-        event.registerServerCommand(new com.divinerpgextended.boss.CommandDreRank());
-        event.registerServerCommand(new com.divinerpgextended.accessory.CommandDreInv());
-        event.registerServerCommand(new com.divinerpgextended.debug.CommandDreDebug());
-        event.registerServerCommand(new com.divinerpgextended.perk.CommandFlySpeed());
+        event.registerServerCommand(new CommandWorldWeather());
+        event.registerServerCommand(new CommandMiniBoss());
+        event.registerServerCommand(new CommandDreBoss());
+        event.registerServerCommand(new CommandDreRank());
+        event.registerServerCommand(new CommandDreInv());
+        event.registerServerCommand(new CommandDreDebug());
+        event.registerServerCommand(new CommandFlySpeed());
     }
 
     @Mod.EventHandler
@@ -64,6 +73,6 @@ public class DivineRPGExtended {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         // own melee enchantments (only from the corrupt altar): after every mod's init and postInit, so a later one never meets a taken ID
-        com.divinerpgextended.perk.DreEnchants.register();
+        DreEnchants.register();
     }
 }

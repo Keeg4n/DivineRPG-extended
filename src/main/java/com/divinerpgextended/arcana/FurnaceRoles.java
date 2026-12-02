@@ -9,7 +9,6 @@ import java.util.WeakHashMap;
 
 import net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace;
 import net.divinerpg.blocks.base.tileentity.TileEntityModFurnace;
-import net.divinerpg.entities.arcana.EntityDatticon;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.ArcanaItems;
@@ -36,9 +35,12 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -212,7 +214,7 @@ public class FurnaceRoles {
         if (!e.entityPlayer.capabilities.isCreativeMode) held.stackSize--;
         e.world.playSoundEffect(e.x + 0.5, e.y + 0.5, e.z + 0.5, "random.anvil_use", 0.5F, 1.6F);
         int chance = Math.round(((role == null ? 0 : role.chance) + a[0] * MODULE_CHANCE) * 100);
-        com.divinerpgextended.DreAchievements.give(e.entityPlayer, com.divinerpgextended.DreAchievements.furnaceModule);
+        DreAchievements.give(e.entityPlayer, DreAchievements.furnaceModule);
         DreUtil.say(e.entityPlayer, EnumChatFormatting.GREEN, "dre.furnace.installed", String.valueOf(a[0]), String.valueOf(a[1]),
             String.valueOf(chance), String.valueOf(1 + a[1]));
     }
@@ -222,7 +224,7 @@ public class FurnaceRoles {
      * would keep the modules and the modules would drop as well - a dupe.
      */
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (e.isCanceled() || com.divinerpgextended.perk.Protection.probing) return; // a trial event: the furnace stays
+        if (e.isCanceled() || Protection.probing) return; // a trial event: the furnace stays
         if (e.world.isRemote) return;
         TileEntity te = e.world.getTileEntity(e.x, e.y, e.z);
         if (te == null || !isFurnace(te)) return;
@@ -409,7 +411,7 @@ public class FurnaceRoles {
     static boolean datticonTradesInPlace(MerchantRecipeList list) {
         int n = list.size();
         return n >= 3 && sells(list.get(n - 3), ModItems.furnaceModule, 0, 12) && sells(list.get(n - 2), ModItems.furnaceModule, 1, 10)
-            && sells(list.get(n - 1), ModItems.trinket, com.divinerpgextended.trinket.Trinket.POCKET_MAGNET.ordinal(), 16);
+            && sells(list.get(n - 1), ModItems.trinket, Trinket.POCKET_MAGNET.ordinal(), 16);
     }
 
     private static boolean sells(Object o, Item item, int meta, int arcanium) {
@@ -439,6 +441,6 @@ public class FurnaceRoles {
             if (sell != null && sell.getItem() == ModItems.trinket) it.remove();
         }
         list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 16), new ItemStack(ArcanaItems.chargedCollector, 1),
-            new ItemStack(ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.POCKET_MAGNET.ordinal())));
+            new ItemStack(ModItems.trinket, 1, Trinket.POCKET_MAGNET.ordinal())));
     }
 }

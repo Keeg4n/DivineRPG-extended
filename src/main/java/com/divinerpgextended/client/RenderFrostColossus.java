@@ -4,9 +4,9 @@ import net.minecraft.client.model.ModelBiped;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
-import com.divinerpgextended.entity.EntityFrostColossus;
-
 import org.lwjgl.opengl.GL11;
+
+import com.divinerpgextended.entity.EntityFrostColossus;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

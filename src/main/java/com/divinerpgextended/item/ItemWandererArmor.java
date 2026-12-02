@@ -1,13 +1,8 @@
 package com.divinerpgextended.item;
 
-import com.divinerpgextended.accessory.Goggles;
-import cpw.mods.fml.common.Optional;
-import thaumcraft.api.IGoggles;
-import thaumcraft.api.IVisDiscountGear;
-import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.nodes.IRevealer;
 import java.util.List;
 
+import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -27,11 +22,22 @@ import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.common.util.FakePlayer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.accessory.Goggles;
+import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.client.ModelWandererArmor;
 import com.divinerpgextended.perk.Perk;
+import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.world.ArmorTier;
 
+import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import net.divinerpg.utils.items.VanillaItemsArmor;
+
+import thaumcraft.api.IGoggles;
+import thaumcraft.api.IVisDiscountGear;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.nodes.IRevealer;
 
 /**
  * Wanderer armor: one armor for the whole game. Protection is computed the same as for Divine armor: a full set gives the
@@ -98,7 +104,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
         super(MATERIAL, 0, armorType);
         setUnlocalizedName("dre." + name);
         setTextureName(ICONS[armorType]);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         setMaxDamage(0);
     }
 
@@ -123,7 +129,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         for (ArmorCore c : ArmorCore.values()) list.add(stack(item, 1, c));
-        for (com.divinerpgextended.world.ArmorTier t : com.divinerpgextended.world.ArmorTier.values()) list.add(stack(item, t.tier, ArmorCore.DIVINE));
+        for (ArmorTier t : ArmorTier.values()) list.add(stack(item, t.tier, ArmorCore.DIVINE));
         for (ArmorCrown c : ArmorCrown.values()) list.add(stack(item, c));
     }
 
@@ -182,7 +188,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
     @Override
     @SideOnly(Side.CLIENT)
     public ModelBiped getArmorModel(EntityLivingBase entity, ItemStack stack, int slot) {
-        return hasLook(ArmorData.tier(stack)) ? com.divinerpgextended.client.ModelWandererArmor.forMob(look(stack), armorType, ArmorData.color(stack)) : null;
+        return hasLook(ArmorData.tier(stack)) ? ModelWandererArmor.forMob(look(stack), armorType, ArmorData.color(stack)) : null;
     }
 
     private double pieceRatio(ItemStack stack) {
@@ -211,7 +217,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
     public void onArmorTick(World world, EntityPlayer player, ItemStack stack) {
         if (world.isRemote || player instanceof FakePlayer || ArmorData.owner(stack) != null) return;
         ArmorData.bind(stack, player);
-        com.divinerpgextended.audit.Audit.log(player, "Wanderer", "bound " + stack.getDisplayName());
+        Audit.log(player, "Wanderer", "bound " + stack.getDisplayName());
     }
 
     @Override
@@ -255,7 +261,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
             if (player != null && !ArmorData.owns(stack, player)) list.add(EnumChatFormatting.RED + StatCollector.translateToLocal("dre.tooltip.owner_foreign"));
         }
         if (ArmorData.color(stack) >= 0) list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.dyed"));
-        list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocalFormatted("dre.core." + core.key() + ".desc", new java.text.DecimalFormat("0.##").format(com.divinerpgextended.perk.PerkEffects.shadowSpeed(true))));
+        list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocalFormatted("dre.core." + core.key() + ".desc", new java.text.DecimalFormat("0.##").format(PerkEffects.shadowSpeed(true))));
         List<Perk> perks = ArmorData.perks(stack);
         list.add(StatCollector.translateToLocalFormatted("dre.tooltip.perks", perks.size(), Config.smallSlots(tier)));
         for (Perk p : perks) {

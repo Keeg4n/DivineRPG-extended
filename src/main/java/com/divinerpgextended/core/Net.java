@@ -1,5 +1,25 @@
 package com.divinerpgextended.core;
 
+import com.divinerpgextended.ServerBalance;
+import com.divinerpgextended.accessory.AccessoryMessages;
+import com.divinerpgextended.arcana.MerchantMessages;
+import com.divinerpgextended.bestiary.Bestiary;
+import com.divinerpgextended.block.DreamWaterWorlds;
+import com.divinerpgextended.boss.EnderGear;
+import com.divinerpgextended.boss.ProgressSync;
+import com.divinerpgextended.cold.ColdMessage;
+import com.divinerpgextended.debug.Debug;
+import com.divinerpgextended.easter.Easter;
+import com.divinerpgextended.perk.AmmoLoad;
+import com.divinerpgextended.perk.DreEnchants;
+import com.divinerpgextended.perk.FrostBite;
+import com.divinerpgextended.perk.MeleeRoles;
+import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.perk.RangedRoles;
+import com.divinerpgextended.trinket.DoubleJump;
+import com.divinerpgextended.world.NoteInstruments;
+import com.divinerpgextended.world.twilight.WorldStateMessage;
+
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
@@ -49,49 +69,49 @@ public final class Net {
 
     /** Once, in preInit. The side is where the message is handled. */
     public static void register() {
-        CH.registerMessage(com.divinerpgextended.cold.ColdMessage.Handler.class, com.divinerpgextended.cold.ColdMessage.class, COLD, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.arcana.MerchantMessages.OpenHandler.class, com.divinerpgextended.arcana.MerchantMessages.Open.class,
+        CH.registerMessage(ColdMessage.Handler.class, ColdMessage.class, COLD, Side.CLIENT);
+        CH.registerMessage(MerchantMessages.OpenHandler.class, MerchantMessages.Open.class,
             MERCHANT_OPEN, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.arcana.MerchantMessages.SummonHandler.class, com.divinerpgextended.arcana.MerchantMessages.Summon.class,
+        CH.registerMessage(MerchantMessages.SummonHandler.class, MerchantMessages.Summon.class,
             MERCHANT_SUMMON, Side.SERVER);
-        CH.registerMessage(com.divinerpgextended.arcana.MerchantMessages.ArcanaMaxHandler.class,
-            com.divinerpgextended.arcana.MerchantMessages.ArcanaMax.class, ARCANA_MAX, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.accessory.AccessoryMessages.OpenHandler.class, com.divinerpgextended.accessory.AccessoryMessages.Open.class,
+        CH.registerMessage(MerchantMessages.ArcanaMaxHandler.class,
+            MerchantMessages.ArcanaMax.class, ARCANA_MAX, Side.CLIENT);
+        CH.registerMessage(AccessoryMessages.OpenHandler.class, AccessoryMessages.Open.class,
             ACCESSORY_OPEN, Side.SERVER);
-        CH.registerMessage(com.divinerpgextended.boss.ProgressSync.Handler.class, com.divinerpgextended.boss.ProgressSync.Mask.class, BOSS_PROGRESS,
+        CH.registerMessage(ProgressSync.Handler.class, ProgressSync.Mask.class, BOSS_PROGRESS,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.trinket.DoubleJump.SyncHandler.class, com.divinerpgextended.trinket.DoubleJump.Sync.class, JUMP_SYNC,
+        CH.registerMessage(DoubleJump.SyncHandler.class, DoubleJump.Sync.class, JUMP_SYNC,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.trinket.DoubleJump.JumpHandler.class, com.divinerpgextended.trinket.DoubleJump.Jump.class, JUMP,
+        CH.registerMessage(DoubleJump.JumpHandler.class, DoubleJump.Jump.class, JUMP,
             Side.SERVER);
-        CH.registerMessage(com.divinerpgextended.debug.Debug.StateHandler.class, com.divinerpgextended.debug.Debug.State.class, DEBUG_STATE, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.trinket.DoubleJump.CarpetStateHandler.class, com.divinerpgextended.trinket.DoubleJump.CarpetState.class,
+        CH.registerMessage(Debug.StateHandler.class, Debug.State.class, DEBUG_STATE, Side.CLIENT);
+        CH.registerMessage(DoubleJump.CarpetStateHandler.class, DoubleJump.CarpetState.class,
             CARPET_STATE, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.RangedRoles.QuiverSyncHandler.class, com.divinerpgextended.perk.RangedRoles.QuiverSync.class,
+        CH.registerMessage(RangedRoles.QuiverSyncHandler.class, RangedRoles.QuiverSync.class,
             QUIVER_SYNC, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.bestiary.Bestiary.OpenHandler.class, com.divinerpgextended.bestiary.Bestiary.Open.class, BESTIARY_OPEN,
+        CH.registerMessage(Bestiary.OpenHandler.class, Bestiary.Open.class, BESTIARY_OPEN,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.boss.EnderGear.BlinkHandler.class, com.divinerpgextended.boss.EnderGear.Blink.class, ENDER_BLINK,
+        CH.registerMessage(EnderGear.BlinkHandler.class, EnderGear.Blink.class, ENDER_BLINK,
             Side.SERVER);
-        CH.registerMessage(com.divinerpgextended.boss.EnderGear.FailHandler.class, com.divinerpgextended.boss.EnderGear.Fail.class, ENDER_FAIL,
+        CH.registerMessage(EnderGear.FailHandler.class, EnderGear.Fail.class, ENDER_FAIL,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.AmmoLoad.Handler.class, com.divinerpgextended.perk.AmmoLoad.Load.class, AMMO_LOAD, Side.SERVER);
-        CH.registerMessage(com.divinerpgextended.easter.Easter.ToggleHandler.class, com.divinerpgextended.easter.Easter.Toggle.class, EASTER_TOGGLE,
+        CH.registerMessage(AmmoLoad.Handler.class, AmmoLoad.Load.class, AMMO_LOAD, Side.SERVER);
+        CH.registerMessage(Easter.ToggleHandler.class, Easter.Toggle.class, EASTER_TOGGLE,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.MeleeRoles.SyncHandler.class, com.divinerpgextended.perk.MeleeRoles.Sync.class, MELEE_SYNC,
+        CH.registerMessage(MeleeRoles.SyncHandler.class, MeleeRoles.Sync.class, MELEE_SYNC,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.FrostBite.FxHandler.class, com.divinerpgextended.perk.FrostBite.Fx.class, FROST_FX, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.DreEnchants.SyncHandler.class, com.divinerpgextended.perk.DreEnchants.Sync.class, ENCHANT_SYNC,
+        CH.registerMessage(FrostBite.FxHandler.class, FrostBite.Fx.class, FROST_FX, Side.CLIENT);
+        CH.registerMessage(DreEnchants.SyncHandler.class, DreEnchants.Sync.class, ENCHANT_SYNC,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.world.NoteInstruments.FxHandler.class, com.divinerpgextended.world.NoteInstruments.Fx.class, NOTE_FX,
+        CH.registerMessage(NoteInstruments.FxHandler.class, NoteInstruments.Fx.class, NOTE_FX,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.block.DreamWaterWorlds.Handler.class, com.divinerpgextended.block.DreamWaterWorlds.Sync.class,
+        CH.registerMessage(DreamWaterWorlds.Handler.class, DreamWaterWorlds.Sync.class,
             DREAM_WATER_WORLDS, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.perk.PerkEffects.ShadowSpeedHandler.class, com.divinerpgextended.perk.PerkEffects.ShadowSpeed.class,
+        CH.registerMessage(PerkEffects.ShadowSpeedHandler.class, PerkEffects.ShadowSpeed.class,
             SHADOW_SPEED, Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.ServerBalance.Handler.class, com.divinerpgextended.ServerBalance.Values.class, SERVER_BALANCE,
+        CH.registerMessage(ServerBalance.Handler.class, ServerBalance.Values.class, SERVER_BALANCE,
             Side.CLIENT);
-        CH.registerMessage(com.divinerpgextended.world.twilight.WorldStateMessage.Handler.class, com.divinerpgextended.world.twilight.WorldStateMessage.class,
+        CH.registerMessage(WorldStateMessage.Handler.class, WorldStateMessage.class,
             WORLD_STATE, Side.CLIENT);
     }
 }

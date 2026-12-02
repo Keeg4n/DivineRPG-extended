@@ -3,6 +3,7 @@ package com.divinerpgextended.asm.hooks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.world.IBlockAccess;
+import net.minecraftforge.fluids.IFluidBlock;
 
 /** Calls from BlockLiquid ({@link WaterTransformer}) on both sides. */
 public final class FluidHooks {
@@ -15,6 +16,6 @@ public final class FluidHooks {
      */
     public static boolean foreign(IBlockAccess w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
-        return !(b instanceof BlockLiquid) && b instanceof net.minecraftforge.fluids.IFluidBlock;
+        return !(b instanceof BlockLiquid) && b instanceof IFluidBlock;
     }
 }

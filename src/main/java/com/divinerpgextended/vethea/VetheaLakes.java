@@ -3,12 +3,14 @@ package com.divinerpgextended.vethea;
 import java.util.Random;
 
 import net.divinerpg.utils.blocks.VetheaBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -71,7 +73,7 @@ public class VetheaLakes implements IWorldGenerator {
             if (!w.isAirBlock(x + dx, c - 1, z + dz) || w.isAirBlock(x + dx, c, z + dz)) return false;
             for (int y = c; y <= c + 4; y++) if (w.isAirBlock(x + dx, y, z + dz) || w.getBlock(x + dx, y, z + dz).getMaterial().isLiquid()) return false;
         }
-        net.minecraft.block.Block water = com.divinerpgextended.registry.ModBlocks.dreamWater;
+        Block water = ModBlocks.dreamWater;
         for (int dx = -rx; dx <= rx; dx++) for (int dz = -rz; dz <= rz; dz++) {
             double d = Math.pow(dx / (double) rx, 2) + Math.pow(dz / (double) rz, 2);
             if (d >= 1) continue;

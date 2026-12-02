@@ -13,6 +13,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.entity.EntityAncientGolem;
+import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -43,7 +44,7 @@ public class RenderAncientGolem extends RenderLiving {
         super.doRender(entity, x, y, z, yaw, partial);
         for (ModelRenderer[] ps : parts) for (ModelRenderer r : ps) if (r != null) r.showModel = true;
         if (Minecraft.getMinecraft().thePlayer != null && g.ticksExisted % 6 == 0
-            && com.divinerpgextended.perk.HomeArmor.wears(Minecraft.getMinecraft().thePlayer, TwilightWorld.WILDWOOD, false)) joints(g);
+            && HomeArmor.wears(Minecraft.getMinecraft().thePlayer, TwilightWorld.WILDWOOD, false)) joints(g);
     }
 
     /** Joints for the Forest Tracker: shoulders and knees of the living parts, the core when open. */

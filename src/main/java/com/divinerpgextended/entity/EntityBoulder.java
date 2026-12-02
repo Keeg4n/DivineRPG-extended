@@ -2,9 +2,12 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
@@ -40,7 +43,7 @@ public class EntityBoulder extends EntityThrowable {
         if (worldObj.isRemote) return;
         if (mop.entityHit != null && mop.entityHit == getThrower()) return;
         WorldServer ws = (WorldServer) worldObj;
-        int dirt = net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodDirt);
+        int dirt = Block.getIdFromBlock(TwilightBlocks.wildwoodDirt);
         ws.func_147487_a("blockcrack_" + dirt + "_0", posX, posY + 0.5, posZ, 40, 0.8, 0.5, 0.8, 0.2);
         worldObj.playSoundAtEntity(this, "dig.gravel", 2.0F, 0.6F);
         worldObj.playSoundAtEntity(this, "random.explode", 0.6F, 1.4F);
@@ -58,7 +61,7 @@ public class EntityBoulder extends EntityThrowable {
         // the boulder crumbles the mossy cover stones of the shrine
         int bx = (int) Math.floor(posX), by = (int) Math.floor(posY), bz = (int) Math.floor(posZ);
         for (int x = bx - 1; x <= bx + 1; x++) for (int y = by - 1; y <= by + 2; y++) for (int z = bz - 1; z <= bz + 1; z++) {
-            if (worldObj.getBlock(x, y, z) != net.minecraft.init.Blocks.mossy_cobblestone) continue;
+            if (worldObj.getBlock(x, y, z) != Blocks.mossy_cobblestone) continue;
             worldObj.func_147480_a(x, y, z, false); // destroy without a drop, with particles
         }
         setDead();

@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import net.divinerpg.entities.arcana.EntityCaptianMerik;
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.entity.Entity;
@@ -22,9 +21,11 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.realm.Realm;
 
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge
@@ -62,9 +63,9 @@ public class MerikForge {
         }
         Reforge r = Reforge.roll(p.worldObj.rand, origin);
         r.apply(held);
-        com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.reforge);
-        if (r.bad()) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.dullReforge);
-        if (r == Reforge.LEGENDARY) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.legendary);
+        DreAchievements.give(p, DreAchievements.reforge);
+        if (r.bad()) DreAchievements.give(p, DreAchievements.dullReforge);
+        if (r == Reforge.LEGENDARY) DreAchievements.give(p, DreAchievements.legendary);
         p.inventoryContainer.detectAndSendChanges();
         p.worldObj.playSoundAtEntity(p, "random.anvil_use", 0.7F, 1.0F + p.worldObj.rand.nextFloat() * 0.3F);
         DreUtil.say(p, r.bad() ? EnumChatFormatting.GRAY : r == Reforge.LEGENDARY ? EnumChatFormatting.GOLD : EnumChatFormatting.GREEN,
@@ -83,7 +84,7 @@ public class MerikForge {
         Entity src = e.source.getEntity();
         if (!(src instanceof EntityPlayer) || e.source.getSourceOfDamage() != src || src.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) return; // reforge properties - only against mobs, not in PvP
-        if (com.divinerpgextended.perk.Protection.spare(src, e.entityLiving)) return;
+        if (Protection.spare(src, e.entityLiving)) return;
         EntityPlayer p = (EntityPlayer) src;
         ItemStack held = p.getCurrentEquippedItem();
         Reforge r = Reforge.of(held);

@@ -22,7 +22,9 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.station.GuiHandler;
 import com.mojang.authlib.GameProfile;
@@ -86,7 +88,7 @@ public class CommandDreInv extends CommandBase {
         }
         if (!acc.leftovers()) {
             admin.addChatMessage(new ChatComponentTranslation("dre.cmd.inv_no_leftovers", name));
-            com.divinerpgextended.audit.Audit.log(admin, "dreinv", name + " - armor sockets (old slots are empty)");
+            Audit.log(admin, "dreinv", name + " - armor sockets (old slots are empty)");
             return;
         }
         PENDING.put(admin.getUniqueID(), acc);
@@ -96,7 +98,7 @@ public class CommandDreInv extends CommandBase {
             PENDING.remove(admin.getUniqueID()); // the window takes it at once; if it did not, the map must not keep the player
         }
         admin.addChatMessage(new ChatComponentTranslation(acc.readOnly ? "dre.cmd.inv_offline" : "dre.cmd.inv_online", name));
-        com.divinerpgextended.audit.Audit.log(admin, "dreinv", name + (acc.readOnly ? " - view (offline)" : " - edit"));
+        Audit.log(admin, "dreinv", name + (acc.readOnly ? " - view (offline)" : " - edit"));
     }
 
     /** Offline player's file - world/playerdata/UUID.dat. */
@@ -122,7 +124,7 @@ public class CommandDreInv extends CommandBase {
     private static Accessories offline(NBTTagCompound root) {
         NBTTagCompound ps = PlayerData.ofSave(root);
         NBTTagList list = ps.getTagList(Accessories.TAG, 10);
-        int mask = ps.getInteger(com.divinerpgextended.boss.BossProgress.KEY), unlocked = Accessories.BASE;
+        int mask = ps.getInteger(BossProgress.KEY), unlocked = Accessories.BASE;
         for (Boss b : Accessories.UNLOCKS) if ((mask & b.bit()) != 0) unlocked++;
         return Accessories.snapshot(list, unlocked);
     }

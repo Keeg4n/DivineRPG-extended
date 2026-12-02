@@ -5,13 +5,17 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IIcon;
 
+import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.perk.Ammo;
+import com.divinerpgextended.perk.AmmoLoad;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -65,7 +69,7 @@ public class ContainerWandererAnvil extends Container {
         /** An empty armor slot shows the silhouette of its part (like in the player's inventory). */
         @Override
         @SideOnly(Side.CLIENT)
-        public net.minecraft.util.IIcon getBackgroundIconIndex() {
+        public IIcon getBackgroundIconIndex() {
             int i = getSlotIndex();
             if (i == AnvilLogic.FUEL || i >= AnvilLogic.DONOR && mode != AnvilLogic.UPGRADE) return null;
             return ItemArmor.func_94602_b(i % 4);
@@ -100,7 +104,7 @@ public class ContainerWandererAnvil extends Container {
         if (s == null) return true;
         if (slot == AnvilLogic.FUEL) return mode == AnvilLogic.UNLOAD ? Ammo.of(s) != null : Ammo.of(s) == null;
         if (slot >= AnvilLogic.DONOR && mode == AnvilLogic.SOCKETS) return Sockets.accessory(s);
-        if (mode == AnvilLogic.SOCKETS && com.divinerpgextended.accessory.Goggles.is(s)) return false; // accessories go to the bottom row, on top they would be armor without sockets
+        if (mode == AnvilLogic.SOCKETS && Goggles.is(s)) return false; // accessories go to the bottom row, on top they would be armor without sockets
         return s.getItem() instanceof ItemArmor && ((ItemArmor) s.getItem()).armorType == slot % 4;
     }
 
@@ -182,7 +186,7 @@ public class ContainerWandererAnvil extends Container {
         super.detectAndSendChanges();
         AnvilLogic.Result r = AnvilLogic.evaluate(work, player, mode);
         int s = r.status.ordinal(), p = r.param, m = BossProgress.mask(player), t = r.targets;
-        int f = r.fuel == null ? 0 : net.minecraft.item.Item.getIdFromItem(r.fuel), fm = r.fuelMeta;
+        int f = r.fuel == null ? 0 : Item.getIdFromItem(r.fuel), fm = r.fuelMeta;
         for (Object o : crafters) {
             ICrafting c = (ICrafting) o;
             if (s != status) c.sendProgressBarUpdate(this, 0, s);
@@ -240,7 +244,7 @@ public class ContainerWandererAnvil extends Container {
         if (AnvilLogic.execute(work, p, mode)) {
             if (before == AnvilLogic.Status.READY_UNLOAD) {
                 ItemStack w = work.getStackInSlot(AnvilLogic.FUEL);
-                String snd = w != null ? com.divinerpgextended.perk.AmmoLoad.sound(w) : null;
+                String snd = w != null ? AmmoLoad.sound(w) : null;
                 p.worldObj.playSoundEffect(x, y, z, snd != null ? snd : "random.click", 0.9F, 0.8F);
             } else {
                 p.worldObj.playSoundEffect(x, y, z, "random.anvil_use", 1.0F, before == AnvilLogic.Status.READY_SOCKET ? 1.4F : 1.0F);

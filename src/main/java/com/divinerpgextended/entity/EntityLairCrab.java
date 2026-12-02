@@ -2,6 +2,7 @@ package com.divinerpgextended.entity;
 
 import net.divinerpg.libs.Sounds;
 import net.divinerpg.utils.items.VanillaItemsOther;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
@@ -82,7 +83,7 @@ public class EntityLairCrab extends EntityMob {
     public static final String CARCINUS_ADD = "dreCarcinusAdd";
 
     /** Called by Carcinus - empty. */
-    public static boolean summoned(net.minecraft.entity.Entity e) {
+    public static boolean summoned(Entity e) {
         return e.getEntityData().getBoolean(CARCINUS_ADD);
     }
 
@@ -93,7 +94,7 @@ public class EntityLairCrab extends EntityMob {
     }
 
     @Override
-    protected int getExperiencePoints(net.minecraft.entity.player.EntityPlayer p) {
+    protected int getExperiencePoints(EntityPlayer p) {
         return summoned(this) ? 0 : super.getExperiencePoints(p);
     }
 

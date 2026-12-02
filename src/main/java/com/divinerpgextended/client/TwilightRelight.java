@@ -12,11 +12,11 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
+import com.divinerpgextended.realm.Realm;
+
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-
-import com.divinerpgextended.realm.Realm;
 
 /**
  * Freezes while exploring Eden and Wildwood. After receiving a chunk over the network, the client re-checks light in it

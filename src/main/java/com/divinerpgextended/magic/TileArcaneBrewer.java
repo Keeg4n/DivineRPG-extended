@@ -8,6 +8,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntityBrewingStand;
 
+import com.divinerpgextended.registry.ModItems;
+
 /**
  * Arcane Brewing Stand. Slots: 0-2 bottles, 3 ingredient, 4 fuel (arcanium: 4 brews).
  * <ul>
@@ -30,7 +32,7 @@ public class TileArcaneBrewer extends TileEntityBrewingStand {
             ArcaneEffect e = ArcaneEffect.byIngredient(ing.getItem());
             return e == null ? null : ItemArcanePotion.of(e, false, false, false);
         }
-        if (bottle.getItem() != com.divinerpgextended.registry.ModItems.arcanePotion) return null;
+        if (bottle.getItem() != ModItems.arcanePotion) return null;
         int m = bottle.getItemDamage();
         ArcaneEffect e = ArcaneEffect.of(m);
         if (e.removed()) return null;
@@ -139,7 +141,7 @@ public class TileArcaneBrewer extends TileEntityBrewingStand {
         if (i == 4) return s.getItem() == ArcanaItems.arcanium;
         if (i == 3) return ArcaneEffect.byIngredient(s.getItem()) != null || s.getItem() == Items.glowstone_dust || s.getItem() == Items.redstone
             || s.getItem() == Items.gunpowder;
-        return s.getItem() == Items.potionitem || s.getItem() == com.divinerpgextended.registry.ModItems.arcanePotion || s.getItem() == Items.glass_bottle;
+        return s.getItem() == Items.potionitem || s.getItem() == ModItems.arcanePotion || s.getItem() == Items.glass_bottle;
     }
 
     @Override

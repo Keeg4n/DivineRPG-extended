@@ -6,6 +6,8 @@ import net.minecraft.block.BlockTorch;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.client.TorchFX;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -50,7 +52,7 @@ public class BlockWorldTorch extends BlockTorch {
         setStepSound(soundTypeWood);
         setBlockName("dre.worldTorch." + key);
         setBlockTextureName("divinerpgextended:world_torch_" + key);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** Dimension where the torch repels monsters. */
@@ -77,6 +79,6 @@ public class BlockWorldTorch extends BlockTorch {
         else if (meta == 2) { px += off; py += up; }
         else if (meta == 3) { pz -= off; py += up; }
         else if (meta == 4) { pz += off; py += up; }
-        com.divinerpgextended.client.TorchFX.spawn(w, world, key, px, py, pz, rand);
+        TorchFX.spawn(w, world, key, px, py, pz, rand);
     }
 }

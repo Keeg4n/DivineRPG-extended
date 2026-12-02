@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.util.Vec3;
 
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -27,7 +28,7 @@ public class FinsClient {
         Minecraft mc = Minecraft.getMinecraft();
         EntityClientPlayerMP p = mc.thePlayer;
         if (dashCd > 0) dashCd--;
-        if (p == null || mc.isGamePaused() || !p.isInWater() || !com.divinerpgextended.accessory.Accessories.wears(p, Trinket.LIO_FINS)) return;
+        if (p == null || mc.isGamePaused() || !p.isInWater() || !Accessories.wears(p, Trinket.LIO_FINS)) return;
         p.moveFlying(p.movementInput.moveStrafe, p.movementInput.moveForward, BOOST);
         if (dashCd <= 0 && mc.gameSettings.keyBindSprint.isPressed() && p.movementInput.moveForward > 0) {
             Vec3 look = p.getLookVec();

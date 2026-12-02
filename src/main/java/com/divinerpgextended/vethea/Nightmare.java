@@ -17,12 +17,23 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemBed;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemBow;
+import net.minecraft.item.ItemDoor;
 import net.minecraft.item.ItemFood;
+import net.minecraft.item.ItemHangingEntity;
 import net.minecraft.item.ItemPotion;
+import net.minecraft.item.ItemRedstone;
+import net.minecraft.item.ItemReed;
+import net.minecraft.item.ItemSeeds;
+import net.minecraft.item.ItemSign;
+import net.minecraft.item.ItemSkull;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.item.ItemTool;
@@ -34,15 +45,21 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.Explosion;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.ISpecialArmor;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
+import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.fishing.Fish;
+import com.divinerpgextended.fishing.Zone;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 
@@ -73,7 +90,7 @@ public class Nightmare {
         return e != null && Realm.VETHEA.is(e.dimension);
     }
 
-    public static boolean inVetheaWorld(net.minecraft.world.World w) {
+    public static boolean inVetheaWorld(World w) {
         return w != null && Realm.VETHEA.is(w);
     }
 
@@ -102,7 +119,7 @@ public class Nightmare {
         }
         s.add(ModItems.nightmareDrill);
         s.add(ModItems.dreamItem);
-        s.add(Item.getItemFromBlock(com.divinerpgextended.registry.ModBlocks.vetheaTorch));
+        s.add(Item.getItemFromBlock(ModBlocks.vetheaTorch));
         for (String name : Config.vetheaWhitelist) {
             Object o = GameData.getItemRegistry().getObject(name.trim());
             if (o instanceof Item) s.add((Item) o);
@@ -117,7 +134,7 @@ public class Nightmare {
         if (i == ModItems.trinket) return ItemTrinket.of(s).vethean();
         if (i == ModItems.fish) {
             int m = s.getItemDamage();
-            return m >= 0 && m < Fish.values().length && Fish.values()[m].zone == com.divinerpgextended.fishing.Zone.DREAM;
+            return m >= 0 && m < Fish.values().length && Fish.values()[m].zone == Zone.DREAM;
         }
         return vethean().contains(i);
     }
@@ -127,9 +144,9 @@ public class Nightmare {
      * can be used for building like ordinary blocks.
      */
     public static boolean placer(Item i) {
-        return i instanceof net.minecraft.item.ItemBlock || i instanceof net.minecraft.item.ItemReed || i instanceof net.minecraft.item.ItemDoor
-            || i instanceof net.minecraft.item.ItemBed || i instanceof net.minecraft.item.ItemSign || i instanceof net.minecraft.item.ItemRedstone
-            || i instanceof net.minecraft.item.ItemSkull || i instanceof net.minecraft.item.ItemSeeds || i instanceof net.minecraft.item.ItemHangingEntity;
+        return i instanceof ItemBlock || i instanceof ItemReed || i instanceof ItemDoor
+            || i instanceof ItemBed || i instanceof ItemSign || i instanceof ItemRedstone
+            || i instanceof ItemSkull || i instanceof ItemSeeds || i instanceof ItemHangingEntity;
     }
 
     /**
@@ -269,7 +286,7 @@ public class Nightmare {
      * Explosion of a foreign item's projectile (rockets, grenades, fireballs from foreign weapons) in the dream before completion: does not
      * hurt dream mobs but heals them, does not break dream blocks.
      */
-    public static void onDetonate(net.minecraftforge.event.world.ExplosionEvent.Detonate e) {
+    public static void onDetonate(ExplosionEvent.Detonate e) {
         if (e.world.isRemote || !inVetheaWorld(e.world) || !Config.vetheaNightmare) return;
         EntityPlayer p = owner(e.explosion);
         if (p == null || !active(p) || vethean(p.getHeldItem())) return;
@@ -285,11 +302,11 @@ public class Nightmare {
     }
 
     /** Whose explosion: the projectile's thrower, the shooter, the igniter. */
-    static EntityPlayer owner(net.minecraft.world.Explosion x) {
+    static EntityPlayer owner(Explosion x) {
         Entity ex = x.exploder, o = null;
-        if (ex instanceof net.minecraft.entity.projectile.EntityThrowable) o = ((net.minecraft.entity.projectile.EntityThrowable) ex).getThrower();
-        else if (ex instanceof net.minecraft.entity.projectile.EntityArrow) o = ((net.minecraft.entity.projectile.EntityArrow) ex).shootingEntity;
-        else if (ex instanceof net.minecraft.entity.projectile.EntityFireball) o = ((net.minecraft.entity.projectile.EntityFireball) ex).shootingEntity;
+        if (ex instanceof EntityThrowable) o = ((EntityThrowable) ex).getThrower();
+        else if (ex instanceof EntityArrow) o = ((EntityArrow) ex).shootingEntity;
+        else if (ex instanceof EntityFireball) o = ((EntityFireball) ex).shootingEntity;
         else if (ex instanceof EntityPlayer) o = ex;
         if (o == null) o = x.getExplosivePlacedBy();
         return o instanceof EntityPlayer ? (EntityPlayer) o : null;
@@ -304,7 +321,7 @@ public class Nightmare {
     static void soothe(EntityPlayer p, EntityLivingBase t, float amount) {
         if (!(t instanceof EntityPlayer)) {
             t.heal(amount);
-            ((net.minecraft.world.WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height, t.posZ, 2, 0.3, 0.2, 0.3, 0);
+            ((WorldServer) p.worldObj).func_147487_a("heart", t.posX, t.posY + t.height, t.posZ, 2, 0.3, 0.2, 0.3, 0);
         }
         if (Trace.on(p)) Trace.note(p, "Nightmare: foreign weapon heals instead of damaging (" + amount + ")");
         hint(p, "weapon");
@@ -326,7 +343,7 @@ public class Nightmare {
         boolean dream = false;
         for (int slot = 0; slot < 4; slot++) {
             ItemStack a = p.inventory.armorInventory[slot];
-            if (a != null && a.getItem() instanceof net.minecraft.item.ItemArmor && vethean(a)) dream = true;
+            if (a != null && a.getItem() instanceof ItemArmor && vethean(a)) dream = true;
         }
         if (!dream) return;
         e.setCanceled(true);
@@ -411,7 +428,7 @@ public class Nightmare {
      * Called from InventoryPlayer.decrementAnimations instead of Item.onArmorTick ({@link com.divinerpgextended.asm.ArmorTickTransformer}):
      * in the dream before completion foreign armor does not tick - its potions, speed, flight and so on do not apply.
      */
-    public static void armorTick(Item i, net.minecraft.world.World w, EntityPlayer p, ItemStack s) {
+    public static void armorTick(Item i, World w, EntityPlayer p, ItemStack s) {
         if (active(p) && !vethean(s)) return;
         i.onArmorTick(w, p, s);
     }

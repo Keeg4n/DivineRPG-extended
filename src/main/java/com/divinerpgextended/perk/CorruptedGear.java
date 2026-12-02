@@ -13,6 +13,8 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
+import com.divinerpgextended.vethea.Nightmare;
+
 
 /**
  * Corrupted Divine items - items of darkness: corruption shards drop from the Grue (lives in the pitch dark of caves) and the Enthralled Dramcryx.
@@ -55,18 +57,18 @@ public class CorruptedGear {
 
     /** Eyes of the Grue: in the dark - night vision (without the particle icon), while you keep going. */
     public static boolean sight(EntityPlayer p) {
-        if (p.worldObj.isRemote || light(p) > DARK_MAX || com.divinerpgextended.vethea.Nightmare.active(p)) return false; // in the dream before completion the corruption is silent
+        if (p.worldObj.isRemote || light(p) > DARK_MAX || Nightmare.active(p)) return false; // in the dream before completion the corruption is silent
         p.addPotionEffect(new PotionEffect(Potion.nightVision.id, SIGHT_TICKS, 0, true));
         return true;
     }
 
     public static void onSpeed(PlayerEvent.BreakSpeed e) {
-        if (e.entityPlayer == null || !tool(held(e.entityPlayer)) || e.newSpeed <= 0 || com.divinerpgextended.vethea.Nightmare.active(e.entityPlayer)) return;
+        if (e.entityPlayer == null || !tool(held(e.entityPlayer)) || e.newSpeed <= 0 || Nightmare.active(e.entityPlayer)) return;
         e.newSpeed *= speed(light(e.entityPlayer));
     }
 
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (e.getPlayer() != null && !com.divinerpgextended.perk.Protection.probing && tool(held(e.getPlayer()))) sight(e.getPlayer());
+        if (e.getPlayer() != null && !Protection.probing && tool(held(e.getPlayer()))) sight(e.getPlayer());
     }
 
     public static void onAttack(LivingAttackEvent e) {

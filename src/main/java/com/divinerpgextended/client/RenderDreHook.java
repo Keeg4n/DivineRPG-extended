@@ -12,6 +12,7 @@ import net.minecraft.util.Vec3;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.fishing.EntityDreHook;
 import com.divinerpgextended.fishing.Rod;
 
@@ -60,7 +61,7 @@ public class RenderDreHook extends Render {
         if (p == null) return;
         float swing = MathHelper.sin(MathHelper.sqrt_float(p.getSwingProgress(pt)) * (float) Math.PI);
         // inverted in Dream Water: the screen is rotated by 180 - the hand on the screen is in the same place, so in the world it is opposite
-        boolean inv = com.divinerpgextended.block.BlockDreamWater.inverted(p);
+        boolean inv = BlockDreamWater.inverted(p);
         Vec3 v = inv ? Vec3.createVectorHelper(0.5, -0.03, 0.8) : Vec3.createVectorHelper(-0.5, 0.03, 0.8);
         v.rotateAroundX(-(p.prevRotationPitch + (p.rotationPitch - p.prevRotationPitch) * pt) * (float) Math.PI / 180.0F);
         v.rotateAroundY(-(p.prevRotationYaw + (p.rotationYaw - p.prevRotationYaw) * pt) * (float) Math.PI / 180.0F);

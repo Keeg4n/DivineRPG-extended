@@ -4,14 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
-import net.divinerpg.utils.config.ConfigurationHelper;
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.AyeracoHorde;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.twilight.Voxels;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -68,13 +73,13 @@ public class WorldGenOuterLairs implements IWorldGenerator {
      * The horde altar at the arena center. New aeries are built with it; in already built ones (before 0.99.96) it is placed by the player sweep
      * when someone is nearby. true - placed now.
      */
-    public static boolean keepAyeracoAltar(net.minecraft.entity.player.EntityPlayer p) {
+    public static boolean keepAyeracoAltar(EntityPlayer p) {
         World w = p.worldObj;
         if (!nearAerie(w, p.posX, p.posZ)) return false;
         int[] c = nearest(w.getSeed(), AYERACO, p.posX, p.posZ);
         int y = FLOOR[AYERACO] + 1;
-        if (!w.blockExists(c[0], y, c[2]) || w.getBlock(c[0], y, c[2]) == com.divinerpgextended.registry.ModBlocks.ayeracoAltar) return false;
-        w.setBlock(c[0], y, c[2], com.divinerpgextended.registry.ModBlocks.ayeracoAltar);
+        if (!w.blockExists(c[0], y, c[2]) || w.getBlock(c[0], y, c[2]) == ModBlocks.ayeracoAltar) return false;
+        w.setBlock(c[0], y, c[2], ModBlocks.ayeracoAltar);
         return true;
     }
 
@@ -215,8 +220,8 @@ public class WorldGenOuterLairs implements IWorldGenerator {
             if (type != AYERACO) { // both Nether lairs
                 s.clean(world, c[0], c[2], x0 - 16, z0 - 16, 48, FLOOR[type] + 1, WatcherVault.TUNNEL_Y + 12);
                 // lava and blood lakes (BoP Nether etc.) cut out the floor and walls of already finished pieces - restore
-                s.restore(world, c[0], c[2], x0 - 16, z0 - 16, 48, FLOOR[type] - 1, WatcherVault.TUNNEL_Y + 12, net.minecraft.init.Blocks.netherrack,
-                    net.minecraft.init.Blocks.soul_sand, net.minecraft.init.Blocks.gravel);
+                s.restore(world, c[0], c[2], x0 - 16, z0 - 16, 48, FLOOR[type] - 1, WatcherVault.TUNNEL_Y + 12, Blocks.netherrack,
+                    Blocks.soul_sand, Blocks.gravel);
             }
         }
     }
@@ -227,7 +232,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
      */
     public static class NoSpawns {
 
-        public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
+        public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
             if (e.world.isRemote) return;
             if (nearAerie(e.world, e.x, e.z)) {
                 e.setResult(cpw.mods.fml.common.eventhandler.Event.Result.DENY);
@@ -254,7 +259,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
         if (code >= CLAY_COLOR && code < CLAY_COLOR + 16) return Blocks.stained_hardened_clay;
         switch (code) {
             case BRICK: return Blocks.nether_brick;
-            case GLOW: return net.divinerpg.utils.blocks.VanillaBlocks.lamp1;
+            case GLOW: return VanillaBlocks.lamp1;
             case LAVA: return Blocks.lava;
             case OBSIDIAN: return Blocks.obsidian;
             case END_STONE: return Blocks.end_stone;
@@ -301,13 +306,13 @@ public class WorldGenOuterLairs implements IWorldGenerator {
 
         @Override
         protected boolean lit(Block b) {
-            return b == net.divinerpg.utils.blocks.VanillaBlocks.lamp1;
+            return b == VanillaBlocks.lamp1;
         }
 
         /** The Horde Altar is above the fire at the arena center. */
         @Override
         protected void decorate(World w, int cx, int cz, int x0, int z0) {
-            place(w, cx, cz, x0, z0, 0, FLOOR[AYERACO] + 1, 0, com.divinerpgextended.registry.ModBlocks.ayeracoAltar, 0);
+            place(w, cx, cz, x0, z0, 0, FLOOR[AYERACO] + 1, 0, ModBlocks.ayeracoAltar, 0);
         }
 
         @Override
@@ -351,17 +356,17 @@ public class WorldGenOuterLairs implements IWorldGenerator {
             }
             // (before 1.1.3 - obsidian teeth along the edge; now the woven rim of the nest, see nest())
             // horde pillar towers: obsidian with a spiral staircase around, on top a clay pillar of the color
-            for (com.divinerpgextended.boss.AyeracoHorde.Hue hue : com.divinerpgextended.boss.AyeracoHorde.Hue.values()) {
-                int[] pa = com.divinerpgextended.boss.AyeracoHorde.pillarAt(0, top, 0, hue);
+            for (AyeracoHorde.Hue hue : AyeracoHorde.Hue.values()) {
+                int[] pa = AyeracoHorde.pillarAt(0, top, 0, hue);
                 double px = dx - pa[0], pz = dz - pa[2], pr = Math.sqrt(px * px + pz * pz);
                 if (pr > 4.2) continue;
-                int lift = com.divinerpgextended.boss.AyeracoHorde.PILLAR_LIFT;
+                int lift = AyeracoHorde.PILLAR_LIFT;
                 for (int y = top + 1; y <= top + lift + 12; y++) put(col, y, AIR, 0);
                 if (pr < 2.6) {
                     for (int y = top + 1; y <= top + lift; y++) put(col, y, OBSIDIAN, 0);
                     if (pr < 0.5) {
-                        for (int y = pa[1]; y < pa[1] + com.divinerpgextended.boss.AyeracoHorde.PILLAR_H; y++) put(col, y, CLAY, hue.clay());
-                        put(col, pa[1] + com.divinerpgextended.boss.AyeracoHorde.PILLAR_H, GLOW, 0);
+                        for (int y = pa[1]; y < pa[1] + AyeracoHorde.PILLAR_H; y++) put(col, y, CLAY, hue.clay());
+                        put(col, pa[1] + AyeracoHorde.PILLAR_H, GLOW, 0);
                     }
                 } else if (pr < 4.0) {
                     // step: a turn of 8 blocks up
@@ -370,26 +375,26 @@ public class WorldGenOuterLairs implements IWorldGenerator {
                     for (int y = top + 1; y <= top + Math.min(step, lift); y++) put(col, y, END_STONE, 0);
                 }
             }
-            com.divinerpgextended.world.twilight.Voxels n = nest();
+            Voxels n = nest();
             if (n.has(dx, dz)) n.apply(dx, dz, col);
             return true;
         }
 
-        private static com.divinerpgextended.world.twilight.Voxels nest;
+        private static Voxels nest;
 
         /**
          * The nest (1.1.3), from the arena center: a woven rim of obsidian and quartz twigs on the ring 39..47 rising toward the edge (not
          * past the island edge and not on the towers), three obsidian talons around each horde pillar curving up and in, and a big egg of
          * quartz with spots of the tower's color beside each perch, off the arena. Heights are absolute (the arena floor is FLOOR).
          */
-        static synchronized com.divinerpgextended.world.twilight.Voxels nest() {
+        static synchronized Voxels nest() {
             if (nest != null) return nest;
-            com.divinerpgextended.world.twilight.Voxels v = new com.divinerpgextended.world.twilight.Voxels(
+            Voxels v = new Voxels(
                 code -> code >= CLAY_COLOR && code < CLAY_COLOR + 16 ? code - CLAY_COLOR : code == GLOW ? 8 : 0);
             int top = FLOOR[AYERACO];
-            com.divinerpgextended.boss.AyeracoHorde.Hue[] hues = com.divinerpgextended.boss.AyeracoHorde.Hue.values();
+            AyeracoHorde.Hue[] hues = AyeracoHorde.Hue.values();
             int[][] towers = new int[hues.length][];
-            for (int k = 0; k < hues.length; k++) towers[k] = com.divinerpgextended.boss.AyeracoHorde.pillarAt(0, top, 0, hues[k]);
+            for (int k = 0; k < hues.length; k++) towers[k] = AyeracoHorde.pillarAt(0, top, 0, hues[k]);
             Random rnd = new Random(7);
             for (int i = 0; i < 700; i++) { // the woven rim: chords between points of the ring
                 double a0 = rnd.nextDouble() * Math.PI * 2, a1 = a0 + (0.15 + rnd.nextDouble() * 0.3) * (rnd.nextBoolean() ? 1 : -1);
@@ -415,11 +420,11 @@ public class WorldGenOuterLairs implements IWorldGenerator {
                     double ca = a + c * Math.PI * 2 / 3;
                     for (int i = 0; i < 10; i++) {
                         double s = i / 9.0, rr = 2.6 - s * 1.6;
-                        int y = top + com.divinerpgextended.boss.AyeracoHorde.PILLAR_LIFT + 1 + (int) Math.round(s * 7);
+                        int y = top + AyeracoHorde.PILLAR_LIFT + 1 + (int) Math.round(s * 7);
                         v.put((int) Math.round(tx + Math.cos(ca) * rr), y, (int) Math.round(tz + Math.sin(ca) * rr), OBSIDIAN);
                     }
                 }
-                double ex = Math.cos(a + 0.21) * com.divinerpgextended.boss.AyeracoHorde.PILLAR_RING, ez = Math.sin(a + 0.21) * com.divinerpgextended.boss.AyeracoHorde.PILLAR_RING;
+                double ex = Math.cos(a + 0.21) * AyeracoHorde.PILLAR_RING, ez = Math.sin(a + 0.21) * AyeracoHorde.PILLAR_RING;
                 for (int x = (int) ex - 4; x <= (int) ex + 4; x++) for (int z = (int) ez - 4; z <= (int) ez + 4; z++) for (int y = 1; y <= 8; y++) {
                     double d = ((x - ex) / 2.6) * ((x - ex) / 2.6) + ((z - ez) / 2.6) * ((z - ez) / 2.6) + ((y - 4) / 3.6) * ((y - 4) / 3.6);
                     if (d <= 1) v.put(x, top + y, z, hash(x * 7 + y, z * 13 - y) % 4 == 0 ? CLAY_COLOR + hues[k].clay() : QUARTZ);

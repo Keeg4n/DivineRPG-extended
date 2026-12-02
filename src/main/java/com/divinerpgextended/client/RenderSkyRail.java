@@ -7,6 +7,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.divinerpgextended.block.BlockSkyBoostRail;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.block.SkyTrack;
 
@@ -36,7 +37,7 @@ public class RenderSkyRail implements ISimpleBlockRenderingHandler {
         ForgeDirection a, b; // texture: +u toward a, +v toward b
         boolean turn = false;
         // Arcana rails, like golden ones, do not bend: on a turn they are drawn straight along the first neighbor
-        if (links.length >= 2 && links[0] != links[1].getOpposite() && !(block instanceof com.divinerpgextended.block.BlockSkyBoostRail)) {
+        if (links.length >= 2 && links[0] != links[1].getOpposite() && !(block instanceof BlockSkyBoostRail)) {
             a = links[0];
             b = links[1];
             turn = true;

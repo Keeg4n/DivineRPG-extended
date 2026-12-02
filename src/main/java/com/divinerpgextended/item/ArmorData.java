@@ -7,17 +7,17 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.dummy.DummyGhost;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.world.ArmorTier;
-
-import net.minecraft.item.Item;
-
 import com.google.common.collect.MapMaker;
 
 /**
@@ -131,7 +131,7 @@ public final class ArmorData {
         String o = owner(stack);
         if (o == null) return true;
         if (p == null) return false;
-        if (p instanceof com.divinerpgextended.dummy.DummyGhost) return true; // a copy on a training dummy measures protection, the binding does not count
+        if (p instanceof DummyGhost) return true; // a copy on a training dummy measures protection, the binding does not count
         if (o.equals(uuid(p))) return true;
         return p.worldObj != null && p.worldObj.isRemote && p.getCommandSenderName().equals(ownerName(stack));
     }
@@ -268,7 +268,7 @@ public final class ArmorData {
         // R1 - the final sets ({@link ArmorCore}), the Wanderer is forged from them; elite realmite is just an improved R0
         if (ArmorCore.wornSet(player) != null) return 1;
         int best = 0;
-        for (ArmorTier t : ArmorTier.values()) if (com.divinerpgextended.gear.Gear.wears(player, t.donor)) best = Math.max(best, t.tier);
+        for (ArmorTier t : ArmorTier.values()) if (Gear.wears(player, t.donor)) best = Math.max(best, t.tier);
         return best;
     }
 

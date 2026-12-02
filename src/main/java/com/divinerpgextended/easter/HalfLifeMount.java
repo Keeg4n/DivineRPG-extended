@@ -19,6 +19,8 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.divinerpgextended.Config;
+
 /**
  * Easter egg sounds read from the player's own installed games, only from the Steam libraries listed in the halfLifePath
  * setting: the game files are not part of the mod and are not copied anywhere. Half-Life is a scattering of WAVs in valve/sound, Half-Life 2 is VPK archives
@@ -135,7 +137,7 @@ public final class HalfLifeMount {
      */
     public static List<File> libraries() {
         Set<File> roots = new LinkedHashSet<File>();
-        String custom = System.getProperty("dre.steamLibrary", com.divinerpgextended.Config.halfLifePath);
+        String custom = System.getProperty("dre.steamLibrary", Config.halfLifePath);
         if (custom != null && !custom.trim().isEmpty()) for (String s : custom.split(";")) roots.add(new File(s.trim()));
         List<File> out = new ArrayList<File>();
         for (File r : roots) {

@@ -2,6 +2,7 @@ package com.divinerpgextended.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraftforge.client.event.MouseEvent;
 
 import com.divinerpgextended.perk.AquatoothEffects;
 
@@ -33,7 +34,7 @@ public class MaulSwingClient {
     }
 
     @SubscribeEvent
-    public void onMouse(net.minecraftforge.client.event.MouseEvent e) {
+    public void onMouse(MouseEvent e) {
         if (!e.buttonstate || e.button < 0) return;
         KeyBinding atk = Minecraft.getMinecraft().gameSettings.keyBindAttack;
         if (e.button - 100 != atk.getKeyCode()) return;

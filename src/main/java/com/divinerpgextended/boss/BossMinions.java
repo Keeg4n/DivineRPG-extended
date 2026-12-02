@@ -3,12 +3,17 @@ package com.divinerpgextended.boss;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
 
 /**
@@ -60,10 +65,10 @@ public class BossMinions {
             && b.getClass().getName().startsWith("net.divinerpg.") ? b : null;
     }
 
-    public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onJoin(EntityJoinWorldEvent e) {
         EntityLivingBase b = turn;
         if (b == null || e.world.isRemote || b.worldObj != e.world || !(e.entity instanceof EntityLiving) || e.entity == b
-            || Boss.isBoss(e.entity) || e.entity instanceof net.minecraft.entity.player.EntityPlayer
+            || Boss.isBoss(e.entity) || e.entity instanceof EntityPlayer
             || isMinion(e.entity) || b.getHealth() <= 0 || e.entity.getDistanceSqToEntity(b) > 32 * 32) return;
         for (StackTraceElement f : new Throwable().getStackTrace()) // a spawner near the arena is not a minion
             if (f.getClassName().contains("MobSpawnerBaseLogic") || f.getClassName().contains("TileEntityMobSpawner")) return;
@@ -78,17 +83,17 @@ public class BossMinions {
     }
 
     /** Allies do not hurt each other (a stray minion shot at another minion) - and do not retaliate for it. */
-    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         if (!e.entityLiving.worldObj.isRemote && allies(e.entityLiving, e.source.getEntity())) e.setCanceled(true);
     }
 
     /** The target is an ally: reset. */
-    public static void onTarget(net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent e) {
+    public static void onTarget(LivingSetAttackTargetEvent e) {
         if (e.entityLiving.worldObj.isRemote || !allies(e.entityLiving, e.target)) return;
         if (e.entityLiving instanceof EntityLiving && ((EntityLiving) e.entityLiving).getAttackTarget() == e.target) ((EntityLiving) e.entityLiving).setAttackTarget(null);
         if (e.entityLiving.getAITarget() == e.target) e.entityLiving.setRevengeTarget(null);
-        if (e.entityLiving instanceof net.minecraft.entity.EntityCreature && ((net.minecraft.entity.EntityCreature) e.entityLiving).getEntityToAttack() == e.target)
-            ((net.minecraft.entity.EntityCreature) e.entityLiving).setTarget(null);
+        if (e.entityLiving instanceof EntityCreature && ((EntityCreature) e.entityLiving).getEntityToAttack() == e.target)
+            ((EntityCreature) e.entityLiving).setTarget(null);
     }
 
     public static void onDrops(LivingDropsEvent e) {

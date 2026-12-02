@@ -4,22 +4,65 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import net.divinerpg.entities.iceika.EntityFrostArcher;
+import net.divinerpg.entities.twilight.EntityApalachiaArcher;
+import net.divinerpg.entities.twilight.EntityEternalArcher;
+import net.divinerpg.entities.twilight.EntityMage;
+import net.divinerpg.entities.twilight.EntityMortumArcher;
+import net.divinerpg.entities.twilight.EntitySorcerer;
+import net.divinerpg.entities.twilight.EntitySunArcher;
 import net.divinerpg.entities.vanilla.projectile.EntityShooterBullet;
+import net.divinerpg.items.base.ItemProjectileShooter;
+import net.divinerpg.items.vanilla.ItemAnchor;
+import net.divinerpg.utils.events.Ticker;
 import net.divinerpg.utils.items.TwilightItemsWeapons;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIArrowAttack;
+import net.minecraft.entity.ai.EntityAITasks;
+import net.minecraft.entity.boss.IBossDisplayData;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.ArrowLooseEvent;
+import net.minecraftforge.event.entity.player.ArrowNockEvent;
+import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.boss.ArenaCalm;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.core.Net;
+import com.divinerpgextended.entity.EntityGreatCadillion;
+import com.divinerpgextended.entity.EntityGroveGuardian;
+import com.divinerpgextended.entity.EntityLairCrab;
+import com.divinerpgextended.entity.EntityWindLord;
+import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -90,7 +133,7 @@ public class RangedRoles {
      * Corrupted Cannon already fires several bullets by itself.
      */
     public static boolean cannon(Item i) {
-        if (!(i instanceof net.divinerpg.items.base.ItemProjectileShooter) || i instanceof net.divinerpg.items.vanilla.ItemAnchor) return false;
+        if (!(i instanceof ItemProjectileShooter) || i instanceof ItemAnchor) return false;
         if (i.getClass().getName().startsWith("net.divinerpg.items.vethea.")) return false;
         Object name = Item.itemRegistry.getNameForObject(i);
         return name != null && name.toString().toLowerCase().endsWith("cannon");
@@ -101,8 +144,8 @@ public class RangedRoles {
         return kind == BLITZ || kind == CANNON;
     }
 
-    public static boolean wears(EntityPlayer p, com.divinerpgextended.trinket.Trinket t) {
-        return com.divinerpgextended.accessory.Accessories.wears(p, t);
+    public static boolean wears(EntityPlayer p, Trinket t) {
+        return Accessories.wears(p, t);
     }
 
     /** Dust cartridge of phasers and blitzes: Divine sets it only for blitzes, a phaser gets the dust of the blitz of the same world. */
@@ -133,8 +176,8 @@ public class RangedRoles {
         return DUST.size();
     }
 
-    private static net.divinerpg.items.base.ItemProjectileShooter shooter(Item i) {
-        return (net.divinerpg.items.base.ItemProjectileShooter) i;
+    private static ItemProjectileShooter shooter(Item i) {
+        return (ItemProjectileShooter) i;
     }
 
     /** Phasers and blitzes do not break (uses = -1, like Divine blitzes); the blitz fires once per second and without Divine's sound - our own comes from {@link #onJoin}. */
@@ -156,7 +199,7 @@ public class RangedRoles {
      */
     static void fixCooldown(ItemStack held) {
         if (!held.hasTagCompound()) return;
-        if (held.getTagCompound().getLong(SHOOT_TIME) - net.divinerpg.utils.events.Ticker.tick > BLITZ_COOLDOWN) held.getTagCompound().setLong(SHOOT_TIME, 0);
+        if (held.getTagCompound().getLong(SHOOT_TIME) - Ticker.tick > BLITZ_COOLDOWN) held.getTagCompound().setLong(SHOOT_TIME, 0);
     }
 
     /** Dust cartridge of this phaser or blitz (null - not one of them). */
@@ -166,8 +209,8 @@ public class RangedRoles {
 
     /** Infinite ammo for a phaser and blitz: a Dust Pouch is worn or the weapon has Infinity. */
     public static boolean infiniteDust(EntityPlayer p, ItemStack held) {
-        return (p.worldObj.isRemote ? clientPouch : wears(p, com.divinerpgextended.trinket.Trinket.DUST_POUCH))
-            || net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(INFINITY, held) > 0;
+        return (p.worldObj.isRemote ? clientPouch : wears(p, Trinket.DUST_POUCH))
+            || EnchantmentHelper.getEnchantmentLevel(INFINITY, held) > 0;
     }
 
     /**
@@ -205,7 +248,7 @@ public class RangedRoles {
      * A blitz's pellets all hit one target: the invulnerability after a hit does not apply to them. But the knockback from five pellets
      * added up and blew even bosses off the arena - we remember the velocity before the first pellet and trim the knockback at the end of the tick.
      */
-    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+    public static void onAttack(LivingAttackEvent e) {
         EntityLivingBase v = e.entityLiving;
         if (v.worldObj.isRemote || !shotgun(kind(e.source.getSourceOfDamage()))) return;
         v.hurtResistantTime = 0;
@@ -218,11 +261,11 @@ public class RangedRoles {
     }
 
     static boolean boss(Entity e) {
-        return com.divinerpgextended.boss.Boss.isBoss(e);
+        return Boss.isBoss(e);
     }
 
     /** A world unloads: its pellets, slicers and knockback marks leave the lists (that world ticks no more). A step of WorldRules. */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         World w = e.world;
         BLITZ_SHOTS.removeIf(b -> b.worldObj == w);
         TOTEM_SHOTS.removeIf(b -> b.worldObj == w);
@@ -259,19 +302,19 @@ public class RangedRoles {
     public static final float QUIVER_CHANCE = 0.004F, QUIVER_LOOTING = 0.002F, QUIVER_MAX = 0.01F;
 
     /** Chance of this kind of quiver dropping from an ordinary shooter at this Looting. */
-    public static float dropChance(com.divinerpgextended.trinket.Trinket t, int looting) {
-        if (t == com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER) return Math.min(QUIVER_MAX, QUIVER_CHANCE + QUIVER_LOOTING * looting);
+    public static float dropChance(Trinket t, int looting) {
+        if (t == Trinket.ENDLESS_QUIVER) return Math.min(QUIVER_MAX, QUIVER_CHANCE + QUIVER_LOOTING * looting);
         return DROP_CHANCE + DROP_LOOTING * looting;
     }
 
     /** Which quiver drops from this mob (null - none). */
-    public static com.divinerpgextended.trinket.Trinket quiverOf(Entity e) {
-        if (e instanceof net.divinerpg.entities.twilight.EntityEternalArcher || e instanceof net.divinerpg.entities.twilight.EntityApalachiaArcher
-            || e instanceof net.divinerpg.entities.twilight.EntityMortumArcher
-            || e instanceof net.divinerpg.entities.twilight.EntitySunArcher || e instanceof net.divinerpg.entities.iceika.EntityFrostArcher)
-            return com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER; // Skythern and Twilight archers are descendants of the Apalachia archer
-        if (e instanceof net.divinerpg.entities.twilight.EntityMage) return com.divinerpgextended.trinket.Trinket.DUST_POUCH;
-        if (e instanceof net.divinerpg.entities.twilight.EntitySorcerer) return com.divinerpgextended.trinket.Trinket.SLICER_SLING;
+    public static Trinket quiverOf(Entity e) {
+        if (e instanceof EntityEternalArcher || e instanceof EntityApalachiaArcher
+            || e instanceof EntityMortumArcher
+            || e instanceof EntitySunArcher || e instanceof EntityFrostArcher)
+            return Trinket.ENDLESS_QUIVER; // Skythern and Twilight archers are descendants of the Apalachia archer
+        if (e instanceof EntityMage) return Trinket.DUST_POUCH;
+        if (e instanceof EntitySorcerer) return Trinket.SLICER_SLING;
         return null;
     }
 
@@ -279,34 +322,34 @@ public class RangedRoles {
      * Quivers are not craftable. The Endless Quiver drops from any monster killed by a player with the same chance
      * ({@link #dropChance}), the Eternal Archer always gives his; the dust pouch and the slicer sling - from mages and sorcerers.
      */
-    public static void onDrops(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+    public static void onDrops(LivingDropsEvent e) {
         if (e.entityLiving.worldObj.isRemote || !e.recentlyHit || !(e.source.getEntity() instanceof EntityPlayer)) return;
-        com.divinerpgextended.trinket.Trinket q = com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER, t = quiverOf(e.entityLiving);
-        boolean boss = e.entityLiving instanceof net.divinerpg.entities.twilight.EntityEternalArcher;
+        Trinket q = Trinket.ENDLESS_QUIVER, t = quiverOf(e.entityLiving);
+        boolean boss = e.entityLiving instanceof EntityEternalArcher;
         java.util.Random r = e.entityLiving.worldObj.rand;
-        if (boss || e.entityLiving instanceof net.minecraft.entity.monster.IMob && r.nextFloat() < dropChance(q, e.lootingLevel)) drop(e, q);
+        if (boss || e.entityLiving instanceof IMob && r.nextFloat() < dropChance(q, e.lootingLevel)) drop(e, q);
         if (t != null && t != q && r.nextFloat() < dropChance(t, e.lootingLevel)) drop(e, t);
     }
 
-    private static void drop(net.minecraftforge.event.entity.living.LivingDropsEvent e, com.divinerpgextended.trinket.Trinket t) {
-        e.drops.add(new net.minecraft.entity.item.EntityItem(e.entityLiving.worldObj, e.entityLiving.posX, e.entityLiving.posY + 0.5, e.entityLiving.posZ,
-            new ItemStack(com.divinerpgextended.registry.ModItems.trinket, 1, t.ordinal())));
+    private static void drop(LivingDropsEvent e, Trinket t) {
+        e.drops.add(new EntityItem(e.entityLiving.worldObj, e.entityLiving.posX, e.entityLiving.posY + 0.5, e.entityLiving.posZ,
+            new ItemStack(ModItems.trinket, 1, t.ordinal())));
     }
 
     /**
      * Phaser and blitz: on a click (before the shot) the weapon's cartridge is set for the player ({@link #arm}). The cartridge is then
      * taken first from the weapon's loaded ammo, then from the inventory: {@link AmmoShots} (later in the same event) fires such a shot itself.
      */
-    public static void onUse(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
-        if (e.world.isRemote || e.action == net.minecraftforge.event.entity.player.PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
+    public static void onUse(PlayerInteractEvent e) {
+        if (e.world.isRemote || e.action == PlayerInteractEvent.Action.LEFT_CLICK_BLOCK) return;
         EntityPlayer p = e.entityPlayer;
         ItemStack held = p.getHeldItem();
-        if (held == null || held.getItem() instanceof net.minecraft.item.ItemBow || p.capabilities.isCreativeMode) return;
+        if (held == null || held.getItem() instanceof ItemBow || p.capabilities.isCreativeMode) return;
         if (DUST.get(held.getItem()) != null) arm(p, held); // pouch or Infinity - dust is not needed
     }
 
     /** The weapon broke in hand - the loaded ammo is not lost but spills to the player. */
-    public static void onBreak(net.minecraftforge.event.entity.player.PlayerDestroyItemEvent e) {
+    public static void onBreak(PlayerDestroyItemEvent e) {
         if (!e.entityPlayer.worldObj.isRemote && e.original != null && Ammo.loaded(e.original) > 0) Ammo.spill(e.entityPlayer, e.original);
     }
 
@@ -322,7 +365,7 @@ public class RangedRoles {
     }
 
     private static boolean quiver(EntityPlayer p) {
-        return p.worldObj.isRemote ? clientQuiver : wears(p, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER);
+        return p.worldObj.isRemote ? clientQuiver : wears(p, Trinket.ENDLESS_QUIVER);
     }
 
     /**
@@ -348,14 +391,14 @@ public class RangedRoles {
             borrowed |= Ammo.borrowed(s);
         }
         Ammo.settle(p, storm, borrowed);
-        if (p.ticksExisted % 10 == 0 && p instanceof net.minecraft.entity.player.EntityPlayerMP) {
-            boolean q = wears(p, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER);
-            boolean pouch = wears(p, com.divinerpgextended.trinket.Trinket.DUST_POUCH);
-            boolean left = com.divinerpgextended.accessory.Accessories.of(p).leftovers();
+        if (p.ticksExisted % 10 == 0 && p instanceof EntityPlayerMP) {
+            boolean q = wears(p, Trinket.ENDLESS_QUIVER);
+            boolean pouch = wears(p, Trinket.DUST_POUCH);
+            boolean left = Accessories.of(p).leftovers();
             String sig = q + "/" + left + "/" + pouch;
             if (!sig.equals(QUIVER_SENT.get(p))) {
                 QUIVER_SENT.put(p, sig);
-                com.divinerpgextended.core.Net.CH.sendTo(new QuiverSync(q, left, pouch), (net.minecraft.entity.player.EntityPlayerMP) p);
+                Net.CH.sendTo(new QuiverSync(q, left, pouch), (EntityPlayerMP) p);
             }
         }
     }
@@ -393,33 +436,33 @@ public class RangedRoles {
         public cpw.mods.fml.common.network.simpleimpl.IMessage onMessage(QuiverSync msg, cpw.mods.fml.common.network.simpleimpl.MessageContext ctx) {
             clientQuiver = msg.on;
             clientPouch = msg.pouch;
-            com.divinerpgextended.accessory.Accessories.clientLeftovers = msg.leftovers;
+            Accessories.clientLeftovers = msg.leftovers;
             return null;
         }
     }
 
     public static final String TMP_INF = "dreTmpInfinity";
-    private static final int INFINITY = net.minecraft.enchantment.Enchantment.infinity.effectId;
+    private static final int INFINITY = Enchantment.infinity.effectId;
 
     /**
      * Quiver: a bow (vanilla and Divine) draws without arrows (both require an arrow even with Infinity - we draw
      * ourselves) and shoots as with Infinity - arrows are not needed and not spent.
      */
-    public static void onNock(net.minecraftforge.event.entity.player.ArrowNockEvent e) {
+    public static void onNock(ArrowNockEvent e) {
         if (e.result == null || !quiver(e.entityPlayer)) return;
         e.entityPlayer.setItemInUse(e.result, e.result.getMaxItemUseDuration());
         e.setCanceled(true);
     }
 
-    public static void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
+    public static void onLoose(ArrowLooseEvent e) {
         if (quiver(e.entityPlayer)) lendInfinity(e.entityPlayer, e.bow);
     }
 
     /** Put a temporary Infinity on the bow (removed when the bow is released). */
     public static void lendInfinity(EntityPlayer p, ItemStack bow) {
         if (bow == null || !quiver(p)) return;
-        if (net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(INFINITY, bow) > 0) return;
-        bow.addEnchantment(net.minecraft.enchantment.Enchantment.infinity, 1);
+        if (EnchantmentHelper.getEnchantmentLevel(INFINITY, bow) > 0) return;
+        bow.addEnchantment(Enchantment.infinity, 1);
         bow.getTagCompound().setBoolean(TMP_INF, true);
     }
 
@@ -427,7 +470,7 @@ public class RangedRoles {
     public static void returnInfinity(ItemStack bow) {
         if (!ItemData.getBoolean(bow, TMP_INF, false)) return;
         bow.getTagCompound().removeTag(TMP_INF);
-        net.minecraft.nbt.NBTTagList ench = bow.getEnchantmentTagList();
+        NBTTagList ench = bow.getEnchantmentTagList();
         if (ench != null) {
             for (int i = 0; i < ench.tagCount(); i++) if (ench.getCompoundTagAt(i).getShort("id") == INFINITY) {
                 ench.removeTag(i);
@@ -441,7 +484,7 @@ public class RangedRoles {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = e.player;
         // on a client only its own player lends Infinity (the server returns it within the same tick, others never get it)
-        if (p.worldObj.isRemote && p != com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer()) return;
+        if (p.worldObj.isRemote && p != DivineRPGExtended.proxy.clientPlayer()) return;
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             ItemStack s = inv[i];
@@ -452,9 +495,9 @@ public class RangedRoles {
 
     /** Arrows from the quiver are not picked back up (otherwise the quiver is an arrow farm). */
     public static void onArrow(EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.projectile.EntityArrow)) return;
-        net.minecraft.entity.projectile.EntityArrow a = (net.minecraft.entity.projectile.EntityArrow) e.entity;
-        if (a.shootingEntity instanceof EntityPlayer && wears((EntityPlayer) a.shootingEntity, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER)
+        if (e.world.isRemote || !(e.entity instanceof EntityArrow)) return;
+        EntityArrow a = (EntityArrow) e.entity;
+        if (a.shootingEntity instanceof EntityPlayer && wears((EntityPlayer) a.shootingEntity, Trinket.ENDLESS_QUIVER)
             && a.canBePickedUp == 1) a.canBePickedUp = 2;
     }
 
@@ -463,14 +506,14 @@ public class RangedRoles {
 
     /** The Frost Archer shoots like a skeleton - once per 1-2 seconds, not in a burst. */
     public static void onFrostArcher(EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.divinerpg.entities.iceika.EntityFrostArcher)) return;
-        net.divinerpg.entities.iceika.EntityFrostArcher a = (net.divinerpg.entities.iceika.EntityFrostArcher) e.entity;
+        if (e.world.isRemote || !(e.entity instanceof EntityFrostArcher)) return;
+        EntityFrostArcher a = (EntityFrostArcher) e.entity;
         for (Object o : new java.util.ArrayList<Object>(a.tasks.taskEntries)) {
-            net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry t = (net.minecraft.entity.ai.EntityAITasks.EntityAITaskEntry) o;
-            if (!(t.action instanceof net.minecraft.entity.ai.EntityAIArrowAttack)) continue;
+            EntityAITasks.EntityAITaskEntry t = (EntityAITasks.EntityAITaskEntry) o;
+            if (!(t.action instanceof EntityAIArrowAttack)) continue;
             a.tasks.removeTask(t.action);
-            a.tasks.addTask(t.priority, new net.minecraft.entity.ai.EntityAIArrowAttack(a,
-                a.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.movementSpeed).getBaseValue(), FROST_ARCHER_MIN, FROST_ARCHER_MAX, 10.0F));
+            a.tasks.addTask(t.priority, new EntityAIArrowAttack(a,
+                a.getEntityAttribute(SharedMonsterAttributes.movementSpeed).getBaseValue(), FROST_ARCHER_MIN, FROST_ARCHER_MAX, 10.0F));
         }
     }
 
@@ -481,8 +524,8 @@ public class RangedRoles {
     /** Boss minion (by summon tags). */
     public static boolean bossAdd(Entity e) {
         NBTTagCompound d = e.getEntityData();
-        return d.hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || d.hasKey(com.divinerpgextended.entity.EntityGreatCadillion.ADD_TAG) || d.hasKey(com.divinerpgextended.boss.MortumBosses.DEMON_ADD)
-            || d.hasKey(com.divinerpgextended.boss.ArenaCalm.KEEP) || d.hasKey(com.divinerpgextended.entity.EntityLairCrab.CARCINUS_ADD);
+        return d.hasKey(EntityGroveGuardian.ADD_TAG) || d.hasKey(EntityGreatCadillion.ADD_TAG) || d.hasKey(MortumBosses.DEMON_ADD)
+            || d.hasKey(ArenaCalm.KEEP) || d.hasKey(EntityLairCrab.CARCINUS_ADD);
     }
 
     public static void onJoin(EntityJoinWorldEvent e) {
@@ -500,7 +543,7 @@ public class RangedRoles {
         ItemStack held = pl.getHeldItem();
         int k = kind(held);
         if (k == 0) return;
-        if (k == SLICER && wears(pl, com.divinerpgextended.trinket.Trinket.SLICER_SLING) && !pl.capabilities.isCreativeMode) {
+        if (k == SLICER && wears(pl, Trinket.SLICER_SLING) && !pl.capabilities.isCreativeMode) {
             // sling: a thrown slicer returns to the hand (into a gathered stack too)
             ThrowStack.giveBack(pl, held);
         }
@@ -539,9 +582,9 @@ public class RangedRoles {
         }
         if (c == null) return null;
         // shooter: without it the copy hit the shooter himself (spawned inside him) and did not count as his shot
-        if (src instanceof net.minecraft.entity.projectile.EntityThrowable && c instanceof net.minecraft.entity.projectile.EntityThrowable) {
-            EntityLivingBase owner = ((net.minecraft.entity.projectile.EntityThrowable) src).getThrower();
-            if (owner != null) ((net.minecraft.entity.projectile.EntityThrowable) c).thrower = owner;
+        if (src instanceof EntityThrowable && c instanceof EntityThrowable) {
+            EntityLivingBase owner = ((EntityThrowable) src).getThrower();
+            if (owner != null) ((EntityThrowable) c).thrower = owner;
         }
         c.setPosition(x, y, z);
         c.motionX = mx;
@@ -556,16 +599,16 @@ public class RangedRoles {
     public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity b = e.source.getSourceOfDamage();
-        if (b instanceof net.minecraft.entity.projectile.EntityArrow && kind(b) == 0) {
-            Entity sh = ((net.minecraft.entity.projectile.EntityArrow) b).shootingEntity;
-            if (sh instanceof EntityPlayer && wears((EntityPlayer) sh, com.divinerpgextended.trinket.Trinket.ENDLESS_QUIVER)) e.ammount *= QUIVER_DMG;
+        if (b instanceof EntityArrow && kind(b) == 0) {
+            Entity sh = ((EntityArrow) b).shootingEntity;
+            if (sh instanceof EntityPlayer && wears((EntityPlayer) sh, Trinket.ENDLESS_QUIVER)) e.ammount *= QUIVER_DMG;
             return;
         }
         int k = kind(b);
         if (k == 0) return;
         EntityLivingBase owner = b instanceof EntityShooterBullet ? ((EntityShooterBullet) b).getThrower() : null;
-        boolean pouch = owner instanceof EntityPlayer && wears((EntityPlayer) owner, com.divinerpgextended.trinket.Trinket.DUST_POUCH);
-        boolean sling = owner instanceof EntityPlayer && wears((EntityPlayer) owner, com.divinerpgextended.trinket.Trinket.SLICER_SLING);
+        boolean pouch = owner instanceof EntityPlayer && wears((EntityPlayer) owner, Trinket.DUST_POUCH);
+        boolean sling = owner instanceof EntityPlayer && wears((EntityPlayer) owner, Trinket.SLICER_SLING);
         if (pouch && (k == BLITZ || k == PHASER)) e.ammount *= POUCH_DMG;
         EntityLivingBase victim = e.entityLiving;
         int gen = b.getEntityData().getInteger(GEN);
@@ -603,7 +646,7 @@ public class RangedRoles {
         double bd = r * r;
         for (Object o : from.worldObj.getEntitiesWithinAABB(EntityLiving.class, from.boundingBox.expand(r, r / 2, r))) {
             EntityLivingBase m = (EntityLivingBase) o;
-            if (m == from || !m.isEntityAlive() || !(m instanceof IMob || m instanceof net.minecraft.entity.boss.IBossDisplayData)) continue;
+            if (m == from || !m.isEntityAlive() || !(m instanceof IMob || m instanceof IBossDisplayData)) continue;
             double d = m.getDistanceSqToEntity(from);
             if (d < bd) {
                 bd = d;
@@ -631,10 +674,10 @@ public class RangedRoles {
                 continue;
             }
             for (int x = bx - 1; x <= bx + 1; x++) for (int y = by - 1; y <= by + 1; y++) for (int z = bz - 1; z <= bz + 1; z++) {
-                if (w.getBlock(x, y, z) != com.divinerpgextended.registry.ModBlocks.windTotem || w.getBlockMetadata(x, y, z) != 0) continue;
-                for (Object o : w.getEntitiesWithinAABB(com.divinerpgextended.entity.EntityWindLord.class,
-                    net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48))) {
-                    ((com.divinerpgextended.entity.EntityWindLord) o).remoteCharge(x, y, z);
+                if (w.getBlock(x, y, z) != ModBlocks.windTotem || w.getBlockMetadata(x, y, z) != 0) continue;
+                for (Object o : w.getEntitiesWithinAABB(EntityWindLord.class,
+                    AxisAlignedBB.getBoundingBox(x - 48, y - 32, z - 48, x + 48, y + 32, z + 48))) {
+                    ((EntityWindLord) o).remoteCharge(x, y, z);
                     break;
                 }
                 b.setDead();

@@ -3,6 +3,8 @@ package com.divinerpgextended.block;
 import java.util.List;
 import java.util.Random;
 
+import net.divinerpg.utils.items.ArcanaItems;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -11,17 +13,22 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-
-import com.divinerpgextended.DreUtil;
 
 /**
  * Locked Chest: Arcana chests for Divine keys (slime, ancient brick, soul stone, degraded brick) and twilight world
@@ -62,18 +69,18 @@ public class BlockLockedChest extends BlockContainer {
         }
 
         /** Kind of world reliquary. */
-        public static Kind of(com.divinerpgextended.world.twilight.TwilightWorld w) {
+        public static Kind of(TwilightWorld w) {
             return values()[EDEN.ordinal() + w.meta];
         }
 
         /** Key that opens it (null - no key item). */
         public ItemStack keyStack() {
             switch (this) {
-                case SLUDGE: return stack(net.divinerpg.utils.items.ArcanaItems.sludgeKey, 0);
-                case ANCIENT: return stack(net.divinerpg.utils.items.ArcanaItems.ancientKey, 0);
-                case SOUL: return stack(net.divinerpg.utils.items.ArcanaItems.soulKey, 0);
-                case DEGRADED: return stack(net.divinerpg.utils.items.ArcanaItems.degradedKey, 0);
-                default: return stack(com.divinerpgextended.registry.ModItems.worldKey, world());
+                case SLUDGE: return stack(ArcanaItems.sludgeKey, 0);
+                case ANCIENT: return stack(ArcanaItems.ancientKey, 0);
+                case SOUL: return stack(ArcanaItems.soulKey, 0);
+                case DEGRADED: return stack(ArcanaItems.degradedKey, 0);
+                default: return stack(ModItems.worldKey, world());
             }
         }
 
@@ -95,7 +102,7 @@ public class BlockLockedChest extends BlockContainer {
         setStepSound(soundTypeWood);
         setBlockBounds(0.0625F, 0.0F, 0.0625F, 0.9375F, 0.875F, 0.9375F);
         setBlockName("dre.lockedChest");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -177,9 +184,9 @@ public class BlockLockedChest extends BlockContainer {
     }
 
     /** Chest item: kind by meta, tooltip - which key opens it. */
-    public static class ItemLockedChest extends net.minecraft.item.ItemBlock {
+    public static class ItemLockedChest extends ItemBlock {
 
-        public ItemLockedChest(net.minecraft.block.Block b) {
+        public ItemLockedChest(Block b) {
             super(b);
             setHasSubtypes(true);
             setMaxDamage(0);
@@ -200,14 +207,14 @@ public class BlockLockedChest extends BlockContainer {
         @SuppressWarnings({ "rawtypes", "unchecked" })
         public void addInformation(ItemStack s, EntityPlayer p, List l, boolean adv) {
             ItemStack key = Kind.of(s.getItemDamage()).keyStack();
-            String name = key != null ? key.getDisplayName() : net.minecraft.util.StatCollector.translateToLocal("dre.chest.no_key");
-            l.add(EnumChatFormatting.GRAY + net.minecraft.util.StatCollector.translateToLocalFormatted("dre.tooltip.locked_chest", name));
-            l.add(EnumChatFormatting.DARK_GRAY + net.minecraft.util.StatCollector.translateToLocal("dre.tooltip.locked_chest_open"));
+            String name = key != null ? key.getDisplayName() : StatCollector.translateToLocal("dre.chest.no_key");
+            l.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.locked_chest", name));
+            l.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.tooltip.locked_chest_open"));
         }
     }
 
     @Override
-    public void breakBlock(World w, int x, int y, int z, net.minecraft.block.Block b, int meta) {
+    public void breakBlock(World w, int x, int y, int z, Block b, int meta) {
         TileEntity te = w.getTileEntity(x, y, z);
         if (te instanceof TileLockedChest) {
             TileLockedChest c = (TileLockedChest) te;

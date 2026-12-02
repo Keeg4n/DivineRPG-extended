@@ -3,6 +3,8 @@ package com.divinerpgextended.perk;
 import java.util.List;
 import java.util.Random;
 
+import net.divinerpg.entities.vanilla.projectile.EntityShooterBullet;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
@@ -24,6 +26,10 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
+
+import com.divinerpgextended.entity.mini.EntityMiniBoss;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 
 
 /**
@@ -61,15 +67,15 @@ public class Scythe {
     // ---------------- sets ----------------
 
     public static boolean jackSet(EntityPlayer p) {
-        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.JACK_O_MAN);
+        return Gear.wears(p, DivineSet.JACK_O_MAN);
     }
 
     public static boolean skelemanSet(EntityPlayer p) {
-        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.SKELEMAN);
+        return Gear.wears(p, DivineSet.SKELEMAN);
     }
 
     public static boolean reaperSet(EntityPlayer p) {
-        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.WITHER_REAPER);
+        return Gear.wears(p, DivineSet.WITHER_REAPER);
     }
 
     public static float fearChance(EntityPlayer p) {
@@ -77,7 +83,7 @@ public class Scythe {
     }
 
     static boolean boss(Entity e) {
-        return RangedRoles.boss(e) || e instanceof com.divinerpgextended.entity.mini.EntityMiniBoss;
+        return RangedRoles.boss(e) || e instanceof EntityMiniBoss;
     }
 
     private static long now(Entity e) {
@@ -88,11 +94,11 @@ public class Scythe {
 
     /** Divine's scythe is an EntityShooterBullet projectile; we tell it by the scythe in the thrower's hand. */
     public static void onJoin(EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.divinerpg.entities.vanilla.projectile.EntityShooterBullet)) return;
+        if (e.world.isRemote || !(e.entity instanceof EntityShooterBullet)) return;
         EntityLivingBase t = ((EntityThrowable) e.entity).getThrower();
         if (!(t instanceof EntityPlayer)) return;
         ItemStack h = t.getHeldItem();
-        if (h != null && h.getItem() == net.divinerpg.utils.items.VanillaItemsWeapons.scythe) e.entity.getEntityData().setBoolean(TAG, true);
+        if (h != null && h.getItem() == VanillaItemsWeapons.scythe) e.entity.getEntityData().setBoolean(TAG, true);
     }
 
     public static void onHurt(LivingHurtEvent e) {

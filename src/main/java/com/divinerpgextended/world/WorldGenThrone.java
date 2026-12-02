@@ -8,13 +8,15 @@ import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.ColumnStructure;
 import com.divinerpgextended.world.twilight.Voxels;
@@ -124,8 +126,8 @@ public class WorldGenThrone implements IWorldGenerator {
         /** What world generation replaced Throne blocks with: liquids and natural blocks of Iceika and the overworld. */
         static boolean natural(Block b) {
             if (b.getMaterial().isLiquid()) return true;
-            return b == net.divinerpg.utils.blocks.IceikaBlocks.frozenStone || b == net.divinerpg.utils.blocks.IceikaBlocks.frozenDirt
-                || b == net.divinerpg.utils.blocks.IceikaBlocks.frozenGrass || b == Blocks.stone || b == Blocks.dirt || b == Blocks.gravel
+            return b == IceikaBlocks.frozenStone || b == IceikaBlocks.frozenDirt
+                || b == IceikaBlocks.frozenGrass || b == Blocks.stone || b == Blocks.dirt || b == Blocks.gravel
                 || b == Blocks.snow;
         }
 
@@ -226,8 +228,8 @@ public class WorldGenThrone implements IWorldGenerator {
      * 15 - so zero first.
      */
     private static void spread(World w, int x, int y, int z) {
-        w.setLightValue(net.minecraft.world.EnumSkyBlock.Block, x, y, z, 0);
-        w.updateLightByType(net.minecraft.world.EnumSkyBlock.Block, x, y, z);
+        w.setLightValue(EnumSkyBlock.Block, x, y, z, 0);
+        w.updateLightByType(EnumSkyBlock.Block, x, y, z);
     }
 
     /** Finish the light of queued lamps around which the chunks already exist. */
@@ -262,7 +264,7 @@ public class WorldGenThrone implements IWorldGenerator {
      */
     public static class NoSpawns {
 
-        public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
+        public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
             if (!e.world.isRemote && shields(e.world, (int) Math.floor(e.x), (int) Math.floor(e.y), (int) Math.floor(e.z)))
                 e.setResult(cpw.mods.fml.common.eventhandler.Event.Result.DENY);
         }

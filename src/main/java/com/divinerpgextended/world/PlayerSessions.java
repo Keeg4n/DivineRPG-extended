@@ -1,8 +1,7 @@
 package com.divinerpgextended.world;
 
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-
 import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.Vatticus;
 import com.divinerpgextended.arcana.WarGeneral;
@@ -25,6 +24,7 @@ import com.divinerpgextended.world.twilight.Campfire;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
  * What the add-on does when a player logs in or out, respawns or changes dimension (server side), in order: within one priority the
@@ -42,7 +42,7 @@ public class PlayerSessions {
         WarGeneral.onLogin(e);
         DreAchievements.Handler.onLogin(e);
         DreamWaterWorlds.onLogin(e);
-        com.divinerpgextended.ServerBalance.onLogin(e);
+        ServerBalance.onLogin(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

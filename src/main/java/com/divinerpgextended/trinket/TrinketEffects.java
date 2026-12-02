@@ -1,6 +1,5 @@
 package com.divinerpgextended.trinket;
 
-import com.divinerpgextended.boss.Boss;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,9 +11,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
@@ -22,16 +21,20 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
-import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
-import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.WeaponOrigin;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.WorldWeather;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -46,7 +49,7 @@ public class TrinketEffects {
     private static final UUID PAULDRON = UUID.fromString("9c1e5a2d-3f47-4b8e-a6d1-5e2c7f9b0a13");
 
     public static boolean wears(EntityPlayer p, Trinket t) {
-        return com.divinerpgextended.accessory.Accessories.wears(p, t);
+        return Accessories.wears(p, t);
     }
 
     // ---------------- Before damage: evasion and immunities ----------------
@@ -73,7 +76,7 @@ public class TrinketEffects {
         Entity src = e.source.getEntity();
         boolean melee = src != null && e.source.getSourceOfDamage() == src && !e.source.isProjectile();
         // accessory bonuses apply only against mobs: players take only normal damage (PvP-disabled protected regions cannot be bypassed)
-        if (src instanceof EntityPlayer && !src.worldObj.isRemote && !(e.entityLiving instanceof EntityPlayer) && !com.divinerpgextended.perk.Protection.spare(src, e.entityLiving)) {
+        if (src instanceof EntityPlayer && !src.worldObj.isRemote && !(e.entityLiving instanceof EntityPlayer) && !Protection.spare(src, e.entityLiving)) {
             EntityPlayer p = (EntityPlayer) src;
             if (e.source.isProjectile() && wears(p, Trinket.BONE_RING)) {
                 e.ammount *= 1.2F;
@@ -156,9 +159,9 @@ public class TrinketEffects {
      * bow checks the arrows and the draw - a quick tap fired nothing and spent nothing, and the ring and Steady Hand returned an arrow for it.
      * Arrows of Infinity and the Endless Quiver are not spent and are not returned either.
      */
-    public static EntityPlayer realShot(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.projectile.EntityArrow)) return null;
-        net.minecraft.entity.projectile.EntityArrow a = (net.minecraft.entity.projectile.EntityArrow) e.entity;
+    public static EntityPlayer realShot(EntityJoinWorldEvent e) {
+        if (e.world.isRemote || !(e.entity instanceof EntityArrow)) return null;
+        EntityArrow a = (EntityArrow) e.entity;
         if (a.canBePickedUp != 1 || a.ticksExisted > 0 || !(a.shootingEntity instanceof EntityPlayer)) return null;
         EntityPlayer p = (EntityPlayer) a.shootingEntity;
         if (p.capabilities.isCreativeMode || wears(p, Trinket.ENDLESS_QUIVER)) return null;
@@ -166,7 +169,7 @@ public class TrinketEffects {
     }
 
     /** Bone ring: 25% chance that the arrow returns. */
-    public static void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
+    public static void onArrow(EntityJoinWorldEvent e) {
         EntityPlayer p = realShot(e);
         if (p == null || !wears(p, Trinket.BONE_RING)) return;
         if (p.worldObj.rand.nextFloat() < 0.25F) p.inventory.addItemStackToInventory(new ItemStack(Items.arrow));
@@ -219,7 +222,7 @@ public class TrinketEffects {
         if (wears(p, Trinket.PARASECTA_STING)) clear(p, Potion.poison);
         // Sun Halo: by day (the sun never sets in Eden) under open sky - half a heart every 2 s
         if (p.ticksExisted % SUN_HALO_TICKS == 0 && p.getHealth() < p.getMaxHealth() && wears(p, Trinket.SUN_HALO)
-            && (Realm.EDEN.is(p.dimension) || p.worldObj.isDaytime()) && com.divinerpgextended.world.twilight.WorldWeather.open(p)) p.heal(SUN_HALO_HEAL);
+            && (Realm.EDEN.is(p.dimension) || p.worldObj.isDaytime()) && WorldWeather.open(p)) p.heal(SUN_HALO_HEAL);
         if (p.ticksExisted % 600 == 0 && wears(p, Trinket.LICH_CROWN) && !p.isPotionActive(Potion.field_76444_x)) {
             p.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 600, 1, true)); // absorption: a shield of 4 hearts
             Trace.note(p, "Lich Crown: shield for 4 hearts");
@@ -257,7 +260,7 @@ public class TrinketEffects {
         List<EntityItem> items = p.worldObj.getEntitiesWithinAABB(EntityItem.class, p.boundingBox.expand(6, 3, 6));
         for (EntityItem it : items) {
             if (it.isDead || it.delayBeforeCanPickup > 0) continue;
-            if (!com.divinerpgextended.perk.Protection.mayFetch(p, it)) continue; // not out of someone else's region, not someone else's boss loot
+            if (!Protection.mayFetch(p, it)) continue; // not out of someone else's region, not someone else's boss loot
             double dx = p.posX - it.posX, dy = p.posY + 0.5 - it.posY, dz = p.posZ - it.posZ, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
             if (d < 0.5) continue;
             it.motionX = dx / d * 0.35;

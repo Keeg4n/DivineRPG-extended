@@ -18,6 +18,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.entity.EntitySafeLightning;
 import com.divinerpgextended.item.ItemSoulHarvest;
 import com.divinerpgextended.item.ItemStormBow;
 import com.divinerpgextended.registry.ModItems;
@@ -47,7 +48,7 @@ public class RelicEffects {
     }
 
     public static void bolt(World w, double x, double y, double z, Entity by) {
-        w.addWeatherEffect(new com.divinerpgextended.entity.EntitySafeLightning(w, x, y, z, by instanceof net.minecraft.entity.player.EntityPlayer ? (net.minecraft.entity.player.EntityPlayer) by : null)); // does not burn loot and does not ignite
+        w.addWeatherEffect(new EntitySafeLightning(w, x, y, z, by instanceof EntityPlayer ? (EntityPlayer) by : null)); // does not burn loot and does not ignite
     }
 
     private static boolean storm(Entity e) {

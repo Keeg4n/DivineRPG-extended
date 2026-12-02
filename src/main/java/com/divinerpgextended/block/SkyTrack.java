@@ -3,10 +3,15 @@ package com.divinerpgextended.block;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockRailBase;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import com.divinerpgextended.registry.ModBlocks;
 
 /**
  * Apalachia Cart path along the rails (overhead and floor - addon and old Divine): rail neighbors, inner corners-ramps
@@ -23,7 +28,7 @@ public final class SkyTrack {
 
     /** Floor rail: any (Apalachia, Arcana, vanilla and other mods') - the Apalachia Cart rides on ordinary rails too. */
     static boolean floor(Block b) {
-        return b instanceof net.minecraft.block.BlockRailBase;
+        return b instanceof BlockRailBase;
     }
 
     /**
@@ -31,22 +36,22 @@ public final class SkyTrack {
      * overhead one, Arcana rails into an Arcana overhead one; the others do not turn (otherwise a vanilla rail would break into an Apalachia rail).
      */
     public static Block rampOf(Block b) {
-        if (b == TwilightBlocks.apalachiaRails || b == com.divinerpgextended.registry.ModBlocks.apalachiaRail) return com.divinerpgextended.registry.ModBlocks.skyRail;
-        if (b == net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails) return com.divinerpgextended.registry.ModBlocks.skyBoostRail;
+        if (b == TwilightBlocks.apalachiaRails || b == ModBlocks.apalachiaRail) return ModBlocks.skyRail;
+        if (b == ArcanaBlocks.arcaniteRails) return ModBlocks.skyBoostRail;
         return null;
     }
 
     /** Whether the rail accelerates the Apalachia Cart: Arcana rails (floor and overhead) and powered golden ones. */
     public static boolean boost(IBlockAccess w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
-        return b instanceof BlockSkyBoostRail || b == net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails
-            || b == net.minecraft.init.Blocks.golden_rail && (w.getBlockMetadata(x, y, z) & 8) != 0;
+        return b instanceof BlockSkyBoostRail || b == ArcanaBlocks.arcaniteRails
+            || b == Blocks.golden_rail && (w.getBlockMetadata(x, y, z) & 8) != 0;
     }
 
     /** Floor rail shape (0-9, like vanilla): without the "powered" bit for Divine rails. */
     private static int shapeMeta(IBlockAccess w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
-        return b instanceof net.minecraft.block.BlockRailBase ? ((net.minecraft.block.BlockRailBase) b).getBasicRailMetadata(w, null, x, y, z) : 0;
+        return b instanceof BlockRailBase ? ((BlockRailBase) b).getBasicRailMetadata(w, null, x, y, z) : 0;
     }
 
     /** Rail support face: overhead - by meta, floor - the floor; not a rail - UNKNOWN. */

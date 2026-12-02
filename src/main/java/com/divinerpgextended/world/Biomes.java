@@ -2,6 +2,9 @@ package com.divinerpgextended.world;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenEnd;
+import net.minecraft.world.biome.BiomeGenHell;
+import net.minecraft.world.biome.BiomeGenJungle;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 
@@ -56,14 +59,14 @@ public final class Biomes {
     }
 
     public static boolean jungle(BiomeGenBase b) {
-        return b instanceof net.minecraft.world.biome.BiomeGenJungle || is(b, Type.JUNGLE);
+        return b instanceof BiomeGenJungle || is(b, Type.JUNGLE);
     }
 
     public static boolean nether(BiomeGenBase b) {
-        return b instanceof net.minecraft.world.biome.BiomeGenHell || is(b, Type.NETHER);
+        return b instanceof BiomeGenHell || is(b, Type.NETHER);
     }
 
     public static boolean end(BiomeGenBase b) {
-        return b instanceof net.minecraft.world.biome.BiomeGenEnd || is(b, Type.END);
+        return b instanceof BiomeGenEnd || is(b, Type.END);
     }
 }

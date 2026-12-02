@@ -6,6 +6,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.gear.DivineSet;
 
 /**
  * Wanderer armor core: the final set of the Overworld from which the first tier is forged. The set's property stays in the armor on
@@ -26,7 +27,7 @@ public enum ArmorCore {
 
     /** Set variants (End has colors): [variant][helmet, chestplate, leggings, boots]. */
     private Item[][] sets() {
-        return com.divinerpgextended.gear.DivineSet.valueOf(name()).variants();
+        return DivineSet.valueOf(name()).variants();
     }
 
     /** Set variants from outside (NEI): [variant][helmet, chestplate, leggings, boots]. */

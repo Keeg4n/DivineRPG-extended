@@ -12,6 +12,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.perk.FrostBite;
 
 import cpw.mods.fml.relauncher.Side;
@@ -64,7 +65,7 @@ public class FrostRender {
     }
 
     public static void onTooltip(ItemTooltipEvent e) {
-        if (e.itemStack == null || !FrostBite.iceWeapon(e.itemStack.getItem()) || !com.divinerpgextended.ServerBalance.iceFreeze) return;
+        if (e.itemStack == null || !FrostBite.iceWeapon(e.itemStack.getItem()) || !ServerBalance.iceFreeze) return;
         e.toolTip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("dre.tooltip.frost", FrostBite.FREEZE / 20F));
     }
 }

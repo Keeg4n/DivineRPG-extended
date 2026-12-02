@@ -4,11 +4,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -47,7 +49,7 @@ public final class ExplorerMaps {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setIntArray(TARGET, new int[] { x, z });
         map.setTagCompound(tag);
-        map.setStackDisplayName(net.minecraft.util.EnumChatFormatting.RESET + StatCollector.translateToLocal(name)); // without the italics of renamed ones
+        map.setStackDisplayName(EnumChatFormatting.RESET + StatCollector.translateToLocal(name)); // without the italics of renamed ones
         mark(d, x, z);
         if (!p.capabilities.isCreativeMode) consume(p, type);
         if (!p.inventory.addItemStackToInventory(map)) p.dropPlayerItemWithRandomChoice(map, false);
@@ -56,13 +58,13 @@ public final class ExplorerMaps {
 
     private static void consume(EntityPlayer p, int type) {
         ItemStack held = p.getHeldItem();
-        if (inClick && held != null && held.getItem() == com.divinerpgextended.registry.ModItems.lairMap && held.getItemDamage() == type) {
+        if (inClick && held != null && held.getItem() == ModItems.lairMap && held.getItemDamage() == type) {
             held.stackSize--; // the game itself will remove the empty stack after the click; the new map will go to another slot
             return;
         }
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
-            if (inv[i] == null || inv[i].getItem() != com.divinerpgextended.registry.ModItems.lairMap || inv[i].getItemDamage() != type) continue;
+            if (inv[i] == null || inv[i].getItem() != ModItems.lairMap || inv[i].getItemDamage() != type) continue;
             if (--inv[i].stackSize <= 0) inv[i] = null;
             return;
         }

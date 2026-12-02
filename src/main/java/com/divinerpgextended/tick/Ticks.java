@@ -1,9 +1,6 @@
 package com.divinerpgextended.tick;
 
-import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
-
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
@@ -56,10 +53,12 @@ import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.SkythernWinds;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.WorldWeather;
-import com.divinerpgextended.DivineRPGExtended;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
 
 /**
  * Every timed rule of the add-on in one place, in order: the player's tick (both sides), the world's and the server's. Both phases

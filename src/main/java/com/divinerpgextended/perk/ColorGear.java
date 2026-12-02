@@ -7,19 +7,29 @@ import java.util.UUID;
 
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityOwnable;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityTameable;
+import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemSword;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+
+import com.divinerpgextended.dummy.EntityTrainingDummy;
+import com.divinerpgextended.vethea.Nightmare;
 
 
 /**
@@ -87,13 +97,13 @@ public class ColorGear {
     }
 
     public static boolean isWeapon(ItemStack s) {
-        return s != null && s.getItem() instanceof net.minecraft.item.ItemSword;
+        return s != null && s.getItem() instanceof ItemSword;
     }
 
     /** How many worn pieces are of this color. */
     public static int pieces(EntityLivingBase e, Hue h) {
         // in the dream before completion the Overworld armor is silent (there is no Vethea armor among the colored ones)
-        if (e instanceof EntityPlayer && com.divinerpgextended.vethea.Nightmare.active((EntityPlayer) e)) return 0;
+        if (e instanceof EntityPlayer && Nightmare.active((EntityPlayer) e)) return 0;
         int n = 0;
         for (int i = 1; i <= 4; i++) if (hue(e.getEquipmentInSlot(i)) == h) n++;
         return n;
@@ -159,16 +169,16 @@ public class ColorGear {
      * counts as tamed even when its owner is offline (the owner is recorded in the pet), a horse - by its own tame flag.
      */
     static boolean sameKind(EntityLivingBase o, EntityLivingBase center) {
-        if (o instanceof EntityPlayer || o instanceof net.minecraft.entity.passive.EntityVillager) return false;
+        if (o instanceof EntityPlayer || o instanceof EntityVillager) return false;
         if (tamed(o)) return false;
-        return o instanceof net.minecraft.entity.monster.IMob == center instanceof net.minecraft.entity.monster.IMob;
+        return o instanceof IMob == center instanceof IMob;
     }
 
     static boolean tamed(EntityLivingBase o) {
-        if (o instanceof net.minecraft.entity.passive.EntityTameable && ((net.minecraft.entity.passive.EntityTameable) o).isTamed()) return true;
-        if (o instanceof net.minecraft.entity.passive.EntityHorse && ((net.minecraft.entity.passive.EntityHorse) o).isTame()) return true;
-        if (o instanceof net.minecraft.entity.IEntityOwnable) {
-            String id = ((net.minecraft.entity.IEntityOwnable) o).func_152113_b();
+        if (o instanceof EntityTameable && ((EntityTameable) o).isTamed()) return true;
+        if (o instanceof EntityHorse && ((EntityHorse) o).isTame()) return true;
+        if (o instanceof IEntityOwnable) {
+            String id = ((IEntityOwnable) o).func_152113_b();
             if (id != null && !id.isEmpty()) return true;
         }
         return false;
@@ -182,7 +192,7 @@ public class ColorGear {
         try {
             for (EntityLivingBase o : l) {
                 // dummy: the hit target is its ghost, a wave on the dummy itself would count one hit twice and break the window
-                if (o == center || o == p || o instanceof EntityPlayer || o instanceof com.divinerpgextended.dummy.EntityTrainingDummy || !o.isEntityAlive() || o.getDistanceToEntity(center) > WAVE_R + 1) continue;
+                if (o == center || o == p || o instanceof EntityPlayer || o instanceof EntityTrainingDummy || !o.isEntityAlive() || o.getDistanceToEntity(center) > WAVE_R + 1) continue;
                 if (!sameKind(o, center) || Protection.spare(p, o)) continue;
                 o.hurtResistantTime = 0;
                 double mx = o.motionX, my = o.motionY, mz = o.motionZ;
@@ -222,7 +232,7 @@ public class ColorGear {
         ItemStack held = p.getHeldItem();
         boolean bedrock = held != null && held.getItem() == VanillaItemsWeapons.bedrockSword;
         modifier(p.getEntityAttribute(SharedMonsterAttributes.knockbackResistance), BEDROCK, "dre.bedrock", bedrock ? 1 : 0, 0);
-        if (pieces(p, Hue.BLUE) == 4 && p.isInsideOfMaterial(net.minecraft.block.material.Material.water)) p.setAir(300);
+        if (pieces(p, Hue.BLUE) == 4 && p.isInsideOfMaterial(Material.water)) p.setAir(300);
         if (pieces(p, Hue.GREEN) == 4) {
             if (p.isPotionActive(Potion.poison)) p.removePotionEffect(Potion.poison.id);
             if (p.ticksExisted % REGEN_TICKS == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);

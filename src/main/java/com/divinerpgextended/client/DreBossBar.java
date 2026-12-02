@@ -9,11 +9,15 @@ import net.minecraftforge.client.event.RenderLivingEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.entity.EntityAncientDramcryx;
+import com.divinerpgextended.entity.EntityAncientGolem;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntityLichKing;
 import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.entity.EntityWarriorKing;
+import com.divinerpgextended.entity.EntityWindLord;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -55,10 +59,10 @@ public class DreBossBar {
         if (e instanceof EntitySnowGlacon) return "frost";
         if (e instanceof EntityFrostColossus) return "colossus";
         if (e instanceof EntityLichKing) return "lich";
-        if (e instanceof com.divinerpgextended.entity.EntityAncientGolem) return "golem";
-        if (e instanceof com.divinerpgextended.entity.EntityWarriorKing) return "king";
-        if (e instanceof com.divinerpgextended.entity.EntityWindLord) return "windlord";
-        if (e instanceof com.divinerpgextended.entity.EntityAncientDramcryx) return "dramcryx";
+        if (e instanceof EntityAncientGolem) return "golem";
+        if (e instanceof EntityWarriorKing) return "king";
+        if (e instanceof EntityWindLord) return "windlord";
+        if (e instanceof EntityAncientDramcryx) return "dramcryx";
         if (e instanceof EntityGreatCadillion) {
             String[] v = { "eden", "wildwood", "apalachia", "skythern" };
             return v[Math.max(0, Math.min(3, ((EntityGreatCadillion) e).getVariant()))];

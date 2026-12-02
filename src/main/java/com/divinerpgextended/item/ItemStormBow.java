@@ -2,11 +2,14 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.entities.base.EntityDivineArrow;
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
@@ -18,7 +21,11 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.perk.Ammo;
+import com.divinerpgextended.perk.RelicEffects;
+import com.divinerpgextended.world.twilight.WorldWeather;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -41,7 +48,7 @@ public class ItemStormBow extends ItemBow {
         setMaxDamage(0);
         setUnlocalizedName("dre.stormBow");
         setTextureName("divinerpgextended:storm_bow");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -51,13 +58,13 @@ public class ItemStormBow extends ItemBow {
 
     /** Divine's Wildwood arrows (no field - regular ones). */
     public static Item ammo() {
-        Item a = net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodArrow;
-        return a != null ? a : net.minecraft.init.Items.arrow;
+        Item a = TwilightItemsWeapons.wildwoodArrow;
+        return a != null ? a : Items.arrow;
     }
 
     /** Storm: a Wildwood downpour or regular rain. */
     public static boolean storm(World w) {
-        return com.divinerpgextended.world.twilight.WorldWeather.rain(w) || w.isRaining();
+        return WorldWeather.rain(w) || w.isRaining();
     }
 
     @Override
@@ -65,7 +72,7 @@ public class ItemStormBow extends ItemBow {
         ArrowNockEvent ev = new ArrowNockEvent(p, s);
         MinecraftForge.EVENT_BUS.post(ev);
         if (ev.isCanceled()) return ev.result;
-        if (p.capabilities.isCreativeMode || com.divinerpgextended.perk.Ammo.canShoot(p.inventory, ammo()) || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0)
+        if (p.capabilities.isCreativeMode || Ammo.canShoot(p.inventory, ammo()) || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0)
             p.setItemInUse(s, getMaxItemUseDuration(s));
         return s;
     }
@@ -78,12 +85,12 @@ public class ItemStormBow extends ItemBow {
         if (ev.isCanceled()) return;
         charge = ev.charge;
         boolean infinite = p.capabilities.isCreativeMode || EnchantmentHelper.getEnchantmentLevel(Enchantment.infinity.effectId, s) > 0;
-        if (!infinite && !com.divinerpgextended.perk.Ammo.canShoot(p.inventory, ammo())) return;
+        if (!infinite && !Ammo.canShoot(p.inventory, ammo())) return;
         float f = charge / 20.0F;
         f = (f * f + f * 2.0F) / 3.0F;
         if (f < 0.1F) return;
         if (f > 1.0F) f = 1.0F;
-        EntityArrow arrow = new net.divinerpg.entities.base.EntityDivineArrow(w, p, f * 2.0F, DMG_MIN, DMG_MAX, "wildwoodArrow");
+        EntityArrow arrow = new EntityDivineArrow(w, p, f * 2.0F, DMG_MIN, DMG_MAX, "wildwoodArrow");
         if (f == 1.0F) arrow.setIsCritical(true);
         int power = EnchantmentHelper.getEnchantmentLevel(Enchantment.power.effectId, s);
         if (power > 0) arrow.setDamage(arrow.getDamage() + power * 0.5D + 0.5D);
@@ -91,14 +98,14 @@ public class ItemStormBow extends ItemBow {
         if (punch > 0) arrow.setKnockbackStrength(punch);
         if (EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, s) > 0) arrow.setFire(100);
         if (infinite) arrow.canBePickedUp = 2;
-        else com.divinerpgextended.perk.Ammo.spendShot(p.inventory, ammo()); // first the bow's charge, then the inventory
+        else Ammo.spendShot(p.inventory, ammo()); // first the bow's charge, then the inventory
         int shots = ItemData.getInt(s, SHOTS, 0) + 1;
         ItemData.setInt(s, SHOTS, shots % 1000);
         if (storm(w) || shots % EVERY == 0) arrow.getEntityData().setBoolean(TAG, true);
         w.playSoundAtEntity(p, "random.bow", 1.0F, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
         if (!w.isRemote) {
             w.spawnEntityInWorld(arrow);
-            if (arrow.getEntityData().getBoolean(TAG)) com.divinerpgextended.perk.RelicEffects.track(arrow);
+            if (arrow.getEntityData().getBoolean(TAG)) RelicEffects.track(arrow);
         }
     }
 

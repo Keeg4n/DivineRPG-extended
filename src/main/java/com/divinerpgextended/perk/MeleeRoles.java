@@ -9,13 +9,20 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Potion;
+import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.vethea.Nightmare;
+import com.divinerpgextended.vethea.WeaponKind;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -68,7 +75,7 @@ public class MeleeRoles {
     }
 
     /** The subtypes' own sections of the config (melee.knife, melee.rapier...): read in preInit, after {@link Config}. */
-    public static void config(net.minecraftforge.common.config.Configuration cfg) {
+    public static void config(Configuration cfg) {
         for (Kind k : Kind.values()) {
             String c = "melee." + k.key();
             k.window = cfg.getInt("windowTicks", c, k.window, 0, 200,
@@ -125,23 +132,23 @@ public class MeleeRoles {
         if (s == null) return null;
         Kind k = KINDS.get(s.getItem());
         if (k != null) return k;
-        com.divinerpgextended.vethea.WeaponKind v = com.divinerpgextended.vethea.WeaponKind.ofItem(s);
-        if (v == com.divinerpgextended.vethea.WeaponKind.CLAW) return Kind.CLAW;
-        if (v == com.divinerpgextended.vethea.WeaponKind.HAMMER) return Kind.HAMMER;
-        if (v == com.divinerpgextended.vethea.WeaponKind.SWORD) return Kind.SWORD;
+        WeaponKind v = WeaponKind.ofItem(s);
+        if (v == WeaponKind.CLAW) return Kind.CLAW;
+        if (v == WeaponKind.HAMMER) return Kind.HAMMER;
+        if (v == WeaponKind.SWORD) return Kind.SWORD;
         WeaponOrigin o = WeaponOrigin.of(s);
         return o == WeaponOrigin.OVERWORLD || o == WeaponOrigin.NETHER ? Kind.SWORD : null;
     }
 
     /** Crit without a jump: the full Terran set, on the ground; like the regular crit - not mounted and not blind. In the Vethea nightmare foreign sets are silent. */
     static boolean terranCrit(EntityPlayer p) {
-        return p.onGround && p.ridingEntity == null && !p.isPotionActive(net.minecraft.potion.Potion.blindness)
-            && com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.TERRAN)
-            && !com.divinerpgextended.vethea.Nightmare.active(p);
+        return p.onGround && p.ridingEntity == null && !p.isPotionActive(Potion.blindness)
+            && Gear.wears(p, DivineSet.TERRAN)
+            && !Nightmare.active(p);
     }
 
     /** A world unloads: a swing mark left in it (a swing that dealt no damage) is dropped. A step of WorldRules. */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         if (striker != null && striker.worldObj == e.world || struck != null && struck.worldObj == e.world) {
             striker = null;
             struck = null;

@@ -12,6 +12,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.item.ToolInfo;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;
@@ -25,14 +27,14 @@ public class ItemWormShovel extends ItemSpade {
         super(ToolMaterial.IRON);
         setUnlocalizedName("dre.wormShovel");
         setTextureName("divinerpgextended:wormShovel");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
-        com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        ToolInfo.add(list, s, efficiencyOnProperMaterial);
         list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.tooltip.worm_shovel"));
     }
 

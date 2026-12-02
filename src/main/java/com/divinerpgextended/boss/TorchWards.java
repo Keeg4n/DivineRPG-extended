@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
+import net.divinerpg.blocks.base.BlockModTorch;
 import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
@@ -19,9 +20,10 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
+import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -42,7 +44,7 @@ public class TorchWards {
     private static final Map<Integer, Map<Long, Set<Long>>> TORCHES = new HashMap<Integer, Map<Long, Set<Long>>>();
 
     public static boolean isTorch(Block b) {
-        return b instanceof net.divinerpg.blocks.base.BlockModTorch || b instanceof BlockWorldTorch;
+        return b instanceof BlockModTorch || b instanceof BlockWorldTorch;
     }
 
     /** The dimension where the torch works (MIN_VALUE - nowhere). */
@@ -151,7 +153,7 @@ public class TorchWards {
     }
 
     public static void onBreak(BlockEvent.BreakEvent e) {
-        if (!e.world.isRemote && !com.divinerpgextended.perk.Protection.probing && isTorch(e.block)) remove(e.world, e.x, e.y, e.z);
+        if (!e.world.isRemote && !Protection.probing && isTorch(e.block)) remove(e.world, e.x, e.y, e.z);
     }
 
     public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {

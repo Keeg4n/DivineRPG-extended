@@ -5,15 +5,21 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraftforge.common.util.FakePlayer;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -37,7 +43,7 @@ public class EdenSun {
 
     /** How many times faster than normal this player heats up in the sun. */
     public static float rate(EntityPlayer p) {
-        if (com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.FROZEN) || com.divinerpgextended.accessory.Accessories.wears(p, com.divinerpgextended.trinket.Trinket.SUN_HALO)) return 0F;
+        if (Gear.wears(p, DivineSet.FROZEN) || Accessories.wears(p, Trinket.SUN_HALO)) return 0F;
         return PerkEffects.wearsFireArmor(p) || HomeArmor.wears(p, TwilightWorld.EDEN, false) || ArmorData.equippedTier(p) >= 2 || ArmorData.hasEquippedPerk(p, Perk.COLD_AURA) ? 0.5F : 1F;
     }
 
@@ -73,12 +79,12 @@ public class EdenSun {
         float was = heat(p);
         step(p);
         boolean weather = Realm.WILDWOOD.is(p.dimension) || Realm.APALACHIA.is(p.dimension);
-        if (!(p instanceof EntityPlayerMP) || p instanceof net.minecraftforge.common.util.FakePlayer || !(weather || Realm.EDEN.is(p.dimension) || was > 0))
+        if (!(p instanceof EntityPlayerMP) || p instanceof FakePlayer || !(weather || Realm.EDEN.is(p.dimension) || was > 0))
             return;
         float heat = heat(p);
         int phase = weather ? WorldWeather.get(p.worldObj).phase : WorldWeather.CALM;
         int[] last = SENT.get(p);
-        if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < com.divinerpgextended.DreUtil.SYNC_KEEP_ALIVE) return;
+        if (last != null && last[0] == Float.floatToIntBits(heat) && last[1] == phase && last[2] == p.dimension && p.ticksExisted - last[3] < DreUtil.SYNC_KEEP_ALIVE) return;
         SENT.put(p, new int[] { Float.floatToIntBits(heat), phase, p.dimension, p.ticksExisted });
         Net.CH.sendTo(new WorldStateMessage(heat, phase), (EntityPlayerMP) p);
     }

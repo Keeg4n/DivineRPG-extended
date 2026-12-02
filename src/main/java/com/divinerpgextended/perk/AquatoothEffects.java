@@ -15,6 +15,9 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.dummy.EntityTrainingDummy;
+
 
 /**
  * Aquatooth weapons and mauls (since 0.99.113, together with the Liopleurodon - a late boss):
@@ -44,8 +47,8 @@ public class AquatoothEffects {
     public static void postInit() {
         setDamage(VanillaItemsWeapons.aquatoothSword, SWORD_DAMAGE);
         setDamage(VanillaItemsWeapons.aquatoothMaul, MAUL_DAMAGE);
-        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.crabAnchor);
-        com.divinerpgextended.DreUtil.removeRecipes(VanillaItemsWeapons.liopleurodonAnchor);
+        DreUtil.removeRecipes(VanillaItemsWeapons.crabAnchor);
+        DreUtil.removeRecipes(VanillaItemsWeapons.liopleurodonAnchor);
     }
 
     static void setDamage(Item i, float d) {
@@ -96,7 +99,7 @@ public class AquatoothEffects {
         inWave = true;
         try {
             for (EntityLivingBase o : l) {
-                if (o == center || o == p || o instanceof EntityPlayer || o instanceof com.divinerpgextended.dummy.EntityTrainingDummy || !o.isEntityAlive()
+                if (o == center || o == p || o instanceof EntityPlayer || o instanceof EntityTrainingDummy || !o.isEntityAlive()
                     || o.getDistanceToEntity(center) > WAVE_R + 1) continue;
                 if (!ColorGear.sameKind(o, center) || Protection.spare(p, o)) continue;
                 o.hurtResistantTime = 0;

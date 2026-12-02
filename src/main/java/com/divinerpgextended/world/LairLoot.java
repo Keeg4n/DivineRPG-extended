@@ -18,6 +18,7 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 
 /**
  * Chests in boss burrows. The Carcinus burrow has ordinary chests: materials for the Kraken armor (ink sacs, kraken
@@ -49,7 +50,7 @@ public final class LairLoot {
             e(VanillaItemsOther.realmiteIngot, 2, 6, 8), e(Items.iron_ingot, 2, 5, 8), e(Items.gold_ingot, 1, 4, 5),
             e(Items.fish, 2, 5, 6), e(Items.diamond, 1, 2, 2), e(VanillaItemsOther.arlemiteIngot, 1, 2, 3),
             e(VanillaItemsWeapons.crabclawMaul, 1, 1, 1), e(ModItems.lairMap, 1, 1, 1, 2),
-            e(ModItems.trinket, com.divinerpgextended.trinket.Trinket.DEEP_SHELL.ordinal(), 1, 1, 2) };
+            e(ModItems.trinket, Trinket.DEEP_SHELL.ordinal(), 1, 1, 2) };
     }
 
     private static WeightedRandomChestContent[] snow() {
@@ -82,7 +83,7 @@ public final class LairLoot {
             e(IceikaItems.frossivence, 1, 1, 1), e(IceikaItems.icicleBow, 1, 1, 1), e(VanillaItemsArmor.frozenHelmet, 1, 1, 1),
             e(VanillaItemsArmor.frozenBody, 1, 1, 1), e(VanillaItemsArmor.frozenLegs, 1, 1, 1),
             e(VanillaItemsArmor.frozenBoots, 1, 1, 1), e(ModItems.rimePick, 1, 1, 1), e(ModItems.lairMap, 2, 1, 1, 2),
-            e(ModItems.trinket, com.divinerpgextended.trinket.Trinket.ETERNAL_ICE_RING.ordinal(), 1, 1, 1) };
+            e(ModItems.trinket, Trinket.ETERNAL_ICE_RING.ordinal(), 1, 1, 1) };
     }
 
     /** Sarcophagi of the Ancient Tomb: gold and gems, pharaoh bones, rare weapons and apples. */
@@ -93,7 +94,7 @@ public final class LairLoot {
             e(VanillaItemsOther.shadowCoins, 2, 6, 4), e(Items.golden_apple, 1, 1, 2), e(Items.golden_apple, 1, 1, 1, 1),
             e(VanillaItemsWeapons.sandslash, 1, 1, 2), e(Items.name_tag, 1, 1, 2), e(Items.saddle, 1, 1, 2),
             e(Items.golden_horse_armor, 1, 1, 1), e(ModItems.lairMap, 3, 1, 1, 1),
-            e(ModItems.trinket, com.divinerpgextended.trinket.Trinket.PHARAOH_ANKH.ordinal(), 1, 1, 1) };
+            e(ModItems.trinket, Trinket.PHARAOH_ANKH.ordinal(), 1, 1, 1) };
     }
 
     /** Add count stacks from the table to an already placed chest. */

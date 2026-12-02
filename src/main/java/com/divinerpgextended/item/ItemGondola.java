@@ -13,6 +13,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.entity.EntityGondola;
 
 import cpw.mods.fml.relauncher.Side;
@@ -25,7 +26,7 @@ public class ItemGondola extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.gondola");
         setTextureName("divinerpgextended:gondola");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

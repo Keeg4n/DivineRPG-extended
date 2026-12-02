@@ -11,7 +11,6 @@ import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.util.MathHelper;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -20,12 +19,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.entity.EntityAttractorPull;
+import com.divinerpgextended.entity.mini.EntityMiniBoss;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.Protection;
 
@@ -118,7 +119,7 @@ public class SeaWeapons {
     }
 
     private static boolean tall(EntityLivingBase t) {
-        return Boss.isBoss(t) || t instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || Boss.of(t) != null;
+        return Boss.isBoss(t) || t instanceof EntityMiniBoss || Boss.of(t) != null;
     }
 
     private static boolean pullable(EntityPlayer p, EntityLivingBase t) {

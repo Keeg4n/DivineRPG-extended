@@ -3,7 +3,10 @@ package com.divinerpgextended.entity;
 import java.util.List;
 
 import net.divinerpg.libs.Sounds;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityFlying;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
@@ -13,20 +16,27 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
-import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.BossDamage;
+import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
@@ -136,7 +146,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
         getNavigator().clearPathEntity();
         worldObj.playSoundAtEntity(this, "random.anvil_land", 1.5F, 0.5F);
         for (Object o : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(24, 12, 24))) {
-            ((EntityPlayer) o).addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.cadillion_stunned"));
+            ((EntityPlayer) o).addChatMessage(new ChatComponentTranslation("dre.chat.cadillion_stunned"));
         }
     }
 
@@ -172,7 +182,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
                 return;
             case CHARGE:
                 getNavigator().clearPathEntity();
-                int[] home = com.divinerpgextended.boss.LairSummons.home(this);
+                int[] home = LairSummons.home(this);
                 if (home != null) {
                     double nx = posX + chargeX * 2 - home[0] - 0.5, nz = posZ + chargeZ * 2 - home[2] - 0.5;
                     if (nx * nx + nz * nz > (home[3] - 1) * (home[3] - 1)) { // edge of the glade - it brakes instead of teleporting
@@ -188,7 +198,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
                 if (!chargeHit) {
                     for (Object o : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(0.6, 0.2, 0.6))) {
                         EntityPlayer p = (EntityPlayer) o;
-                        p.attackEntityFrom(net.minecraft.util.DamageSource.causeMobDamage(this),
+                        p.attackEntityFrom(DamageSource.causeMobDamage(this),
                             (float) getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue() * 1.6F);
                         p.motionX += chargeX * 1.2;
                         p.motionZ += chargeZ * 1.2;
@@ -221,17 +231,17 @@ public class EntityGreatCadillion extends EntityGroveBoss {
     /** Call mobs of its dimension: two nearby, if there are fewer living minions than {@link #MAX_ADDS}. */
     public int callAdds() {
         TwilightWorld tw = TwilightWorld.byMeta(getVariant());
-        Class<? extends net.minecraft.entity.EntityLiving>[] mobs = tw.surfaceMobs(); // the grove is open to the sky
-        Class<? extends net.minecraft.entity.EntityLiving> flyer = tw.flyer();
+        Class<? extends EntityLiving>[] mobs = tw.surfaceMobs(); // the grove is open to the sky
+        Class<? extends EntityLiving> flyer = tw.flyer();
         // we count only its own minions: there are plenty of regular dimension mobs in the grove anyway
         int alive = minionsAlive(ADD_TAG);
         int made = 0;
         for (int i = 0; i < 2 && alive + made < MAX_ADDS; i++) {
-            Class<? extends net.minecraft.entity.EntityLiving> kind = i == 0 && flyer != null ? flyer : mobs[rand.nextInt(mobs.length)];
-            net.minecraft.entity.EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+            Class<? extends EntityLiving> kind = i == 0 && flyer != null ? flyer : mobs[rand.nextInt(mobs.length)];
+            EntityLiving m = DreUtil.newEntity(kind, worldObj);
             if (m == null) continue; // the mob has no (World) constructor
             double a = rand.nextDouble() * Math.PI * 2;
-            boolean flies = m instanceof net.minecraft.entity.EntityFlying;
+            boolean flies = m instanceof EntityFlying;
             m.setLocationAndAngles(posX + Math.cos(a) * 6, posY + (flies ? 6 : 0.5), posZ + Math.sin(a) * 6, rand.nextFloat() * 360, 0);
             if (!flies && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
             addMinion(m, ADD_TAG);
@@ -240,7 +250,7 @@ public class EntityGreatCadillion extends EntityGroveBoss {
         if (made > 0) {
             worldObj.playSoundAtEntity(this, "mob.horse.angry", 2.0F, 0.4F);
             for (Object o : worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(30, 16, 30))) {
-                ((EntityPlayer) o).addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.cadillion_adds"));
+                ((EntityPlayer) o).addChatMessage(new ChatComponentTranslation("dre.chat.cadillion_adds"));
             }
             if (Trace.on(this)) Trace.note(this, "Cadillion summoned minions: " + made);
         }
@@ -248,14 +258,14 @@ public class EntityGreatCadillion extends EntityGroveBoss {
     }
 
     @Override
-    protected boolean hit(net.minecraft.util.DamageSource src, float amount) {
+    protected boolean hit(DamageSource src, float amount) {
         if (chargeState == STUNNED && !hornBroken && breaksHorn(src.getEntity())) {
             hornBroken = true;
             worldObj.playSoundAtEntity(this, "random.anvil_break", 2.0F, 0.6F);
-            ((WorldServer) worldObj).func_147487_a("blockcrack_" + net.minecraft.block.Block.getIdFromBlock(net.minecraft.init.Blocks.quartz_block) + "_0",
+            ((WorldServer) worldObj).func_147487_a("blockcrack_" + Block.getIdFromBlock(Blocks.quartz_block) + "_0",
                 posX, posY + height, posZ, 40, 0.6, 0.4, 0.6, 0.2);
             entityDropItem(new ItemStack(ModItems.twilightMaterial, 2,
-                com.divinerpgextended.world.twilight.TwilightMaterial.HORN_SHARD.ordinal()), height);
+                TwilightMaterial.HORN_SHARD.ordinal()), height);
             Trace.note(this, "Cadillion horn broken off");
             amount += getMaxHealth() * HORN_DAMAGE / 2; // below, it is doubled by the stun
         }
@@ -269,8 +279,8 @@ public class EntityGreatCadillion extends EntityGroveBoss {
     private boolean breaksHorn(Entity e) {
         if (world() != TwilightWorld.EDEN || !(e instanceof EntityPlayer)) return false;
         EntityPlayer p = (EntityPlayer) e;
-        return p.getHeldItem() != null && p.getHeldItem().getItem() instanceof net.minecraft.item.ItemPickaxe
-            && com.divinerpgextended.perk.HomeArmor.wears(p, com.divinerpgextended.world.twilight.TwilightWorld.EDEN, false);
+        return p.getHeldItem() != null && p.getHeldItem().getItem() instanceof ItemPickaxe
+            && HomeArmor.wears(p, TwilightWorld.EDEN, false);
     }
 
     @Override

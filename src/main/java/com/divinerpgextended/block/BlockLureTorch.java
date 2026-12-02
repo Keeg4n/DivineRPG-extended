@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.block.BlockTorch;
 import net.minecraft.block.ITileEntityProvider;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
@@ -14,9 +16,15 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.boss.ProgressSpawns;
+import com.divinerpgextended.client.TorchFX;
+import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -39,7 +47,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
         setStepSound(soundTypeWood);
         setBlockName("dre.lureTorch");
         setBlockTextureName("divinerpgextended:lure_torch" + (lit ? "_lit" : ""));
-        if (!lit) setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        if (!lit) setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -73,13 +81,13 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
     @Override
     public boolean onBlockActivated(World w, int x, int y, int z, EntityPlayer p, int side, float hx, float hy, float hz) {
         ItemStack held = p.getHeldItem();
-        if (held == null || held.getItem() != net.divinerpg.utils.items.ArcanaItems.arcanium) {
+        if (held == null || held.getItem() != ArcanaItems.arcanium) {
             if (!lit) return false;
             if (!w.isRemote) tellLeft(w, x, y, z, p);
             return true;
         }
         if (w.isRemote) return true;
-        if (!com.divinerpgextended.perk.Protection.canBuild(p, x, y, z)) return true; // someone else's torch in his region: it lures mobs to his base
+        if (!Protection.canBuild(p, x, y, z)) return true; // someone else's torch in his region: it lures mobs to his base
         int meta = w.getBlockMetadata(x, y, z);
         if (!lit) w.setBlock(x, y, z, ModBlocks.lureTorchLit, meta, 3);
         TileEntity te = w.getTileEntity(x, y, z);
@@ -103,7 +111,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
 
     static void tellLeft(World w, int x, int y, int z, EntityPlayer p) {
         long sec = left(w, x, y, z) / 20;
-        p.addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.chat.lure_left", String.format("%d:%02d", sec / 60, sec % 60)));
+        p.addChatMessage(new ChatComponentTranslation("dre.chat.lure_left", String.format("%d:%02d", sec / 60, sec % 60)));
     }
 
     /** Bubbles above the head (burning only). */
@@ -117,7 +125,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
         else if (meta == 2) { px += off; py += up; }
         else if (meta == 3) { pz -= off; py += up; }
         else if (meta == 4) { pz += off; py += up; }
-        com.divinerpgextended.client.TorchFX.bubbles(w, px, py, pz, r);
+        TorchFX.bubbles(w, px, py, pz, r);
     }
 
     /** Burning torch: until which tick it burns; calls Divine mobs. */
@@ -153,7 +161,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
     /** Divine mobs nearby (for the limit). */
     static int divineNear(World w, int x, int y, int z) {
         int n = 0;
-        for (Object o : w.getEntitiesWithinAABB(EntityLiving.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 32, y - 16, z - 32, x + 32, y + 16, z + 32)))
+        for (Object o : w.getEntitiesWithinAABB(EntityLiving.class, AxisAlignedBB.getBoundingBox(x - 32, y - 16, z - 32, x + 32, y + 16, z + 32)))
             if (o.getClass().getName().startsWith("net.divinerpg.")) n++;
         return n;
     }
@@ -176,13 +184,13 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
         for (int dy = -8; dy <= 8; dy++) {
             int sy = y + dy;
             if (!w.getBlock(sx, sy - 1, sz).getMaterial().isSolid() && pick.entityClass.getName().indexOf("Shark") < 0) continue;
-            if (!w.isAirBlock(sx, sy, sz) && w.getBlock(sx, sy, sz).getMaterial() != net.minecraft.block.material.Material.water) continue;
+            if (!w.isAirBlock(sx, sy, sz) && w.getBlock(sx, sy, sz).getMaterial() != Material.water) continue;
             try {
                 EntityLiving m = (EntityLiving) pick.entityClass.getConstructor(World.class).newInstance(w);
                 m.setLocationAndAngles(sx + 0.5, sy, sz + 0.5, r.nextFloat() * 360, 0);
                 if (!m.getCanSpawnHere()) continue;
                 // ranks: the torch does not call a mob that is out of story order for the players standing nearby (like natural spawn)
-                if (com.divinerpgextended.boss.ProgressSpawns.denied(w, m, m.posX, m.posZ)) return null;
+                if (ProgressSpawns.denied(w, m, m.posX, m.posZ)) return null;
                 w.spawnEntityInWorld(m);
                 m.onSpawnWithEgg(null);
                 return m;

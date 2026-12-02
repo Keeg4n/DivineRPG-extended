@@ -5,10 +5,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
@@ -88,17 +92,17 @@ public class NightmareHands {
      * A hit by a foreign weapon on a dream mob is stopped before the hit: the mob heals by the hit strength, and the weapon's properties on
      * hit (Divine special effects, lightning, Tinkers on-hit effects, addon perks) do not trigger.
      */
-    public static void onMelee(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+    public static void onMelee(AttackEntityEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote || !Nightmare.active(p) || !Nightmare.nativeTarget(e.target)) return;
         ItemStack h = p.getHeldItem();
         if (h == null || Nightmare.vethean(h)) return;
         if (!Nightmare.weapon(h) && !overrides(h.getItem(), ON_HIT, "onLeftClickEntity", "hitEntity", "func_77644_a")) return;
         e.setCanceled(true);
-        if (!(e.target instanceof net.minecraft.entity.EntityLivingBase)) return;
-        net.minecraft.entity.EntityLivingBase t = (net.minecraft.entity.EntityLivingBase) e.target;
-        float f = (float) p.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.attackDamage).getAttributeValue()
-            + net.minecraft.enchantment.EnchantmentHelper.getEnchantmentModifierLiving(p, t);
+        if (!(e.target instanceof EntityLivingBase)) return;
+        EntityLivingBase t = (EntityLivingBase) e.target;
+        float f = (float) p.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue()
+            + EnchantmentHelper.getEnchantmentModifierLiving(p, t);
         Nightmare.soothe(p, t, f);
     }
 

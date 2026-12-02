@@ -5,28 +5,44 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import net.divinerpg.entities.base.EntityHeatSeekingProjectile;
 import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.IceikaItems;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EntityDamageSource;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-
+import com.divinerpgextended.Config;
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.dummy.DummyGhost;
+import com.divinerpgextended.item.ArmorCrown;
+import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -88,11 +104,11 @@ public class ArcanaCombat {
         BASE.put(ArcanaItems.meriksMissile, 35F);
         BASE.put(ArcanaItems.arcaniteBlaster, 3F);
         BASE.put(ArcanaItems.generalsStaff, 16F);
-        OWN_DAMAGE.add(net.divinerpg.utils.items.VanillaItemsWeapons.maelstrom);
-        OWN_DAMAGE.add(net.divinerpg.utils.items.VanillaItemsWeapons.corruptedCannon);
-        OWN_DAMAGE.add(net.divinerpg.utils.items.VanillaItemsWeapons.ghastCannon);
-        OWN_DAMAGE.add(net.divinerpg.utils.items.IceikaItems.soundOfMusic);
-        OWN_DAMAGE.add(net.divinerpg.utils.items.IceikaItems.soundOfCarols);
+        OWN_DAMAGE.add(VanillaItemsWeapons.maelstrom);
+        OWN_DAMAGE.add(VanillaItemsWeapons.corruptedCannon);
+        OWN_DAMAGE.add(VanillaItemsWeapons.ghastCannon);
+        OWN_DAMAGE.add(IceikaItems.soundOfMusic);
+        OWN_DAMAGE.add(IceikaItems.soundOfCarols);
     }
 
     public static boolean isMage(Entity e) {
@@ -119,8 +135,8 @@ public class ArcanaCombat {
 
     /** R8 arcana Crown: arcane damage x{@link com.divinerpgextended.Config#crownArcanaDamage}. */
     public static float crown(EntityPlayer p) {
-        return p != null && com.divinerpgextended.item.ArmorData.equippedCrown(p) == com.divinerpgextended.item.ArmorCrown.ARCANA
-            ? com.divinerpgextended.Config.crownArcanaDamage : 1F;
+        return p != null && ArmorData.equippedCrown(p) == ArmorCrown.ARCANA
+            ? Config.crownArcanaDamage : 1F;
     }
 
     // ---------------- projectiles ----------------
@@ -191,27 +207,27 @@ public class ArcanaCombat {
     static final double AIM_RANGE = 32;
 
     /** Where the player is looking: the first creature on the ray, otherwise a block, otherwise a point at AIM_RANGE. */
-    static net.minecraft.util.Vec3 aimPoint(EntityPlayer p) {
+    static Vec3 aimPoint(EntityPlayer p) {
         long now = p.worldObj.getTotalWorldTime();
         Object[] c = AIM.get(p);
-        if (c != null && (Long) c[0] == now) return (net.minecraft.util.Vec3) c[1];
-        net.minecraft.util.Vec3 eye = net.minecraft.util.Vec3.createVectorHelper(p.posX, p.posY + p.getEyeHeight(), p.posZ);
-        net.minecraft.util.Vec3 look = p.getLookVec();
-        net.minecraft.util.Vec3 far = eye.addVector(look.xCoord * AIM_RANGE, look.yCoord * AIM_RANGE, look.zCoord * AIM_RANGE);
-        net.minecraft.util.MovingObjectPosition blk = p.worldObj.rayTraceBlocks(net.minecraft.util.Vec3.createVectorHelper(eye.xCoord, eye.yCoord, eye.zCoord),
-            net.minecraft.util.Vec3.createVectorHelper(far.xCoord, far.yCoord, far.zCoord));
+        if (c != null && (Long) c[0] == now) return (Vec3) c[1];
+        Vec3 eye = Vec3.createVectorHelper(p.posX, p.posY + p.getEyeHeight(), p.posZ);
+        Vec3 look = p.getLookVec();
+        Vec3 far = eye.addVector(look.xCoord * AIM_RANGE, look.yCoord * AIM_RANGE, look.zCoord * AIM_RANGE);
+        MovingObjectPosition blk = p.worldObj.rayTraceBlocks(Vec3.createVectorHelper(eye.xCoord, eye.yCoord, eye.zCoord),
+            Vec3.createVectorHelper(far.xCoord, far.yCoord, far.zCoord));
         double reach = blk != null && blk.hitVec != null ? blk.hitVec.distanceTo(eye) : AIM_RANGE;
-        net.minecraft.util.Vec3 best = blk != null && blk.hitVec != null ? blk.hitVec : far;
-        net.minecraft.util.AxisAlignedBB sweep = p.boundingBox.addCoord(look.xCoord * reach, look.yCoord * reach, look.zCoord * reach).expand(1, 1, 1);
+        Vec3 best = blk != null && blk.hitVec != null ? blk.hitVec : far;
+        AxisAlignedBB sweep = p.boundingBox.addCoord(look.xCoord * reach, look.yCoord * reach, look.zCoord * reach).expand(1, 1, 1);
         for (Object o : p.worldObj.getEntitiesWithinAABBExcludingEntity(p, sweep)) {
             Entity en = (Entity) o;
             if (!(en instanceof EntityLivingBase) || !en.canBeCollidedWith()) continue;
-            net.minecraft.util.MovingObjectPosition hit = en.boundingBox.expand(0.3, 0.3, 0.3).calculateIntercept(eye, far);
+            MovingObjectPosition hit = en.boundingBox.expand(0.3, 0.3, 0.3).calculateIntercept(eye, far);
             if (hit == null) continue;
             double d = hit.hitVec.distanceTo(eye);
             if (d < reach) {
                 reach = d;
-                best = net.minecraft.util.Vec3.createVectorHelper(en.posX, en.boundingBox.minY + en.height * 0.55, en.posZ);
+                best = Vec3.createVectorHelper(en.posX, en.boundingBox.minY + en.height * 0.55, en.posZ);
             }
         }
         AIM.put(p, new Object[] { now, best });
@@ -224,12 +240,12 @@ public class ArcanaCombat {
      * distance, and those that started in a nearby wall died at once. The bullet speed is the same; one that started in a block or behind an obstacle flies out from the eyes.
      */
     static void converge(EntityThrowable b, EntityPlayer p) {
-        net.minecraft.util.Vec3 aim = aimPoint(p);
-        boolean inBlock = b.worldObj.getBlock(net.minecraft.util.MathHelper.floor_double(b.posX), net.minecraft.util.MathHelper.floor_double(b.posY),
-            net.minecraft.util.MathHelper.floor_double(b.posZ)).getMaterial().blocksMovement();
+        Vec3 aim = aimPoint(p);
+        boolean inBlock = b.worldObj.getBlock(MathHelper.floor_double(b.posX), MathHelper.floor_double(b.posY),
+            MathHelper.floor_double(b.posZ)).getMaterial().blocksMovement();
         // in a wall or the path to the aim is blocked by a block - flies out from the eyes (from there to the aim it is clear)
-        if (inBlock || b.worldObj.rayTraceBlocks(net.minecraft.util.Vec3.createVectorHelper(b.posX, b.posY, b.posZ),
-            net.minecraft.util.Vec3.createVectorHelper(aim.xCoord, aim.yCoord, aim.zCoord)) != null) b.setPosition(p.posX, p.posY + p.getEyeHeight() - 0.1, p.posZ);
+        if (inBlock || b.worldObj.rayTraceBlocks(Vec3.createVectorHelper(b.posX, b.posY, b.posZ),
+            Vec3.createVectorHelper(aim.xCoord, aim.yCoord, aim.zCoord)) != null) b.setPosition(p.posX, p.posY + p.getEyeHeight() - 0.1, p.posZ);
         double dx = aim.xCoord - b.posX, dy = aim.yCoord - b.posY, dz = aim.zCoord - b.posZ, len = Math.sqrt(dx * dx + dy * dy + dz * dz);
         double v = Math.sqrt(b.motionX * b.motionX + b.motionY * b.motionY + b.motionZ * b.motionZ);
         if (len < 0.01 || v < 0.01) return;
@@ -243,8 +259,8 @@ public class ArcanaCombat {
      * Merik's missile near an Arcana boss immediately targets it (Divine takes the nearest living one and does not change the target while it is alive:
      * a minion or a partner nearby led the missile away). Dramix's invisibility does not hinder homing.
      */
-    public static net.minecraft.entity.Entity aimAtArcanaBoss(EntityThrowable missile) {
-        net.minecraft.entity.Entity best = null;
+    public static Entity aimAtArcanaBoss(EntityThrowable missile) {
+        Entity best = null;
         double bd = 50 * 50;
         for (Object o : missile.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, missile.boundingBox.expand(50, 50, 50))) {
             EntityLivingBase b = (EntityLivingBase) o;
@@ -255,8 +271,8 @@ public class ArcanaCombat {
                 best = b;
             }
         }
-        if (best == null || !(missile instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return null;
-        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) missile).target = best;
+        if (best == null || !(missile instanceof EntityHeatSeekingProjectile)) return null;
+        ((EntityHeatSeekingProjectile) missile).target = best;
         return best;
     }
 
@@ -341,8 +357,8 @@ public class ArcanaCombat {
      * the arcane hit goes to the dummy itself (before 0.99.120 it went to the copy, and the dummy showed one regular hit).
      */
     static void queueEdge(EntityLivingBase target, EntityPlayer p) {
-        if (target instanceof com.divinerpgextended.dummy.DummyGhost && ((com.divinerpgextended.dummy.DummyGhost) target).owner != null)
-            target = ((com.divinerpgextended.dummy.DummyGhost) target).owner;
+        if (target instanceof DummyGhost && ((DummyGhost) target).owner != null)
+            target = ((DummyGhost) target).owner;
         PENDING.add(new Object[] { target, p, SWORD_BONUS * ArcanaRules.stage(p) * crown(p) });
     }
 
@@ -351,7 +367,7 @@ public class ArcanaCombat {
     private static final java.util.List<Object[]> PENDING = new java.util.ArrayList<Object[]>();
 
     public static DamageSource arcaneSource(EntityPlayer p) {
-        return new net.minecraft.util.EntityDamageSource(ARCANE, p).setDamageBypassesArmor();
+        return new EntityDamageSource(ARCANE, p).setDamageBypassesArmor();
     }
 
     /**
@@ -359,7 +375,7 @@ public class ArcanaCombat {
      * Terra armor 2-3 times harder than a regular one; the arcana shield still takes its share first).
      */
     public static DamageSource arcaneSource(EntityPlayer p, Entity victim) {
-        return victim instanceof EntityPlayer ? new net.minecraft.util.EntityDamageSource(ARCANE, p) : arcaneSource(p);
+        return victim instanceof EntityPlayer ? new EntityDamageSource(ARCANE, p) : arcaneSource(p);
     }
 
     /** An arcane sword hit - no more often than once per {@link #EDGE_EVERY} ticks (on every click it removed the target's invulnerability and hit again). */
@@ -401,7 +417,7 @@ public class ArcanaCombat {
             if (t.isDead || t.getHealth() <= 0) continue;
             t.hurtResistantTime = 0;
             t.attackEntityFrom(arcaneSource(p, t), (Float) h[2]);
-            if (t.worldObj instanceof net.minecraft.world.WorldServer) ((net.minecraft.world.WorldServer) t.worldObj).func_147487_a("witchMagic", t.posX,
+            if (t.worldObj instanceof WorldServer) ((WorldServer) t.worldObj).func_147487_a("witchMagic", t.posX,
                 t.posY + t.height * 0.6, t.posZ, 12, t.width * 0.4, t.height * 0.3, t.width * 0.4, 0.05);
         }
     }
@@ -434,7 +450,7 @@ public class ArcanaCombat {
         if (tag != null && e.source.getEntity() instanceof EntityPlayer && e.source.getEntity() != p && (tag.hasKey(DMG) || tag.getBoolean(PIERCE)))
             e.ammount *= PVP_K;
         // the arcane hit is visible: purple sparks, like Arcana swords
-        if (p.worldObj instanceof net.minecraft.world.WorldServer) ((net.minecraft.world.WorldServer) p.worldObj).func_147487_a("witchMagic", p.posX,
+        if (p.worldObj instanceof WorldServer) ((WorldServer) p.worldObj).func_147487_a("witchMagic", p.posX,
             p.posY + p.height * 0.6, p.posZ, 12, p.width * 0.4, p.height * 0.3, p.width * 0.4, 0.05);
         float before = e.ammount;
         e.ammount = ArcanaRules.absorb(p, e.ammount);
@@ -453,8 +469,8 @@ public class ArcanaCombat {
         if (!isMage(e.entityLiving) || !e.recentlyHit || e.entityLiving.worldObj.isRemote) return;
         int meta = ItemMageStaff.metaOf(e.entityLiving);
         if (meta < 0 || e.entityLiving.worldObj.rand.nextFloat() >= 0.04F + 0.01F * e.lootingLevel) return;
-        e.drops.add(new net.minecraft.entity.item.EntityItem(e.entityLiving.worldObj, e.entityLiving.posX, e.entityLiving.posY, e.entityLiving.posZ,
-            new ItemStack(com.divinerpgextended.registry.ModItems.mageStaff, 1, meta)));
+        e.drops.add(new EntityItem(e.entityLiving.worldObj, e.entityLiving.posX, e.entityLiving.posY, e.entityLiving.posZ,
+            new ItemStack(ModItems.mageStaff, 1, meta)));
     }
 
     // ---------------- bar recovery and saving ----------------
@@ -474,7 +490,7 @@ public class ArcanaCombat {
         if (mult > 0) {
             h.regenDelay = 0;
             if (h.getBarValue() < max) h.forceRegen(mult - 1);
-        } else if (h.regenDelay == 0 && h.getBarValue() < max && com.divinerpgextended.accessory.Accessories.wears(p, com.divinerpgextended.trinket.Trinket.CLARITY_CRYSTAL)) {
+        } else if (h.regenDelay == 0 && h.getBarValue() < max && Accessories.wears(p, Trinket.CLARITY_CRYSTAL)) {
             h.forceRegen(0.5F);
         }
     }
@@ -491,7 +507,7 @@ public class ArcanaCombat {
     }
 
     /** Death removes potion effects. */
-    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (e.entityLiving instanceof EntityPlayer && !e.entityLiving.worldObj.isRemote) ArcaneEffects.clear((EntityPlayer) e.entityLiving);
     }
 }

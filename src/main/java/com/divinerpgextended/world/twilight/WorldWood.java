@@ -1,5 +1,8 @@
 package com.divinerpgextended.world.twilight;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
+import net.divinerpg.utils.blocks.IceikaBlocks;
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 
 /**
@@ -16,9 +19,9 @@ public enum WorldWood {
 
     public Block planks() {
         switch (this) {
-            case DIVINE: return net.divinerpg.utils.blocks.VanillaBlocks.divinePlanks;
-            case FROZEN: return net.divinerpg.utils.blocks.IceikaBlocks.frozenPlanks;
-            case EUCALYPTUS: return net.divinerpg.utils.blocks.ArcanaBlocks.eucalyptusPlank;
+            case DIVINE: return VanillaBlocks.divinePlanks;
+            case FROZEN: return IceikaBlocks.frozenPlanks;
+            case EUCALYPTUS: return ArcanaBlocks.eucalyptusPlank;
             default: return twilight().planks();
         }
     }

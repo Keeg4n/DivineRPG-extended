@@ -5,13 +5,17 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import net.divinerpg.entities.base.EntityHeatSeekingProjectile;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.perk.FrostBite;
 import com.divinerpgextended.perk.Protection;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -88,8 +92,8 @@ public class ArcaneHoming {
     }
 
     static void setDivineTarget(EntityThrowable t, Entity target) {
-        if (target == null || !(t instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return;
-        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) t).target = target;
+        if (target == null || !(t instanceof EntityHeatSeekingProjectile)) return;
+        ((EntityHeatSeekingProjectile) t).target = target;
     }
 
     private static boolean alive(Entity e) {
@@ -103,7 +107,7 @@ public class ArcaneHoming {
 
     /** A world unloads: projectiles in it and ones homing on a target in it leave the list. A step of WorldRules. */
     @SuppressWarnings("unchecked")
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         LIVE.removeIf(h -> {
             EntityThrowable t = ((WeakReference<EntityThrowable>) h[0]).get();
             return t == null || t.worldObj == e.world || h[2] != null && ((Entity) h[2]).worldObj == e.world;
@@ -162,7 +166,7 @@ public class ArcaneHoming {
         double bd = STAR_R * STAR_R;
         for (Object o : t.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, t.boundingBox.expand(STAR_R, 16, STAR_R).offset(0, -12, 0))) {
             EntityLivingBase m = (EntityLivingBase) o;
-            if (!m.isEntityAlive() || !(m instanceof net.minecraft.entity.monster.IMob) || !mayHit(owner, m) || m.posY > t.posY) continue;
+            if (!m.isEntityAlive() || !(m instanceof IMob) || !mayHit(owner, m) || m.posY > t.posY) continue;
             double dx = m.posX - t.posX, dz = m.posZ - t.posZ, d = dx * dx + dz * dz;
             if (d < bd) {
                 bd = d;
@@ -177,8 +181,8 @@ public class ArcaneHoming {
         long now = t.worldObj.getTotalWorldTime();
         for (Object o : t.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, t.boundingBox.expand(ICE_R, ICE_R, ICE_R))) {
             EntityLivingBase v = (EntityLivingBase) o;
-            if (v.isEntityAlive() && v instanceof net.minecraft.entity.monster.IMob && (owner == null || mayHit(owner, v)))
-                com.divinerpgextended.perk.FrostBite.freezeNow(v, now);
+            if (v.isEntityAlive() && v instanceof IMob && (owner == null || mayHit(owner, v)))
+                FrostBite.freezeNow(v, now);
         }
     }
 
@@ -189,7 +193,7 @@ public class ArcaneHoming {
         for (Object o : t.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, t.boundingBox.expand(GRENADE_R, GRENADE_R, GRENADE_R))) {
             EntityLivingBase v = (EntityLivingBase) o;
             if (!v.isEntityAlive() || !mayHit(owner, v) || v.getDistanceToEntity(t) > GRENADE_R + v.width / 2) continue;
-            if (!(v instanceof net.minecraft.entity.monster.IMob) && !(v instanceof EntityPlayer) && Protection.spare(owner, v)) continue; // we do not touch peaceful ones in a claim
+            if (!(v instanceof IMob) && !(v instanceof EntityPlayer) && Protection.spare(owner, v)) continue; // we do not touch peaceful ones in a claim
             v.hurtResistantTime = 0; // the grenade explosion has just hit - the arcane hit is separate
             v.attackEntityFrom(ArcanaCombat.arcaneSource(owner, v), dmg);
         }

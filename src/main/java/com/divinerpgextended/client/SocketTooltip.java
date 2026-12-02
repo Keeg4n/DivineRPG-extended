@@ -2,8 +2,12 @@ package com.divinerpgextended.client;
 
 import java.util.List;
 
+import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.VanillaItemsArmor;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
@@ -11,8 +15,12 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.accessory.Sockets;
+import com.divinerpgextended.magic.ArcanaRules;
+import com.divinerpgextended.magic.ArcaneSummons;
 import com.divinerpgextended.perk.Ammo;
+import com.divinerpgextended.perk.Scythe;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -30,14 +38,14 @@ public class SocketTooltip {
             for (ItemStack a : in) e.toolTip.add(EnumChatFormatting.LIGHT_PURPLE + " - " + a.getDisplayName());
             if (in.isEmpty()) e.toolTip.add(EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.sockets.empty"));
         }
-        if (s.getItem() == net.divinerpg.utils.items.VanillaItemsArmor.jungleHelmet || s.getItem() == net.divinerpg.utils.items.VanillaItemsArmor.jungleBody
-            || s.getItem() == net.divinerpg.utils.items.VanillaItemsArmor.jungleLegs || s.getItem() == net.divinerpg.utils.items.VanillaItemsArmor.jungleBoots)
-            e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.jungle_set", ColorTooltip.decimal("0.#", com.divinerpgextended.ServerBalance.jungleDebuffSpeed)));
-        if (s.getItem() == net.divinerpg.utils.items.ArcanaItems.kormaHelmet || s.getItem() == net.divinerpg.utils.items.ArcanaItems.kormaBody
-            || s.getItem() == net.divinerpg.utils.items.ArcanaItems.kormaLegs || s.getItem() == net.divinerpg.utils.items.ArcanaItems.kormaBoots)
-            e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.korma_set", (int) com.divinerpgextended.magic.ArcanaRules.KORMA_MAX,
-                Math.round((1 - com.divinerpgextended.magic.ArcanaRules.KORMA_DISCOUNT) * 100), com.divinerpgextended.magic.ArcaneSummons.CAP_KORMA));
-        if (s.getItem() == net.divinerpg.utils.items.VanillaItemsWeapons.scythe) scythe(e);
+        if (s.getItem() == VanillaItemsArmor.jungleHelmet || s.getItem() == VanillaItemsArmor.jungleBody
+            || s.getItem() == VanillaItemsArmor.jungleLegs || s.getItem() == VanillaItemsArmor.jungleBoots)
+            e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.jungle_set", ColorTooltip.decimal("0.#", ServerBalance.jungleDebuffSpeed)));
+        if (s.getItem() == ArcanaItems.kormaHelmet || s.getItem() == ArcanaItems.kormaBody
+            || s.getItem() == ArcanaItems.kormaLegs || s.getItem() == ArcanaItems.kormaBoots)
+            e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.korma_set", (int) ArcanaRules.KORMA_MAX,
+                Math.round((1 - ArcanaRules.KORMA_DISCOUNT) * 100), ArcaneSummons.CAP_KORMA));
+        if (s.getItem() == VanillaItemsWeapons.scythe) scythe(e);
         Item ammo = Ammo.of(s);
         if (ammo != null) {
             int n = Ammo.loaded(s);
@@ -50,14 +58,14 @@ public class SocketTooltip {
     }
 
     private static void scythe(ItemTooltipEvent e) {
-        net.minecraft.entity.player.EntityPlayer p = e.entityPlayer;
-        e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.scythe.fear", pct(com.divinerpgextended.perk.Scythe.FEAR_CHANCE),
-            pct(com.divinerpgextended.perk.Scythe.FEAR_CHANCE_JACK), com.divinerpgextended.perk.Scythe.FEAR_TICKS / 20, com.divinerpgextended.perk.Scythe.FEAR_IMMUNE / 20));
-        boolean sk = p != null && com.divinerpgextended.perk.Scythe.skelemanSet(p), rp = p != null && com.divinerpgextended.perk.Scythe.reaperSet(p);
+        EntityPlayer p = e.entityPlayer;
+        e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.tooltip.scythe.fear", pct(Scythe.FEAR_CHANCE),
+            pct(Scythe.FEAR_CHANCE_JACK), Scythe.FEAR_TICKS / 20, Scythe.FEAR_IMMUNE / 20));
+        boolean sk = p != null && Scythe.skelemanSet(p), rp = p != null && Scythe.reaperSet(p);
         e.toolTip.add((sk ? EnumChatFormatting.GREEN : EnumChatFormatting.GRAY) + StatCollector.translateToLocalFormatted("dre.tooltip.scythe.skeleman",
-            pct(com.divinerpgextended.perk.Scythe.PROVOKE_CHANCE), (int) com.divinerpgextended.perk.Scythe.PROVOKE_R, com.divinerpgextended.perk.Scythe.PROVOKE_TICKS / 20));
+            pct(Scythe.PROVOKE_CHANCE), (int) Scythe.PROVOKE_R, Scythe.PROVOKE_TICKS / 20));
         e.toolTip.add((rp ? EnumChatFormatting.GREEN : EnumChatFormatting.GRAY) + StatCollector.translateToLocalFormatted("dre.tooltip.scythe.reaper",
-            pct(com.divinerpgextended.perk.Scythe.CHARM_CHANCE), com.divinerpgextended.perk.Scythe.CHARM_TICKS / 20));
+            pct(Scythe.CHARM_CHANCE), Scythe.CHARM_TICKS / 20));
     }
 
     private static int pct(float f) {

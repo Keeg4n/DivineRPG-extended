@@ -12,6 +12,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.divinerpgextended.entity.EntityTomahawk;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;
@@ -23,7 +24,7 @@ public class RenderTomahawk extends Render {
 
     @Override
     public void doRender(Entity e, double x, double y, double z, float yaw, float pt) {
-        ItemStack thrown = e instanceof com.divinerpgextended.entity.EntityTomahawk ? ((com.divinerpgextended.entity.EntityTomahawk) e).item() : null;
+        ItemStack thrown = e instanceof EntityTomahawk ? ((EntityTomahawk) e).item() : null;
         IIcon icon = thrown != null ? thrown.getIconIndex() : ModItems.tomahawk.getIconFromDamage(0);
         if (icon == null) return;
         bindEntityTexture(e);

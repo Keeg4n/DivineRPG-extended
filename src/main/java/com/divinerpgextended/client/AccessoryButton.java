@@ -5,14 +5,18 @@ import java.util.Collections;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiInventory;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.GuiScreenEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.accessory.AccessoryMessages;
 import com.divinerpgextended.core.Net;
 
@@ -68,12 +72,12 @@ public class AccessoryButton {
      * By the real window coordinates: with potion effects the vanilla inventory shifts to the right, and NEI after
      * initialization puts it back (it moves the effects to its own panel) - so it is recalculated before every draw.
      */
-    private static void place(StarButton button, net.minecraft.client.gui.GuiScreen gui) {
-        if (!com.divinerpgextended.accessory.Accessories.clientLeftovers || !(gui instanceof GuiInventory || gui instanceof GuiContainerCreative)) {
+    private static void place(StarButton button, GuiScreen gui) {
+        if (!Accessories.clientLeftovers || !(gui instanceof GuiInventory || gui instanceof GuiContainerCreative)) {
             button.visible = false;
             return;
         }
-        net.minecraft.client.gui.inventory.GuiContainer c = (net.minecraft.client.gui.inventory.GuiContainer) gui;
+        GuiContainer c = (GuiContainer) gui;
         int left = c.guiLeft, top = c.guiTop;
         // lower right corner of the frame with the model: in the regular inventory the frame is 26..77 x 8..78, in creative 27..61 x 5..50
         if (gui instanceof GuiInventory) {
@@ -81,7 +85,7 @@ public class AccessoryButton {
             button.xPosition = left + 77 - SIZE - 1;
             button.yPosition = top + 78 - SIZE - 1;
         } else {
-            button.visible = ((GuiContainerCreative) gui).func_147056_g() == net.minecraft.creativetab.CreativeTabs.tabInventory.getTabIndex();
+            button.visible = ((GuiContainerCreative) gui).func_147056_g() == CreativeTabs.tabInventory.getTabIndex();
             button.xPosition = left + 61 - SIZE - 1;
             button.yPosition = top + 50 - SIZE - 1;
         }

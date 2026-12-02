@@ -1,17 +1,20 @@
 package com.divinerpgextended.boss;
 
-import io.netty.buffer.ByteBuf;
-
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.vethea.VetheaFloors;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * To the client - which bosses are killed. Needed by Divine merchants: their window builds the trade list on the client, and for the list by
@@ -30,7 +33,7 @@ public class ProgressSync {
      * conquered (their nightmare does not interfere with anything on this client).
      */
     public static int dream(EntityPlayer p) {
-        return p == com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer() ? clientDream : -1;
+        return p == DivineRPGExtended.proxy.clientPlayer() ? clientDream : -1;
     }
 
     /** The client player's killed bosses as last sent ({@link BossProgress#mask} on the server). */
@@ -45,7 +48,7 @@ public class ProgressSync {
     }
 
     public static void send(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP) send((EntityPlayerMP) p, BossProgress.mask(p), com.divinerpgextended.vethea.VetheaFloors.dreamMask(p));
+        if (p instanceof EntityPlayerMP) send((EntityPlayerMP) p, BossProgress.mask(p), VetheaFloors.dreamMask(p));
     }
 
     private static void send(EntityPlayerMP p, int mask, int dream) {
@@ -60,9 +63,9 @@ public class ProgressSync {
     public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 20 != 0 || !(e.player instanceof EntityPlayerMP)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
-        int mask = BossProgress.mask(p), dream = com.divinerpgextended.vethea.VetheaFloors.dreamMask(p);
+        int mask = BossProgress.mask(p), dream = VetheaFloors.dreamMask(p);
         int[] last = SENT.get(p);
-        if (last != null && last[0] == mask && last[1] == dream && last[2] == p.dimension && p.ticksExisted - last[3] < com.divinerpgextended.DreUtil.SYNC_KEEP_ALIVE) return;
+        if (last != null && last[0] == mask && last[1] == dream && last[2] == p.dimension && p.ticksExisted - last[3] < DreUtil.SYNC_KEEP_ALIVE) return;
         send(p, mask, dream);
     }
 

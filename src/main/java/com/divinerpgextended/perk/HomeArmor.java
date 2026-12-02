@@ -4,9 +4,15 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Potion;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.item.TemperRecipe;
+import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 
@@ -22,8 +28,8 @@ public class HomeArmor {
 
     /** A full set of this world on the player; tempered - and all pieces are tempered. */
     public static boolean wears(EntityPlayer p, TwilightWorld tw, boolean tempered) {
-        if (!com.divinerpgextended.gear.Gear.wears(p, tw.armorSet())) return false;
-        if (tempered) for (int i = 0; i < 4; i++) if (!com.divinerpgextended.item.TemperRecipe.tempered(p.getCurrentArmor(i))) return false;
+        if (!Gear.wears(p, tw.armorSet())) return false;
+        if (tempered) for (int i = 0; i < 4; i++) if (!TemperRecipe.tempered(p.getCurrentArmor(i))) return false;
         return true;
     }
 
@@ -31,12 +37,12 @@ public class HomeArmor {
     public static float cut(EntityPlayer p) {
         TwilightWorld tw = TwilightWorld.of(p.dimension);
         if (tw == null) return 0;
-        Item[] own = tw.armor(), prev = com.divinerpgextended.world.twilight.TwilightCrafts.prevArmor(tw);
+        Item[] own = tw.armor(), prev = TwilightCrafts.prevArmor(tw);
         float c = 0;
         for (int i = 0; i < 4; i++) {
             ItemStack s = p.getCurrentArmor(3 - i);
             if (s == null) continue;
-            float part = (com.divinerpgextended.item.TemperRecipe.tempered(s) ? TEMPERED_CUT : CUT) / 4;
+            float part = (TemperRecipe.tempered(s) ? TEMPERED_CUT : CUT) / 4;
             if (s.getItem() == own[i]) c += part;
             else if (s.getItem() == prev[i]) c += part / 2;
         }
@@ -53,16 +59,16 @@ public class HomeArmor {
      * A tempered set protects against the cadillion move of its own world: Eden - against blinding, Wildwood - against slowing by
      * vines, Skythern - against lightning (see onHurt), Mortum - against wither; Apalachia - against fall damage.
      */
-    public static void onUpdate(net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent e) {
+    public static void onUpdate(LivingEvent.LivingUpdateEvent e) {
         if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote || e.entityLiving.ticksExisted % 5 != 0) return;
         TwilightWorld w = temperedSet((EntityPlayer) e.entityLiving);
         if (w == null) return;
-        int potion = w == TwilightWorld.EDEN ? net.minecraft.potion.Potion.blindness.id : w == TwilightWorld.WILDWOOD
-            ? net.minecraft.potion.Potion.moveSlowdown.id : w == TwilightWorld.MORTUM ? net.minecraft.potion.Potion.wither.id : -1;
+        int potion = w == TwilightWorld.EDEN ? Potion.blindness.id : w == TwilightWorld.WILDWOOD
+            ? Potion.moveSlowdown.id : w == TwilightWorld.MORTUM ? Potion.wither.id : -1;
         if (potion >= 0 && e.entityLiving.isPotionActive(potion)) e.entityLiving.removePotionEffect(potion);
     }
 
-    public static void onFall(net.minecraftforge.event.entity.living.LivingFallEvent e) {
+    public static void onFall(LivingFallEvent e) {
         if (e.entityLiving instanceof EntityPlayer && temperedSet((EntityPlayer) e.entityLiving) == TwilightWorld.APALACHIA) e.distance = 0;
     }
 

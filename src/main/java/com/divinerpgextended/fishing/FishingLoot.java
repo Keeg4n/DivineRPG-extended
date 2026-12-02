@@ -6,9 +6,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
+import net.divinerpg.utils.items.TwilightItemsTools;
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.divinerpg.utils.items.VetheaItems;
@@ -16,10 +19,15 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+import net.minecraftforge.oredict.OreDictionary;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 /**
  * What is caught. Fishing power (rod + bait) shortens the wait and raises the chance of a rare catch and
@@ -199,7 +207,7 @@ public final class FishingLoot {
 
     /** Tier by bobber height and fishing power. */
     public static int caveTier(double y, int power) {
-        int by = net.minecraft.util.MathHelper.floor_double(y);
+        int by = MathHelper.floor_double(y);
         if (by >= UPPER_FROM) return UPPER;
         if (by >= MIDDLE_FROM) return MIDDLE;
         return power >= DEEP_POWER ? DEEP : MIDDLE;
@@ -234,11 +242,11 @@ public final class FishingLoot {
     private static Entry dict(int min, int max, int w, String... names) {
         List<ItemStack> l = new ArrayList<ItemStack>();
         for (String n : names) {
-            for (ItemStack s : net.minecraftforge.oredict.OreDictionary.getOres(n)) {
-                if (s == null || !(s.getItem() instanceof net.minecraft.item.ItemBlock)) continue;
+            for (ItemStack s : OreDictionary.getOres(n)) {
+                if (s == null || !(s.getItem() instanceof ItemBlock)) continue;
                 ItemStack c = s.copy();
                 c.stackSize = 1;
-                if (c.getItemDamage() == net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE) c.setItemDamage(0);
+                if (c.getItemDamage() == OreDictionary.WILDCARD_VALUE) c.setItemDamage(0);
                 l.add(c);
                 break;
             }
@@ -252,9 +260,9 @@ public final class FishingLoot {
 
     @SuppressWarnings("unchecked")
     private static void initMine() {
-        Block realmite = net.divinerpg.utils.blocks.VanillaBlocks.realmiteOre, arlemite = net.divinerpg.utils.blocks.VanillaBlocks.arlemiteOre,
-            rupee = net.divinerpg.utils.blocks.VanillaBlocks.rupeeOre, netherite = net.divinerpg.utils.blocks.VanillaBlocks.netheriteOre,
-            bloodgem = net.divinerpg.utils.blocks.VanillaBlocks.bloodgemOre;
+        Block realmite = VanillaBlocks.realmiteOre, arlemite = VanillaBlocks.arlemiteOre,
+            rupee = VanillaBlocks.rupeeOre, netherite = VanillaBlocks.netheriteOre,
+            bloodgem = VanillaBlocks.bloodgemOre;
         // Thaumcraft: stones with aspects - one row for six kinds
         Entry infused = dict(1, 2, 3, "oreInfusedAir", "oreInfusedFire", "oreInfusedWater", "oreInfusedEarth", "oreInfusedOrder", "oreInfusedEntropy");
         mine = new List[TIERS];
@@ -374,7 +382,7 @@ public final class FishingLoot {
             out.add(new ItemStack(b.item(), 2 + r.nextInt(3)));
         }
         // dimension gear: a weapon or tool ~2%, an armor piece ~0.5%
-        com.divinerpgextended.world.twilight.TwilightWorld tw = zone.world();
+        TwilightWorld tw = zone.world();
         if (tw != null) {
             float x = r.nextFloat();
             Item[] tools = gear(tw), armor = tw.armor();
@@ -393,23 +401,23 @@ public final class FishingLoot {
     public static final float GEAR_CHANCE = 0.02F, ARMOR_CHANCE = 0.005F;
 
     /** Weapons and tools of the Divine dimension: blade, slicer, blitz, phaser, bow, pickaxe, axe, shovel. */
-    public static Item[] gear(com.divinerpgextended.world.twilight.TwilightWorld w) {
+    public static Item[] gear(TwilightWorld w) {
         switch (w) {
-            case EDEN: return new Item[] { net.divinerpg.utils.items.TwilightItemsWeapons.edenBlade, net.divinerpg.utils.items.TwilightItemsWeapons.edenSlicer,
-                net.divinerpg.utils.items.TwilightItemsWeapons.edenBlitz, net.divinerpg.utils.items.TwilightItemsWeapons.edenPhaser, net.divinerpg.utils.items.TwilightItemsWeapons.edenBow,
-                net.divinerpg.utils.items.TwilightItemsTools.edenPickaxe, net.divinerpg.utils.items.TwilightItemsTools.edenAxe, net.divinerpg.utils.items.TwilightItemsTools.edenShovel };
-            case WILDWOOD: return new Item[] { net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodBlade, net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodSlicer,
-                net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodBlitz, net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodPhaser, net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodBow,
-                net.divinerpg.utils.items.TwilightItemsTools.wildwoodPickaxe, net.divinerpg.utils.items.TwilightItemsTools.wildwoodAxe, net.divinerpg.utils.items.TwilightItemsTools.wildwoodShovel };
-            case APALACHIA: return new Item[] { net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBlade, net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaSlicer,
-                net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBlitz, net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaPhaser, net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBow,
-                net.divinerpg.utils.items.TwilightItemsTools.apalachiaPickaxe, net.divinerpg.utils.items.TwilightItemsTools.apalachiaAxe, net.divinerpg.utils.items.TwilightItemsTools.apalachiaShovel };
-            case SKYTHERN: return new Item[] { net.divinerpg.utils.items.TwilightItemsWeapons.skythernBlade, net.divinerpg.utils.items.TwilightItemsWeapons.skythernSlicer,
-                net.divinerpg.utils.items.TwilightItemsWeapons.skythernBlitz, net.divinerpg.utils.items.TwilightItemsWeapons.skythernPhaser, net.divinerpg.utils.items.TwilightItemsWeapons.skythernBow,
-                net.divinerpg.utils.items.TwilightItemsTools.skythernPickaxe, net.divinerpg.utils.items.TwilightItemsTools.skythernAxe, net.divinerpg.utils.items.TwilightItemsTools.skythernShovel };
-            default: return new Item[] { net.divinerpg.utils.items.TwilightItemsWeapons.mortumBlade, net.divinerpg.utils.items.TwilightItemsWeapons.mortumSlicer,
-                net.divinerpg.utils.items.TwilightItemsWeapons.mortumBlitz, net.divinerpg.utils.items.TwilightItemsWeapons.mortumPhaser, net.divinerpg.utils.items.TwilightItemsWeapons.mortumBow,
-                net.divinerpg.utils.items.TwilightItemsTools.mortumPickaxe, net.divinerpg.utils.items.TwilightItemsTools.mortumAxe, net.divinerpg.utils.items.TwilightItemsTools.mortumShovel };
+            case EDEN: return new Item[] { TwilightItemsWeapons.edenBlade, TwilightItemsWeapons.edenSlicer,
+                TwilightItemsWeapons.edenBlitz, TwilightItemsWeapons.edenPhaser, TwilightItemsWeapons.edenBow,
+                TwilightItemsTools.edenPickaxe, TwilightItemsTools.edenAxe, TwilightItemsTools.edenShovel };
+            case WILDWOOD: return new Item[] { TwilightItemsWeapons.wildwoodBlade, TwilightItemsWeapons.wildwoodSlicer,
+                TwilightItemsWeapons.wildwoodBlitz, TwilightItemsWeapons.wildwoodPhaser, TwilightItemsWeapons.wildwoodBow,
+                TwilightItemsTools.wildwoodPickaxe, TwilightItemsTools.wildwoodAxe, TwilightItemsTools.wildwoodShovel };
+            case APALACHIA: return new Item[] { TwilightItemsWeapons.apalachiaBlade, TwilightItemsWeapons.apalachiaSlicer,
+                TwilightItemsWeapons.apalachiaBlitz, TwilightItemsWeapons.apalachiaPhaser, TwilightItemsWeapons.apalachiaBow,
+                TwilightItemsTools.apalachiaPickaxe, TwilightItemsTools.apalachiaAxe, TwilightItemsTools.apalachiaShovel };
+            case SKYTHERN: return new Item[] { TwilightItemsWeapons.skythernBlade, TwilightItemsWeapons.skythernSlicer,
+                TwilightItemsWeapons.skythernBlitz, TwilightItemsWeapons.skythernPhaser, TwilightItemsWeapons.skythernBow,
+                TwilightItemsTools.skythernPickaxe, TwilightItemsTools.skythernAxe, TwilightItemsTools.skythernShovel };
+            default: return new Item[] { TwilightItemsWeapons.mortumBlade, TwilightItemsWeapons.mortumSlicer,
+                TwilightItemsWeapons.mortumBlitz, TwilightItemsWeapons.mortumPhaser, TwilightItemsWeapons.mortumBow,
+                TwilightItemsTools.mortumPickaxe, TwilightItemsTools.mortumAxe, TwilightItemsTools.mortumShovel };
         }
     }
 
@@ -498,7 +506,7 @@ public final class FishingLoot {
         if (zone.twilight()) out.add(new View(new ItemStack(ModItems.fish, 1, Fish.GOLDEN_FISH.ordinal()), View.VERY_RARE, 1, 1));
         if (zone == Zone.CAVE) out.add(new View(new ItemStack(ModItems.fish, 1, Fish.CAVE_ANGLER.ordinal()), View.RARE, 1, 1)); // only on Cyclops Eye Bait
         ItemStack relic = relicOf(zone);
-        if (relic != null && com.divinerpgextended.Config.fishingRelics) out.add(new View(relic, View.RELIC, 1, 1));
+        if (relic != null && Config.fishingRelics) out.add(new View(relic, View.RELIC, 1, 1));
         if (zone == Zone.CAVE) for (int k = 0; k < TIERS; k++) out.add(new View(crateItem(zone, k), View.CRATE, 1, 1));
         else out.add(new View(crateItem(zone, MIDDLE), View.CRATE, 1, 1));
         return out;
@@ -511,10 +519,10 @@ public final class FishingLoot {
 
     /** Relic chance grows with power: at power 130 (best tackle) - about 1 in 250 bites. */
     public static ItemStack relic(Random r, Zone zone, int power) {
-        if (!com.divinerpgextended.Config.fishingRelics) return null;
+        if (!Config.fishingRelics) return null;
         ItemStack s = relicOf(zone);
         if (s == null) return null;
-        double chance = 0.004 * Math.min(1.5, power / 130.0) * com.divinerpgextended.Config.relicChanceMultiplier;
+        double chance = 0.004 * Math.min(1.5, power / 130.0) * Config.relicChanceMultiplier;
         return r.nextDouble() < chance ? s : null;
     }
 
@@ -547,7 +555,7 @@ public final class FishingLoot {
         view(out, t.veryRare, View.VERY_RARE);
         view(out, t.common, View.COMMON);
         for (Bait b : Bait.values()) if (b.arcana) out.add(new View(new ItemStack(b.item()), View.BAIT, 2, 4));
-        com.divinerpgextended.world.twilight.TwilightWorld tw = zone.world();
+        TwilightWorld tw = zone.world();
         if (tw != null) { // dimension gear
             for (Item it : gear(tw)) if (it != null) out.add(new View(new ItemStack(it), View.VERY_RARE, 1, 1));
             for (Item it : tw.armor()) if (it != null) out.add(new View(new ItemStack(it), View.VERY_RARE, 1, 1));

@@ -11,11 +11,22 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.WorldChunkManager;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.Lair;
 import com.divinerpgextended.world.LairData;
+import com.divinerpgextended.world.LairSites;
+import com.divinerpgextended.world.ScatterGen;
+import com.divinerpgextended.world.ScorcherPit;
+import com.divinerpgextended.world.WatcherVault;
+import com.divinerpgextended.world.WorldGenOuterLairs;
+import com.divinerpgextended.world.WorldGenThrone;
+import com.divinerpgextended.world.twilight.MortumArenas;
+import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -33,11 +44,11 @@ public class ItemLairMap extends Item {
     public static final int ARENA = Lair.TWINS.meta;
 
     /** Meta of the map to the arena of this kind. */
-    public static int arenaMap(com.divinerpgextended.world.twilight.MortumArenas.Type t) {
+    public static int arenaMap(MortumArenas.Type t) {
         return Lair.of(t).meta;
     }
 
-    private static com.divinerpgextended.world.twilight.MortumArenas.Type arenaOf(int t) {
+    private static MortumArenas.Type arenaOf(int t) {
         return Lair.of(t).arena();
     }
     /** Meta of the maps to the Nether and End lairs: Watcher, King of Scorchers, Ayeraco horde. */
@@ -53,7 +64,7 @@ public class ItemLairMap extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.lairMap");
         setTextureName("minecraft:map_filled");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private static int type(ItemStack stack) {
@@ -86,7 +97,7 @@ public class ItemLairMap extends Item {
         int t = type(stack);
         // cooldown: searching the biome map loads the server
         long now = world.getTotalWorldTime(), last = player.getEntityData().getLong(COOLDOWN);
-        long cd = com.divinerpgextended.Config.mapCooldownSeconds * 20L;
+        long cd = Config.mapCooldownSeconds * 20L;
         if (cd > 0 && player.getEntityData().hasKey(COOLDOWN) && now - last < cd && now >= last) { // has not used it yet - nothing to wait for
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_cooldown", (cd - (now - last) + 19) / 20));
             return stack;
@@ -105,13 +116,13 @@ public class ItemLairMap extends Item {
         // the Throne's place is computed from the seed - the map knows it in advance
         if (t == LairData.THRONE) {
             final long seed = world.getSeed();
-            int[] c = pick(com.divinerpgextended.Config.throneSpacing, player.posX, player.posZ, 3,
-                (rx, rz) -> com.divinerpgextended.world.WorldGenThrone.center(seed, rx, rz));
+            int[] c = pick(Config.throneSpacing, player.posX, player.posZ, 3,
+                (rx, rz) -> WorldGenThrone.center(seed, rx, rz));
             if (c == null) {
                 player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
                 return stack;
             }
-            int[] lair = new int[] { t, c[0], com.divinerpgextended.world.WorldGenThrone.TOP + 1, c[2] - com.divinerpgextended.world.WorldGenThrone.CITADEL };
+            int[] lair = new int[] { t, c[0], WorldGenThrone.TOP + 1, c[2] - WorldGenThrone.CITADEL };
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, lair[1], lair[3]),
                 direction(player, lair[1], lair[3]), lair[2], lair[1], lair[3]));
             ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", lair[1], lair[3]);
@@ -165,7 +176,7 @@ public class ItemLairMap extends Item {
      * the deadline, finish later.
      */
     static boolean answer(World world, EntityPlayer player, final int t, double px, double pz, long deadline) {
-        int radius = com.divinerpgextended.Config.mapSearchRadius, skip = com.divinerpgextended.Config.mapSkipNear;
+        int radius = Config.mapSearchRadius, skip = Config.mapSkipNear;
         final LairData data = LairData.get(world);
         int[] built = null;
         double builtD = Double.MAX_VALUE;
@@ -176,10 +187,10 @@ public class ItemLairMap extends Item {
             builtD = d;
             built = l;
         }
-        int[] site = com.divinerpgextended.world.LairSites.nearest(world, t, px, pz, radius, skip,
+        int[] site = LairSites.nearest(world, t, px, pz, radius, skip,
             s -> inBounds(s[0], s[1]) && !data.near(t, s[0], s[1], 96) && !data.near(t + LairData.FAILED, s[0], s[1], 24)
-                && !com.divinerpgextended.world.LairSites.stale(world, t, s[0], s[1]), deadline);
-        if (site == com.divinerpgextended.world.LairSites.UNFINISHED) return false;
+                && !LairSites.stale(world, t, s[0], s[1]), deadline);
+        if (site == LairSites.UNFINISHED) return false;
         double siteD = site == null ? Double.MAX_VALUE : (site[0] - px) * (site[0] - px) + (site[1] - pz) * (site[1] - pz);
         if (built == null && site == null) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key, radius));
@@ -199,9 +210,9 @@ public class ItemLairMap extends Item {
 
     /** Nests and the circle - from the world seed, the map knows them in advance (like the Throne). */
     private static ItemStack twilight(ItemStack stack, World world, EntityPlayer player, int t) {
-        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.of(world.provider.dimensionId);
-        com.divinerpgextended.world.twilight.MortumArenas.Type arena = arenaOf(t);
-        boolean ok = tw != null && (arena != null) == (tw == com.divinerpgextended.world.twilight.TwilightWorld.MORTUM);
+        TwilightWorld tw = TwilightWorld.of(world.provider.dimensionId);
+        MortumArenas.Type arena = arenaOf(t);
+        boolean ok = tw != null && (arena != null) == (tw == TwilightWorld.MORTUM);
         if (!ok) {
             player.addChatMessage(new ChatComponentTranslation(arena != null ? "dre.chat.map_mortum" : "dre.chat.map_cadillion_world"));
             return stack;
@@ -209,15 +220,15 @@ public class ItemLairMap extends Item {
         // Mortum arenas - each map to its own (the nearest arena of this kind); the found one (closer than mapSkipNear) is skipped
         final long seed = world.getSeed();
         final int dim = world.provider.dimensionId;
-        final com.divinerpgextended.world.twilight.MortumArenas.Type want = arena;
-        int[] c = pick(com.divinerpgextended.world.twilight.WorldGenNests.spacing(dim), player.posX, player.posZ, arena != null ? 8 : 3,
-            (rx, rz) -> want != null && com.divinerpgextended.world.twilight.MortumArenas.type(seed, rx, rz) != want ? null
-                : com.divinerpgextended.world.twilight.WorldGenNests.center(seed, dim, rx, rz));
+        final MortumArenas.Type want = arena;
+        int[] c = pick(WorldGenNests.spacing(dim), player.posX, player.posZ, arena != null ? 8 : 3,
+            (rx, rz) -> want != null && MortumArenas.type(seed, rx, rz) != want ? null
+                : WorldGenNests.center(seed, dim, rx, rz));
         if (c == null) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
-        int floor = arena != null ? com.divinerpgextended.world.twilight.MortumArenas.floorY(arena) + 1 : c[1] + 1;
+        int floor = arena != null ? MortumArenas.floorY(arena) + 1 : c[1] + 1;
         player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, c[0], c[2]),
             direction(player, c[0], c[2]), floor, c[0], c[2]));
         ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", c[0], c[2]);
@@ -237,14 +248,14 @@ public class ItemLairMap extends Item {
             return stack;
         }
         Boolean has = JUNGLES.get(world);
-        if (has == null) JUNGLES.put(world, has = !com.divinerpgextended.Config.scatterInModBiomes || com.divinerpgextended.world.ScatterGen.hasJungles(world));
+        if (has == null) JUNGLES.put(world, has = !Config.scatterInModBiomes || ScatterGen.hasJungles(world));
         final boolean jungles = has;
-        final net.minecraft.world.biome.WorldChunkManager wcm = world.getWorldChunkManager();
+        final WorldChunkManager wcm = world.getWorldChunkManager();
         int[] c = pick(16 * 32, player.posX, player.posZ, 8, (rx, rz) -> {
-            int[] s = com.divinerpgextended.world.ScatterGen.spot(world, rx, rz);
+            int[] s = ScatterGen.spot(world, rx, rz);
             int x = s[0] * 16 + 8, z = s[1] * 16 + 8;
-            return com.divinerpgextended.world.ScatterGen.kind(wcm.getBiomeGenAt(x, z), jungles) == com.divinerpgextended.world.ScatterGen.JUNGLE
-                && com.divinerpgextended.world.ScatterGen.allowed(world, rx, rz) ? new int[] { x, 64, z } : null;
+            return ScatterGen.kind(wcm.getBiomeGenAt(x, z), jungles) == ScatterGen.JUNGLE
+                && ScatterGen.allowed(world, rx, rz) ? new int[] { x, 64, z } : null;
         });
         if (c == null) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_jungle"));
@@ -259,28 +270,28 @@ public class ItemLairMap extends Item {
     private static ItemStack outer(World world, EntityPlayer player, int t) {
         int type = t - WATCHER;
         ItemStack stack = player.getHeldItem();
-        if (!com.divinerpgextended.world.WorldGenOuterLairs.enabled(type)) {
+        if (!WorldGenOuterLairs.enabled(type)) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
-        if (world.provider.dimensionId != com.divinerpgextended.world.WorldGenOuterLairs.dim(type)) {
-            player.addChatMessage(new ChatComponentTranslation(type == com.divinerpgextended.world.WorldGenOuterLairs.AYERACO ? "dre.chat.map_end"
+        if (world.provider.dimensionId != WorldGenOuterLairs.dim(type)) {
+            player.addChatMessage(new ChatComponentTranslation(type == WorldGenOuterLairs.AYERACO ? "dre.chat.map_end"
                 : "dre.chat.map_nether"));
             return stack;
         }
         final long seed = world.getSeed();
-        int[] c = type == com.divinerpgextended.world.WorldGenOuterLairs.AYERACO ? com.divinerpgextended.world.WorldGenOuterLairs.nearest(seed, type, player.posX, player.posZ)
-            : pick(com.divinerpgextended.Config.netherLairSpacing, player.posX, player.posZ, 3, (rx, rz) -> com.divinerpgextended.world.WorldGenOuterLairs.center(seed, type, rx, rz));
+        int[] c = type == WorldGenOuterLairs.AYERACO ? WorldGenOuterLairs.nearest(seed, type, player.posX, player.posZ)
+            : pick(Config.netherLairSpacing, player.posX, player.posZ, 3, (rx, rz) -> WorldGenOuterLairs.center(seed, type, rx, rz));
         if (c == null || !inBounds(c[0], c[2])) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.map_none_" + Lair.of(t).key));
             return stack;
         }
         // the lairs of the Watcher and the scorchers are under lava: the map leads to the entrance - the porch by the gate, from where the tunnel goes down
         // (the old scorcher chamber - a sphere in the sky in already created chunks - still leads to the center)
-        boolean oldPit = type == com.divinerpgextended.world.WorldGenOuterLairs.SCORCHERS && world.getChunkProvider().chunkExists(c[0] >> 4, c[2] >> 4)
-            && com.divinerpgextended.world.ScorcherPit.isOld(world, c[0], c[2]);
-        if (type == com.divinerpgextended.world.WorldGenOuterLairs.WATCHER || type == com.divinerpgextended.world.WorldGenOuterLairs.SCORCHERS && !oldPit)
-            c = new int[] { c[0] + com.divinerpgextended.world.WatcherVault.tunnelEnd() + 2, com.divinerpgextended.world.WatcherVault.TUNNEL_Y - 1, c[2] };
+        boolean oldPit = type == WorldGenOuterLairs.SCORCHERS && world.getChunkProvider().chunkExists(c[0] >> 4, c[2] >> 4)
+            && ScorcherPit.isOld(world, c[0], c[2]);
+        if (type == WorldGenOuterLairs.WATCHER || type == WorldGenOuterLairs.SCORCHERS && !oldPit)
+            c = new int[] { c[0] + WatcherVault.tunnelEnd() + 2, WatcherVault.TUNNEL_Y - 1, c[2] };
         player.addChatMessage(new ChatComponentTranslation("dre.chat.map_found_" + Lair.of(t).key, distance(player, c[0], c[2]),
             direction(player, c[0], c[2]), c[1] + 1, c[0], c[2]));
         ExplorerMaps.give(world, player, t, "item.dre.lairMap." + Lair.of(t).key + ".name", c[0], c[2]);
@@ -293,7 +304,7 @@ public class ItemLairMap extends Item {
      */
     static int[] pick(int size, double x, double z, int rings, java.util.function.BiFunction<Integer, Integer, int[]> at) {
         if (size <= 0) return null;
-        int skip = com.divinerpgextended.Config.mapSkipNear;
+        int skip = Config.mapSkipNear;
         int rx = (int) Math.floor(x / size), rz = (int) Math.floor(z / size);
         int[] best = null;
         double bd = Double.MAX_VALUE;
@@ -310,8 +321,8 @@ public class ItemLairMap extends Item {
 
     /** Maps show lairs only within the mapWorldSize square centered on world zero (0 - no bounds). */
     public static boolean inBounds(int x, int z) {
-        int half = com.divinerpgextended.Config.mapWorldSize / 2;
-        return com.divinerpgextended.Config.mapWorldSize <= 0 || Math.abs(x) <= half && Math.abs(z) <= half;
+        int half = Config.mapWorldSize / 2;
+        return Config.mapWorldSize <= 0 || Math.abs(x) <= half && Math.abs(z) <= half;
     }
 
     private static int distance(EntityPlayer player, int x, int z) {

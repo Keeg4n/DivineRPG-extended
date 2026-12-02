@@ -1,157 +1,248 @@
 package com.divinerpgextended;
 
 import net.divinerpg.client.render.EntityResourceLocation;
+import net.divinerpg.client.render.entity.twilight.model.ModelCori;
+import net.divinerpg.client.render.entity.twilight.model.ModelDenseDemon;
+import net.divinerpg.client.render.entity.twilight.model.ModelSamek;
+import net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem;
+import net.divinerpg.client.render.entity.vanilla.model.ModelAyeraco;
 import net.divinerpg.client.render.entity.vanilla.model.ModelCrab;
 import net.divinerpg.client.render.entity.vanilla.model.ModelGlacon;
 import net.divinerpg.client.render.entity.vanilla.model.ModelLiopleurodon;
+import net.divinerpg.client.render.entity.vanilla.model.ModelScorcher;
+import net.divinerpg.client.render.entity.vanilla.model.ModelShark;
+import net.divinerpg.client.render.entity.vanilla.model.ModelWatcher;
+import net.divinerpg.client.render.entity.vethea.model.Helio;
+import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.items.IceikaItems;
+import net.divinerpg.utils.items.TwilightItemsOther;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.client.renderer.entity.RenderSnowMan;
 import net.minecraft.client.renderer.entity.RenderSnowball;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.block.BlockSkyRail;
+import com.divinerpgextended.client.AmmoLoadKey;
 import com.divinerpgextended.client.BossCrown;
+import com.divinerpgextended.client.BowRender;
+import com.divinerpgextended.client.ClientRender;
+import com.divinerpgextended.client.ClientScreens;
+import com.divinerpgextended.client.ClientTicks;
+import com.divinerpgextended.client.DerivedTexturePack;
+import com.divinerpgextended.client.DivineSoundCategories;
+import com.divinerpgextended.client.EasterClient;
+import com.divinerpgextended.client.GuiBestiary;
+import com.divinerpgextended.client.HevSounds;
+import com.divinerpgextended.client.MaulSwingClient;
+import com.divinerpgextended.client.ModelBlizzardSpruce;
+import com.divinerpgextended.client.ModelSummonEye;
+import com.divinerpgextended.client.ModelSummonFrost;
+import com.divinerpgextended.client.RenderAncientDramcryx;
+import com.divinerpgextended.client.RenderAncientGolem;
+import com.divinerpgextended.client.RenderBoulder;
+import com.divinerpgextended.client.RenderCharon;
+import com.divinerpgextended.client.RenderDreHook;
 import com.divinerpgextended.client.RenderFrostColossus;
+import com.divinerpgextended.client.RenderGondola;
 import com.divinerpgextended.client.RenderGreatCadillion;
 import com.divinerpgextended.client.RenderLichKing;
+import com.divinerpgextended.client.RenderLockedChest;
 import com.divinerpgextended.client.RenderScaledBoss;
+import com.divinerpgextended.client.RenderSkyCart;
+import com.divinerpgextended.client.RenderSkyRail;
+import com.divinerpgextended.client.RenderSummonSlime;
+import com.divinerpgextended.client.RenderTomahawk;
+import com.divinerpgextended.client.RenderTrainingDummy;
+import com.divinerpgextended.client.RenderWanderer;
+import com.divinerpgextended.client.RenderWandererAnvil;
+import com.divinerpgextended.client.RenderWarriorKing;
+import com.divinerpgextended.client.RenderWindLord;
+import com.divinerpgextended.client.Tooltips;
+import com.divinerpgextended.core.EventHub;
+import com.divinerpgextended.dummy.EntityTrainingDummy;
+import com.divinerpgextended.entity.EntityAncientDramcryx;
+import com.divinerpgextended.entity.EntityAncientGolem;
+import com.divinerpgextended.entity.EntityBoulder;
 import com.divinerpgextended.entity.EntityCarcinus;
+import com.divinerpgextended.entity.EntityCharon;
 import com.divinerpgextended.entity.EntityFrostCharge;
 import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.entity.EntityGondola;
 import com.divinerpgextended.entity.EntityGreatCadillion;
 import com.divinerpgextended.entity.EntityIcicle;
-import com.divinerpgextended.entity.EntityLichKing;
 import com.divinerpgextended.entity.EntityLairCrab;
+import com.divinerpgextended.entity.EntityLichKing;
+import com.divinerpgextended.entity.EntityLiopleurodonBoss;
+import com.divinerpgextended.entity.EntityLostSoul;
+import com.divinerpgextended.entity.EntityRockfall;
+import com.divinerpgextended.entity.EntityShadowBolt;
+import com.divinerpgextended.entity.EntitySkyCart;
 import com.divinerpgextended.entity.EntitySnowGlacon;
+import com.divinerpgextended.entity.EntityTomahawk;
+import com.divinerpgextended.entity.EntityWanderer;
+import com.divinerpgextended.entity.EntityWarriorKing;
+import com.divinerpgextended.entity.EntityWatcherEye;
+import com.divinerpgextended.entity.EntityWaterJet;
+import com.divinerpgextended.entity.EntityWindLord;
+import com.divinerpgextended.entity.mini.EntityBlizzardSnowman;
+import com.divinerpgextended.entity.mini.EntityBlizzardSpruce;
+import com.divinerpgextended.entity.mini.EntityMourner;
+import com.divinerpgextended.entity.mini.EntityNoonCori;
+import com.divinerpgextended.entity.mini.EntityOldVerek;
+import com.divinerpgextended.entity.mini.EntitySkyGrabber;
+import com.divinerpgextended.entity.mini.EntitySleepwalker;
+import com.divinerpgextended.entity.mini.EntitySnowClump;
+import com.divinerpgextended.entity.mini.EntityStonebreaker;
+import com.divinerpgextended.fishing.EntityDreHook;
+import com.divinerpgextended.magic.EntityFrostShard;
+import com.divinerpgextended.magic.EntitySummonAyeraco;
+import com.divinerpgextended.magic.EntitySummonCrab;
+import com.divinerpgextended.magic.EntitySummonEye;
+import com.divinerpgextended.magic.EntitySummonFrost;
+import com.divinerpgextended.magic.EntitySummonScorcher;
+import com.divinerpgextended.magic.EntitySummonShark;
+import com.divinerpgextended.magic.EntitySummonSlime;
+import com.divinerpgextended.perk.FrostBite;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.DoubleJump;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.common.MinecraftForge;
 
 public class ClientProxy extends CommonProxy {
 
     @Override
     public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
         super.preInit(event);
-        com.divinerpgextended.client.HevSounds.addPack(net.minecraft.client.Minecraft.getMinecraft().mcDataDir); // Half-Life sounds, if installed
-        com.divinerpgextended.client.DerivedTexturePack.install(); // textures from the DivineRPG textures are assembled here, they are not in the jar
+        HevSounds.addPack(Minecraft.getMinecraft().mcDataDir); // Half-Life sounds, if installed
+        DerivedTexturePack.install(); // textures from the DivineRPG textures are assembled here, they are not in the jar
     }
 
     @Override
-    public net.minecraft.entity.player.EntityPlayer clientPlayer() {
-        return net.minecraft.client.Minecraft.getMinecraft().thePlayer;
+    public EntityPlayer clientPlayer() {
+        return Minecraft.getMinecraft().thePlayer;
     }
 
     @Override
     public void postInit(cpw.mods.fml.common.event.FMLPostInitializationEvent event) {
         super.postInit(event);
-        com.divinerpgextended.client.EasterClient.postInit(); // after Divine: wrappers of its renders
+        EasterClient.postInit(); // after Divine: wrappers of its renders
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-        com.divinerpgextended.core.EventHub.fml(new com.divinerpgextended.client.ClientTicks()); // the client's timed rules, in order
-        com.divinerpgextended.client.EasterClient.init();
-        com.divinerpgextended.client.DivineSoundCategories.register(); // Divine mob voices under the creature volume sliders
-        com.divinerpgextended.client.RenderWandererAnvil.register();
-        com.divinerpgextended.client.RenderLockedChest.register();
-        com.divinerpgextended.client.MaulSwingClient maulSwing = new com.divinerpgextended.client.MaulSwingClient(); // maul cooldown
-        com.divinerpgextended.core.EventHub.forge(maulSwing); // mouse
-        com.divinerpgextended.core.EventHub.fml(maulSwing); // keyboard
-        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.tsunami, new com.divinerpgextended.client.BowRender());
-        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(com.divinerpgextended.registry.ModItems.stormBow, new com.divinerpgextended.client.BowRender());
-        com.divinerpgextended.DreTab.sort(); // creative tabs - client only
-        com.divinerpgextended.client.ClientRender render = new com.divinerpgextended.client.ClientRender(); // everything hooked into drawing, in order
-        com.divinerpgextended.core.EventHub.forge(render);
-        com.divinerpgextended.core.EventHub.fml(render); // the frame tick
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ClientScreens()); // widgets in screens of others: inventory
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
+        EventHub.fml(new ClientTicks()); // the client's timed rules, in order
+        EasterClient.init();
+        DivineSoundCategories.register(); // Divine mob voices under the creature volume sliders
+        RenderWandererAnvil.register();
+        RenderLockedChest.register();
+        MaulSwingClient maulSwing = new MaulSwingClient(); // maul cooldown
+        EventHub.forge(maulSwing); // mouse
+        EventHub.fml(maulSwing); // keyboard
+        MinecraftForgeClient.registerItemRenderer(ModItems.tsunami, new BowRender());
+        MinecraftForgeClient.registerItemRenderer(ModItems.stormBow, new BowRender());
+        DreTab.sort(); // creative tabs - client only
+        ClientRender render = new ClientRender(); // everything hooked into drawing, in order
+        EventHub.forge(render);
+        EventHub.fml(render); // the frame tick
+        EventHub.forge(new ClientScreens()); // widgets in screens of others: inventory
+        EventHub.forge(new Tooltips()); // every tooltip line, in order
         // DebugClient is on the buses only while the server has /dredebug on for this player (Debug.StateHandler)
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWanderer.class, new com.divinerpgextended.client.RenderWanderer());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.dummy.EntityTrainingDummy.class, new com.divinerpgextended.client.RenderTrainingDummy());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityCharon.class, new com.divinerpgextended.client.RenderCharon());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityGondola.class, new com.divinerpgextended.client.RenderGondola());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityShadowBolt.class,
-            new net.minecraft.client.renderer.entity.RenderSnowball(net.minecraft.init.Items.ender_eye));
+        RenderingRegistry.registerEntityRenderingHandler(EntityWanderer.class, new RenderWanderer());
+        RenderingRegistry.registerEntityRenderingHandler(EntityTrainingDummy.class, new RenderTrainingDummy());
+        RenderingRegistry.registerEntityRenderingHandler(EntityCharon.class, new RenderCharon());
+        RenderingRegistry.registerEntityRenderingHandler(EntityGondola.class, new RenderGondola());
+        RenderingRegistry.registerEntityRenderingHandler(EntityShadowBolt.class,
+            new RenderSnowball(Items.ender_eye));
         // mini-bosses: enlarged and tinted models of the mobs of their own world
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityNoonCori.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.twilight.model.ModelCori(), 1.6F, net.divinerpg.client.render.EntityResourceLocation.edenCori, 1.0F, 0.85F, 0.45F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityOldVerek.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.twilight.model.ModelSamek(), 1.6F, net.divinerpg.client.render.EntityResourceLocation.varek, 0.7F, 0.8F, 0.75F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityStonebreaker.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem(), 1.3F, net.divinerpg.client.render.EntityResourceLocation.apalachiaGolem, 0.85F, 0.8F, 0.9F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntitySkyGrabber.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.twilight.model.ModelCori(), 1.8F, net.divinerpg.client.render.EntityResourceLocation.skythernCori, 0.75F, 0.85F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityMourner.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.twilight.model.ModelDenseDemon(), 1.3F, net.divinerpg.client.render.EntityResourceLocation.mortumDemon, 0.65F, 0.55F, 0.75F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntitySleepwalker.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.vethea.model.Helio(), 1.2F, net.divinerpg.client.render.EntityResourceLocation.HELIO, 0.85F, 0.8F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityBlizzardSpruce.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new com.divinerpgextended.client.ModelBlizzardSpruce(), 1.25F, new net.minecraft.util.ResourceLocation("divinerpgextended", "textures/entity/blizzard_spruce.png"), 1.0F, 1.0F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntityBlizzardSnowman.class, new net.minecraft.client.renderer.entity.RenderSnowMan());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.mini.EntitySnowClump.class, new net.minecraft.client.renderer.entity.RenderSnowball(net.minecraft.init.Items.snowball));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityLostSoul.class,
-            new net.minecraft.client.renderer.entity.RenderSnowball(net.divinerpg.utils.items.TwilightItemsOther.mortumSoul));
+        RenderingRegistry.registerEntityRenderingHandler(EntityNoonCori.class,
+            new RenderScaledBoss(new ModelCori(), 1.6F, EntityResourceLocation.edenCori, 1.0F, 0.85F, 0.45F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityOldVerek.class,
+            new RenderScaledBoss(new ModelSamek(), 1.6F, EntityResourceLocation.varek, 0.7F, 0.8F, 0.75F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityStonebreaker.class,
+            new RenderScaledBoss(new ModelTwilightGolem(), 1.3F, EntityResourceLocation.apalachiaGolem, 0.85F, 0.8F, 0.9F));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySkyGrabber.class,
+            new RenderScaledBoss(new ModelCori(), 1.8F, EntityResourceLocation.skythernCori, 0.75F, 0.85F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityMourner.class,
+            new RenderScaledBoss(new ModelDenseDemon(), 1.3F, EntityResourceLocation.mortumDemon, 0.65F, 0.55F, 0.75F));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySleepwalker.class,
+            new RenderScaledBoss(new Helio(), 1.2F, EntityResourceLocation.HELIO, 0.85F, 0.8F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityBlizzardSpruce.class,
+            new RenderScaledBoss(new ModelBlizzardSpruce(), 1.25F, new ResourceLocation("divinerpgextended", "textures/entity/blizzard_spruce.png"), 1.0F, 1.0F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityBlizzardSnowman.class, new RenderSnowMan());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySnowClump.class, new RenderSnowball(Items.snowball));
+        RenderingRegistry.registerEntityRenderingHandler(EntityLostSoul.class,
+            new RenderSnowball(TwilightItemsOther.mortumSoul));
         RenderingRegistry.registerEntityRenderingHandler(EntityGreatCadillion.class, new RenderGreatCadillion());
         // Servant Eye of the Watcher: a shrunken Divine Watcher model, crimson
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWatcherEye.class,
-            new com.divinerpgextended.client.RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelWatcher(), 1.3F,
-                new net.minecraft.util.ResourceLocation("divinerpg", "textures/mobs/watcher.png"), 1.0F, 0.55F, 0.55F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityAncientGolem.class, new com.divinerpgextended.client.RenderAncientGolem());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityAncientDramcryx.class, new com.divinerpgextended.client.RenderAncientDramcryx());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWarriorKing.class, new com.divinerpgextended.client.RenderWarriorKing());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWindLord.class, new com.divinerpgextended.client.RenderWindLord());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityBoulder.class, new com.divinerpgextended.client.RenderBoulder(net.divinerpg.utils.blocks.TwilightBlocks.wildwoodDirt));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityRockfall.class, new com.divinerpgextended.client.RenderBoulder(net.divinerpg.utils.blocks.TwilightBlocks.twilightStone));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntitySkyCart.class, new com.divinerpgextended.client.RenderSkyCart());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityTomahawk.class, new com.divinerpgextended.client.RenderTomahawk());
+        RenderingRegistry.registerEntityRenderingHandler(EntityWatcherEye.class,
+            new RenderScaledBoss(new ModelWatcher(), 1.3F,
+                new ResourceLocation("divinerpg", "textures/mobs/watcher.png"), 1.0F, 0.55F, 0.55F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityAncientGolem.class, new RenderAncientGolem());
+        RenderingRegistry.registerEntityRenderingHandler(EntityAncientDramcryx.class, new RenderAncientDramcryx());
+        RenderingRegistry.registerEntityRenderingHandler(EntityWarriorKing.class, new RenderWarriorKing());
+        RenderingRegistry.registerEntityRenderingHandler(EntityWindLord.class, new RenderWindLord());
+        RenderingRegistry.registerEntityRenderingHandler(EntityBoulder.class, new RenderBoulder(TwilightBlocks.wildwoodDirt));
+        RenderingRegistry.registerEntityRenderingHandler(EntityRockfall.class, new RenderBoulder(TwilightBlocks.twilightStone));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySkyCart.class, new RenderSkyCart());
+        RenderingRegistry.registerEntityRenderingHandler(EntityTomahawk.class, new RenderTomahawk());
         // Liopleurodon boss: the Divine model is larger, with a crown; anchor summons use the Divine crab and shark models
         ModelLiopleurodon liopleurodon = new ModelLiopleurodon();
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityLiopleurodonBoss.class,
+        RenderingRegistry.registerEntityRenderingHandler(EntityLiopleurodonBoss.class,
             new RenderScaledBoss(liopleurodon, 1.5F,
-                new net.minecraft.util.ResourceLocation("divinerpg", "textures/mobs/liopleurodon.png"), 0.85F, 0.95F, 1.0F)
+                new ResourceLocation("divinerpg", "textures/mobs/liopleurodon.png"), 0.85F, 0.95F, 1.0F)
                     // the model draws its parts turned by 180 (the head is at +z): the crown too, the gem toward the snout
                     .crown(new BossCrown(liopleurodon.head, 6F, 0F, 6.5F, 6F, 0x40C8FF).modelYaw(180F).turn(180F)));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWaterJet.class, new net.minecraft.client.renderer.entity.Render() {
+        RenderingRegistry.registerEntityRenderingHandler(EntityWaterJet.class, new Render() {
 
             @Override
-            public void doRender(net.minecraft.entity.Entity e, double x, double y, double z, float yaw, float pt) {} // visible by the splashes
+            public void doRender(Entity e, double x, double y, double z, float yaw, float pt) {} // visible by the splashes
 
             @Override
-            protected net.minecraft.util.ResourceLocation getEntityTexture(net.minecraft.entity.Entity e) {
+            protected ResourceLocation getEntityTexture(Entity e) {
                 return null;
             }
         });
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonCrab.class,
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonCrab.class,
             new RenderScaledBoss(new ModelCrab(), 0.8F, EntityResourceLocation.crab, 1.0F, 0.9F, 0.9F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonShark.class,
-            new RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelShark(), 0.6F,
-                new net.minecraft.util.ResourceLocation("divinerpg", "textures/mobs/shark.png"), 0.8F, 0.9F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonShark.class,
+            new RenderScaledBoss(new ModelShark(), 0.6F,
+                new ResourceLocation("divinerpg", "textures/mobs/shark.png"), 0.8F, 0.9F, 1.0F));
         // the slime of the slime sword is a vanilla slime; the eye of the cyclops rod is our own veined eye
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonSlime.class, new com.divinerpgextended.client.RenderSummonSlime());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonEye.class,
-            new RenderScaledBoss(new com.divinerpgextended.client.ModelSummonEye(), 1.0F,
-                new net.minecraft.util.ResourceLocation("divinerpgextended", "textures/entity/summon_eye.png"), 1.0F, 1.0F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonScorcher.class,
-            new RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelScorcher(), 0.6F, EntityResourceLocation.scorcher, 1.0F, 1.0F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonFrost.class,
-            new RenderScaledBoss(new com.divinerpgextended.client.ModelSummonFrost(), 0.8F,
-                new net.minecraft.util.ResourceLocation("divinerpgextended", "textures/entity/summon_frost.png"), 1.0F, 1.0F, 1.0F));
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntityFrostShard.class, new RenderSnowball(IceikaItems.iceShards));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonSlime.class, new RenderSummonSlime());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonEye.class,
+            new RenderScaledBoss(new ModelSummonEye(), 1.0F,
+                new ResourceLocation("divinerpgextended", "textures/entity/summon_eye.png"), 1.0F, 1.0F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonScorcher.class,
+            new RenderScaledBoss(new ModelScorcher(), 0.6F, EntityResourceLocation.scorcher, 1.0F, 1.0F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonFrost.class,
+            new RenderScaledBoss(new ModelSummonFrost(), 0.8F,
+                new ResourceLocation("divinerpgextended", "textures/entity/summon_frost.png"), 1.0F, 1.0F, 1.0F));
+        RenderingRegistry.registerEntityRenderingHandler(EntityFrostShard.class, new RenderSnowball(IceikaItems.iceShards));
         // the small Ayeraco goes through the five horde colors
-        final net.minecraft.util.ResourceLocation[] ayeraco = { EntityResourceLocation.ayeraco_Purple, EntityResourceLocation.ayeraco_Blue,
+        final ResourceLocation[] ayeraco = { EntityResourceLocation.ayeraco_Purple, EntityResourceLocation.ayeraco_Blue,
             EntityResourceLocation.ayeraco_Green, EntityResourceLocation.ayeraco_Yellow, EntityResourceLocation.ayeraco_Red };
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.magic.EntitySummonAyeraco.class,
-            new RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelAyeraco(), 0.45F, ayeraco[0], 1.0F, 1.0F, 1.0F) {
+        RenderingRegistry.registerEntityRenderingHandler(EntitySummonAyeraco.class,
+            new RenderScaledBoss(new ModelAyeraco(), 0.45F, ayeraco[0], 1.0F, 1.0F, 1.0F) {
                 @Override
-                protected net.minecraft.util.ResourceLocation getEntityTexture(net.minecraft.entity.Entity e) {
-                    return ayeraco[com.divinerpgextended.magic.EntitySummonAyeraco.hue(e, 0)];
+                protected ResourceLocation getEntityTexture(Entity e) {
+                    return ayeraco[EntitySummonAyeraco.hue(e, 0)];
                 }
             });
-        com.divinerpgextended.block.BlockSkyRail.renderId = RenderingRegistry.getNextAvailableRenderId();
-        RenderingRegistry.registerBlockHandler(new com.divinerpgextended.client.RenderSkyRail());
-        RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.fishing.EntityDreHook.class,
-            new com.divinerpgextended.client.RenderDreHook());
+        BlockSkyRail.renderId = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new RenderSkyRail());
+        RenderingRegistry.registerEntityRenderingHandler(EntityDreHook.class,
+            new RenderDreHook());
         // Carcinus is a King Crab enlarged 4 times
         ModelCrab carcinus = new ModelCrab();
         RenderingRegistry.registerEntityRenderingHandler(EntityCarcinus.class,
@@ -177,18 +268,18 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void playerTickClient(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
-        com.divinerpgextended.client.ClientTicks.playerTick(e);
+        ClientTicks.playerTick(e);
     }
 
     @Override
-    public void interactClient(net.minecraftforge.event.entity.player.PlayerInteractEvent e) {
-        com.divinerpgextended.client.AmmoLoadKey.onInteract(e);
+    public void interactClient(PlayerInteractEvent e) {
+        AmmoLoadKey.onInteract(e);
     }
 
     @Override
-    public void worldUnloadClient(net.minecraftforge.event.world.WorldEvent.Unload e) {
-        com.divinerpgextended.perk.FrostBite.CLIENT.clear(); // entity IDs start over: an old one would put ice on another mob
-        com.divinerpgextended.trinket.DoubleJump.forgetCarpets();
-        com.divinerpgextended.client.GuiBestiary.forgetModels();
+    public void worldUnloadClient(WorldEvent.Unload e) {
+        FrostBite.CLIENT.clear(); // entity IDs start over: an old one would put ice on another mob
+        DoubleJump.forgetCarpets();
+        GuiBestiary.forgetModels();
     }
 }

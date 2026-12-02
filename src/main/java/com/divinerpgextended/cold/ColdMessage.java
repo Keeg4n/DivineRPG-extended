@@ -1,10 +1,10 @@
 package com.divinerpgextended.cold;
 
-import io.netty.buffer.ByteBuf;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /** Server -> client: the player's cold (0-100), how many more seconds of "Warmed", the blizzard phase and the wind direction. */
 public class ColdMessage implements IMessage {

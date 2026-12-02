@@ -25,6 +25,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.registry.ModItems;
 
 /**
@@ -158,7 +159,7 @@ public class EntityCarcinus extends EntityDreBoss {
 
     private void spawnMinion(EntityLiving minion) {
         minion.getEntityData().setBoolean(EntityLairCrab.CARCINUS_ADD, true); // in battle - no claws and no experience
-        com.divinerpgextended.boss.BossMinions.mark(minion, this);
+        BossMinions.mark(minion, this);
         minion.setLocationAndAngles(posX + (rand.nextDouble() - 0.5) * 6, posY, posZ + (rand.nextDouble() - 0.5) * 6,
             rand.nextFloat() * 360, 0);
         worldObj.spawnEntityInWorld(minion);
@@ -203,7 +204,7 @@ public class EntityCarcinus extends EntityDreBoss {
             tell("dre.chat.carcinus_vortex");
         }
         if (ticksExisted % 10 == 0) {
-            int crabs = com.divinerpgextended.boss.BossMinions.count(this);
+            int crabs = BossMinions.count(this);
             if (crabs < lastCrabs) crabPause = CRAB_PAUSE; // a crab was killed - pause
             lastCrabs = crabs;
         }

@@ -5,8 +5,8 @@ import net.minecraft.client.renderer.Tessellator;
 
 import org.lwjgl.opengl.GL11;
 
-import cpw.mods.fml.relauncher.SideOnly;
 import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * A small golden crown on a boss model, so it stands out among ordinary mobs of the same kind (Carcinus, Snow Glacon,

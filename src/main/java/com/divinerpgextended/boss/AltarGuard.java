@@ -8,6 +8,9 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import com.divinerpgextended.block.BlockArenaAltar;
 import com.divinerpgextended.block.BlockBossAltar;
+import com.divinerpgextended.block.BlockLockedChest;
+import com.divinerpgextended.world.WorldGenOuterLairs;
+import com.divinerpgextended.world.twilight.MortumArenas;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -21,7 +24,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class AltarGuard {
 
     public static boolean altar(Block b) {
-        return b instanceof BlockBossAltar || b instanceof BlockArenaAltar || b instanceof com.divinerpgextended.block.BlockLockedChest;
+        return b instanceof BlockBossAltar || b instanceof BlockArenaAltar || b instanceof BlockLockedChest;
     }
 
     public static boolean altar(ItemStack s) {
@@ -50,8 +53,8 @@ public class AltarGuard {
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
         if (!p.capabilities.isCreativeMode) sweep(p);
         if (p.ticksExisted % 100 == 0) {
-            com.divinerpgextended.world.WorldGenOuterLairs.keepAyeracoAltar(p);
-            com.divinerpgextended.world.twilight.MortumArenas.heal(p); // and gaps under old Mortum arenas
+            WorldGenOuterLairs.keepAyeracoAltar(p);
+            MortumArenas.heal(p); // and gaps under old Mortum arenas
         }
     }
 }

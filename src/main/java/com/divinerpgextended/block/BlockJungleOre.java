@@ -6,8 +6,10 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.registry.ModItems;
 
@@ -25,7 +27,7 @@ public class BlockJungleOre extends Block {
         setStepSound(soundTypeStone);
         setBlockName("dre.jungleOre");
         setBlockTextureName("divinerpgextended:jungleOre");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -39,7 +41,7 @@ public class BlockJungleOre extends Block {
     }
 
     @Override
-    public int getExpDrop(net.minecraft.world.IBlockAccess w, int meta, int fortune) {
+    public int getExpDrop(IBlockAccess w, int meta, int fortune) {
         return 4 + new Random().nextInt(5);
     }
 

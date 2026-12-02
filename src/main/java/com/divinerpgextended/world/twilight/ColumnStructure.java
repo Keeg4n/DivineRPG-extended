@@ -7,9 +7,13 @@ import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.server.management.PlayerManager;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
+
+import com.divinerpgextended.registry.ModBlocks;
 
 /**
  * A large structure defined by the function "what stands in the column (dx, dz) from the center" - like the Frozen Throne. Each chunk, when
@@ -142,8 +146,8 @@ public abstract class ColumnStructure {
      * resends the changed sections whole.
      */
     public static void resend(World w, List<int[]> changed) {
-        if (!(w instanceof net.minecraft.world.WorldServer) || changed.isEmpty()) return;
-        net.minecraft.server.management.PlayerManager pm = ((net.minecraft.world.WorldServer) w).getPlayerManager();
+        if (!(w instanceof WorldServer) || changed.isEmpty()) return;
+        PlayerManager pm = ((WorldServer) w).getPlayerManager();
         if (pm == null) return; // the world is still being created (searching for the spawn point): there are no players, nobody to send to
         for (int[] c : changed) pm.markBlockForUpdate(c[0], c[1], c[2]);
     }
@@ -206,7 +210,7 @@ public abstract class ColumnStructure {
                 if (!column(x - cx, z - cz, col)) continue;
                 for (int y = yFrom; y <= yTo; y++) {
                     if (col[y * 2] != AIR || w.isAirBlock(x, y, z)) continue;
-                    if (w.getBlock(x, y, z).hasTileEntity(w.getBlockMetadata(x, y, z)) || w.getBlock(x, y, z) == com.divinerpgextended.registry.ModBlocks.arenaAltar) continue; // chests and altars of the structure ({@link #decorate})
+                    if (w.getBlock(x, y, z).hasTileEntity(w.getBlockMetadata(x, y, z)) || w.getBlock(x, y, z) == ModBlocks.arenaAltar) continue; // chests and altars of the structure ({@link #decorate})
                     w.removeTileEntity(x, y, z);
                     w.setBlock(x, y, z, Blocks.air, 0, 2);
                 }

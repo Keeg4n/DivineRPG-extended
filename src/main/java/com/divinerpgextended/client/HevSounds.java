@@ -16,6 +16,7 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.ISoundEventAccessor;
+import net.minecraft.client.audio.PositionedSound;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.audio.SoundEventAccessorComposite;
@@ -37,10 +38,10 @@ import net.minecraftforge.client.event.sound.PlaySoundEvent17;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.easter.HalfLifeMount;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -107,8 +108,8 @@ public final class HevSounds {
 
     public static void init() {
         Events e = new Events();
-        com.divinerpgextended.core.EventHub.forge(e);
-        com.divinerpgextended.core.EventHub.fml(e);
+        EventHub.forge(e);
+        EventHub.fml(e);
         // after SoundHandler: it clears the sound registry on reload, we add our events
         ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new Registrar());
     }
@@ -210,7 +211,7 @@ public final class HevSounds {
     }
 
     /** A sound at the player himself (suit voice, dash, a missed swing): no attenuation, does not stay in the place where it sounded. */
-    static class Self extends net.minecraft.client.audio.PositionedSound {
+    static class Self extends PositionedSound {
 
         Self(String event, float volume) {
             super(new ResourceLocation(DOMAIN, event));

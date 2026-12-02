@@ -6,15 +6,25 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
+import net.divinerpg.entities.vanilla.EntityAyeraco;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.network.play.server.S29PacketSoundEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.trinket.AccessorySources;
+import com.divinerpgextended.trinket.Trinket;
 
 
 /**
@@ -30,7 +40,7 @@ public class BossTracker {
 
     /** Tracked: the recorded bosses, the Ayeraco dragons and the Frost Colossus. */
     static boolean tracked(Entity e) {
-        return Boss.of(e) != null || e instanceof net.divinerpg.entities.vanilla.EntityAyeraco || e instanceof com.divinerpgextended.entity.EntityFrostColossus;
+        return Boss.of(e) != null || e instanceof EntityAyeraco || e instanceof EntityFrostColossus;
     }
 
     public static void onHurt(LivingHurtEvent event) {
@@ -73,17 +83,17 @@ public class BossTracker {
             if (ProgressSpawns.bossReady(player, event.entityLiving)) anyReady = true;
             else {
                 String need = ProgressSpawns.bossNeedKey(event.entityLiving);
-                ChatComponentTranslation early = new ChatComponentTranslation("dre.chat.boss_too_early", new ChatComponentTranslation("entity." + net.minecraft.entity.EntityList.getEntityString(event.entityLiving) + ".name"),
+                ChatComponentTranslation early = new ChatComponentTranslation("dre.chat.boss_too_early", new ChatComponentTranslation("entity." + EntityList.getEntityString(event.entityLiving) + ".name"),
                     need == null ? "?" : new ChatComponentTranslation(need));
                 early.getChatStyle().setColor(EnumChatFormatting.GRAY);
                 player.addChatMessage(early);
             }
         }
-        if (!anyReady && com.divinerpgextended.Config.lowRankNoDrops) ProgressSpawns.markNoDrops(event.entityLiving);
+        if (!anyReady && Config.lowRankNoDrops) ProgressSpawns.markNoDrops(event.entityLiving);
         if (boss == null) { // the Colossus and the Ayeraco horde: the victory is not recorded, the accessory - to the ready ones who fought
             Set<UUID> to = ids;
-            com.divinerpgextended.trinket.Trinket t = com.divinerpgextended.trinket.Trinket.COLOSSUS_PAULDRON;
-            if (event.entityLiving instanceof net.divinerpg.entities.vanilla.EntityAyeraco) {
+            Trinket t = Trinket.COLOSSUS_PAULDRON;
+            if (event.entityLiving instanceof EntityAyeraco) {
                 Set<UUID> all = horde.remove(event.entityLiving);
                 to = all == null ? new HashSet<UUID>() : all;
                 to.addAll(ids);
@@ -94,12 +104,12 @@ public class BossTracker {
                     s.addAll(to);
                 }
                 if (!alive.isEmpty()) return; // the wing - when the last of the five falls
-                t = com.divinerpgextended.trinket.Trinket.AYERACO_WING;
+                t = Trinket.AYERACO_WING;
             }
             for (Object o : MinecraftServer.getServer().getConfigurationManager().playerEntityList) {
                 EntityPlayerMP player = (EntityPlayerMP) o;
                 if (to.contains(player.getUniqueID()) && ProgressSpawns.bossReady(player, event.entityLiving))
-                    com.divinerpgextended.trinket.AccessorySources.reward(player, t, event.entityLiving);
+                    AccessorySources.reward(player, t, event.entityLiving);
             }
             return;
         }
@@ -109,8 +119,8 @@ public class BossTracker {
             EntityPlayerMP player = (EntityPlayerMP) o;
             if (ids.contains(player.getUniqueID()) && !ProgressSpawns.bossReady(player, event.entityLiving)) continue;
             if (ids.contains(player.getUniqueID())) {
-                com.divinerpgextended.trinket.AccessorySources.reward(player, boss.trinket(), event.entityLiving);
-                com.divinerpgextended.trinket.AccessorySources.reward(player, boss.extraTrinket(), event.entityLiving);
+                AccessorySources.reward(player, boss.trinket(), event.entityLiving);
+                AccessorySources.reward(player, boss.extraTrinket(), event.entityLiving);
                 BossDrops.reward(player, boss, event.entityLiving); // Tsunami Bow, summoning anchors
             }
             int rankWas = ProgressSpawns.rank(player);
@@ -122,7 +132,7 @@ public class BossTracker {
                     up.getChatStyle().setColor(EnumChatFormatting.GOLD);
                     player.addChatMessage(up);
                 }
-                com.divinerpgextended.DreAchievements.give(player, com.divinerpgextended.DreAchievements.forBoss(boss));
+                DreAchievements.give(player, DreAchievements.forBoss(boss));
                 ChatComponentTranslation msg = new ChatComponentTranslation(
                     "dre.chat.boss_unlocked",
                     new ChatComponentTranslation(boss.langKey()));
@@ -137,7 +147,7 @@ public class BossTracker {
     /** The living dragons of the same Ayeraco horde (within the arena range). */
     static java.util.List<EntityLivingBase> flockAlive(EntityLivingBase dead) {
         java.util.List<EntityLivingBase> l = new java.util.ArrayList<EntityLivingBase>();
-        for (Object o : dead.worldObj.getEntitiesWithinAABB(net.divinerpg.entities.vanilla.EntityAyeraco.class, dead.boundingBox.expand(128, 96, 128)))
+        for (Object o : dead.worldObj.getEntitiesWithinAABB(EntityAyeraco.class, dead.boundingBox.expand(128, 96, 128)))
             if (o != dead && ((EntityLivingBase) o).isEntityAlive()) l.add((EntityLivingBase) o);
         return l;
     }
@@ -145,11 +155,11 @@ public class BossTracker {
     /** What changed in the world after the first victory: an atmospheric line and an ominous sound (if the boss has one). */
     private static void lore(EntityPlayerMP player, Boss boss) {
         String key = "dre.lore." + boss.name().toLowerCase();
-        if (!net.minecraft.util.StatCollector.canTranslate(key)) return;
+        if (!StatCollector.canTranslate(key)) return;
         ChatComponentTranslation lore = new ChatComponentTranslation(key);
         lore.getChatStyle().setColor(EnumChatFormatting.DARK_PURPLE).setItalic(true);
         player.addChatMessage(lore);
-        player.playerNetServerHandler.sendPacket(new net.minecraft.network.play.server.S29PacketSoundEffect(
+        player.playerNetServerHandler.sendPacket(new S29PacketSoundEffect(
             boss == Boss.ANCIENT_ENTITY ? "mob.enderdragon.growl" : "ambient.cave.cave", player.posX, player.posY,
             player.posZ, 0.8F, 0.7F));
     }

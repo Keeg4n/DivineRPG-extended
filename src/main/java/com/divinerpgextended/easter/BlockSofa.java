@@ -2,15 +2,25 @@ package com.divinerpgextended.easter;
 
 import java.util.Random;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -32,7 +42,7 @@ public class BlockSofa extends BlockContainer {
         setStepSound(soundTypeCloth);
         setBlockName("dre.sofa");
         setBlockTextureName("minecraft:wool_colored_red");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         setBlockBounds(0, 0, 0, 1, 0.5625F, 1);
     }
 
@@ -55,8 +65,8 @@ public class BlockSofa extends BlockContainer {
     public static boolean place(World w, int x, int y, int z, int facing) {
         int ox = x + SIDE[facing][0], oz = z + SIDE[facing][1];
         if (!w.isAirBlock(x, y, z) || !w.isAirBlock(ox, y, oz)) return false;
-        w.setBlock(x, y, z, com.divinerpgextended.registry.ModBlocks.sofa, facing, 3);
-        w.setBlock(ox, y, oz, com.divinerpgextended.registry.ModBlocks.sofa, facing | SECOND, 3);
+        w.setBlock(x, y, z, ModBlocks.sofa, facing, 3);
+        w.setBlock(ox, y, oz, ModBlocks.sofa, facing | SECOND, 3);
         return true;
     }
 
@@ -81,7 +91,7 @@ public class BlockSofa extends BlockContainer {
     }
 
     @Override
-    public void onNeighborBlockChange(World w, int x, int y, int z, net.minecraft.block.Block b) {
+    public void onNeighborBlockChange(World w, int x, int y, int z, Block b) {
         int[] o = other(x, z, w.getBlockMetadata(x, y, z));
         if (w.getBlock(o[0], y, o[1]) != this) w.setBlockToAir(x, y, z); // the second half is broken - and this one too
     }
@@ -127,15 +137,15 @@ public class BlockSofa extends BlockContainer {
 
         @Override
         @SideOnly(Side.CLIENT)
-        public net.minecraft.util.AxisAlignedBB getRenderBoundingBox() {
-            return net.minecraft.util.AxisAlignedBB.getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 2, zCoord + 2);
+        public AxisAlignedBB getRenderBoundingBox() {
+            return AxisAlignedBB.getBoundingBox(xCoord - 1, yCoord, zCoord - 1, xCoord + 2, yCoord + 2, zCoord + 2);
         }
     }
 
     /** The sofa item: places both halves. */
-    public static class ItemSofa extends net.minecraft.item.ItemBlock {
+    public static class ItemSofa extends ItemBlock {
 
-        public ItemSofa(net.minecraft.block.Block b) {
+        public ItemSofa(Block b) {
             super(b);
             setTextureName("divinerpgextended:easter/sofa");
         }
@@ -155,12 +165,12 @@ public class BlockSofa extends BlockContainer {
 
         @Override
         @SideOnly(Side.CLIENT)
-        public net.minecraft.util.IIcon getIconFromDamage(int meta) {
+        public IIcon getIconFromDamage(int meta) {
             return itemIcon;
         }
 
         @Override
-        public boolean onItemUse(net.minecraft.item.ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side, float hx, float hy, float hz) {
+        public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side, float hx, float hy, float hz) {
             if (side != 1) return false;
             if (w.isRemote) return true;
             if (!place(w, x, y + 1, z, facing(p.rotationYaw))) return false;
@@ -172,8 +182,8 @@ public class BlockSofa extends BlockContainer {
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings({ "rawtypes", "unchecked" })
-        public void addInformation(net.minecraft.item.ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
-            list.add(net.minecraft.util.EnumChatFormatting.GRAY + net.minecraft.util.StatCollector.translateToLocal("dre.tooltip.sofa"));
+        public void addInformation(ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
+            list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.sofa"));
         }
     }
 }

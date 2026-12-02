@@ -20,6 +20,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
@@ -27,10 +28,12 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.fishing.Rod;
 import com.divinerpgextended.registry.ModItems;
 
 
@@ -125,7 +128,7 @@ public class JackOMan {
         }
         if (tier >= 1) {
             list.add(new InfiniteTrade(new ItemStack(Items.bone, 40), new ItemStack(Blocks.pumpkin, 16),
-                new ItemStack(ModItems.rods[com.divinerpgextended.fishing.Rod.JACK.ordinal()])));
+                new ItemStack(ModItems.rods[Rod.JACK.ordinal()])));
         }
         return true;
     }
@@ -148,7 +151,7 @@ public class JackOMan {
         int rate = junkRate(held.getItem());
         long night = p.worldObj.getWorldTime() / 24000L;
         // the cap lives in the persisted data: plain entity data does not survive death, and dying reset the nightly cap
-        net.minecraft.nbt.NBTTagCompound d = PlayerData.get(p);
+        NBTTagCompound d = PlayerData.get(p);
         int sold = d.getLong("dreJackNight") == night ? d.getInteger("dreJackSold") : 0;
         int left = NIGHT_CAP - sold;
         if (left <= 0) {
@@ -167,7 +170,7 @@ public class JackOMan {
         ItemStack pay = new ItemStack(VanillaItemsOther.shadowCoins, coins);
         DreUtil.give(p, pay);
         p.inventoryContainer.detectAndSendChanges();
-        com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.jackTrade);
+        DreAchievements.give(p, DreAchievements.jackTrade);
         DreUtil.say(p, EnumChatFormatting.GREEN, "dre.jack.junk_done", String.valueOf(coins), String.valueOf(left - coins));
     }
 
@@ -238,7 +241,7 @@ public class JackOMan {
         DreUtil.give(p, made);
         p.inventoryContainer.detectAndSendChanges();
         p.worldObj.playSoundAtEntity(p, "mob.wither.idle", 0.4F, 1.6F);
-        com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.headHunter);
+        DreAchievements.give(p, DreAchievements.headHunter);
         DreUtil.say(p, EnumChatFormatting.GOLD, "dre.jack.done", new ChatComponentTranslation("item.dre.trinket." + t.key() + ".name"));
     }
 }

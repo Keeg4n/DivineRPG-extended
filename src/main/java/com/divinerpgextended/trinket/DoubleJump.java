@@ -1,7 +1,5 @@
 package com.divinerpgextended.trinket;
 
-import io.netty.buffer.ByteBuf;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -10,18 +8,30 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
 import net.minecraft.potion.Potion;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+import net.minecraftforge.client.event.RenderWorldLastEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.boss.ArenaCalm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.perk.HomeArmor;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.vethea.VetheaFloors;
+import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -30,6 +40,8 @@ import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * Movement in the air from accessories. The client computes player movement, so it jumps and hovers by itself; the server checks
@@ -98,7 +110,7 @@ public class DoubleJump {
     /** Carpet reserve in ticks: 0 - does not work, {@link #UNLIMITED} - unlimited. */
     public static int carpetTicks(EntityPlayer p) {
         if (!Accessories.wears(p, Trinket.MAGIC_CARPET) || Realm.VETHEA.is(p.dimension)) return 0;
-        if (!p.worldObj.isRemote && com.divinerpgextended.boss.ArenaCalm.carpetBlocked(p)) return 0; // the carpet does not fly during a boss fight
+        if (!p.worldObj.isRemote && ArenaCalm.carpetBlocked(p)) return 0; // the carpet does not fly during a boss fight
         boolean demon = BossProgress.has(p, Boss.TWILIGHT_DEMON);
         // outside the twilight worlds the carpet barely holds (3 s) until the twilight worlds are completed (Twilight Demon) - then 10 s
         if (!twilight(p.dimension)) return demon ? OUTSIDE_FREE : OUTSIDE;
@@ -113,7 +125,7 @@ public class DoubleJump {
 
     /** Full Skythern set (Wind Master): the carpet flies up and down by gaze. */
     public static boolean skyMaster(EntityPlayer p) {
-        return com.divinerpgextended.perk.HomeArmor.wears(p, com.divinerpgextended.world.twilight.TwilightWorld.SKYTHERN, false);
+        return HomeArmor.wears(p, TwilightWorld.SKYTHERN, false);
     }
 
     /** Vertical speed of the Wind Master carpet: gaze up/down while moving forward, sneaking - down. */
@@ -130,8 +142,8 @@ public class DoubleJump {
 
     /** Dream wing takeoff reserve, ticks: always in Vethea, in other worlds - when Vethea is completed (Lady Luna). */
     public static int wingTicks(EntityPlayer p) {
-        if (!Realm.VETHEA.is(p.dimension) && !com.divinerpgextended.vethea.VetheaFloors.dreamDone(p)) return 0;
-        return WING_TICKS[com.divinerpgextended.vethea.VetheaFloors.wingTier(p)];
+        if (!Realm.VETHEA.is(p.dimension) && !VetheaFloors.dreamDone(p)) return 0;
+        return WING_TICKS[VetheaFloors.wingTier(p)];
     }
 
     /** Touches support: jumps, carpet and wings are restored. */
@@ -349,7 +361,7 @@ public class DoubleJump {
         private static final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<Integer>();
 
         /** They stand on the carpet, not run: damp the leg swing before rendering the player. */
-        public static void onRenderPlayer(net.minecraftforge.client.event.RenderPlayerEvent.Pre e) {
+        public static void onRenderPlayer(RenderPlayerEvent.Pre e) {
             if (!CARPET_NOW.contains(e.entityPlayer.getEntityId())) return;
             e.entityPlayer.limbSwingAmount = 0;
             e.entityPlayer.prevLimbSwingAmount = 0;
@@ -362,7 +374,7 @@ public class DoubleJump {
          * The carpet underfoot: red wool with a golden border, rotated with the player's body and gently waving. Own - by
          * own hovering, others - by server messages.
          */
-        public static void onRenderWorld(net.minecraftforge.client.event.RenderWorldLastEvent e) {
+        public static void onRenderWorld(RenderWorldLastEvent e) {
             Minecraft mc = Minecraft.getMinecraft();
             if (mc.theWorld == null || mc.thePlayer == null) return;
             long now = System.currentTimeMillis();
@@ -386,25 +398,25 @@ public class DoubleJump {
 
         private static void drawCarpet(EntityPlayer p, float pt) {
             Minecraft mc = Minecraft.getMinecraft();
-            double x = p.lastTickPosX + (p.posX - p.lastTickPosX) * pt - net.minecraft.client.renderer.entity.RenderManager.renderPosX;
+            double x = p.lastTickPosX + (p.posX - p.lastTickPosX) * pt - RenderManager.renderPosX;
             double y = p.lastTickPosY + (p.posY - p.lastTickPosY) * pt - p.yOffset
-                - net.minecraft.client.renderer.entity.RenderManager.renderPosY;
-            double z = p.lastTickPosZ + (p.posZ - p.lastTickPosZ) * pt - net.minecraft.client.renderer.entity.RenderManager.renderPosZ;
+                - RenderManager.renderPosY;
+            double z = p.lastTickPosZ + (p.posZ - p.lastTickPosZ) * pt - RenderManager.renderPosZ;
             float yaw = p.prevRenderYawOffset + (p.renderYawOffset - p.prevRenderYawOffset) * pt;
             float wave = (p.ticksExisted + pt) * 0.25F;
             int light = p.getBrightnessForRender(pt);
-            net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit,
+            OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit,
                 light % 65536, light / 65536);
-            mc.getTextureManager().bindTexture(net.minecraft.client.renderer.texture.TextureMap.locationBlocksTexture);
-            net.minecraft.util.IIcon red = net.minecraft.init.Blocks.wool.getIcon(1, 14);
-            net.minecraft.util.IIcon gold = net.minecraft.init.Blocks.wool.getIcon(1, 4);
+            mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
+            IIcon red = Blocks.wool.getIcon(1, 14);
+            IIcon gold = Blocks.wool.getIcon(1, 4);
             org.lwjgl.opengl.GL11.glPushMatrix();
             org.lwjgl.opengl.GL11.glTranslated(x, y - 0.06, z);
             org.lwjgl.opengl.GL11.glRotatef(-yaw, 0, 1, 0);
             org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_LIGHTING);
             org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_CULL_FACE);
             org.lwjgl.opengl.GL11.glColor4f(1, 1, 1, 1);
-            net.minecraft.client.renderer.Tessellator t = net.minecraft.client.renderer.Tessellator.instance;
+            Tessellator t = Tessellator.instance;
             t.startDrawingQuads();
             // a 1.0 x 1.5 canvas (long side along the gaze), split into strips - a wave runs along them
             double w = 0.5, l = 0.75, h = 0.05, b = 0.08;
@@ -427,7 +439,7 @@ public class DoubleJump {
         }
 
         /** Carpet strip: top, bottom and side faces of thickness h; y0/y1 - height at the near and far edge. */
-        private static void strip(net.minecraft.client.renderer.Tessellator t, net.minecraft.util.IIcon i, double x0, double x1,
+        private static void strip(Tessellator t, IIcon i, double x0, double x1,
             double z0, double z1, double y0, double y1, double h) {
             double u0 = i.getMinU(), u1 = i.getMaxU(), v0 = i.getMinV(), v1 = i.getMaxV();
             t.addVertexWithUV(x0, y0 + h, z0, u0, v0);

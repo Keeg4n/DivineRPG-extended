@@ -1,9 +1,16 @@
 package com.divinerpgextended.nei;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.Tags;
+import com.divinerpgextended.registry.ModBlocks;
+
 import codechicken.nei.api.API;
 import codechicken.nei.api.IConfigureNEI;
-
-import com.divinerpgextended.Tags;
 
 /**
  * NEI hookup (NEI finds the NEI*Config classes itself): fishing, crate and merchant tabs. Works on both classic
@@ -35,24 +42,24 @@ public class NEIDivineRPGExtendedConfig implements IConfigureNEI {
         API.registerRecipeHandler(anvil);
         API.registerUsageHandler(anvil);
         // service rail blocks (placed by rail items) and the removed Divine rails
-        for (net.minecraft.block.Block b : new net.minecraft.block.Block[] { com.divinerpgextended.registry.ModBlocks.skyRail,
-            com.divinerpgextended.registry.ModBlocks.apalachiaRail, com.divinerpgextended.registry.ModBlocks.skyBoostRail,
-            com.divinerpgextended.registry.ModBlocks.letheFlowing, com.divinerpgextended.registry.ModBlocks.dreamCarrots,
-            com.divinerpgextended.registry.ModBlocks.lureTorchLit,
-            com.divinerpgextended.registry.ModBlocks.dreamMelonStem,
-            com.divinerpgextended.registry.ModBlocks.lairSpawner, // the spawner inside lairs (the snow cave): built by the lair, not obtainable
-            net.divinerpg.utils.blocks.TwilightBlocks.apalachiaRails, net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails })
-            if (b != null) API.hideItem(new net.minecraft.item.ItemStack(b));
+        for (Block b : new Block[] { ModBlocks.skyRail,
+            ModBlocks.apalachiaRail, ModBlocks.skyBoostRail,
+            ModBlocks.letheFlowing, ModBlocks.dreamCarrots,
+            ModBlocks.lureTorchLit,
+            ModBlocks.dreamMelonStem,
+            ModBlocks.lairSpawner, // the spawner inside lairs (the snow cave): built by the lair, not obtainable
+            TwilightBlocks.apalachiaRails, ArcanaBlocks.arcaniteRails })
+            if (b != null) API.hideItem(new ItemStack(b));
         try {
             NeiSort.install();
         } catch (Throwable t) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("NEI: addon item order not connected - " + t);
+            DivineRPGExtended.LOG.warn("NEI: addon item order not connected - " + t);
         }
         if (!Nei.gtnh()) return;
         try {
             NeiGtnh.setup(fishing, brewing);
         } catch (Throwable t) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("NEI: catalysts and tab descriptions not connected - " + t);
+            DivineRPGExtended.LOG.warn("NEI: catalysts and tab descriptions not connected - " + t);
         }
     }
 

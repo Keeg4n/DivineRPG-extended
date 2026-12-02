@@ -2,16 +2,21 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.block.BlockCloud;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -34,7 +39,7 @@ public class ItemCloudStaff extends Item {
         setFull3D();
         setUnlocalizedName("dre.cloudStaff");
         setTextureName("divinerpgextended:cloud_staff");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     public static long readyAt(ItemStack s) {
@@ -70,9 +75,9 @@ public class ItemCloudStaff extends Item {
         int n = 0;
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
             int x = cx + dx, z = cz + dz;
-            if (y < 1 || y > 254 || !w.isAirBlock(x, y, z) || !com.divinerpgextended.perk.Protection.canBuild(p, x, y, z)) continue;
+            if (y < 1 || y > 254 || !w.isAirBlock(x, y, z) || !Protection.canBuild(p, x, y, z)) continue;
             // not into a creature: a cloud in another player's or mob's head suffocates them like a block
-            if (!w.getEntitiesWithinAABB(net.minecraft.entity.EntityLivingBase.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1)).isEmpty()) continue;
+            if (!w.getEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1)).isEmpty()) continue;
             w.setBlock(x, y, z, ModBlocks.cloud, BlockCloud.TEMP, 3);
             w.scheduleBlockUpdate(x, y, z, ModBlocks.cloud, BlockCloud.TEMP_TICKS);
             n++;
@@ -94,7 +99,7 @@ public class ItemCloudStaff extends Item {
 
     @SideOnly(Side.CLIENT)
     private static long clientTime() {
-        World w = net.minecraft.client.Minecraft.getMinecraft().theWorld;
+        World w = Minecraft.getMinecraft().theWorld;
         return w == null ? 0 : w.getTotalWorldTime();
     }
 

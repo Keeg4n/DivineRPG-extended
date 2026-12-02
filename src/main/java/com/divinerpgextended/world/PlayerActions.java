@@ -1,21 +1,23 @@
 package com.divinerpgextended.world;
 
-import net.minecraftforge.event.entity.item.ItemTossEvent;
+import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
+import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
+import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
-import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
-import net.minecraftforge.event.AnvilUpdateEvent;
-import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.accessory.SocketGuard;
 import com.divinerpgextended.arcana.DivineMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.ItemPetCarrier;
@@ -67,9 +69,6 @@ import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
 import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
-import com.divinerpgextended.DivineRPGExtended;
-import com.divinerpgextended.DreAchievements;
-import com.divinerpgextended.accessory.SocketGuard;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
