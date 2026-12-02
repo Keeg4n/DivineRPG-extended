@@ -27,6 +27,7 @@ import org.apache.commons.io.IOUtils;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -442,7 +443,22 @@ public class TransformerTargetsTest {
             }
             return true;
         }
+        if ("VetheaSwapTransformer".equals(bridge)) {
+            String entry = VetheaSwapTransformer.entry(cls);
+            MethodNode m = Bridge.method(n, entry.substring(0, entry.indexOf(' ')));
+            return VetheaSwapTransformer.swapCalls(m).isEmpty() || readsSetting(m);
+        }
         throw new IllegalArgumentException("no fix check for the bridge " + bridge);
+    }
+
+    /** The method reads a boolean setting of DivineRPG's config (ConfigurationHelper). */
+    private static boolean readsSetting(MethodNode m) {
+        for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
+            if (i.getOpcode() != Opcodes.GETSTATIC) continue;
+            FieldInsnNode f = (FieldInsnNode) i;
+            if ("net/divinerpg/utils/config/ConfigurationHelper".equals(f.owner) && "Z".equals(f.desc)) return true;
+        }
+        return false;
     }
 
     private static ClassNode node(byte[] bytes) {

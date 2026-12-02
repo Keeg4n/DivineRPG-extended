@@ -96,7 +96,7 @@ public class DivineBoundaryTest {
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
         "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
-        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer", "VetheaGenTransformer");
+        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer", "VetheaGenTransformer", "VetheaSwapTransformer");
 
     /**
      * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
@@ -127,7 +127,9 @@ public class DivineBoundaryTest {
         "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer3.WorldGenLayer3SmallTree",
         "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer4.Layer4Tree1",
         "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer4.Layer4Tree2",
-        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.village.WorldGenVillageIsland");
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.village.WorldGenVillageIsland",
+        "VetheaSwapTransformer: net.divinerpg.blocks.vethea.BlockNightmareBed",
+        "VetheaSwapTransformer: net.divinerpg.blocks.vethea.BlockVetheaPortal");
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full

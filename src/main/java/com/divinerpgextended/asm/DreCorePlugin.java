@@ -23,8 +23,8 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
  * <li>DivineRPG, temporary bridges ({@link Bridge}): fixes of DivineRPG bugs from the redserver-fixes branch of DivineRPG, patched in
  * only while the server's DivineRPG is still 1.4.1.5 at that place, each switching itself off when DivineRPG has the fix - infinite
  * furnaces for hoppers and pipes ({@link FurnaceTransformer}), bosses as IBossDisplayData ({@link BossStatusTransformer}), twilight
- * trees with the +8 shift ({@link TreeShiftTransformer}), Vethea decoration only in existing chunks ({@link
- * VetheaGenTransformer}).</li>
+ * trees with the +8 shift ({@link TreeShiftTransformer}), Vethea decoration only in existing chunks ({@link VetheaGenTransformer}), no
+ * Vethea inventory swap while the add-on's nightmare is on ({@link VetheaSwapTransformer}).</li>
  * </ul>
  * TransformerTargetsTest checks every patch against the real jars, DivineBoundaryTest pins the list; see docs/asm-patches.md.
  */
@@ -48,7 +48,7 @@ public class DreCorePlugin implements IFMLLoadingPlugin {
             ArcanaTransformer.class.getName(), GogglesTransformer.class.getName(),
             // DivineRPG, temporary bridges: each one only where DivineRPG lacks its fix
             FurnaceTransformer.class.getName(), BossStatusTransformer.class.getName(), TreeShiftTransformer.class.getName(),
-            VetheaGenTransformer.class.getName(),
+            VetheaGenTransformer.class.getName(), VetheaSwapTransformer.class.getName(),
             Dump.After.class.getName() };
     }
 
