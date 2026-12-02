@@ -6,7 +6,10 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.EnumChatFormatting;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.core.PlayerData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -23,6 +26,23 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class VetheaStash {
 
     private static final String STASH = "dre_stash";
+
+    /**
+     * Startup note (postInit, after {@link DivineFeatures#detect}): only while the nightmare is on, the reminder is on and DivineRPG still
+     * swaps (its setting is absent - plain 1.4.1.5 always swaps - or on). A build with the setting is told the exact line to change.
+     */
+    public static void warnVetheaInventory() {
+        if (!Config.warnVetheaInventory || !Config.vetheaNightmare || !DivineFeatures.vetheaSwapOn()) return;
+        if (DivineFeatures.vetheaSwap() == null) {
+            DivineRPGExtended.LOG.info("The Vethea nightmare is on, and this DivineRPG swaps the inventory at the Nightmare Bed and the "
+                + "Vethea portal with no setting to turn it off (DivineRPG 1.4.2.3 and builds with the fix have one). DivineRPG Extended "
+                + "leaves the swap alone; the nightmare works with the Vethea inventory the swap hands out.");
+        } else {
+            DivineRPGExtended.LOG.warn("The Vethea nightmare is on: set {} - while it is true, DivineRPG swaps the inventory at the "
+                + "Nightmare Bed and the Vethea portal. DivineRPG Extended leaves the swap alone.",
+                DivineFeatures.line(DivineFeatures.VETHEA_INVENTORY, DivineFeatures.VETHEA_SWAP, false));
+        }
+    }
 
     public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 40 != 0) return;

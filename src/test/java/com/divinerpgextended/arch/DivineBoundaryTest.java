@@ -38,8 +38,8 @@ public class DivineBoundaryTest {
         "public net.divinerpg.items.base.ItemProjectileShooter uses",
         "public net.divinerpg.items.base.ItemProjectileShooter delay",
         "public net.divinerpg.items.base.ItemProjectileShooter soundName",
-        "public net.divinerpg.entities.base.EntityDivineArrow inGround",
-        "public net.divinerpg.entities.base.EntityDivineArrow ticksInGround",
+        "public net.divinerpg.entities.base.EntityDivineArrow field_70254_i",
+        "public net.divinerpg.entities.base.EntityDivineArrow field_70252_j",
         "public net.divinerpg.entities.base.EntityHeatSeekingProjectile target",
         "public net.divinerpg.entities.vanilla.projectile.EntityShooterBullet damage",
         "public net.divinerpg.utils.events.ArcanaHelper player",
@@ -92,8 +92,8 @@ public class DivineBoundaryTest {
 
     private static final Pattern OFF_FOREIGN = Pattern.compile("EventHub\\s*\\.\\s*offForeign\\s*\\(\\s*([\\w.]+?)\\s*\\.\\s*class\\b");
 
-    /** The DivineRPG lines of the access transformer as they are now. */
-    static List<String> divineAtLines() throws IOException {
+    /** The DivineRPG lines of the access transformer as they are now (TransformerTargetsTest checks them against each DivineRPG jar). */
+    public static List<String> divineAtLines() throws IOException {
         List<String> out = new ArrayList<String>();
         for (String line : Files.readAllLines(AT.toPath(), StandardCharsets.UTF_8)) {
             String l = line.replaceAll("#.*", "").trim().replaceAll("\\s+", " ");

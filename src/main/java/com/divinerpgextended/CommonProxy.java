@@ -12,14 +12,18 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.RecipeSorter;
 
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
 import com.divinerpgextended.item.ItemWandererClock;
 import com.divinerpgextended.perk.ArmorSets;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.GuiHandler;
+import com.divinerpgextended.vethea.VetheaCombat;
+import com.divinerpgextended.vethea.VetheaStash;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -241,11 +245,9 @@ public class CommonProxy {
         com.divinerpgextended.vethea.DreamPie.register(); // Dazing Dust from Vethea plants, Dream Pie recipe, it fills 8
         com.divinerpgextended.bestiary.Bestiary.build(); // chapters - when all mobs and spawns are already recorded
 
-        if (Config.warnVetheaInventory && Config.vetheaNightmare) {
-            DivineRPGExtended.LOG.info("The Vethea nightmare is on: turn DivineRPG's separate Vethea inventory off in DivineRPG's config (builds "
-                + "that have the setting). DivineRPG Extended leaves the swap alone; while it is on, the Nightmare Bed and the Vethea portal still "
-                + "swap the inventory.");
-        }
+        DivineFeatures.detect(Loader.instance().getConfigDir()); // what the admin's DivineRPG does itself (one log line)
+        VetheaStash.warnVetheaInventory();
+        VetheaCombat.warnLheivaBelt();
     }
 
 }

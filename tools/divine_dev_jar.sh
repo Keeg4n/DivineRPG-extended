@@ -15,10 +15,14 @@ cp "$SRC/gradle/wrapper/gradle-wrapper.jar" "$WT/gradle/wrapper/"
 python3 - "$ADDON/src/main/resources/META-INF/divinerpgextended_at.cfg" "$WT/java" <<'PY'
 import re, sys
 at, root = sys.argv[1], sys.argv[2]
-for line in open(at):
-    line = line.split('#')[0].split()
+for raw in open(at):
+    body, _, comment = raw.partition('#')
+    line = body.split()
     if len(line) < 2 or not line[1].startswith('net.divinerpg.'): continue
     cls, member = line[1], (line[2] if len(line) > 2 else None)
+    # a Divine field that shadows a Minecraft field: the line has the SRG name of Divine's release jar, the comment the source name
+    if member and re.match(r'(?:field|func)_\d+_\w+$', member):
+        member = comment.split()[0]
     outer = cls.split('$')[0]
     path = root + '/' + outer.replace('.', '/') + '.java'
     s = open(path, encoding='utf-8').read()

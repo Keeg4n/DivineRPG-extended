@@ -54,14 +54,14 @@ repositories {
 test {
     useJUnit()
     // jars TransformerTargetsTest runs the coremod patches over: -PtestJars=<jars or folders, separated by the path separator>
-    // (DivineRPG builds, the modpack mods folder); by default libs
+    // (the modpack mods folder, other DivineRPG builds - each jar with DivineRPG classes is checked as a DivineRPG of its own); by default libs
     systemProperty "dre.testJars", project.hasProperty("testJars") ? project.property("testJars") : "$projectDir/libs"
     testLogging {
         events "failed"
         exceptionFormat "full"
     }
     // the transformer test reports which jars it checked, the ratchet which thresholds to lower; the transformers' own log stays out
-    onOutput { d, e -> if (e.message.startsWith("Transformer targets") || e.message.startsWith("lower ")) logger.lifecycle(e.message.trim()) }
+    onOutput { d, e -> if (e.message.startsWith("Transformer targets") || e.message.startsWith("Divine jars") || e.message.startsWith("lower ")) logger.lifecycle(e.message.trim()) }
 }
 
 processResources {

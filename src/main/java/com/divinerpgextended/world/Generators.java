@@ -5,6 +5,8 @@ import java.util.Random;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
+import com.divinerpgextended.compat.DivineFeatures;
+
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -19,9 +21,10 @@ public final class Generators {
     private Generators() {}
 
     public static void register() {
+        // first, before any generator of the add-on: whether this Divine world's provider posted the population events (logged once)
         // overworld lairs: Carcinus sites and the Snow Glacon igloo with its shaft, then jungle ore and the well under a jungle temple (they
         // do not meet: the igloo stands in a snow field, the temple in a jungle; jungle ore replaces only stone, the shaft writes none)
-        add(50, new WorldGenLairs(), new WorldGenJungleLair());
+        add(50, DivineFeatures::onGenerate, new WorldGenLairs(), new WorldGenJungleLair());
         add(55, new WorldGenTomb());
         add(60, new WorldGenThrone());
         add(62, new com.divinerpgextended.world.twilight.WorldGenNests());

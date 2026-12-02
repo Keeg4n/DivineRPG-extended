@@ -29,6 +29,8 @@ import org.junit.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldNode;
+import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
@@ -36,16 +38,23 @@ import org.objectweb.asm.tree.analysis.AnalyzerException;
 import org.objectweb.asm.tree.analysis.BasicValue;
 import org.objectweb.asm.tree.analysis.BasicVerifier;
 
+import com.divinerpgextended.arch.DivineBoundaryTest;
+
 /**
  * Every coremod transformer, in the order of {@link DreCorePlugin}, runs over the real classes of the mods it patches: each target
- * that a scanned jar has must come out changed, the changed methods must pass the ASM bytecode analyzer, and every call the patch
- * adds into the add-on must name a method the add-on has. A new version of a mod that no longer matches a patch fails here instead
- * of silently losing the fix in game.
+ * that a scanned jar has must come out changed, the changed methods must pass the ASM bytecode analyzer (and no method may be there
+ * twice), and every call the patch adds into the add-on must name a method the add-on has. A new version of a mod that no longer
+ * matches a patch fails here instead of silently losing the fix in game.
  * <p>
  * Jars come from the {@code dre.testJars} path list (jars or folders, searched recursively; Gradle sets it from {@code -PtestJars},
  * by default {@code libs}), each checked on its own. Targets in Minecraft and Forge are not checked: the coremod sees them with
- * obfuscated names that only a running game has, and 1.7.10 no longer changes. The DivineRPG targets are checked against the real
- * DivineRPG jar (the modpack's mods folder); the Goggles patch, which applies only with Thaumcraft, is expected when a scanned jar has it.
+ * obfuscated names that only a running game has, and 1.7.10 no longer changes. The Goggles patch, which applies only with Thaumcraft,
+ * is expected when a scanned jar has Thaumcraft.
+ * <p>
+ * DivineRPG: the admin runs plain 1.4.1.5 or a build with some of the redserver-fixes commits, so every scanned jar with net/divinerpg
+ * classes (the modpack's DivineRPG-1.4.1.5.jar, the fixes build) is a DivineRPG of its own: it must have every Divine target, the arcana
+ * patch must take over every reserve constant and the spend there, and every DivineRPG line of the access transformer must name a
+ * member it has (FML skips a line whose member is missing without a word; a dev jar with MCP names is not checked for that).
  */
 public class TransformerTargetsTest {
 
@@ -74,12 +83,30 @@ public class TransformerTargetsTest {
         TARGETS.put(transformer, Arrays.asList(classes));
     }
 
+    /**
+     * The arcana patch on each DivineRPG: {class, method, the ArcanaHooks method it must call there, the reserve constant that must be
+     * gone from the whole class (null - none)}. A constant left anywhere in the class means this Divine caps the bar where the patch
+     * does not reach (a build that moved the cap into a method of its own, for one).
+     */
+    private static final String[][] ARCANA = {
+        { "net.divinerpg.utils.events.ArcanaHelper", "updateAllBars", "max", "200.0" },
+        { "net.divinerpg.utils.events.ArcanaHelper", "useBar", "useBar", null },
+        { "net.divinerpg.utils.events.ClientTicker", "tickClient", "clientMax", "200.0" },
+        { "net.divinerpg.client.ArcanaRenderer", "onTickRender", "clientScale", "25.0" } };
+    private static final String ARCANA_HOOKS = "com/divinerpgextended/asm/hooks/ArcanaHooks";
+
     private static final List<IClassTransformer> CHAIN = new ArrayList<IClassTransformer>();
     private static final List<File> JARS = new ArrayList<File>();
     /** Jar -> transformer -> classes it changed there. */
     private static final Map<File, Map<String, Set<String>>> CHANGED = new LinkedHashMap<File, Map<String, Set<String>>>();
     /** Jar -> classes of the targets it has. */
     private static final Map<File, Set<String>> PRESENT = new LinkedHashMap<File, Set<String>>();
+    /** Jar -> class -> its bytes after the whole chain, for the classes the chain changed. */
+    private static final Map<File, Map<String, byte[]>> PATCHED = new LinkedHashMap<File, Map<String, byte[]>>();
+    /** DivineRPG jars (with net/divinerpg classes) -> DivineRPG's version in them. */
+    private static final Map<File, String> DIVINE = new LinkedHashMap<File, String>();
+    /** DivineRPG jars with MCP names, not reobfuscated (the dev jar the add-on compiles against): the game never sees them. */
+    private static final Set<File> DEOBF = new LinkedHashSet<File>();
     private static final List<String> BROKEN = new ArrayList<String>();
 
     @BeforeClass
@@ -96,16 +123,69 @@ public class TransformerTargetsTest {
         Set<String> wanted = new LinkedHashSet<String>();
         for (List<String> l : TARGETS.values()) wanted.addAll(l);
         for (File jar : JARS) {
+            String divine = divineVersion(jar);
+            if (divine != null) DIVINE.put(jar, divine);
+            if (divine != null && !reobfuscated(jar)) DEOBF.add(jar);
             Map<String, Set<String>> changed = new LinkedHashMap<String, Set<String>>();
+            Map<String, byte[]> patched = new LinkedHashMap<String, byte[]>();
             Set<String> present = new TreeSet<String>();
             for (Map.Entry<String, byte[]> e : classes(jar, wanted).entrySet()) {
                 if (wanted.contains(e.getKey())) present.add(e.getKey());
-                run(jar, e.getKey(), e.getValue(), changed);
+                run(jar, e.getKey(), e.getValue(), changed, patched);
             }
-            if (present.isEmpty()) continue;
+            if (present.isEmpty() && divine == null) continue;
             CHANGED.put(jar, changed);
             PRESENT.put(jar, present);
+            PATCHED.put(jar, patched);
         }
+    }
+
+    /** DivineRPG's version in a jar (Reference.MOD_VERSION: the mcmod.info of 1.4.1.5 says 1.4.1.4); null - no DivineRPG classes. */
+    private static String divineVersion(File jar) throws IOException {
+        ZipFile zip = new ZipFile(jar);
+        try {
+            boolean divine = false;
+            for (Enumeration<? extends ZipEntry> en = zip.entries(); en.hasMoreElements() && !divine;)
+                divine = en.nextElement().getName().startsWith("net/divinerpg/");
+            if (!divine) return null;
+            ClassNode ref = read(zip, "net/divinerpg/libs/Reference.class");
+            if (ref != null) for (FieldNode f : ref.fields) if ("MOD_VERSION".equals(f.name) && f.value != null) return f.value.toString();
+            return "unknown";
+        } finally {
+            zip.close();
+        }
+    }
+
+    /**
+     * A release build: its entities override Entity.onUpdate under the SRG name func_70071_h_; a dev jar has the MCP name onUpdate
+     * there (MCP leaves other methods func_..., so any func_ name does not tell).
+     */
+    private static boolean reobfuscated(File jar) throws IOException {
+        ZipFile zip = new ZipFile(jar);
+        try {
+            for (Enumeration<? extends ZipEntry> en = zip.entries(); en.hasMoreElements();) {
+                String name = en.nextElement().getName();
+                if (!name.startsWith("net/divinerpg/") || !name.endsWith(".class")) continue;
+                for (MethodNode m : read(zip, name).methods) if ("func_70071_h_".equals(m.name) && "()V".equals(m.desc)) return true;
+            }
+            return false;
+        } finally {
+            zip.close();
+        }
+    }
+
+    /** A class of a jar without its code (null - the jar has no such class). */
+    private static ClassNode read(ZipFile zip, String entry) throws IOException {
+        ZipEntry e = zip.getEntry(entry);
+        if (e == null) return null;
+        ClassNode n = new ClassNode();
+        InputStream in = zip.getInputStream(e);
+        try {
+            new ClassReader(in).accept(n, ClassReader.SKIP_CODE);
+        } finally {
+            in.close();
+        }
+        return n;
     }
 
     /** The target classes a jar has. */
@@ -142,7 +222,7 @@ public class TransformerTargetsTest {
     }
 
     /** The class through the whole chain, as the launcher does: who changed it, and whether the result is sound. */
-    private static void run(File jar, String cls, byte[] bytes, Map<String, Set<String>> changed) {
+    private static void run(File jar, String cls, byte[] bytes, Map<String, Set<String>> changed, Map<String, byte[]> patched) {
         byte[] cur = bytes;
         boolean any = false;
         for (IClassTransformer t : CHAIN) {
@@ -154,14 +234,18 @@ public class TransformerTargetsTest {
             changed.get(key).add(cls);
             cur = out;
         }
-        if (any) check(jar, cls, cur);
+        if (!any) return;
+        patched.put(cls, cur);
+        check(jar, cls, cur);
     }
 
-    /** Patched methods pass the analyzer; calls into the add-on name existing methods. */
+    /** Patched methods pass the analyzer and are there once (a method Divine already had would not load); calls into the add-on name existing methods. */
     private static void check(File jar, String cls, byte[] bytes) {
         ClassNode node = new ClassNode();
         new ClassReader(bytes).accept(node, 0);
+        Set<String> declared = new TreeSet<String>();
         for (MethodNode m : node.methods) {
+            if (!declared.add(m.name + m.desc)) BROKEN.add(jar.getName() + ": " + cls + "." + m.name + m.desc + " is there twice");
             if (m.instructions.size() == 0) continue;
             try {
                 new Analyzer<BasicValue>(new BasicVerifier()).analyze(node.name, m);
@@ -224,7 +308,11 @@ public class TransformerTargetsTest {
             for (Map.Entry<String, List<String>> t : TARGETS.entrySet()) {
                 if (GOGGLES.equals(t.getKey()) && !thaumcraft) continue; // built-in goggles exist only with Thaumcraft
                 for (String cls : t.getValue()) {
-                    if (!has(jar, cls)) continue;
+                    if (!has(jar, cls)) {
+                        if (DIVINE.containsKey(jar) && cls.startsWith("net.divinerpg."))
+                            missed.add(jar.getName() + ": this DivineRPG has no " + cls + " - " + t.getKey() + " cannot patch it");
+                        continue;
+                    }
                     seen.add(t.getKey() + " " + cls);
                     Set<String> done = changed.get(t.getKey());
                     if (done != null && done.contains(cls)) n++;
@@ -243,6 +331,85 @@ public class TransformerTargetsTest {
     @Test
     public void patchedClassesVerifyAndCallExistingHooks() {
         if (!BROKEN.isEmpty()) fail(BROKEN.size() + " problems:\n" + join(BROKEN));
+    }
+
+    /** On every DivineRPG the arcana patch calls its hooks where it should and leaves none of Divine's reserve constants behind. */
+    @Test
+    public void arcanaPatchTakesTheWholeBarOnEveryDivineJar() {
+        List<String> problems = new ArrayList<String>();
+        for (File jar : DIVINE.keySet()) {
+            for (String[] a : ARCANA) {
+                byte[] bytes = PATCHED.get(jar).get(a[0]);
+                if (bytes == null) continue; // not changed at all: everyTargetInEveryJarIsPatched names it
+                ClassNode node = new ClassNode();
+                new ClassReader(bytes).accept(node, 0);
+                boolean calls = false;
+                for (MethodNode m : node.methods) {
+                    for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
+                        if (m.name.equals(a[1]) && i instanceof MethodInsnNode && ARCANA_HOOKS.equals(((MethodInsnNode) i).owner)
+                            && a[2].equals(((MethodInsnNode) i).name)) calls = true;
+                        if (a[3] != null && i instanceof LdcInsnNode && ((LdcInsnNode) i).cst instanceof Float && a[3].equals(((LdcInsnNode) i).cst.toString()))
+                            problems.add(jar.getName() + ": " + a[0] + "." + m.name + " still has Divine's " + a[3] + " - the patch does not reach it");
+                    }
+                }
+                if (!calls) problems.add(jar.getName() + ": " + a[0] + "." + a[1] + " does not call ArcanaHooks." + a[2]);
+            }
+        }
+        if (!problems.isEmpty()) fail(problems.size() + " problems of the arcana patch:\n" + join(problems));
+    }
+
+    /**
+     * Every DivineRPG line of the access transformer names a class and member that every DivineRPG release jar has. FML skips a line
+     * whose member is missing without a word, and the add-on's code that uses the member fails only when it runs (IllegalAccessError).
+     * A Divine field that shadows a Minecraft field has its SRG name there. A dev jar (MCP names) is not checked: the add-on compiles
+     * against it, with the lines applied by tools/divine_dev_jar.sh.
+     */
+    @Test
+    public void accessTransformerNamesMembersOfEveryDivineJar() throws IOException {
+        assertTrue("no DivineRPG jar among " + JARS + " (dre.testJars)", !DIVINE.isEmpty());
+        List<String> lines = DivineBoundaryTest.divineAtLines();
+        List<String> missing = new ArrayList<String>();
+        StringBuilder report = new StringBuilder();
+        for (Map.Entry<File, String> d : DIVINE.entrySet()) {
+            File jar = d.getKey();
+            if (DEOBF.contains(jar)) {
+                report.append(jar.getName()).append(" (DivineRPG ").append(d.getValue()).append(", MCP names): ")
+                    .append(PRESENT.get(jar).size()).append(" patch targets, AT not checked; ");
+                continue;
+            }
+            int found = 0;
+            ZipFile zip = new ZipFile(jar);
+            try {
+                for (String l : lines) {
+                    String why = atMissing(zip, l);
+                    if (why == null) found++;
+                    else missing.add(jar.getName() + ": " + l + " - " + why);
+                }
+            } finally {
+                zip.close();
+            }
+            report.append(jar.getName()).append(" (DivineRPG ").append(d.getValue()).append("): ").append(PRESENT.get(jar).size())
+                .append(" patch targets, ").append(found).append(" of ").append(lines.size()).append(" AT lines found; ");
+        }
+        System.out.println("Divine jars: " + report);
+        if (!missing.isEmpty()) fail(missing.size() + " access transformer lines name nothing:\n" + join(missing));
+    }
+
+    /** Why an AT line ("access class [field | method(desc) | * | *()]") names nothing in the jar; null - it names a class and member there. */
+    private static String atMissing(ZipFile zip, String line) throws IOException {
+        String[] w = line.split(" ");
+        ClassNode n = read(zip, w[1].replace('.', '/') + ".class");
+        if (n == null) return "no class " + w[1];
+        if (w.length < 3) return null;
+        String member = w[2];
+        int p = member.indexOf('(');
+        if (p < 0) {
+            for (FieldNode f : n.fields) if ("*".equals(member) || f.name.equals(member)) return null;
+            return "no field " + member;
+        }
+        String name = member.substring(0, p), desc = member.substring(p);
+        for (MethodNode m : n.methods) if ("*".equals(name) || m.name.equals(name) && m.desc.equals(desc)) return null;
+        return "no method " + member;
     }
 
     private static String join(List<String> l) {

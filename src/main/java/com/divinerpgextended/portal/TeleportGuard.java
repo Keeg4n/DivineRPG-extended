@@ -16,6 +16,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import org.apache.logging.log4j.LogManager;
 
 import com.divinerpgextended.compat.Bukkit;
+import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.perk.EnderGear;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -66,16 +67,22 @@ public final class TeleportGuard {
      */
     public static boolean itemTeleport(EntityPlayer p, double x, double y, double z) {
         if (p.worldObj.isRemote) return true;
-        if (EnderGear.pinned(p)) {
-            p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
-            return false;
-        }
+        if (pinned(p)) return false;
         return check(p, x, y, z);
+    }
+
+    /** An ender weapon pinned the player: no item teleport, with a message. */
+    private static boolean pinned(EntityPlayer p) {
+        if (!EnderGear.pinned(p)) return false;
+        p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
+        return true;
     }
 
     /**
      * Right click into the air with the Ender Scepter or the Teleportation Crystal (server): their destination, found as Divine finds it,
-     * is checked by {@link #itemTeleport}; a refusal denies Divine's use - no teleport, no arcana spent, no charge used.
+     * is checked by {@link #itemTeleport}; a refusal denies Divine's use - no teleport, no arcana spent, no charge used. A DivineRPG build
+     * with its own guard ({@link DivineFeatures#teleportGuard}) asks the region plugins itself, so the add-on checks only the ender pin
+     * and the plugins get the Bukkit teleport event once.
      */
     public static void onItemUse(PlayerInteractEvent e) {
         if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.world.isRemote || e.useItem == Event.Result.DENY) return;
@@ -83,7 +90,9 @@ public final class TeleportGuard {
         ItemStack s = p.getHeldItem();
         Item i = s == null ? null : s.getItem();
         double[] to = i instanceof ItemEnderScepter ? scepterTarget(p) : i instanceof ItemTeleportationCrystal ? crystalTarget(p) : null;
-        if (to != null && !itemTeleport(p, to[0], to[1], to[2])) e.useItem = Event.Result.DENY;
+        if (to == null) return; // Divine does nothing either
+        boolean ok = DivineFeatures.teleportGuard() ? !pinned(p) : itemTeleport(p, to[0], to[1], to[2]);
+        if (!ok) e.useItem = Event.Result.DENY;
     }
 
     /** Where ItemEnderScepter.onItemRightClick puts the player: the block face looked at within 50 blocks (null - none). */

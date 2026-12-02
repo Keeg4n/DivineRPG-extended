@@ -10,6 +10,7 @@ import net.minecraftforge.event.world.WorldEvent;
 
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.world.twilight.WorldGenNests;
 
@@ -75,9 +76,10 @@ public class WorldRules {
         Steps.run(e, NoteInstruments::onPlay);
     }
 
-    /** A chunk provider starts populating a chunk (vanilla, Divine's Vethea and Mortum, and Divine builds that post it everywhere). */
+    /** A chunk provider starts populating a chunk (vanilla, Divine's Mortum - Vethea 1.4.1.5 posts only Post - and Divine builds that post it everywhere). */
     @SubscribeEvent
     public void populatePre(PopulateChunkEvent.Pre e) {
+        DivineFeatures.onPopulatePre(e); // which worlds' providers post the population events (logged at their first new chunk)
         PopulationResend.onPre(e);
     }
 
