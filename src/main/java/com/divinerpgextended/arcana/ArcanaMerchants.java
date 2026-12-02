@@ -15,6 +15,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import com.divinerpgextended.realm.Realm;
@@ -84,7 +85,7 @@ public class ArcanaMerchants {
     }
 
     /**
-     * From EntityDivineRPGVillager.interact (server): false - the merchant does not talk to one who is too early. The meeting
+     * A click on a Divine merchant (DivineMerchants, server): false - the merchant does not talk to one who is too early. The meeting
      * (remembering), extending the summon.
      */
     public static boolean receives(EntityDivineRPGVillager v, EntityPlayer p) {
@@ -237,8 +238,13 @@ public class ArcanaMerchants {
         e.setDead();
     }
 
-    /** From EntityDivineRPGVillager.updateAITick (server): a summoned merchant leaves - the owner is not nearby, long without trading, or another was called. */
-    public static void stayOrLeave(EntityDivineRPGVillager v) {
+    /** Living update step of a Divine merchant (LivingTicks, server). */
+    public static void onUpdate(LivingUpdateEvent e) {
+        stayOrLeave((EntityDivineRPGVillager) e.entityLiving);
+    }
+
+    /** A summoned merchant leaves - the owner is not nearby, long without trading, or another was called. */
+    static void stayOrLeave(EntityDivineRPGVillager v) {
         if (v.ticksExisted % 20 != 0) return;
         NBTTagCompound tag = v.getEntityData();
         if (tag.hasKey(BEACON)) {

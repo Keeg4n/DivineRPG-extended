@@ -161,7 +161,7 @@ public class WarGeneral {
         return Integer.bitCount(data(p).getInteger("statues"));
     }
 
-    /** Sneak + right click on the War General (from EntityWarGeneral.talk, server): a statue for the hall of fame, orders, ranks. */
+    /** Sneak + right click on the War General (from DivineMerchants, server): a statue for the hall of fame, orders, ranks. */
     public static void talk(EntityPlayer p) {
         NBTTagCompound g = data(p);
         ItemStack held = p.getCurrentEquippedItem();

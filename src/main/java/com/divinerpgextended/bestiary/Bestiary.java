@@ -252,7 +252,7 @@ public final class Bestiary {
     // ---------------------------------------------------------------- Livestock Merchant
 
     /**
-     * From EntityDivineRPGVillager.interact before trading, on both sides (the Divine trading window builds the list on the client): the
+     * From DivineMerchants before trading, on both sides (the Divine trading window builds the list on the client): the
      * Livestock Merchant sells the book; with the book in hand - marks for closed chapters instead of trading (false).
      */
     public static boolean beforeTrade(net.divinerpg.entities.base.EntityDivineRPGVillager v, EntityPlayer p) {

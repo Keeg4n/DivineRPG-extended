@@ -1,6 +1,7 @@
 package com.divinerpgextended.world;
 
 import net.minecraftforge.event.entity.item.ItemTossEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -15,6 +16,7 @@ import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
+import com.divinerpgextended.arcana.DivineMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.ItemPetCarrier;
 import com.divinerpgextended.arcana.PetTraining;
@@ -27,6 +29,7 @@ import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.EntityClicks;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.fishing.ItemWormShovel;
@@ -43,6 +46,7 @@ import com.divinerpgextended.perk.EarlyWeapons;
 import com.divinerpgextended.perk.IceikaCombat;
 import com.divinerpgextended.perk.MeleeRoles;
 import com.divinerpgextended.perk.MiningTiers;
+import com.divinerpgextended.perk.OverHealth;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
@@ -52,6 +56,7 @@ import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
+import com.divinerpgextended.world.twilight.SkythernWinds;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
@@ -71,6 +76,7 @@ public class PlayerActions {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactHigh(PlayerInteractEvent e) {
         Steps.run(e,
+            EntityClicks::onUse, // client: no use of the held item after an entity click the add-on answered
             ItemPetWhistle.Events::onUseEgg,
             BossArena::onInteract,
             NightmareHands::onInteract);
@@ -124,6 +130,20 @@ public class PlayerActions {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactEntityHigh(EntityInteractEvent e) {
         Steps.run(e, NightmareHands::onEntityInteract);
+    }
+
+    /** What is left of the click after every other listener is the entity's own interact: the add-on's answers in its place. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void interactEntityLowest(EntityInteractEvent e) {
+        Steps.run(e,
+            DivineMerchants::onInteract,
+            OverHealth::onFeed);
+    }
+
+    /** After Divine's set jump bonuses (EventArmorFullSet.onJump, NORMAL). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void jumpLowest(LivingJumpEvent e) {
+        SkythernWinds.onJump(e);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)

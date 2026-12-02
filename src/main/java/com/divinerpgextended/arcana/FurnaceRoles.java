@@ -354,7 +354,7 @@ public class FurnaceRoles {
 
     // ---------------- Datticon ----------------
 
-    /** Sneak + right click on Datticon (from EntityDatticon.talk, server): furnace help. */
+    /** Sneak + right click on Datticon (from DivineMerchants, server): furnace help. */
     public static void datticonHelp(EntityPlayer p) {
         DreUtil.say(p, EnumChatFormatting.GOLD, "dre.furnace.datticon");
         for (Role r : Role.values()) {

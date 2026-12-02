@@ -104,7 +104,7 @@ public class AccessorySources {
         list.add(offer);
     }
 
-    /** From EntityDivineRPGVillager.interact before trading, on both sides: the scabbard at Merik, the scarf at the workshop merchant. */
+    /** From DivineMerchants before trading, on both sides: the scabbard at Merik, the scarf at the workshop merchant. */
     public static void beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         if (p.isSneaking()) return; // sneaking means Jack's orders and merchant services, not trading
         if (v instanceof EntityCaptianMerik) {
@@ -132,7 +132,7 @@ public class AccessorySources {
         return n;
     }
 
-    /** Sneak + right click on the workshop tinkerer (from EntityWorkshopTinkerer.talk, server): merging accessories. */
+    /** Sneak + right click on the workshop tinkerer (from DivineMerchants, server): merging accessories. */
     public static void combine(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
         int hand = p.inventory.currentItem;

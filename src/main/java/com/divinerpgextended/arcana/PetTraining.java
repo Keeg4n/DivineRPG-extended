@@ -28,6 +28,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.DreUtil;
@@ -78,7 +79,7 @@ public class PetTraining {
         return k != null && k.livestock;
     }
 
-    /** Sneak + right click on Zelus (Arcana pets) or the Livestock Merchant (overworld pets), from their talk (server): train the nearest own pet. */
+    /** Sneak + right click on Zelus (Arcana pets) or the Livestock Merchant (overworld pets), from DivineMerchants (server): train the nearest own pet. */
     public static void train(EntityPlayer p, boolean zelus) {
         boolean farmer = !zelus;
         String who = zelus ? "zelus" : "livestock";
@@ -280,8 +281,13 @@ public class PetTraining {
         if (src instanceof EntityFyracryx && lvl >= 3) e.entityLiving.setFire(4);
     }
 
-    /** A trained pet's turn (from EntityDivineRPGTameable.onLivingUpdate, server): skills that work over time. */
-    public static void petTurn(EntityDivineRPGTameable pet) {
+    /** Living update step of a Divine pet (LivingTicks, server). */
+    public static void onUpdate(LivingUpdateEvent e) {
+        petTurn((EntityDivineRPGTameable) e.entityLiving);
+    }
+
+    /** A trained pet's turn: skills that work over time. */
+    static void petTurn(EntityDivineRPGTameable pet) {
         int lvl = level(pet);
         if (lvl <= 0 || !pet.isTamed() || !(pet.getOwner() instanceof EntityPlayer)) return;
         EntityPlayer owner = (EntityPlayer) pet.getOwner();
