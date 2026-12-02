@@ -1,0 +1,269 @@
+# Architecture
+
+DivineRPG Extended is a Forge 1.7.10 add-on for DivineRPG 1.4.1.5. It is one jar next to the DivineRPG jar of the modpack (the
+server admin's build of 1.4.1.5, which the add-on never changes). The jar holds:
+
+- the mod `divinerpgextended` (`DivineRPGExtended`, `dependencies = "required-after:divinerpg"`);
+- a coremod, `asm/DreCorePlugin` (manifest `FMLCorePlugin`, `FMLCorePluginContainsFMLMod`), with bytecode patches on Minecraft, Forge
+  and other mods of the modpack - none on DivineRPG;
+- an access transformer, `META-INF/divinerpgextended_at.cfg` (manifest `FMLAT`), for vanilla, Forge and DivineRPG members.
+
+Everything below is about `src/main/java/com/divinerpgextended`. The short rules for whoever writes code here are in
+[CLAUDE.md](../CLAUDE.md); this file explains them. The tests in `src/test/java/com/divinerpgextended/arch` keep them.
+
+## Layers and packages
+
+```
+DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
+core                                                  EventHub, Steps, Net, PlayerData, ItemData, Trace
+combat, tick, world (rule classes), client (rule classes)   the rule pipelines: one listener per event type and priority
+feature packages                                      items, blocks, entities and the steps of their rules
+client                                                renderers, models, GUIs, HUDs, tooltips (client only)
+compat, asm, debug, nei                               other mods and plugins, the coremod, /dredebug, NEI pages
+```
+
+### Entry
+
+- `DivineRPGExtended` - the `@Mod`: hands preInit, init and postInit to the proxy, registers the commands in serverStarting and the
+  add-on's enchantments in loadComplete (after every mod has taken its IDs).
+- `CommonProxy` / `ClientProxy` - registration: `Config`, items and blocks (`registry/ModItems`, `registry/ModBlocks`), the network
+  (`core/Net.register`), recipes, world generators (`world/Generators.register`), the rule pipelines; the client proxy adds the client
+  pipelines, renderers and models. Three proxy methods carry client steps out of common pipelines: `playerTickClient` (from
+  `Ticks.playerTick` to `ClientTicks.playerTick`), `interactClient` (a step of `PlayerActions.interact`) and `worldUnloadClient`
+  (from `WorldRules.worldUnload`).
+- Root package, besides the proxies: `Config` (all balance numbers, the config file), `ServerBalance` (the server's balance values
+  sent to the client for tooltips and NEI), `DreUtil` (small shared helpers), `DreTab` (creative tabs), `DreAchievements`,
+  `HatsCompat` (fills a cache of the Hats mod), `Tags` (the version, substituted by the build).
+
+### core
+
+The base every other package may use; it uses no other add-on package (`PackageRulesTest`; `Net`, which names every message class,
+is the listed exception).
+
+| Class | What |
+|---|---|
+| `EventHub` | the only way handlers go on the buses: `forge(h)`, `fml(h)`, `off(h)` |
+| `Steps` | `Steps.run(e, steps...)` - runs a pipeline's steps in order and stops after the one that cancels the event; `Steps.live(e)` for LivingTicks |
+| `Net` | the network channel (`"dre_cold"`, historical) and the one list of messages with their fixed discriminators |
+| `PlayerData` | the player's persisted compound (`EntityPlayer.PERSISTED_NBT_TAG`, survives death); `peek` for reads that must not create it |
+| `ItemData` | an item stack's NBT: getters never create a tag, `strip` drops an emptied one |
+| `Trace` | notes for /dredebug; costs one field read while nobody traces |
+
+### The rule pipelines
+
+| Class | Events (priorities) | Listeners |
+|---|---|---|
+| `combat/Combat` | LivingAttack (HIGH, NORMAL, LOWEST), LivingHurt (HIGH, NORMAL, LOW, LOWEST), LivingDeath (HIGH, NORMAL, LOW), LivingDrops (HIGH, NORMAL, LOWEST) | 13 |
+| `tick/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
+| `tick/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
+| `world/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
+| `world/PlayerActions` | PlayerInteract, AttackEntity, EntityInteract, BreakSpeed, BreakEvent, HarvestDrops, PlaceEvent, ItemPickup, PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 28 |
+| `world/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
+| `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunk | 9 |
+| `client/ClientTicks` | ClientTick | 1 |
+| `client/ClientRender` | HUD overlay, player and living render Pre/Post and specials, armor model, world last, fog, RenderTick (FML), TextureStitch | 18 |
+| `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |
+
+That is 98 listeners. Ten more live outside the pipelines: `client/AccessoryButton` (4, inventory screen events),
+`client/HevSounds.Events` (3, sound, chat and client tick of the Half-Life easter egg), `client/MaulSwingClient` (2, mouse and
+keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 108 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+`debug/` are on the buses only while someone has /dredebug on.
+
+Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register
+their own handler through `EventHub`, and `WorldRules.Generation` goes on `MinecraftForge.TERRAIN_GEN_BUS` directly in
+`CommonProxy.init`. World generators are not events: `world/Generators` registers them with FML by weight from one list.
+
+### Feature packages
+
+| Package | What |
+|---|---|
+| `accessory` | accessories built into armor sockets, the old slots window, /dreinv, Thaumcraft goggles in helmets |
+| `arcana` | Arcana merchants (Vatticus, War General, Merik, Datticon's furnace roles, Zelus's pet training), Memory Crystal, pet carrier |
+| `audit` | the admin audit log (logs/dre-audit.log, HawkEye when present) |
+| `bestiary` | the bestiary book and its chapters |
+| `block` | own blocks and tile entities (rails, Dream Water, Lethe, lair spawner, locked chests, altars, torches) |
+| `boss` | the `Boss` enum, boss progress and ranks, arenas, lairs and summons, boss rules over Divine bosses (Watcher, Ayeraco horde, Mortum, King of Scorchers) |
+| `cold` | Iceika cold and blizzard |
+| `dummy` | the training dummy |
+| `easter` | easter eggs (renamed items, the sofa, Half-Life sounds) |
+| `entity`, `entity/mini` | own entities: bosses, projectiles, the Wanderer, mini-bosses |
+| `fishing` | rods, baits, zones, fish, crates, Leorna's quests |
+| `gear` | `DivineSet` (Divine armor sets) and `Gear` (what a player wears) |
+| `halite` | halite and the dimension spirits |
+| `item` | own items: Wanderer armor and its NBT (`ArmorData`), lair maps, reliquary weapons, recipes |
+| `magic` | arcana combat and costs, arcane potions and brewer, summons |
+| `perk` | rules over weapons and armor: Divine sets, ranged and melee roles, ammo, enchantments, mining tiers, `Protection` |
+| `portal` | portal frames, the twilight teleporter, `TeleportGuard` |
+| `realm` | `Realm`: the worlds and the one place that reads dimension ids |
+| `registry` | `ModItems`, `ModBlocks`, textures derived from Divine's |
+| `station` | the Wanderer Anvil and the corruption altar (logic, containers, GUIs) |
+| `trinket` | accessory items and effects, double jump, Jack O Man |
+| `vethea` | the Vethea nightmare, floors, infusion, Vethea combat |
+| `world`, `world/twilight` | world generation (lairs, Frozen Throne, tomb, Arcana rooms), `Lair`, saved world data; the twilight worlds (`TwilightWorld`, weather, Mortum, groves, reliquaries) |
+
+### client, compat, asm, debug, nei
+
+- `client` - everything that exists only on the client: renderers, models, GUIs, HUDs, tooltip lines and the three client pipelines.
+  Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
+  client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
+  client hooks, tooltip, model and particle helpers).
+- `compat` - other mods and server plugins the add-on never links against: `Bukkit` (claims, PvP flag, teleports on a hybrid
+  server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries. Uses only core (and the mod's logger, a listed
+  exception).
+- `asm` - the coremod: `DreCorePlugin` lists 14 transformers (8 on Minecraft and Forge, 6 on other mods), `asm/hooks` holds the
+  static methods the patched code calls, `Dump` writes the changed classes with `-Ddre.asm.dump=true`. `docs/asm-patches.md`
+  describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars`.
+- `debug` - /dredebug: per-player traces in chat and CSV logs (`logs/dre-debug`). Its listeners go on the buses only while someone
+  has it on (`Debug.listen`); the features feed it through `core/Trace`. The state snapshots read feature state (listed exceptions).
+- `nei` - NEI pages (fishing, crates, trades, anvil, brewing, infusion), classic and GTNH NEI.
+
+## The pipeline model
+
+A rule over somebody else's class (DivineRPG, vanilla, another mod) is a step: a static method `Feature.onX(Event)` in the class
+of the feature it belongs to, called from the pipeline that owns the event. The pipeline has one listener per event type and
+priority, and lists the steps in the order they apply, so the whole order of a mechanic is readable in one place:
+
+```java
+@SubscribeEvent(priority = EventPriority.LOW)
+public void hurtLow(LivingHurtEvent e) {
+    Steps.run(e,
+        ArcanaCombat::onHurtTaken,
+        ArcanePhases::onHurt,
+        ...
+        VetheaCombat::onHurt);
+}
+```
+
+- Cancellable events run their steps through `Steps.run`: the steps go top to bottom, and once one cancels the event the rest are
+  skipped, as the event bus would skip the later listeners. A step that must also see cancelled events is called directly before
+  `Steps.run`, in a listener with `receiveCanceled = true` (`PlayerActions.attackEntityHighest`, `ClientRender.livingPreLowest`).
+- `LivingTicks` runs on every living entity every tick, so each step names the entities it is for with one cheap check:
+  `if (Steps.live(e) && player) SetPerks.onUpdate(e);`. Steps run on the server unless marked "also on the client".
+- Tick pipelines call their steps directly; each step checks its own phase and side.
+- A step that is client-only and belongs to a common pipeline goes through the proxy (`DivineRPGExtended.proxy::interactClient`).
+- A new step is one line in the right place. A new listener is needed only for an event type and priority no pipeline listens to
+  yet; it goes into the pipeline class, and the commit says why (the admin counts listeners).
+- Own items, blocks and entities do not need steps for themselves: their logic is in their own overrides. Example: the Wind Totem
+  charges in `BlockWindTotem.onBlockActivated`; Divine's Mysterious Clock, a Divine item, is limited by the step
+  `ClockGuard::onInteract` in `PlayerActions.interact`.
+
+## The add-on and DivineRPG
+
+DivineRPG is never edited and has no hooks into the add-on: the admin runs his own build of 1.4.1.5 and may update it. The add-on
+sees Divine as a library and works through Forge events, the access transformer and its own code.
+
+- **Compiling.** The add-on compiles against `libs/DivineRPG-1.4.1.5-dev.jar` (compileOnly; also on the test classpath). The jar is
+  not in git: `tools/divine_dev_jar.sh` checks out clean 1.4.1.5 (Keeg4n/DivineRPG at 56bf38b55, upstream 1.4.1.5 with stable MCP
+  names), applies the DivineRPG lines of the access transformer to its sources and compiles it. In game, FML applies the same lines
+  to the real Divine classes (FMLAT in the manifest).
+- **The access transformer.** A private or protected Divine member the add-on needs is a line in the DivineRPG section of
+  `divinerpgextended_at.cfg`, instead of reflection. Today: the shooter fields the add-on tunes (`ItemProjectileShooter` ammo,
+  uses, delay, soundName), arrow and projectile state it reads (`EntityDivineArrow`, `EntityHeatSeekingProjectile`,
+  `EntityShooterBullet`), the armor it rebalances (`ItemDivineArmor` - `world/ForeignTweaks` makes Bedrock armor unbreakable and
+  sets `fullReduction` and `damageReduction` of the Skeleman, Jack O'Man and Wither Reaper sets from `Config`), the arcana owner
+  (`ArcanaHelper.player`) and the infusion recipes it lists. A new line also needs the dev jar rebuilt and a line in
+  `DivineBoundaryTest.DIVINE_AT`.
+- **The coremod.** No transformer touches a Divine class. A patch on Divine needs the owner's approval, a section in
+  `docs/asm-patches.md` and its line in `DivineBoundaryTest` (which pins the transformer list and the Divine names in the patch code).
+- **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
+  Iceika chunk providers do not post PopulateChunkEvent (Vethea and Mortum do), so population after them is an `IWorldGenerator`
+  (`world/Generators`). Divine's bosses do not implement `IBossDisplayData`: `Boss.isBoss` also accepts `EntityDivineRPGBoss`.
+- **Replacing a Divine action.** Denying the use of a Divine item and doing it ourselves is allowed; the replacement copies Divine's
+  logic (projectile, damage, sounds, cooldown, durability) on both sides where the client would predict otherwise. Taking over a
+  Divine entity's update (cancelling LivingUpdateEvent) only when no other way exists.
+- **Divine bugs** are not fixed by the add-on; they are listed for the admin (`docs/redserver-magic-divine.md` compares his build
+  with our fixes).
+- **Old reflection into Divine**, to move to AT lines when touched: `EntityArcaneWraith` (`EntityWraith.age`),
+  `RenderAncientGolem` (parts of `ModelTwilightGolem`), `TwilightCrafts` (`BlockModPortal.blockFrame`), `perk/Ammo`
+  (`ItemModBow.arrow`, `ItemProjectileShooter.ammo`), `DreamPie` (Divine's own `food` field).
+
+## Saved data
+
+Whatever reaches a save or the network is a number or a name that must not change.
+
+| Where | How | Keys and numbers |
+|---|---|---|
+| player | `PlayerData.get(p)` / `peek(p)`: the persisted compound survives death and respawn | each key a constant of its feature: `BossProgress.KEY`, `Accessories.TAG` |
+| item stack | `ItemData` (`ArmorData` keeps Wanderer armor under one root compound) | `ItemSoulHarvest.SOULS = "dreSouls"`, `Ammo.LOADED` |
+| entity | own entities: their `writeEntityToNBT`; marks on other entities: `getEntityData()` with the feature's constant keys | constants as above |
+| world | `WorldSavedData`, e.g. `LairData`, `RegionTally`, `Blizzard`, `WorldWeather`, `PortalFrames`, `DummyLimit`, `FurnaceRoles.Modules`, `VetheaFloors.Rifts`, the pending lists of `WorldGenLairs` and `WorldGenTomb` | the data name is a constant |
+| enum ordinals | bit masks in player data and item metadata | `Boss` (`BossOrderTest`); `Trinket`, `Bestiary.Chapter`, `ArcanaMerchant`, `VetheaFloors.Gift`, boss eggs, halite parts, `TwilightMaterial` (`SavedEnumsTest`); `TwilightWorld`, `WorldWood`, locked chests, `Lair` (`SavedWorldNumbersTest`) |
+| network | `core/Net` discriminators | fixed per message; a removed number is not reused |
+
+Rules:
+
+- A "dre..." literal appears only where its constant is declared; everything else uses the constant. `MetricsRatchetTest`
+  counts the literals used as NBT keys elsewhere (`dre_nbt_key_literals`).
+- A saved enum grows only at the end; its order never changes.
+- One concept is one enum with fields (`Boss` carries its entity class, stage or rank, grove, trophy and spark; `Realm` is the one
+  place that reads dimension ids; `DivineSet`, `TwilightWorld`, `Lair`). Behaviour goes on the enum: a switch over its constants
+  elsewhere is the old way (about a dozen remain, mostly tables per `TwilightWorld`).
+
+## Caches and cleanup
+
+A static collection is only a cache. When its key (or element) is a World, an Entity or a TileEntity it would keep a whole world
+in memory, so it is either weak or swept:
+
+- weak: `new WeakHashMap<...>()`, `new MapMaker().weakKeys().makeMap()`, `Collections.newSetFromMap(new WeakHashMap<...>())`;
+- swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `perk/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
+  `AnchorSummons`, `AyeracoHorde`, `WatcherHunt`), of `ClientProxy.worldUnloadClient` (`FrostBite.CLIENT`, `DoubleJump` carpets,
+  `GuiBestiary` models) or of the logout listeners of `PlayerSessions`.
+
+```java
+public static void onWorldUnload(WorldEvent.Unload e) {
+    World w = e.world;
+    BLITZ_SHOTS.removeIf(b -> b.worldObj == w);
+    TOTEM_SHOTS.removeIf(b -> b.worldObj == w);
+    KNOCK.keySet().removeIf(v -> v.worldObj == w);
+}
+```
+
+`MetricsRatchetTest` counts the ones that are neither (`unswept_world_entity_collections`).
+
+## The rules in detail
+
+**Own logic in its own class.** Items, blocks and entities of the add-on override their own methods (`onItemRightClick`,
+`onBlockActivated`, `onUpdate`, `attackEntityFrom`, `addInformation`) and draw in their own renderer. Example: `BlockWindTotem`.
+
+**Rules over foreign classes are pipeline steps.** Example: `ClockGuard::onInteract` limits Divine's Mysterious Clock to the
+Ancient Tomb altar from `PlayerActions.interact`; a new listener only for an event type and priority without one.
+
+**DivineRPG through events and the AT.** Example: `ForeignTweaks.jackSetsArmor` writes `ItemDivineArmor.fullReduction` directly,
+made public by the line `public net.divinerpg.items.base.ItemDivineArmor fullReduction`.
+
+**State through PlayerData and ItemData, keys as constants.** Example: `BossProgress.mask(p)` reads
+`PlayerData.get(p).getInteger(KEY)`; `ItemStormBow` counts shots with `ItemData.getInt(s, SHOTS, 0)`.
+
+**Caches weak or swept.** Example: `RangedRoles.onWorldUnload` above.
+
+**One concept, one enum.** Example: `Boss.isBoss(e)` decides what a boss is for every rule (`LivingTicks` runs `BossArena` only
+for bosses).
+
+**catch only around foreign or reflective code, logged once.** Example: `Protection.canBuild` calls the Bukkit claim check by
+reflection; when that fails it logs once (`warnedBuild`) and refuses. An empty catch is counted by `MetricsRatchetTest`
+(`empty_catch`).
+
+**Network messages only in core/Net.** The message class stays with its feature (`cold/ColdMessage`); `Net.register` adds the line
+`CH.registerMessage(Handler.class, Message.class, NUMBER, Side.CLIENT)` with a free number.
+
+**Client code in client/.** `ClientProxy` registers the client pipelines and renderers; a common pipeline reaches a client step
+through the proxy (`Ticks.playerTick` -> `proxy.playerTickClient` -> `ClientTicks.playerTick`).
+
+**Package dependencies.** core uses no other add-on package; compat and debug use only core; only client/ and the two proxies use
+client/. `PackageRulesTest` lists today's exceptions; the list only shrinks.
+
+**Imports, not fully qualified names.** Write `import net.divinerpg.utils.items.VanillaItemsOther;` and `VanillaItemsOther.crabClaw`,
+not the full name in the code. `MetricsRatchetTest` counts the full names left (`fqn_names`); there are thousands from older code,
+and the number only goes down.
+
+**Protected regions.** A mechanic that breaks or places blocks, hits an area or teleports asks `perk/Protection` (`canBuild`,
+`canBreak`, `spare`) or `portal/TeleportGuard` first.
+
+## The ratchet
+
+`MetricsRatchetTest` measures six numbers over the main sources and compares them with `src/test/resources/arch/ratchet.properties`:
+fully qualified names, empty catch blocks, "dre..." NBT key literals outside constants, unswept static collections keyed by a world
+or an entity, listeners outside debug/, and instanceof per 1000 lines. A number above its threshold fails the build with the places
+that make it up; a number below prints "lower <key> to <n>", and the threshold follows it down. `PackageRulesTest` and
+`DivineBoundaryTest` hold explicit lists instead of numbers. `tools/cmpmetrics.py` compares wider metrics with Botania, original
+DivineRPG and the add-on before the fork.
