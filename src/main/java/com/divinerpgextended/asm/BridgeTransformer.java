@@ -12,8 +12,9 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
 
 /**
- * The transformer of a temporary {@link Bridge}: it patches its target classes only where they are still DivineRPG 1.4.1.5's
- * ({@link #original}), otherwise it leaves them untouched. Either way the decision goes to the bridge, which logs it once.
+ * The transformer of a temporary {@link Bridge}: it patches its target classes only where they are still those of a known DivineRPG
+ * 1.4.1.5 - the upstream release or the admin's build ({@link #original}) -, otherwise it leaves them untouched. Either way the decision
+ * goes to the bridge, which logs it once.
  */
 abstract class BridgeTransformer implements IClassTransformer, Opcodes {
 
@@ -31,7 +32,7 @@ abstract class BridgeTransformer implements IClassTransformer, Opcodes {
         return targets;
     }
 
-    /** Whether the class is exactly DivineRPG 1.4.1.5's where this bridge changes it (fingerprints of those methods). */
+    /** Whether the class is exactly a known DivineRPG 1.4.1.5's where this bridge changes it (fingerprints, {@link Bridge#original}). */
     abstract boolean original(String cls, ClassNode node);
 
     /** Patches an original class; false - it does not look as expected after all, and the class stays as it was. */

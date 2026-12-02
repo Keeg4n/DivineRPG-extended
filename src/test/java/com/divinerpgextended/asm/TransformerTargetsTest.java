@@ -59,8 +59,9 @@ import com.divinerpgextended.arch.DivineBoundaryTest;
  * member it has (FML skips a line whose member is missing without a word; a dev jar with MCP names is not checked for that).
  * <p>
  * The temporary bridges ({@link Bridge}) are checked per DivineRPG jar against a check of the fix of their own ({@link #hasFix}, not
- * the fingerprints): a class that already has the fix is left alone, a class of a release DivineRPG 1.4.1.5 that lacks it is patched, and
- * a patched class has the fix. Other DivineRPG versions are reported, not required.
+ * the fingerprints): a class that already has the fix is left alone, a class of a release DivineRPG 1.4.1.5 that lacks it is patched
+ * (both known originals: the upstream release and the admin's own build), and a patched class has the fix. Other DivineRPG versions
+ * are reported, not required.
  */
 public class TransformerTargetsTest {
 
@@ -376,8 +377,11 @@ public class TransformerTargetsTest {
     /**
      * The temporary bridges on every DivineRPG jar. Whether a class has the fix is found by {@link #hasFix}, not by the fingerprints the
      * bridges decide by: where DivineRPG has the fix the bridge must leave the class alone (nothing applied twice), on a release
-     * DivineRPG 1.4.1.5 without the fix it must patch it, and a class it patched must have the fix. Other jars (DivineRPG 1.4.2.x, a dev
-     * jar with MCP names) are reported only.
+     * DivineRPG 1.4.1.5 without the fix it must patch it, and a class it patched must have the fix. The release jars of 1.4.1.5 that
+     * ~/mc/tools/build_mod.sh scans are both known originals (the upstream release of the modpack's server folder, the admin's own build
+     * of the Magic client) and the build of the redserver fixes: all bridged on the first two, none on the third. A release 1.4.1.5 of
+     * any other build fails here until its fingerprints are recorded. Other jars (DivineRPG 1.4.2.x, a dev jar with MCP names) are
+     * reported only.
      */
     @Test
     public void bridgesApplyExactlyWhereDivineLacksTheFix() {
@@ -386,8 +390,9 @@ public class TransformerTargetsTest {
         StringBuilder report = new StringBuilder();
         for (Map.Entry<File, String> d : DIVINE.entrySet()) {
             File jar = d.getKey();
+            String where = label(jar);
             boolean strict = "1.4.1.5".equals(d.getValue());
-            report.append(jar.getName()).append(" (DivineRPG ").append(d.getValue()).append("):");
+            report.append(where).append(" (DivineRPG ").append(d.getValue()).append("):");
             if (DEOBF.contains(jar)) { // MCP names: no 1.4.1.5 fingerprint matches, every bridge stands down, the fix checks cannot read it
                 report.append(" MCP names, not checked; ");
                 continue;
@@ -399,15 +404,15 @@ public class TransformerTargetsTest {
                 for (String cls : b.targets()) {
                     byte[] raw = RAW.get(jar).get(cls);
                     if (raw == null) {
-                        if (strict) problems.add(jar.getName() + ": this DivineRPG has no " + cls + " - " + name + " cannot bridge it");
+                        if (strict) problems.add(where + ": this DivineRPG has no " + cls + " - " + name + " cannot bridge it");
                         continue;
                     }
                     found++;
                     byte[] after = PATCHED.get(jar).get(cls);
                     boolean before = hasFix(name, cls, node(raw)), changed = done != null && done.contains(cls);
-                    if (before && changed) problems.add(jar.getName() + ": " + name + " patched " + cls + ", which already has the fix");
-                    if (!before && !changed && strict) problems.add(jar.getName() + ": " + name + " left " + cls + " without the fix");
-                    if (changed && !hasFix(name, cls, node(after))) problems.add(jar.getName() + ": " + name + " patched " + cls + ", the fix is not there");
+                    if (before && changed) problems.add(where + ": " + name + " patched " + cls + ", which already has the fix");
+                    if (!before && !changed && strict) problems.add(where + ": " + name + " left " + cls + " without the fix");
+                    if (changed && !hasFix(name, cls, node(after))) problems.add(where + ": " + name + " patched " + cls + ", the fix is not there");
                     if (changed) patched++;
                     else if (before) had++;
                     else lacks++;
@@ -420,6 +425,12 @@ public class TransformerTargetsTest {
         }
         System.out.println("Bridges: " + report);
         if (!problems.isEmpty()) fail(problems.size() + " problems of the temporary bridges:\n" + join(problems));
+    }
+
+    /** A jar as "folder/subfolder/name": the modpack's and the Magic client's DivineRPG jars have the same name. */
+    private static String label(File jar) {
+        File p = jar.getParentFile(), pp = p == null ? null : p.getParentFile();
+        return (pp == null ? "" : pp.getName() + "/") + (p == null ? "" : p.getName() + "/") + jar.getName();
     }
 
     /**

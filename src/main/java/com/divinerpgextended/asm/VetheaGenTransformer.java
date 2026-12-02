@@ -27,18 +27,22 @@ public class VetheaGenTransformer extends BridgeTransformer {
     private static final String BIG_LAYER = "genTreeLayer(IIIFBLnet/minecraft/block/Block;)V", BIG_LINE = "placeBlockLine([I[ILnet/minecraft/block/Block;)V";
     private static final String BIG_CHECK = "checkBlockLine([I[I)I", BIG_VALID = "validTreeLocation()Z";
 
-    /** Target class, then its methods with their fingerprints in DivineRPG 1.4.1.5 ("name+desc fingerprint"). */
+    /**
+     * Target class, then its methods with their fingerprints ("name+desc fingerprint [fingerprint]"): in the upstream DivineRPG 1.4.1.5
+     * release, then in the admin's own build where his code differs (the three forests and inverse trees: redundant re-checks of a
+     * copied local dropped, the same World calls).
+     */
     private static final String[][] PRINTS = {
         { "net.divinerpg.dimensions.vethea.ChunkProviderVethea", POPULATE + " deb2e037e0ad998e" },
         { "net.divinerpg.dimensions.vethea.WorldGenVetheanFlower", GENERATE + " e23dcbd6c3e05955" },
         { "net.divinerpg.dimensions.vethea.all.CeilingTexture", "placeBlockCircle(Lnet/minecraft/world/World;Ljava/util/Random;IIII)V 1e48fab9e586c895" },
         { "net.divinerpg.dimensions.vethea.all.WorldGenConeDown", "placeBlockCircle(Lnet/minecraft/world/World;IIII)V adb85390bfa034c5" },
         { "net.divinerpg.dimensions.vethea.all.WorldGenConeUp", "placeBlockCircle(Lnet/minecraft/world/World;Ljava/util/Random;IIII)V 234a0625d99877fa" },
-        { "net.divinerpg.dimensions.vethea.all.WorldGenInverseTree", GENERATE + " 3aba229080cbe2b7" },
+        { "net.divinerpg.dimensions.vethea.all.WorldGenInverseTree", GENERATE + " 3aba229080cbe2b7 2e80997f28fc795e" },
         { "net.divinerpg.dimensions.vethea.layer1.WorldGenLayer1BigTree", BIG_LAYER + " b2735322497b4ee8", BIG_LINE + " ea6c5148abe08baa",
             BIG_CHECK + " c3a08c37463ec4db", BIG_VALID + " e8b4d2bea2e3a633" },
-        { "net.divinerpg.dimensions.vethea.layer1.WorldGenLayer1Forest", GENERATE + " 1f5d6386d5c8da4b" },
-        { "net.divinerpg.dimensions.vethea.layer2.WorldGenLayer2Forest", GENERATE + " b62778f656185c7f" },
+        { "net.divinerpg.dimensions.vethea.layer1.WorldGenLayer1Forest", GENERATE + " 1f5d6386d5c8da4b efd175902ef3e555" },
+        { "net.divinerpg.dimensions.vethea.layer2.WorldGenLayer2Forest", GENERATE + " b62778f656185c7f 6dc0500c9eb96e18" },
         { "net.divinerpg.dimensions.vethea.layer3.Tree7", GENERATE + " 6ad62d03dcc421b8" },
         { "net.divinerpg.dimensions.vethea.layer3.Tree8", GENERATE + " 64b0e8bcafd80006" },
         { "net.divinerpg.dimensions.vethea.layer3.WorldGenLayer3SmallTree", BIG_LAYER + " d8743813111edde9", BIG_LINE + " 2330aa70a43bd711",

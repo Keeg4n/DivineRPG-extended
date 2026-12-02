@@ -117,6 +117,18 @@ public class BridgeTest implements Opcodes {
         assertFalse("the same name with another descriptor", Bridge.original(c, "f(J)I " + print));
     }
 
+    /** An entry may list the fingerprints of several known originals (upstream, the admin's build): any of them, and no other. */
+    @Test
+    public void anyKnownOriginalButNothingElse() {
+        ClassNode c = new ClassNode();
+        c.methods.add(method(16, true));
+        String upstream = Bridge.fingerprint(method(8, false)), admin = Bridge.fingerprint(method(16, false));
+        String other = Bridge.fingerprint(method(17, false));
+        assertTrue("the second original", Bridge.original(c, "f(I)I " + upstream + " " + admin));
+        assertTrue("the first original", Bridge.original(c, "f(I)I " + admin + " " + upstream));
+        assertFalse("neither original", Bridge.original(c, "f(I)I " + upstream + " " + other));
+    }
+
     @Test
     public void summaryNamesEveryBridge() {
         String s = Bridge.summary();

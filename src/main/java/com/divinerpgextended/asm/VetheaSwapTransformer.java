@@ -22,12 +22,16 @@ public class VetheaSwapTransformer extends BridgeTransformer {
 
     private static final String INV = "net/minecraft/entity/player/InventoryPlayer", HOOKS = "com/divinerpgextended/asm/hooks/VetheaSwapHooks";
 
-    /** Target class, its method that swaps and that method's fingerprint in DivineRPG 1.4.1.5. */
+    /**
+     * Target class, its method that swaps and that method's fingerprints: in the upstream DivineRPG 1.4.1.5 release, then in the admin's
+     * own build (the bed keeps the player's persisted data in a local instead of a field shared by all players and has a light message;
+     * the portal lost a dead load). The same three inventory calls in both, so the bridge does the same there.
+     */
     private static final String[][] PRINTS = {
         { "net.divinerpg.blocks.vethea.BlockNightmareBed",
-            "func_149727_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/player/EntityPlayer;IFFF)Z f519951d92ac96ae" },
+            "func_149727_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/player/EntityPlayer;IFFF)Z f519951d92ac96ae 8fb5ff685f60ae12" },
         { "net.divinerpg.blocks.vethea.BlockVetheaPortal",
-            "func_149670_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/Entity;)V 2b03fec148853de3" } };
+            "func_149670_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/Entity;)V 2b03fec148853de3 2691bcefd78fddbe" } };
 
     public VetheaSwapTransformer() {
         super(Bridge.VETHEA_SWAP, column(PRINTS, 0));

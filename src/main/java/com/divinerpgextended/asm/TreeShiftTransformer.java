@@ -25,7 +25,7 @@ public class TreeShiftTransformer extends BridgeTransformer {
     static final String POPULATE = "func_73153_a(Lnet/minecraft/world/chunk/IChunkProvider;II)V";
     private static final String GENERATE = "func_76484_a", GEN_DESC = "(Lnet/minecraft/world/World;Ljava/util/Random;III)Z";
 
-    /** Target class, the fingerprint of its populate in DivineRPG 1.4.1.5. */
+    /** Target class, the fingerprint of its populate in DivineRPG 1.4.1.5 (the upstream release and the admin's build alike). */
     private static final String[][] PRINTS = {
         { "net.divinerpg.dimensions.twilight.eden.ChunkProviderEden", "57470b895d1ce25a" },
         { "net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood", "b365ca7d12211a5f" },

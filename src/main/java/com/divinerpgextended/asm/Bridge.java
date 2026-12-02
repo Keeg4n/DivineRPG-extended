@@ -33,10 +33,11 @@ import org.objectweb.asm.tree.VarInsnNode;
  * DivineRPG itself, in the redserver-fixes branch of Keeg4n/DivineRPG (FIXES-REDSERVER.md there, one commit per fix). Until the
  * server's DivineRPG has a fix, its bridge patches it in at load time; once DivineRPG has it, the bridge switches itself off.
  * <ul>
- * <li>The rule: a bridge changes a class only when every method it changes there is exactly DivineRPG 1.4.1.5's, as in the RedServer
- * Magic pack's jar - the {@link #fingerprint} of the method equals the one recorded from that jar (the transformer's table). Any
- * other bytecode (a build with the fix, a later DivineRPG, a build by another compiler) leaves the class untouched. The boss bridge
- * only adds an interface: it checks that the class does not implement it yet.</li>
+ * <li>The rule: a bridge changes a class only when every method it changes there is exactly one of the two known originals of
+ * DivineRPG 1.4.1.5 - the upstream release (the jar of ~/mc/server-pack) or the server admin's own build of it (the DivineRPG jar of
+ * the RedServer Magic client, which his server runs): the {@link #fingerprint} of the method equals one recorded from those jars (the
+ * transformer's table). Any other bytecode (a build with the fix, a later DivineRPG, another build of 1.4.1.5) leaves the class
+ * untouched. The boss bridge only adds an interface: it checks that the class does not implement it yet.</li>
  * <li>One log line per bridge: "{@code <what>: bridged (temporary, until DivineRPG has the fix)}" or
  * "{@code <what>: DivineRPG already differs from 1.4.1.5 here (fixed build?), bridge skipped}".</li>
  * <li>What each bridge did is kept here: {@link #on} for the add-on's startup notes, {@link #summary} for the startup line of
@@ -106,15 +107,19 @@ public enum Bridge {
     }
 
     /**
-     * Whether every method of the table is in the class with exactly that fingerprint. A table entry is "name+desc fingerprint"
-     * (SRG names, as in DivineRPG's release jar), recorded from the RedServer Magic pack's DivineRPG 1.4.1.5.
+     * Whether every method of the table is in the class with one of its recorded fingerprints. A table entry is
+     * "name+desc fingerprint [fingerprint]" (SRG names, as in DivineRPG's release jars): the fingerprint of the method in the upstream
+     * DivineRPG 1.4.1.5 release, then - only where his code differs there - the one in the server admin's own build of 1.4.1.5.
      */
     static boolean original(ClassNode node, String... table) {
         for (String entry : table) {
-            int sp = entry.indexOf(' ');
-            String method = entry.substring(0, sp), print = entry.substring(sp + 1);
-            MethodNode m = method(node, method);
-            if (m == null || !print.equals(fingerprint(m))) return false;
+            String[] w = entry.split(" ");
+            MethodNode m = method(node, w[0]);
+            if (m == null) return false;
+            String print = fingerprint(m);
+            boolean known = false;
+            for (int i = 1; i < w.length; i++) known |= w[i].equals(print);
+            if (!known) return false;
         }
         return true;
     }
