@@ -121,7 +121,7 @@ public class MilestoneBadge extends GuiButton {
     }
 
     @SuppressWarnings("unchecked")
-    static void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
+    public static void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
         if (!(e.gui instanceof GuiInventory)) return;
         badge = new MilestoneBadge();
         place(badge, e.gui);
@@ -181,7 +181,7 @@ public class MilestoneBadge extends GuiButton {
     }
 
     /** The tooltip on hover - after the screen, over everything. */
-    static void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
+    public static void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
         if (badge == null || !badge.visible || !(e.gui instanceof GuiInventory) || !badge.func_146115_a()) return;
         HoverBox.draw(lines(ProgressSync.clientMask()), e.mouseX, e.mouseY, e.gui);
     }

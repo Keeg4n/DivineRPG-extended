@@ -69,7 +69,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class AyeracoHorde {
 
     public static final String TAG = "dreHorde", CX = "dreHordeX", CY = "dreHordeY", CZ = "dreHordeZ";
-    static final String PH = "dreHordePh", UNTIL = "dreHordeUntil", NEXT = "dreHordeAtk", BREATH = "dreHordeBreath", AIM_YAW = "dreHordeYaw",
+    public static final String PH = "dreHordePh", UNTIL = "dreHordeUntil", NEXT = "dreHordeAtk", BREATH = "dreHordeBreath", AIM_YAW = "dreHordeYaw",
         AIM_PITCH = "dreHordePitch";
 
     /** Pack colors in pillar order. */
@@ -217,7 +217,7 @@ public class AyeracoHorde {
         return e.getEntityData().getInteger(PH);
     }
 
-    static void phase(Entity e, int ph, long until) {
+    public static void phase(Entity e, int ph, long until) {
         e.getEntityData().setInteger(PH, ph);
         e.getEntityData().setLong(UNTIL, until);
     }

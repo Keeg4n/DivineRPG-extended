@@ -260,7 +260,7 @@ public class RangedRoles {
         return bullet != null && shotgun(kind(bullet)) && bullet.getEntityData().getInteger(GEN) > 0;
     }
 
-    static boolean boss(Entity e) {
+    public static boolean boss(Entity e) {
         return Boss.isBoss(e);
     }
 

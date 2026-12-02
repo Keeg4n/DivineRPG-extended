@@ -103,7 +103,7 @@ public class MortumArenaBosses {
     }
 
     /** The living twin brother nearby (the other class). */
-    static EntityLivingBase brother(EntityLivingBase t, double r) {
+    public static EntityLivingBase brother(EntityLivingBase t, double r) {
         Class<?> other = t instanceof EntityDensos ? EntityReyvor.class : EntityDensos.class;
         EntityLivingBase best = null;
         double bd = r * r;

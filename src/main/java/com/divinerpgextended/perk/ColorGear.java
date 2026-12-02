@@ -168,7 +168,7 @@ public class ColorGear {
      * touched; hit a golem or an animal - the other non-hostiles). Players, villagers and tamed animals - never: a pet
      * counts as tamed even when its owner is offline (the owner is recorded in the pet), a horse - by its own tame flag.
      */
-    static boolean sameKind(EntityLivingBase o, EntityLivingBase center) {
+    public static boolean sameKind(EntityLivingBase o, EntityLivingBase center) {
         if (o instanceof EntityPlayer || o instanceof EntityVillager) return false;
         if (tamed(o)) return false;
         return o instanceof IMob == center instanceof IMob;

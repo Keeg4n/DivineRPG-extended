@@ -61,7 +61,7 @@ public class AccessoryButton {
     private static StarButton button;
 
     @SuppressWarnings("unchecked")
-    static void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
+    public static void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
         if (!(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         button = new StarButton(0, 0);
         place(button, e.gui);
@@ -91,18 +91,18 @@ public class AccessoryButton {
         }
     }
 
-    static void onDrawPre(GuiScreenEvent.DrawScreenEvent.Pre e) {
+    public static void onDrawPre(GuiScreenEvent.DrawScreenEvent.Pre e) {
         if (button != null && (e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) place(button, e.gui);
     }
 
-    static void onAction(GuiScreenEvent.ActionPerformedEvent.Pre e) {
+    public static void onAction(GuiScreenEvent.ActionPerformedEvent.Pre e) {
         if (e.button.id != ID || !(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         Net.CH.sendToServer(new AccessoryMessages.Open());
         e.setCanceled(true);
     }
 
     /** The "Accessories" tooltip on hover. */
-    static void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
+    public static void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
         if (button == null || !button.visible || !(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         if (e.mouseX < button.xPosition || e.mouseY < button.yPosition || e.mouseX >= button.xPosition + SIZE
             || e.mouseY >= button.yPosition + SIZE) return;
