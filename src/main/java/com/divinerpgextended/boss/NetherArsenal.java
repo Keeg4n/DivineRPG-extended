@@ -35,6 +35,7 @@ import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.entity.EntityMusicNote;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 import com.divinerpgextended.perk.Protection;
+import com.divinerpgextended.progress.BossProgress;
 
 import cpw.mods.fml.common.eventhandler.Event;
 

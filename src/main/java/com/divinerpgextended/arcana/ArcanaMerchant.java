@@ -13,8 +13,8 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.progress.BossProgress;
 
 /**
  * Arcana merchants. They appear by progress (gate - the boss after which the merchant comes to Arcana; null - right

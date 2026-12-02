@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -57,6 +57,7 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.bestiary.Bestiary;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.halite.RecipeTwilightSpirit;

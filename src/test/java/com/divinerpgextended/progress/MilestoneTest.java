@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -16,6 +16,8 @@ import java.util.List;
 import java.util.Set;
 
 import org.junit.Test;
+
+import com.divinerpgextended.boss.Boss;
 
 /** The progression chain: Lord Vatticus's hints and the inventory badge read it. */
 public class MilestoneTest {

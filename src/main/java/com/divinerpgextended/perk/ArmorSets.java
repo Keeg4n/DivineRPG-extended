@@ -18,12 +18,12 @@ import net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent;
 
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.magic.ArcanaCombat;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.world.twilight.SkythernWinds;

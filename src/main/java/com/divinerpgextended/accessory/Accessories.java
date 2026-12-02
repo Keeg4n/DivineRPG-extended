@@ -17,8 +17,8 @@ import net.minecraftforge.common.DimensionManager;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.vethea.VetheaFloors;

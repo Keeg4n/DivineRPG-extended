@@ -29,10 +29,10 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.item.ItemArcanePick;
+import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.vethea.DreamItem;

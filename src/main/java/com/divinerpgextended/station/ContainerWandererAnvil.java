@@ -13,9 +13,9 @@ import net.minecraft.util.IIcon;
 
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.accessory.Sockets;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.perk.AmmoLoad;
+import com.divinerpgextended.progress.BossProgress;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

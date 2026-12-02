@@ -4,14 +4,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.divinerpgextended.accessory.CommandDreInv;
-import com.divinerpgextended.boss.CommandDreBoss;
-import com.divinerpgextended.boss.CommandDreRank;
 import com.divinerpgextended.cold.CommandBlizzard;
 import com.divinerpgextended.debug.CommandDreDebug;
 import com.divinerpgextended.entity.mini.CommandMiniBoss;
 import com.divinerpgextended.perk.CommandFlySpeed;
 import com.divinerpgextended.perk.DreEnchants;
 import com.divinerpgextended.perk.MiningGuard;
+import com.divinerpgextended.progress.CommandDreBoss;
+import com.divinerpgextended.progress.CommandDreRank;
 import com.divinerpgextended.world.twilight.CommandWorldWeather;
 
 import cpw.mods.fml.common.Mod;

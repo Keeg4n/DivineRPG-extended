@@ -8,7 +8,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import com.divinerpgextended.boss.ProgressSpawns;
+import com.divinerpgextended.progress.ProgressSpawns;
 
 /** Called from WorldServer.spawnRandomCreature ({@link SpawnTransformer}). */
 public final class SpawnHooks {

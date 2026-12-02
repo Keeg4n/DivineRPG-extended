@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,6 +28,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 

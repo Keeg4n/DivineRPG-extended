@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.world;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -22,6 +22,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.perk.Protection;
 import com.divinerpgextended.realm.Realm;
 

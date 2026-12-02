@@ -17,7 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Twilight world torch: a world stick with world dust, brighter than ordinary and sparking in the world's color. The Nether Torch is made from a blaze
  * rod, Iceika and Vethea torches from ice shards and gray pearl. It repels Divine monsters only in its own world
- * ({@link com.divinerpgextended.boss.TorchWards}).
+ * ({@link com.divinerpgextended.world.TorchWards}).
  */
 public class BlockWorldTorch extends BlockTorch {
 

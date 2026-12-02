@@ -1,10 +1,11 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.vethea.VetheaFloors;
 

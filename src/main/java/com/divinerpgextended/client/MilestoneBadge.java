@@ -20,8 +20,8 @@ import net.minecraftforge.client.event.GuiScreenEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.boss.Milestone;
-import com.divinerpgextended.boss.ProgressSync;
+import com.divinerpgextended.progress.Milestone;
+import com.divinerpgextended.progress.ProgressSync;
 
 /**
  * The progress badge in the upper left corner of the player model frame of the inventory: the face of the boss of the last passed

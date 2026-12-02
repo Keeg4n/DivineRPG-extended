@@ -31,9 +31,9 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
 
 

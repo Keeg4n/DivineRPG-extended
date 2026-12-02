@@ -31,7 +31,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
  * Terra Shatterer, foci) does not apply.</li>
  * </ul>
  * Works on the client too (item dashes and jumps are computed by the client), it knows completion from
- * {@link com.divinerpgextended.boss.ProgressSync}.
+ * {@link com.divinerpgextended.progress.ProgressSync}.
  */
 public class NightmareHands {
 

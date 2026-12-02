@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -22,6 +22,9 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossDrops;
+import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.trinket.AccessorySources;
 import com.divinerpgextended.trinket.Trinket;

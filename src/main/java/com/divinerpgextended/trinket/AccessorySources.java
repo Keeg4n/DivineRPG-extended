@@ -35,7 +35,7 @@ import com.divinerpgextended.registry.ModItems;
  * Where accessories come from (besides Jack's orders):
  * <ul>
  * <li>bosses: guaranteed for the first victory, then 10% from each (Ayeraco - when the last of the five falls); only to those who hit the
- * boss and have reached its stage - handed out by {@link com.divinerpgextended.boss.BossTracker}, also the Frost Colossus pauldron;</li>
+ * boss and have reached its stage - handed out by {@link com.divinerpgextended.progress.BossTracker}, also the Frost Colossus pauldron;</li>
  * <li>Captain Merik - Master Scabbard, Iceika workshop merchant - Warm Scarf (trades are appended on both sides:
  * the Divine window builds the list on the client);</li>
  * <li>Arcana mobs - Dungeon Lamp (1% + 0.5% per Looting level);</li>

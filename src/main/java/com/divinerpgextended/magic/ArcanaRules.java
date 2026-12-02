@@ -14,12 +14,12 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.dummy.DummyGhost;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
+import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.eventhandler.Event;

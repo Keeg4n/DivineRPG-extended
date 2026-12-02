@@ -18,12 +18,12 @@ import net.minecraft.util.IChatComponent;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
-import com.divinerpgextended.boss.Milestone;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.magic.ArcanaReserve;
+import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.progress.Milestone;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 

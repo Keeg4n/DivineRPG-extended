@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
@@ -6,6 +6,8 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+
+import com.divinerpgextended.boss.Boss;
 
 /** /drerank - Divine ranks (0-3, the Divine mobs nearby depend on them) of all online players and which boss is next. Available to everyone. */
 public class CommandDreRank extends CommandBase {

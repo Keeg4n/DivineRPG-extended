@@ -22,8 +22,8 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;

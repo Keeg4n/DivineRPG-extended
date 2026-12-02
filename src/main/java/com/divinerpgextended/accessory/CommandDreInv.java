@@ -24,8 +24,8 @@ import net.minecraft.util.ChatComponentTranslation;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.station.GuiHandler;
 import com.mojang.authlib.GameProfile;
 

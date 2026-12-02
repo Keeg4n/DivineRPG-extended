@@ -32,7 +32,7 @@ public class PackageRulesTest {
         "core/Net.java -> bestiary.Bestiary",
         "core/Net.java -> block.DreamWaterWorlds",
         "core/Net.java -> boss.EnderGear",
-        "core/Net.java -> boss.ProgressSync",
+        "core/Net.java -> progress.ProgressSync",
         "core/Net.java -> cold.ColdMessage",
         "core/Net.java -> debug.Debug",
         "core/Net.java -> easter.Easter",
@@ -51,7 +51,7 @@ public class PackageRulesTest {
         // debug: the state snapshots read feature state
         "debug/DebugEvents.java -> accessory.Accessories",
         "debug/DebugEvents.java -> accessory.Sockets",
-        "debug/DebugEvents.java -> boss.ProgressSpawns",
+        "debug/DebugEvents.java -> progress.ProgressSpawns",
         "debug/DebugEvents.java -> cold.ColdHandler",
         "debug/DebugEvents.java -> item.ArmorData",
         "debug/DebugEvents.java -> magic.ArcanaReserve",

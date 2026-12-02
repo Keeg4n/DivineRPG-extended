@@ -13,7 +13,6 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorCrown;
@@ -21,6 +20,7 @@ import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.perk.Ammo;
 import com.divinerpgextended.perk.Perk;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.ArmorTier;
 

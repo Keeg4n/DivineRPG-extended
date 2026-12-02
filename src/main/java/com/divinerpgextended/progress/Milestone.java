@@ -1,4 +1,6 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
+
+import com.divinerpgextended.boss.Boss;
 
 /**
  * The progression chain: the bosses in the order the add-on leads a player through them, with the Vethea gate before Lady Luna. Lord

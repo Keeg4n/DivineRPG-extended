@@ -17,7 +17,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.MortumArenaBosses;
-import com.divinerpgextended.boss.ProgressSpawns;
+import com.divinerpgextended.progress.ProgressSpawns;
 
 /**
  * Boss loot: the Mortum bosses have no finished halite items (Divine drops them - we remove them). Each player nearby

@@ -37,7 +37,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
@@ -48,6 +47,7 @@ import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.item.ArmorCore;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.magic.ArcanaCombat;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.gameevent.TickEvent;

@@ -1,7 +1,8 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import net.minecraft.entity.player.EntityPlayer;
 
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 

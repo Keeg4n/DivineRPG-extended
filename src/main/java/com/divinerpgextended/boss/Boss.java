@@ -35,6 +35,7 @@ import com.divinerpgextended.entity.EntityWarriorKing;
 import com.divinerpgextended.entity.EntityWindLord;
 import com.divinerpgextended.halite.Halite.Spark;
 import com.divinerpgextended.halite.Halite.Trophy;
+import com.divinerpgextended.progress.ProgressSpawns;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

@@ -21,8 +21,8 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.ProgressSync;
 import com.divinerpgextended.perk.MiningGuard;
+import com.divinerpgextended.progress.ProgressSync;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

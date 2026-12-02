@@ -14,10 +14,10 @@ import net.minecraft.nbt.NBTTagList;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.item.ItemWandererArmor;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.trinket.Trinket;

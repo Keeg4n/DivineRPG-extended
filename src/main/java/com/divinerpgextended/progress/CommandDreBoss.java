@@ -1,4 +1,4 @@
-package com.divinerpgextended.boss;
+package com.divinerpgextended.progress;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +10,8 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+
+import com.divinerpgextended.boss.Boss;
 
 /**
  * /dreboss list [player] - killed bosses; /dreboss grant <boss|all> [player] - count a boss; /dreboss revoke <boss|all>
