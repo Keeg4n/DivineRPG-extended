@@ -48,6 +48,7 @@ import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
 import com.divinerpgextended.portal.PortalFrames;
 import com.divinerpgextended.station.AltarLogic;
+import com.divinerpgextended.vethea.Infusion;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -88,6 +89,7 @@ public class PlayerActions {
             WorldGates::onInteract,
             IceikaCombat::onClick,
             AltarLogic.Open::onInteract,
+            Infusion.Open::onInteract,
             ClockGuard::onInteract,
             DivineRPGExtended.proxy::interactClient); // client-only clicks (ClientProxy)
     }

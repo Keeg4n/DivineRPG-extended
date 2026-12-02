@@ -1,25 +1,30 @@
 package com.divinerpgextended.vethea;
 
-import net.divinerpg.utils.recipes.RecipesInfusionTable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable;
+import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.divinerpg.utils.items.VetheaItems;
+import net.divinerpg.utils.recipes.RecipesInfusionTable;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.trinket.Trinket;
 
 /**
  * Vethea Infusion Altar. In Divine, boulders go into the upper left slot, a template into the lower, and the recipe worked only with
- * the exact number of boulders. Here (Divine's altar calls in: {@link net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable}): more boulders can be placed -
- * exactly as many as needed are consumed; plus addon recipes: three tiers of Dream Wings and moon weapons (Arksiane weapon +
- * Lunar Shards from Lady Luna).
+ * the exact number of boulders. Here the altar opens the add-on's window ({@link ContainerInfusion}) over the altar's own two input
+ * slots: more boulders can be placed - exactly as many as needed are consumed; plus addon recipes: three tiers of Dream Wings and moon
+ * weapons (Arksiane weapon + Lunar Shards from Lady Luna).
  */
 public final class Infusion {
 
@@ -99,7 +104,7 @@ public final class Infusion {
 
     /** DivineRPG's recipes (its table: boulders, template, how many boulders). */
     static List<Recipe> divine() {
-        // the altar filled DivineRPG's table on every tick, and its tick is the add-on's now
+        // Divine fills its table when its altar ticks: the add-on may look before any altar did
         if (RecipesInfusionTable.recipes.isEmpty()) RecipesInfusionTable.addRecipes();
         List<Recipe> l = new ArrayList<Recipe>();
         for (Map.Entry<RecipesInfusionTable.InfusionRecipe, Item> e : RecipesInfusionTable.recipes.entrySet()) {
@@ -110,7 +115,7 @@ public final class Infusion {
         return l;
     }
 
-    /** All altar recipes (Divine and the addon) - for tooltips and NEI. */
+    /** All altar recipes (Divine and the addon) - for the altar window, tooltips and NEI. */
     public static synchronized List<Recipe> all() {
         if (all != null) return all;
         List<Recipe> l = new ArrayList<Recipe>(own());
@@ -126,40 +131,39 @@ public final class Infusion {
         return null;
     }
 
-    /**
-     * What lies in the result slot: computed from the inputs on every altar tick and right after every change of the inputs
-     * ({@link net.divinerpg.blocks.vethea.container.tileentity.TileEntityInfusionTable}) - so the result never lags behind the inputs even within one tick.
-     */
-    public static void update(ItemStack[] inv) {
-        if (inv == null || inv.length < 3) return;
-        Recipe r = match(inv[0], inv[1]);
-        inv[2] = r == null ? null : r.result(inv[1]);
+    /** What the altar's inputs (slot 0 boulders, slot 1 template) give right now: a new stack, or null. */
+    public static ItemStack result(IInventory altar) {
+        ItemStack t = altar.getStackInSlot(1);
+        Recipe r = match(altar.getStackInSlot(0), t);
+        return r == null ? null : r.result(t);
     }
 
     /**
-     * The result is taken out of its slot (a click, a number key, a drop, a pipe): only here the cost is charged - boulders exactly as many
-     * as needed, the template - one. Before, the cost was taken after the pickup by the inputs of that moment, and the result was refreshed
-     * only on the tick: two clicks in one tick (take the template, then the result) or a pipe pulling the result slot gave the result for free.
+     * The result is taken out (a click, a number key, a drop, a shift-click): only here the cost is charged - boulders exactly as many as
+     * needed, the template - one - and the result follows the inputs of this very moment, so a click that took the template first gets
+     * nothing. Null when the inputs give nothing.
      */
-    public static ItemStack takeResult(ItemStack[] inv) {
-        if (inv == null || inv.length < 3 || inv[2] == null) return null;
-        Recipe r = match(inv[0], inv[1]);
-        if (r == null) {
-            update(inv);
-            return null;
-        }
-        ItemStack out = r.result(inv[1]);
-        inv[0].stackSize -= r.count;
-        if (inv[0].stackSize <= 0) inv[0] = null;
-        inv[1].stackSize--;
-        if (inv[1].stackSize <= 0) inv[1] = null;
-        update(inv);
+    public static ItemStack take(IInventory altar) {
+        ItemStack t = altar.getStackInSlot(1);
+        Recipe r = match(altar.getStackInSlot(0), t);
+        if (r == null) return null;
+        ItemStack out = r.result(t);
+        altar.decrStackSize(0, r.count);
+        altar.decrStackSize(1, 1);
+        altar.markDirty();
         return out;
     }
 
-    /** After the pickup from the result slot: the cost is already charged in {@link #takeResult}. */
-    public static void take(IInventory inv) {
-        inv.markDirty();
+    /** The boulders of some recipe (a shift-click puts them into the upper slot). */
+    static boolean lump(ItemStack s) {
+        for (Recipe r : all()) if (same(s, r.lump)) return true;
+        return false;
+    }
+
+    /** The template of some recipe (a shift-click puts it into the lower slot). */
+    static boolean template(ItemStack s) {
+        for (Recipe r : all()) if (same(s, r.template)) return true;
+        return false;
     }
 
     /** Recipes where the item is a template (for the tooltip on templates). */
@@ -169,29 +173,21 @@ public final class Infusion {
         return l;
     }
 
-    /** decrStackSize of the altar: the result slot is taken with its cost, an input as usual, then the result is recomputed. */
-    public static ItemStack decr(ItemStack[] inv, int slot, int n) {
-        if (inv == null || slot < 0 || slot >= inv.length || inv[slot] == null || n <= 0) return null;
-        if (slot == 2) return takeResult(inv);
-        ItemStack out;
-        if (inv[slot].stackSize <= n) {
-            out = inv[slot];
-            inv[slot] = null;
-        } else {
-            out = inv[slot].splitStack(n);
-            if (inv[slot].stackSize <= 0) inv[slot] = null;
-        }
-        update(inv);
-        return out;
-    }
+    /**
+     * Right-click on DivineRPG's infusion altar opens the add-on's window instead of Divine's (which knows only the exact-count Divine
+     * recipes and charges nothing for what a pipe takes). The server cancels the click and opens the window; the client still runs
+     * Divine's own click, which shows Divine's window until the server's window replaces it a moment later. Sneaking: Divine opens
+     * nothing either, the held item is used as on any block.
+     */
+    public static final class Open {
 
-    /** setInventorySlotContents of the altar: nothing is put into the result slot (it is only computed), an input as usual. */
-    public static void set(net.minecraft.inventory.IInventory altar, ItemStack[] inv, int slot, ItemStack s) {
-        if (inv == null || slot < 0 || slot >= inv.length) return;
-        if (slot != 2) {
-            inv[slot] = s;
-            if (s != null && s.stackSize > altar.getInventoryStackLimit()) s.stackSize = altar.getInventoryStackLimit();
+        private Open() {}
+
+        public static void onInteract(PlayerInteractEvent e) {
+            if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote || e.entityPlayer.isSneaking()) return;
+            if (e.world.getBlock(e.x, e.y, e.z) != VetheaBlocks.infusionTable || !(e.world.getTileEntity(e.x, e.y, e.z) instanceof TileEntityInfusionTable)) return;
+            e.setCanceled(true);
+            e.entityPlayer.openGui(DivineRPGExtended.instance, GuiHandler.INFUSION, e.world, e.x, e.y, e.z);
         }
-        update(inv);
     }
 }
