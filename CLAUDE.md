@@ -25,7 +25,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
   SRG name in Divine's release jar: write that name, with the source name first in the comment (`field_70254_i # inGround`).
 - No ASM patch on a Divine class without the owner's approval; each one is listed in docs/asm-patches.md and in DivineBoundaryTest.
 - Do not re-implement pure Divine bug fixes in the add-on: report them for the admin. The six temporary bridges (asm/Bridge) are the
-  owner's exception until the admin's DivineRPG has those fixes; a bridge patches only methods whose fingerprint is DivineRPG 1.4.1.5's.
+  owner's exception until the admin's DivineRPG has those fixes; a bridge patches only methods whose fingerprint is that of a known
+  DivineRPG 1.4.1.5 (the upstream release of ~/mc/server-pack or the admin's build of the Magic client), never anything else.
 - Replacing a Divine item's action (deny the use, do it ourselves) copies Divine's logic faithfully, on both sides where the client
   would predict otherwise.
 
@@ -73,7 +74,10 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
   send `stop`. It must reach Done with no exception from com.divinerpgextended in the log. Smoke a second copy (own directory and
   port) with ~/mc/divfix-jars/DivineRPG-1.4.1.5-divfix.jar in place of mods/DivineRPG-1.4.1.5.jar: the admin may take any of those
   fixes, and the log line "DivineRPG: bosses are IBossDisplayData: ..., temporary bridges: ..." shows what the add-on found in each
-  Divine (the bridges: all bridged on the plain jar, all skipped on the fixes jar).
+  Divine (the bridges: all bridged on the plain jar, all skipped on the fixes jar). The admin's own build (DivineRPG-1.4.1.5.jar of
+  the Magic client, .redserver/clients/Magic/mods) is a client build: on a dedicated server its DivineRPG.preInit throws "This mod
+  built for CLIENT" (net.divinerpg.Protection.checkRunningSide). Smoke it with a throwaway copy whose checkRunningSide returns at
+  once; every bridge must log "bridged" there too.
 - tools/cmpmetrics.py compares code metrics with Botania, original DivineRPG and the pre-fork add-on.
 
 ## Commits

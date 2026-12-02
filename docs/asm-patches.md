@@ -80,24 +80,48 @@ log lines, what each bridge did), `asm/BridgeTransformer` the common transformer
 | Vethea swap (`VetheaSwapTransformer`) | `BlockNightmareBed.onBlockActivated`, `BlockVetheaPortal.onEntityCollidedWithBlock` | no inventory swap while the add-on's Vethea nightmare is on (`vetheaNightmare`); with it off DivineRPG swaps as before | 44d03663a (a setting, as in 1.4.2.3) | `VetheaSwapHooks` |
 | L'Heiva belt (`LheivaTransformer`) | `EntityLheiva.attackEntityFrom` | any player can hurt L'Heiva, belt or not; damage without a player stays DivineRPG's | 7f40c93c4 (a setting) | `LheivaHooks` |
 
-**Why.** The add-on ships next to the admin's unmodified DivineRPG 1.4.1.5 (the RedServer Magic pack's jar), and the fixes moved into
-DivineRPG's `redserver-fixes` branch. Until the admin's build has them, dropping the old patches would bring the bugs back for the
-players. The owner chose to keep them as temporary bridges rather than as permanent patches on DivineRPG.
+**Why.** The add-on ships next to the admin's DivineRPG 1.4.1.5 (his own build, which the RedServer Magic server and client run),
+and the fixes moved into DivineRPG's `redserver-fixes` branch. Until the admin's build has them, dropping the old patches would bring
+the bugs back for the players. The owner chose to keep them as temporary bridges rather than as permanent patches on DivineRPG.
 
-**The rule.** A bridge changes a class only when every method it changes there is exactly DivineRPG 1.4.1.5's, as in the RedServer
-Magic pack's jar. Each method is compared by its fingerprint: the first 16 hex digits of the SHA-1 of its instructions written out
-one per line - the opcode with its operands (types, fields and methods by owner, name and descriptor; constants with their type; jump
-and switch targets and try-block edges as instruction numbers), labels, line numbers, frames and local variable names left out
-(`Bridge.normalize`). The fingerprints recorded from the Magic pack's jar are in each transformer (SRG names, as in DivineRPG's release
-jar). The boss bridge only adds an interface; its rule is "the class does not implement `IBossDisplayData` yet". When the code is not
-the recorded one, the class stays untouched.
+**The rule.** A bridge changes a class only when every method it changes there is exactly that of one of the two known originals of
+DivineRPG 1.4.1.5:
+
+- the upstream release (`DivineRPG-1.4.1.5.jar` of `~/mc/server-pack/mods`, Java 6 class files, with the update checker and the dev
+  hats);
+- the admin's own build of it (`DivineRPG-1.4.1.5.jar` of the RedServer Magic client, `.redserver/clients/Magic/mods`): recompiled
+  (Java 8 class files), with his class `net.divinerpg.Protection`, without the update checker and the dev hats, and with his edits.
+
+Each method is compared by its fingerprint: the first 16 hex digits of the SHA-1 of its instructions written out one per line - the
+opcode with its operands (types, fields and methods by owner, name and descriptor; constants with their type; jump and switch targets
+and try-block edges as instruction numbers), labels, line numbers, frames and local variable names left out (`Bridge.normalize`).
+Each transformer's table holds the upstream fingerprint of every target method and, where the admin's code differs, his too (SRG
+names, as in DivineRPG's release jars). The boss bridge only adds an interface; its rule is "the class does not implement
+`IBossDisplayData` yet". Any other code - a build with the fix, a later DivineRPG, a third build of 1.4.1.5 - leaves the class
+untouched.
+
+**The admin's build.** It has the upstream fingerprint in 5229 of the 5453 methods the two share. Of the 31 bridge target methods,
+26 are the same; five differ, and the bridge does the same there:
+
+- `BlockNightmareBed.onBlockActivated`: the player's persisted data is a local instead of a field shared by all players (his fix of
+  that bug), and the bed has a translated light message; the swap is the same three inventory calls on each side.
+- `BlockVetheaPortal.onEntityCollidedWithBlock`: a dead load is gone; the same three inventory calls.
+- `WorldGenInverseTree`, `WorldGenLayer1Forest`, `WorldGenLayer2Forest` `generate`: redundant re-checks of a copied local are gone
+  (`Block block = b; if (b == null || block == null ...)`); the same World block calls (4 reads and 3 writes), all of which go to the
+  hooks as upstream.
+
+His client jar refuses a dedicated server: `DivineRPG.preInit` starts with `Protection.checkRunningSide()`, which throws "This mod
+built for CLIENT" while `Protection.FOR_SERVER` is false. His server runs a server build of the same source, which is not available
+here; `FOR_SERVER` and `SERVER_FEATURES` are compile-time constants, so code they switch on is absent from the client jar. Where his
+server build differs in a target method, that bridge is skipped there and logs it: the fix is missing, never applied wrongly, and
+that build's fingerprints are to be recorded.
 
 **How they switch off.** A DivineRPG with the fix has other code in exactly those methods, so the bridge is skipped there. Measured on
-the jars: the build of the redserver fixes (Java 8 class files) and the Magic pack's jar (Java 6 class files) have the same fingerprint
-in 5469 of their 5563 common methods, and the 94 others are exactly the methods the branch's commits change. So a DivineRPG built with
-any subset of the fixes is bridged exactly where it lacks one. A dev jar with MCP names matches nothing: no bridge applies there.
-DivineRPG 1.4.2.3 still has five of the six bugs with the very same code: the bridges for them apply, the Vethea swap bridge stands
-down (1.4.2.3 has the setting).
+the jars: the build of the redserver fixes (Java 8 class files) and the upstream release (Java 6 class files) have the same fingerprint
+in 5469 of their 5563 common methods, and the 94 others are exactly the methods the branch's commits change. So a DivineRPG built from
+the upstream source with any subset of the fixes is bridged exactly where it lacks one. A dev jar with MCP names matches nothing: no
+bridge applies there. DivineRPG 1.4.2.3 still has five of the six bugs with the very same code: the bridges for them apply, the Vethea
+swap bridge stands down (1.4.2.3 has the setting).
 
 **What the log says.** One line per bridge when its first class loads: `<what>: bridged (temporary, until DivineRPG has the fix)` or
 `<what>: DivineRPG already differs from 1.4.1.5 here (fixed build?), bridge skipped`. The startup line of `compat/DivineFeatures` ends

@@ -113,7 +113,8 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   build does itself (see below). Uses only core (and the mod's logger, a listed exception).
 - `asm` - the coremod: `DreCorePlugin` lists 22 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG, 6 temporary
   bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls, `Dump` writes the changed classes with
-  `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is DivineRPG 1.4.1.5's),
+  `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is that of a known DivineRPG
+  1.4.1.5: the upstream release or the admin's build),
   their log lines and what each one did; `BridgeTransformer` their common transformer. `docs/asm-patches.md` describes each patch;
   `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar with DivineRPG classes
   (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply and verify there, every
@@ -181,9 +182,9 @@ sees Divine as a library and works through Forge events, the access transformer 
 - **Temporary bridges.** Six more transformers carry fixes of DivineRPG bugs that the released add-on patched and that now live in
   DivineRPG's redserver-fixes branch: the infinite furnaces' sides, bosses as `IBossDisplayData`, twilight trees with the +8 shift,
   Vethea decoration only in existing chunks, no Vethea inventory swap while the nightmare is on, L'Heiva without the belt. The owner's
-  decision, until the admin's DivineRPG has the fixes: each one patches a method only when its bytecode is exactly DivineRPG 1.4.1.5's
-  (a fingerprint recorded from the Magic pack's jar, `asm/Bridge`), so on a DivineRPG with the fix it switches itself off and logs
-  so. What each bridge did ends the `DivineFeatures` startup line; the Vethea swap and L'Heiva notes (`vethea/VetheaStash`,
+  decision, until the admin's DivineRPG has the fixes: each one patches a method only when its bytecode is exactly that of a known
+  DivineRPG 1.4.1.5 - the upstream release or the admin's own build (fingerprints recorded from both jars, `asm/Bridge`) - so on a
+  DivineRPG with the fix it switches itself off and logs so. What each bridge did ends the `DivineFeatures` startup line; the Vethea swap and L'Heiva notes (`vethea/VetheaStash`,
   `vethea/VetheaCombat`) follow it. See "Temporary bridges" in `docs/asm-patches.md`.
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the

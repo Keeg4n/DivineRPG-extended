@@ -23,8 +23,8 @@ DivineRPG bug fixes belong to DivineRPG: they are commits of the `redserver-fixe
 a server may build DivineRPG 1.4.1.5 with any of them. Until the server's DivineRPG has them, six of those fixes come with the add-on
 as temporary bridges: infinite furnaces with hoppers and pipes, Divine bosses as bosses for other mods, twilight trees with the +8
 shift, Vethea decoration that does not generate neighbour chunks, no Vethea inventory swap while the add-on's nightmare is on, L'Heiva
-without the Band of Heiva Hunting. A bridge patches DivineRPG at load time only where its code is still exactly 1.4.1.5's, so it
-switches itself off on a DivineRPG that has the fix. At startup the add-on logs what the installed DivineRPG does itself and what each
+without the Band of Heiva Hunting. A bridge patches DivineRPG at load time only where its code is still exactly that of 1.4.1.5 (the
+upstream release or the RedServer admin's build of it), so it switches itself off on a DivineRPG that has the fix. At startup the add-on logs what the installed DivineRPG does itself and what each
 bridge did (the line "DivineRPG: bosses are IBossDisplayData: ..., temporary bridges: ...").
 
 A DivineRPG build with those fixes has two settings in `config/DivineRPG.cfg` that the add-on asks to turn off; while one is on, the
