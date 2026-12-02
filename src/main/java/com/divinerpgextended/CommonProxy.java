@@ -13,6 +13,7 @@ import net.minecraftforge.oredict.RecipeSorter;
 
 import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.compat.Bukkit;
 import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
 import com.divinerpgextended.item.ItemWandererClock;
@@ -248,6 +249,7 @@ public class CommonProxy {
 
         // what the admin's DivineRPG does itself and what the coremod's temporary bridges did (one log line)
         DivineFeatures.detect(Loader.instance().getConfigDir(), Bridge.summary());
+        Bukkit.logRoute(); // how the claim checks reach Bukkit: BukkitEventsLib, reflection or no Bukkit (one log line)
         VetheaStash.warnVetheaInventory();
         VetheaCombat.warnLheivaBelt();
     }

@@ -17,7 +17,8 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     modid = DivineRPGExtended.MODID,
     name = "DivineRPG Extended",
     version = Tags.VERSION,
-    dependencies = "required-after:divinerpg",
+    // after RedServer's BukkitEventsLib when it is there (compat/Bukkit); mcmod.info, which FML reads instead, says the same
+    dependencies = "required-after:divinerpg;after:BukkitEventsLib",
     acceptedMinecraftVersions = "[1.7.10]")
 public class DivineRPGExtended {
 

@@ -14,7 +14,7 @@
 		"screenshots": [],
 		"parent": "",
 		"requiredMods": ["divinerpg"],
-		"dependencies": ["divinerpg"],
+		"dependencies": ["divinerpg", "BukkitEventsLib"],
 		"dependants": [],
 		"useDependencyInformation": true
 	}]

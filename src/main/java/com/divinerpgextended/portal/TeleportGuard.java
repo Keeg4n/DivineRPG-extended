@@ -25,9 +25,9 @@ import cpw.mods.fml.common.eventhandler.Event;
  * Fast player teleports (the Ender armor's void step and rescue, the Ender scepter, the teleportation crystal) ask the server for permission:
  * on a hybrid core (Cauldron, Thermos, KCauldron) - with the regular Bukkit teleport event with cause ENDER_PEARL. It is
  * checked by region plugins (WorldGuard and others): a teleport ban in a region cancels the event - no teleport. On pure
- * Forge (without Bukkit) - always allowed. If the check fails on a hybrid core (a reflection error, an exception on the Bukkit side), that
- * teleport is refused and the error goes to the log once; the next teleport is checked again - the check is never switched off. The
- * Bukkit event itself is sent by {@link Bukkit#teleport}.
+ * Forge (without Bukkit) - always allowed. If the check fails on a hybrid core (a library or reflection error, an exception on the Bukkit
+ * side), that teleport is refused and the error goes to the log once; the next teleport is checked again - the check is never switched
+ * off. The Bukkit event itself is sent by {@link Bukkit#teleport} (through BukkitEventsLib when the server has it).
  */
 public final class TeleportGuard {
 

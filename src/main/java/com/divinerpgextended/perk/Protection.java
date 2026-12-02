@@ -48,7 +48,7 @@ public final class Protection {
             return !post(ev);
         }
         try {
-            return Bukkit.place(p, x, y, z); // once it fails, placing is refused from then on
+            return Bukkit.place(p, x, y, z); // by reflection: once it fails, placing is refused from then on
         } catch (Throwable t) {
             if (!warnedBuild) warn("placing blocks by addon items", t);
             warnedBuild = true;

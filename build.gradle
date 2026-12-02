@@ -41,6 +41,9 @@ dependencies {
     compileOnly files("libs/DivineRPG-1.4.1.5-dev.jar")
     // NEI (GTNH) with CodeChickenCore and Thaumcraft: only to compile the integrations, in game they are installed separately
     compileOnly files("libs/NotEnoughItems-2.8.160-GTNH.jar", "libs/CodeChickenCore-1.4.22.jar", "libs/Thaumcraft-1.7.10-4.2.3.5.jar")
+    // RedServer's BukkitEventsLib (MCP-named dev jar) and the Bukkit API it ships: only to compile compat/BukkitEventsLib. The library
+    // is installed on the servers; the add-on never bundles it. tools/bukkit_events_lib.sh builds both into libs/
+    compileOnly files("libs/BukkitEventsLib-1.7.10-dev.jar", "libs/bukkit-1.7.10-R0.1.jar")
 
     // unit tests (src/test): run without the game
     testImplementation 'junit:junit:4.13.2'
