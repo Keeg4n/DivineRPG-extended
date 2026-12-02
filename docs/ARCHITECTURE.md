@@ -67,7 +67,7 @@ is the listed exception).
 | `client/ClientScreens` | GuiScreen InitGui Post, DrawScreen Pre and Post, ActionPerformed Pre: the widgets in the inventory model frame (`AccessoryButton`, `MilestoneBadge`) | 4 |
 
 That is 107 listeners. Six more live outside the pipelines: `client/HevSounds.Events` (3, sound, chat and client tick of the
-Half-Life easter egg), `client/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+Half-Life easter egg), `client/input/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
 `debug/` are on the buses only while someone has /dredebug on.
 
 Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register

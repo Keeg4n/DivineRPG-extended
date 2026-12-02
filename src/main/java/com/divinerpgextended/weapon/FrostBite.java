@@ -185,7 +185,7 @@ public class FrostBite {
 
     // ---------------- client: ice boulder ----------------
 
-    /** Frozen on the client: entity id -> when it thaws (ms). Drawn by client.FrostRender. */
+    /** Frozen on the client: entity id -> when it thaws (ms). Drawn by client.render.FrostRender. */
     public static final Map<Integer, Long> CLIENT = new ConcurrentHashMap<Integer, Long>();
 
     public static class Fx implements IMessage {

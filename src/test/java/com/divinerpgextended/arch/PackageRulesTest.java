@@ -61,18 +61,18 @@ public class PackageRulesTest {
         "debug/DebugWatch.java -> accessory.Sockets",
         "debug/DebugWatch.java -> boss.Boss",
         // client/ from common code: GUIs opened by the GUI handler or a message, client hooks of the coremod, tooltips and models
-        "arcana/MerchantMessages.java -> client.GuiMemoryCrystal",
-        "asm/hooks/CameraHooks.java -> client.CameraTilt",
-        "asm/hooks/EasterHooks.java -> client.EasterClient",
-        "bestiary/Bestiary.java -> client.GuiBestiary",
-        "block/BlockLureTorch.java -> client.TorchFX",
-        "block/BlockWorldTorch.java -> client.TorchFX",
-        "item/ItemPetWhistle.java -> client.TooltipShift",
-        "wanderer/ItemWandererArmor.java -> client.ModelWandererArmor",
-        "magic/ItemArcanePotion.java -> client.TooltipShift",
-        "station/GuiHandler.java -> client.GuiAccessories",
-        "station/GuiHandler.java -> client.GuiArcaneBrewer",
-        "station/GuiHandler.java -> client.GuiInfusion");
+        "arcana/MerchantMessages.java -> client.gui.GuiMemoryCrystal",
+        "asm/hooks/CameraHooks.java -> client.render.CameraTilt",
+        "asm/hooks/EasterHooks.java -> client.render.EasterClient",
+        "bestiary/Bestiary.java -> client.gui.GuiBestiary",
+        "block/BlockLureTorch.java -> client.render.TorchFX",
+        "block/BlockWorldTorch.java -> client.render.TorchFX",
+        "item/ItemPetWhistle.java -> client.tooltip.TooltipShift",
+        "wanderer/ItemWandererArmor.java -> client.render.ModelWandererArmor",
+        "magic/ItemArcanePotion.java -> client.tooltip.TooltipShift",
+        "station/GuiHandler.java -> client.gui.GuiAccessories",
+        "station/GuiHandler.java -> client.gui.GuiArcaneBrewer",
+        "station/GuiHandler.java -> client.gui.GuiInfusion");
 
     private static final Pattern IMPORT = Pattern.compile("^\\s*import\\s+(?:static\\s+)?com\\.divinerpgextended\\.([\\w.]+?)(\\.\\*)?\\s*;",
         Pattern.MULTILINE);

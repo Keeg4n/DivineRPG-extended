@@ -16,7 +16,7 @@ import com.divinerpgextended.DivineRPGExtended;
  * Accessory placement on the body (tools/concepts/acc_export.py -> {@link #FILE}): for each accessory and armor profile - parts
  * on the ModelBiped bones in model pixels (y down). A box (c) is a colored cube, possibly rotated around a point; a flat
  * icon (f) is a 16x16 sprite with thickness, pixels of one color in a row merge into a strip (as in the concepts). Here only
- * data and geometry (no OpenGL): drawn by {@link com.divinerpgextended.client.AccessoryWear}.
+ * data and geometry (no OpenGL): drawn by {@link com.divinerpgextended.client.render.AccessoryWear}.
  * <p>
  * Profiles: bare (no armor), divine (any non-Wanderer armor), r1..r7 and r1_shadow/r1_bedrock/r1_ender/r1_corrupted (looks of
  * Wanderer armor): placement is computed from the armor surface, on the thin Wanderer armor the item sits closer to the body.

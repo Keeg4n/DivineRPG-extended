@@ -2,7 +2,7 @@ package com.divinerpgextended.asm.hooks;
 
 import net.minecraft.entity.Entity;
 
-import com.divinerpgextended.client.CameraTilt;
+import com.divinerpgextended.client.render.CameraTilt;
 
 /** Calls from EntityRenderer ({@link CameraTransformer}): the work itself is in the mod's client class. */
 public class CameraHooks {

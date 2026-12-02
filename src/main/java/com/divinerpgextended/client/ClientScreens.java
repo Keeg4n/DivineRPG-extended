@@ -2,6 +2,8 @@ package com.divinerpgextended.client;
 
 import net.minecraftforge.client.event.GuiScreenEvent;
 
+import com.divinerpgextended.client.gui.AccessoryButton;
+import com.divinerpgextended.client.gui.MilestoneBadge;
 import com.divinerpgextended.core.Steps;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

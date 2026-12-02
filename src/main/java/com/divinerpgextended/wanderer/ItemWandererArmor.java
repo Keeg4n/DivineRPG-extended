@@ -25,7 +25,7 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.audit.Audit;
-import com.divinerpgextended.client.ModelWandererArmor;
+import com.divinerpgextended.client.render.ModelWandererArmor;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -39,7 +39,7 @@ import thaumcraft.api.nodes.IRevealer;
 /**
  * Wanderer armor: one armor for the whole game. Protection is computed the same as for Divine armor: a full set gives the
  * tier's damage reduction percentage, the pieces share it in the proportion 5/8/7/4 of 24. Each tier R1-R7 has its own look: the model
- * ({@link com.divinerpgextended.client.ModelWandererArmor}) and piece icons; without a look - like divine armor.
+ * ({@link com.divinerpgextended.client.render.ModelWandererArmor}) and piece icons; without a look - like divine armor.
  * Binds to whoever puts it on first ({@link ArmorData#owner}): on someone else it does not protect and gives no effects. Dyed
  * with dyes in the crafting table ({@link RecipeWandererDye}), this is look only: the piece's main material matches the color.
  */

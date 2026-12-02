@@ -1,4 +1,4 @@
-"""Blizzard Spruce texture 128x128: needles with snow, bark, roots, branches and eyes. Layout - client/ModelBlizzardSpruce."""
+"""Blizzard Spruce texture 128x128: needles with snow, bark, roots, branches and eyes. Layout - client/render/ModelBlizzardSpruce."""
 import os
 import random
 import struct

@@ -15,7 +15,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.DreTab;
-import com.divinerpgextended.client.TooltipShift;
+import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;

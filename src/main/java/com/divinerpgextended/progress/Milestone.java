@@ -4,7 +4,7 @@ import com.divinerpgextended.boss.Boss;
 
 /**
  * The progression chain: the bosses in the order the add-on leads a player through them, with the Vethea gate before Lady Luna. Lord
- * Vatticus names the first milestone not passed yet; the inventory badge ({@link com.divinerpgextended.client.MilestoneBadge}) shows the
+ * Vatticus names the first milestone not passed yet; the inventory badge ({@link com.divinerpgextended.client.gui.MilestoneBadge}) shows the
  * last one passed. Only the order matters, nothing is saved by it: a milestone is passed by the killed-boss mask ({@link BossProgress}).
  */
 public enum Milestone {

@@ -7,6 +7,19 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
+import com.divinerpgextended.client.hud.ArcanaText;
+import com.divinerpgextended.client.hud.ColdHud;
+import com.divinerpgextended.client.hud.DreBossBar;
+import com.divinerpgextended.client.hud.WeatherHud;
+import com.divinerpgextended.client.input.DreamWaterView;
+import com.divinerpgextended.client.render.AccessoryWear;
+import com.divinerpgextended.client.render.EasterClient;
+import com.divinerpgextended.client.render.EdenWater;
+import com.divinerpgextended.client.render.FrostRender;
+import com.divinerpgextended.client.render.LunaWings;
+import com.divinerpgextended.client.render.ModelWandererArmor;
+import com.divinerpgextended.client.render.RenderSkyCart;
+import com.divinerpgextended.client.tooltip.SocketTooltip;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.trinket.DoubleJump;
 

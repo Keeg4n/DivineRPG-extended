@@ -15,7 +15,7 @@ import com.divinerpgextended.realm.Realm;
  * player already has, Minecraft sends them as a batch of single blocks, and the client recomputes the column's sky light for each -
  * for an island over the void this is a freeze of up to a second. Instead of the batch we send the chunk's changed sections whole (as
  * Minecraft itself does at 64+ changes): the client accepts them without recomputing for every block, and finishes the light spread out over time
- * ({@link com.divinerpgextended.client.TwilightRelight}). Ordinary changes (a player breaking and placing) - as before.
+ * ({@link com.divinerpgextended.client.render.TwilightRelight}). Ordinary changes (a player breaking and placing) - as before.
  */
 public class PopulationResend implements IWorldAccess {
 

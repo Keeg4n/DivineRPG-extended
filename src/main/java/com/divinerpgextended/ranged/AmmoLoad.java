@@ -12,7 +12,7 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
 
 /**
- * Loading a weapon: sneak and right-click ({@link com.divinerpgextended.client.AmmoLoadKey}). The client only asks, the server
+ * Loading a weapon: sneak and right-click ({@link com.divinerpgextended.client.input.AmmoLoadKey}). The client only asks, the server
  * checks the weapon in hand and the cartridges in the inventory itself ({@link Ammo#load}) and plays the reload sound of its kind.
  */
 public final class AmmoLoad {

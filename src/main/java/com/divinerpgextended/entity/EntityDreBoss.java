@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 
 /**
  * The add-on's own bosses: they use the new AI and never despawn. What else they have in common lives outside: the health bar
- * ({@link com.divinerpgextended.client.DreBossBar}), the arena ({@link com.divinerpgextended.boss.BossArena}) and the marks of their minions
+ * ({@link com.divinerpgextended.client.hud.DreBossBar}), the arena ({@link com.divinerpgextended.boss.BossArena}) and the marks of their minions
  * ({@link com.divinerpgextended.boss.BossMinions}).
  */
 public abstract class EntityDreBoss extends EntityMob implements IBossDisplayData {

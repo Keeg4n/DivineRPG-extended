@@ -5,7 +5,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.client.EasterClient;
+import com.divinerpgextended.client.render.EasterClient;
 
 /** Calls from {@link EasterArmorTransformer} (client only): the H.E.V. suit on armor stands and mobs. */
 public final class EasterHooks {

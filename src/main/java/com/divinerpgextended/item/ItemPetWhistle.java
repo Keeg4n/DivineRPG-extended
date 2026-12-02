@@ -36,7 +36,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.audit.Audit;
-import com.divinerpgextended.client.TooltipShift;
+import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.magic.ArcaneMinion;
 import com.divinerpgextended.magic.ArcaneSummons;

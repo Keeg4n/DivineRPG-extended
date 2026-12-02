@@ -33,7 +33,7 @@ import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
-import com.divinerpgextended.client.GuiBestiary;
+import com.divinerpgextended.client.gui.GuiBestiary;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.ranged.RangedRoles;

@@ -9,7 +9,7 @@ import net.minecraft.util.IIcon;
 /** Calls from BlockLiquid ({@link WaterTransformer}); client only (icons exist only there). */
 public final class WaterHooks {
 
-    /** Golden Eden water: still and flowing (registered by {@link com.divinerpgextended.client.EdenWater}). */
+    /** Golden Eden water: still and flowing (registered by {@link com.divinerpgextended.client.render.EdenWater}). */
     public static IIcon still, flow;
 
     private WaterHooks() {}

@@ -17,7 +17,7 @@ import com.divinerpgextended.DivineRPGExtended;
  * Textures made from DivineRPG textures (recolors and rework) are not in the jar: the DivineRPG license does not allow
  * moving its resources into other projects. Instead of images there are {@link #FILE} tables: from which texture of the installed
  * DivineRPG to build ours, which color to replace with which, and which individual pixels to draw ourselves. The client builds them at
- * startup ({@link com.divinerpgextended.client.DerivedTexturePack}).
+ * startup ({@link com.divinerpgextended.client.render.DerivedTexturePack}).
  * <p>
  * The tables are exact for DivineRPG 1.4.2.3. In another version (1.4.1.5 from the Magic modpack) some textures are redrawn: then the
  * source does not match by md5, and a fallback source is used (if given) or the same one, recolored to our palette

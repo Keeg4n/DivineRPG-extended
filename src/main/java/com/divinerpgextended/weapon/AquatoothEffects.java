@@ -30,7 +30,7 @@ import com.divinerpgextended.gear.ColorGear;
  * <li>Aquatooth Maul - damage {@link #MAUL_DAMAGE} and an area hit: mobs of the same kind within {@link #WAVE_R} blocks of the target
  * receive {@link #MAUL_DAMAGE} (like the Bedrock Maul wave, players and pets are not affected).</li>
  * <li>All mauls have a real cooldown of {@link #MAUL_COOLDOWN} ticks: earlier hits do not land (the client does not even allow the swing,
- * {@link com.divinerpgextended.client.MaulSwingClient}).</li>
+ * {@link com.divinerpgextended.client.input.MaulSwingClient}).</li>
  * </ul>
  * The crab and Liopleurodon anchors are no longer craftable: they are summons, dropped by Carcinus and the Liopleurodon.
  */

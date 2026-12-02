@@ -1,6 +1,17 @@
 package com.divinerpgextended.client;
 
 import com.divinerpgextended.block.BlockDreamWater;
+import com.divinerpgextended.client.hud.ArcanaText;
+import com.divinerpgextended.client.hud.ColdHud;
+import com.divinerpgextended.client.hud.WeatherHud;
+import com.divinerpgextended.client.input.DreamWaterView;
+import com.divinerpgextended.client.input.FinsClient;
+import com.divinerpgextended.client.input.GhostFlight;
+import com.divinerpgextended.client.input.HevHop;
+import com.divinerpgextended.client.input.ShadowBowMove;
+import com.divinerpgextended.client.render.CameraTilt;
+import com.divinerpgextended.client.render.NoteParticles;
+import com.divinerpgextended.client.render.TwilightRelight;
 import com.divinerpgextended.gear.EnderGear;
 import com.divinerpgextended.trinket.DoubleJump;
 import com.divinerpgextended.wanderer.Satiety;

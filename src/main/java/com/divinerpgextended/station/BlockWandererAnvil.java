@@ -17,7 +17,7 @@ import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreTab;
 
 /**
- * Wanderer Anvil. Drawn with a model ({@link com.divinerpgextended.client.RenderWandererAnvil}), not a cube; meta 0-3 -
+ * Wanderer Anvil. Drawn with a model ({@link com.divinerpgextended.client.render.RenderWandererAnvil}), not a cube; meta 0-3 -
  * rotation: facing the player who placed it. Does not block light.
  */
 public class BlockWandererAnvil extends BlockContainer {

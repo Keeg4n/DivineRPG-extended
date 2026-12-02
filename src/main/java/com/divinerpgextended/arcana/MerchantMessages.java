@@ -1,6 +1,6 @@
 package com.divinerpgextended.arcana;
 
-import com.divinerpgextended.client.GuiMemoryCrystal;
+import com.divinerpgextended.client.gui.GuiMemoryCrystal;
 import com.divinerpgextended.magic.ArcanaReserve;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
