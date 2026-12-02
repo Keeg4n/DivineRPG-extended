@@ -38,6 +38,21 @@ server log names the exact line to change:
 Plain DivineRPG 1.4.1.5 has neither setting: there the add-on's temporary bridges keep the inventory at the Nightmare Bed and the
 Vethea portal while the nightmare is on, and let any player hurt L'Heiva.
 
+## Server requirements
+
+- Forge 10.13.4.1614 with DivineRPG 1.4.1.5. On plain Forge the add-on checks its own block placing and removal with Forge's trial
+  events (for claim mods) and weapon effects on players only against the server's pvp setting; fast teleports are not checked.
+- On a hybrid server with Bukkit plugins (Thermos, Cauldron, KCauldron, Crucible) the region and claim plugins (WorldGuard,
+  GriefPrevention...) are asked with trial Bukkit events before the add-on places or removes blocks itself, applies weapon and armor
+  effects to players and peaceful creatures, or teleports a player (Ender armor, Ender Scepter, Teleportation Crystal). A check that
+  cannot be made refuses the action. Install [BukkitEventsLib](https://github.com/RedServer/BukkitEventsLib/tree/mc-1.7.10)
+  (RedServer, branch `mc-1.7.10`) on such a server: the add-on posts those events through it. Without it the add-on reaches Bukkit by
+  reflection and logs a warning that recommends the library. The add-on does not bundle the library, and clients do not need it.
+  The library itself needs a Bukkit server: on plain Forge it stops the server at startup.
+- The WorldGuard pvp flag and HawkEye (the audit log, below) are plugins' own APIs the library does not cover: the add-on reads them
+  by reflection either way.
+- The startup line `Claims: ...` says which way is used: `via BukkitEventsLib`, `via reflection` or `no Bukkit`.
+
 ## Building
 
 Requires JDK 8.
@@ -47,7 +62,11 @@ Requires JDK 8.
      Keeg4n/DivineRPG (with its Gradle wrapper jar): clean DivineRPG 1.4.1.5 (commit 56bf38b55) compiled with the
      DivineRPG lines of the add-on's access transformer applied, so the add-on compiles against the members it sees in game. Run it
      again after changing those lines;
-   - `NotEnoughItems-2.8.160-GTNH.jar`, `CodeChickenCore-1.4.22.jar`, `Thaumcraft-1.7.10-4.2.3.5.jar` (to compile the integrations).
+   - `NotEnoughItems-2.8.160-GTNH.jar`, `CodeChickenCore-1.4.22.jar`, `Thaumcraft-1.7.10-4.2.3.5.jar` (to compile the integrations);
+   - `BukkitEventsLib-1.7.10-dev.jar` and `bukkit-1.7.10-R0.1.jar` - built by `tools/bukkit_events_lib.sh [clone, default
+     ~/mc/bukkit-events-lib]`: it clones RedServer/BukkitEventsLib (tag `v1.7.10-1.7`) when needed, builds it from source and copies
+     its MCP-named dev jar and the Bukkit API jar it ships. They are only compiled against; the server jar of the library stays in the
+     clone's `build/libs/BukkitEventsLib-1.7.10.jar`.
 2. Run `./gradlew build`. The jar appears in `build/libs/`.
 
 ## Tests

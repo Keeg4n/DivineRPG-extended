@@ -51,13 +51,18 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
 - A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (perk/Protection,
   portal/TeleportGuard). Valuable item and progress actions go to audit/Audit.
+- Bukkit only through compat/, BukkitEventsLib first: compat/BukkitEventsLib is the only class that names RedServer's library or the
+  Bukkit API (compileOnly, never bundled; the Magic client has neither), only compat/Bukkit calls it, on its LIBRARY route, with game
+  types, boolean or Object in the signatures (BukkitBoundaryTest). Reflection in compat/Bukkit is the fallback for hybrid servers
+  without the library and for plugin APIs the library does not cover (the WorldGuard pvp flag, compat/HawkEye).
 - Debatable balance numbers go into Config with a description.
 - Comments in English, ASCII only, plain hyphen "-".
 
 ## Build and test
 
 - JDK 8: `export JAVA_HOME=~/mc/jdk8`. libs/ and gradle/wrapper/gradle-wrapper.jar are not in git; libs/ holds
-  DivineRPG-1.4.1.5-dev.jar, NotEnoughItems-2.8.160-GTNH.jar, CodeChickenCore-1.4.22.jar and Thaumcraft-1.7.10-4.2.3.5.jar.
+  DivineRPG-1.4.1.5-dev.jar, NotEnoughItems-2.8.160-GTNH.jar, CodeChickenCore-1.4.22.jar, Thaumcraft-1.7.10-4.2.3.5.jar,
+  BukkitEventsLib-1.7.10-dev.jar and bukkit-1.7.10-R0.1.jar (the last two from `tools/bukkit_events_lib.sh`).
 - The dev jar: `tools/divine_dev_jar.sh [DivineRPG clone, default ~/mc/divinerpg]` compiles clean DivineRPG 1.4.1.5
   (Keeg4n/DivineRPG at 56bf38b55) with the AT's DivineRPG lines applied. Rerun it after every change to those lines.
 - Build with tests: `./gradlew --no-daemon build -PtestJars=/root/mc/server-pack/mods:/root/mc/divfix-jars` (the modpack's mods

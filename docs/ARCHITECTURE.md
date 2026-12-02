@@ -108,9 +108,10 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
   client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
   client hooks, tooltip, model and particle helpers).
-- `compat` - other mods and server plugins the add-on never links against: `Bukkit` (claims, PvP flag, teleports on a hybrid
-  server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `DivineFeatures` - what the admin's DivineRPG
-  build does itself (see below). Uses only core (and the mod's logger, a listed exception).
+- `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
+  hybrid server, see "Bukkit" below), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `BukkitEventsLib` -
+  the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below). Uses only core
+  (and the mod's logger, a listed exception).
 - `asm` - the coremod: `DreCorePlugin` lists 22 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG, 6 temporary
   bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls, `Dump` writes the changed classes with
   `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is that of a known DivineRPG
@@ -212,6 +213,31 @@ sees Divine as a library and works through Forge events, the access transformer 
   `vethea/Nightmare` list the public static item fields of Divine's item holders (`VanillaItemsWeapons`, `VetheaItems` and others),
   `vethea/NightmareHands` asks which methods an item class overrides.
 
+## Bukkit
+
+On a hybrid server the add-on asks the region and claim plugins before its own block placing and removal, weapon and armor effects
+on players and peaceful creatures, and fast teleports (`perk/Protection`, `portal/TeleportGuard`). It never needs Bukkit to build or
+run: `compat/Bukkit` chooses one route at the first question (`Bukkit.Route`) and logs it in postInit ("Claims: ..."):
+
+| Route | When | How |
+|---|---|---|
+| `LIBRARY` | the Bukkit API is there and RedServer's BukkitEventsLib is loaded (`Loader.isModLoaded("BukkitEventsLib")`) | `compat/BukkitEventsLib`: `BukkitEventManager.callBlockPlaceEvent`, `callBlockBreakEvent`, `callEntityDamageByEntityEvent`, `BukkitEventFactory.newPlayerTeleportEvent` posted to the plugin manager, `BukkitEventUtils.getWorld` |
+| `REFLECTION` | the Bukkit API is there, the library is not (another hybrid server) | the same trial events built by reflection in `compat/Bukkit`; the startup line is a warning that recommends the library |
+| `NONE` | no Bukkit API (plain Forge, the client) | Forge's own trial place and break events (`Protection.post`), the server's pvp setting; teleports pass |
+
+- `compat/BukkitEventsLib` is the only class that names the library or the Bukkit API; only `compat/Bukkit` calls it, only on the
+  library route, and its methods take and return game types, boolean and Object. So the JVM never loads it where they are absent
+  (the Magic client, plain Forge, a hybrid server without the library). `BukkitBoundaryTest` keeps this. The add-on compiles against
+  the library's dev jar and the Bukkit API jar in libs/ (compileOnly, never bundled; `tools/bukkit_events_lib.sh`) and loads after the
+  library when it is there (`after:BukkitEventsLib` in the @Mod and in mcmod.info, which FML reads).
+- The library (package `theandrey.bukkit.event`, mod id `BukkitEventsLib`) answers true when the event was not cancelled. It needs a
+  Bukkit server: on plain Forge its server init stops the server at startup, on a client it does nothing.
+- What a check that cannot be made means stays with the caller: `Protection` refuses the placement, the removal or the weapon effect
+  (logged once), `TeleportGuard` refuses that teleport and checks the next one again. On the reflection route a failed block place
+  lookup refuses placing from then on; a library call is tried anew each time.
+- The WorldGuard pvp flag (`Bukkit.noPvpAt`) and HawkEye (`compat/HawkEye`) are plugin APIs the library does not cover: reflection on
+  both routes (on the library route the pvp flag takes its Bukkit world from the library).
+
 ## Saved data
 
 Whatever reaches a save or the network is a number or a name that must not change.
@@ -274,8 +300,8 @@ made public by the line `public net.divinerpg.items.base.ItemDivineArmor fullRed
 **One concept, one enum.** Example: `Boss.isBoss(e)` decides what a boss is for every rule (`LivingTicks` runs `BossArena` only
 for bosses).
 
-**catch only around foreign or reflective code, logged once.** Example: `Protection.canBuild` calls the Bukkit claim check by
-reflection; when that fails it logs once (`warnedBuild`) and refuses. An empty catch is counted by `MetricsRatchetTest`
+**catch only around foreign or reflective code, logged once.** Example: `Protection.canBuild` calls the Bukkit claim check (through
+BukkitEventsLib or by reflection); when that fails it logs once (`warnedBuild`) and refuses. An empty catch is counted by `MetricsRatchetTest`
 (`empty_catch`).
 
 **Network messages only in core/Net.** The message class stays with its feature (`cold/ColdMessage`); `Net.register` adds the line
@@ -300,5 +326,5 @@ and the number only goes down.
 fully qualified names, empty catch blocks, "dre..." NBT key literals outside constants, unswept static collections keyed by a world
 or an entity, listeners outside debug/, and instanceof per 1000 lines. A number above its threshold fails the build with the places
 that make it up; a number below prints "lower <key> to <n>", and the threshold follows it down. `PackageRulesTest` and
-`DivineBoundaryTest` hold explicit lists instead of numbers. `tools/cmpmetrics.py` compares wider metrics with Botania, original
+`DivineBoundaryTest` hold explicit lists instead of numbers; `BukkitBoundaryTest` keeps Bukkit and BukkitEventsLib in their one class. `tools/cmpmetrics.py` compares wider metrics with Botania, original
 DivineRPG and the add-on before the fork.
