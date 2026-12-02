@@ -13,7 +13,7 @@ import net.minecraft.world.chunk.storage.IChunkLoader;
 import net.minecraft.world.gen.ChunkProviderServer;
 
 /**
- * The teleporter of DivineRPG's portals (twilight worlds and the way back), created by BlockModPortal. DivineRPG finds the paired portal
+ * The teleporter of DivineRPG's portals (twilight worlds and the way back), used by {@link PortalEntry}. DivineRPG finds the paired portal
  * itself (DivineTeleporter.findPortal); this class decides where a new portal goes: in island worlds onto the nearest flat ground of an
  * island instead of a platform in the sky, never into a region where the player may not build, and its frame is marked so that mining it
  * drops nothing ({@link PortalFrames}).

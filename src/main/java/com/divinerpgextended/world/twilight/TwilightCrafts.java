@@ -20,7 +20,6 @@ import net.minecraft.item.crafting.IRecipe;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
@@ -297,14 +296,7 @@ public final class TwilightCrafts {
     /** Wildwood..Mortum portals: a frame of gate stones instead of blocks of the previous world's stones. */
     private static void gates() {
         Block[] portals = { TwilightBlocks.wildwoodPortal, TwilightBlocks.apalachiaPortal, TwilightBlocks.skythernPortal, TwilightBlocks.mortumPortal };
-        try {
-            java.lang.reflect.Field f = BlockModPortal.class.getDeclaredField("blockFrame");
-            f.setAccessible(true);
-            for (TwilightWorld w : TwilightWorld.GROVES) f.set(portals[w.meta], ModBlocks.gateStone[w.meta]);
-        } catch (Exception e) {
-            DivineRPGExtended.LOG.error("Could not replace portal frames with gate stones", e);
-            return;
-        }
+        for (TwilightWorld w : TwilightWorld.GROVES) ((BlockModPortal) portals[w.meta]).blockFrame = ModBlocks.gateStone[w.meta]; // public by the access transformer
         for (TwilightWorld w : TwilightWorld.GROVES) {
             // 10 pieces - exactly for a 4 x 5 portal frame
             GameRegistry.addRecipe(new ItemStack(ModBlocks.gateStone[w.meta], 10), "BBB", "BHB", "BBB", 'B', w.gemBlock(), 'H',
