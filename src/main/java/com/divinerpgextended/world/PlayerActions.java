@@ -37,6 +37,7 @@ import com.divinerpgextended.item.ItemLetheBucket;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.item.RecipeWandererDye;
 import com.divinerpgextended.magic.AnchorSummons;
+import com.divinerpgextended.perk.AmmoShots;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.CorruptedGear;
 import com.divinerpgextended.perk.EarlyWeapons;
@@ -96,7 +97,10 @@ public class PlayerActions {
     public void interactLowest(PlayerInteractEvent e) {
         Steps.run(e,
             EarlyWeapons::onUse,
-            FurnaceRoles::onUse);
+            FurnaceRoles::onUse,
+            // DivineRPG items used by the add-on's rules, last, once every other rule has had its say: a refusal first, then the uses
+            // the add-on performs itself (Divine's use denied on the server; the client cannot deny and is set to show the server's result)
+            AmmoShots::onUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
@@ -215,14 +219,17 @@ public class PlayerActions {
 
     @SubscribeEvent
     public void arrowNock(ArrowNockEvent e) {
-        Steps.run(e, RangedRoles::onNock);
+        Steps.run(e,
+            RangedRoles::onNock,
+            AmmoShots::onNock);
     }
 
     @SubscribeEvent
     public void arrowLoose(ArrowLooseEvent e) {
         Steps.run(e,
             MortumBosses::onLoose,
-            RangedRoles::onLoose);
+            RangedRoles::onLoose,
+            AmmoShots::onLoose);
     }
 
     @SubscribeEvent

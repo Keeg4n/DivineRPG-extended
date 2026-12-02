@@ -1,7 +1,11 @@
 package com.divinerpgextended.perk;
 
-import java.lang.reflect.Field;
-
+import net.divinerpg.items.arcana.ItemLaVekor;
+import net.divinerpg.items.base.ItemModBow;
+import net.divinerpg.items.base.ItemProjectileShooter;
+import net.divinerpg.items.vanilla.ItemCorruptedCannon;
+import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -12,14 +16,16 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.item.ItemStormBow;
 
 /**
  * Loaded ammo inside a weapon: each shooter has one kind of ammunition ({@link #of}), so what is stored inside is not an inventory but a single
  * number in NBT ({@link #LOADED}). No window and no items inside - nothing to dupe.
  * <ul>
  * <li>to load - sneak and right-click with the weapon ({@link #load}): everything suitable from the inventory, up to {@link #STACKS} stacks;</li>
- * <li>a shot takes the loaded ammo first, then the inventory: DivineRPG's shooters ask {@link #canShoot} and {@link #spendShot},
- * the vanilla bow is patched to ask them too ({@link com.divinerpgextended.asm.AmmoTransformer});</li>
+ * <li>a shot takes the loaded ammo first, then the inventory ({@link #canShoot}, {@link #spendShot}): when that differs from
+ * DivineRPG's own inventory rule, the add-on fires the Divine shooter's shot itself ({@link AmmoShots}); the vanilla bow is patched to
+ * ask them ({@link com.divinerpgextended.asm.AmmoTransformer});</li>
  * <li>to unload - at the Wanderer Anvil ({@link #unload}); if the weapon breaks, the loaded ammo spills to the player ({@link #spill}).</li>
  * </ul>
  * Every transfer is minus at the source first, then plus at the target, in one call on the server.
@@ -33,8 +39,6 @@ public final class Ammo {
     public static final String TAG = "dreAmmo";
     static final String STASH = "dreAmmoStash";
 
-    private static Field bowArrow, shooterAmmo;
-
     private Ammo() {}
 
     /** Which ammunition this weapon uses (null - none or unknown). */
@@ -43,42 +47,13 @@ public final class Ammo {
         Item i = held.getItem();
         Item dust = RangedRoles.dust(i);
         if (dust != null) return dust; // phaser and blitz - dust of their own world
-        if (i instanceof com.divinerpgextended.item.ItemStormBow) return com.divinerpgextended.item.ItemStormBow.ammo(); // Wildwood arrows
-        if (i instanceof net.divinerpg.items.base.ItemModBow) return value(bowArrow(), i);
+        if (i instanceof ItemStormBow) return ItemStormBow.ammo(); // Wildwood arrows
+        if (i instanceof ItemModBow) return ((ItemModBow) i).arrow;
         if (i instanceof ItemBow) return Items.arrow;
-        if (i instanceof net.divinerpg.items.base.ItemProjectileShooter) return value(shooterAmmo(), i);
-        if (i.getClass() == net.divinerpg.items.arcana.ItemLaVekor.class) return net.divinerpg.utils.items.ArcanaItems.grenade;
-        if (i.getClass() == net.divinerpg.items.vanilla.ItemCorruptedCannon.class) return net.divinerpg.utils.items.VanillaItemsOther.corruptedBullet;
+        if (i instanceof ItemProjectileShooter) return ((ItemProjectileShooter) i).ammo;
+        if (i.getClass() == ItemLaVekor.class) return ArcanaItems.grenade;
+        if (i.getClass() == ItemCorruptedCannon.class) return VanillaItemsOther.corruptedBullet;
         return null;
-    }
-
-    private static Field bowArrow() {
-        if (bowArrow == null) bowArrow = field(net.divinerpg.items.base.ItemModBow.class, "arrow");
-        return bowArrow;
-    }
-
-    private static Field shooterAmmo() {
-        if (shooterAmmo == null) shooterAmmo = field(net.divinerpg.items.base.ItemProjectileShooter.class, "ammo");
-        return shooterAmmo;
-    }
-
-    private static Field field(Class<?> c, String name) {
-        try {
-            Field f = c.getDeclaredField(name);
-            f.setAccessible(true);
-            return f;
-        } catch (Exception ex) {
-            return null;
-        }
-    }
-
-    private static Item value(Field f, Object o) {
-        try {
-            Object v = f == null ? null : f.get(o);
-            return v instanceof Item ? (Item) v : null;
-        } catch (Exception ex) {
-            return null;
-        }
     }
 
     /** Infinity on a weapon: no ammo needed or spent (bows, cannons, staffs, phasers - any ranged weapon). */
@@ -131,7 +106,7 @@ public final class Ammo {
     public static boolean endless(EntityPlayer p, ItemStack w) {
         if (RangedRoles.dust(w.getItem()) != null) return RangedRoles.infiniteDust(p, w);
         if (infinity(w)) return true; // Infinity on any ranged weapon - no ammo
-        return (w.getItem() instanceof ItemBow || w.getItem() instanceof net.divinerpg.items.base.ItemModBow) && RangedRoles.quiverOn(p); // quiver: a bow without arrows
+        return (w.getItem() instanceof ItemBow || w.getItem() instanceof ItemModBow) && RangedRoles.quiverOn(p); // quiver: a bow without arrows
     }
 
     /**
