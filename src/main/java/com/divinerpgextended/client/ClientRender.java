@@ -81,6 +81,7 @@ public class ClientRender {
     @SubscribeEvent
     public void livingPost(RenderLivingEvent.Post e) {
         FrostRender.onPost(e);
+        LunaWings.onPost(e);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)

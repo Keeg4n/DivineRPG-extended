@@ -23,6 +23,8 @@ import com.divinerpgextended.perk.FrostBite;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Scythe;
 import com.divinerpgextended.perk.SetPerks;
+import com.divinerpgextended.vethea.HiveSwarm;
+import com.divinerpgextended.vethea.LunaFight;
 import com.divinerpgextended.world.twilight.SkythernWinds;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -65,6 +67,8 @@ public class LivingTicks {
         if (Steps.live(e) && divineBoss) MortumArenaBosses.onUpdate(e);
         if (Steps.live(e) && divineBoss) MortumBosses.onUpdate(e);
         if (Steps.live(e) && divineBoss) ArcanePhases.onUpdate(e);
+        if (Steps.live(e) && divineBoss) HiveSwarm.onUpdate(e);
+        if (Steps.live(e) && divineBoss) LunaFight.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }

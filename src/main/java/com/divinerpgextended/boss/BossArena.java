@@ -41,7 +41,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * </ul>
  * The arena is the lair leash ({@link LairSummons#home}) with a margin {@link #MARGIN}, otherwise a circle of {@link Config#bossArenaRadius}
  * around the spawn point; a boss that appeared in someone else's arena (the Lich King from the Colossus) stays in it. Flight near
- * the boss is disabled by {@link BossNoFly}. The Hive Queen does not count: she has her own fight reset ({@link net.divinerpg.entities.vethea.EntityHiveQueen}).
+ * the boss is disabled by {@link BossNoFly}. The Hive Queen does not count: she has her own fight reset (vethea/HiveSwarm).
  */
 public class BossArena {
 

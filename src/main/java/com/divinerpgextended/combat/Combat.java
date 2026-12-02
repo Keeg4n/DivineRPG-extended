@@ -58,6 +58,8 @@ import com.divinerpgextended.station.AnvilWork;
 import com.divinerpgextended.trinket.AccessorySources;
 import com.divinerpgextended.trinket.JackOMan;
 import com.divinerpgextended.trinket.TrinketEffects;
+import com.divinerpgextended.vethea.HiveSwarm;
+import com.divinerpgextended.vethea.LunaFight;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.VetheaCombat;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -84,6 +86,8 @@ public class Combat {
             MortumArenaBosses::onAttack, // the hit rules of Divine bosses come first: they refuse a hit before anything counts it
             MortumBosses::onAttack,
             ArcanePhases::onAttack,
+            HiveSwarm::onAttack,
+            LunaFight::onAttack,
             ArcanaCombat::onAttack,
             FrostBite::onAttack,
             AyeracoHorde::onAttack,
@@ -196,7 +200,9 @@ public class Combat {
             WarGeneral::onDeath,
             VetheaFloors::onDeath,
             DreAchievements.Handler::onKill,
-            MortumArenaBosses::onDeath);
+            MortumArenaBosses::onDeath,
+            HiveSwarm::onDeath,
+            LunaFight::onDeath);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
