@@ -10,6 +10,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.divinerpgextended.block.BlockDreamWater;
+import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.KingRace;
@@ -73,6 +74,7 @@ public class LivingTicks {
         if (Steps.live(e) && divineBoss) LunaFight.onUpdate(e);
         if (Steps.live(e) && divineBoss) KingRace.onUpdate(e);
         if (Steps.live(e) && divineBoss) WatcherHunt.onUpdate(e);
+        if (Steps.live(e) && divineBoss) AyeracoHorde.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }

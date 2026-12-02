@@ -9,8 +9,11 @@ import java.util.Map;
 import java.util.Set;
 
 import net.divinerpg.entities.vanilla.EntityAyeraco;
+import net.divinerpg.entities.vanilla.EntityAyeracoRed;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.ai.EntityAITasks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
@@ -24,6 +27,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.WorldGenOuterLairs;
@@ -220,6 +224,52 @@ public class AyeracoHorde {
     }
 
     // ---------------- flight
+
+    /**
+     * Divine's wait branch of EntityAyeraco.updateAITasks: while its waitTick is above zero the dragon flies at (moveX, DIVINE_CLIMB,
+     * moveZ), and the jump up (teleportRandomUp) comes only after it lost its "attacks" mark (a hit by a player at point blank, its own
+     * bite).
+     */
+    static final double DIVINE_CLIMB = 0.3;
+    static final int DIVINE_WAIT = 2, RED_HEAL_HOLD = 2;
+    /** Divine's half-health pulses on the pack: blue - strength III for one tick, yellow - speed II for one tick. */
+    static final int PULSE_STRENGTH = 2, PULSE_SPEED = 1;
+
+    /**
+     * A horde dragon's turn (a step of LivingTicks, on the server, before Divine's AI of this tick; as Divine's updateAITasks, not while it
+     * dies). {@link #steer} sets its flight and attacks, then Divine's own AI is driven to fly it there: its AI tasks are removed (no
+     * pathing, no melee of its own), its wait branch is held open with steer's horizontal velocity, the vertical part beyond the branch's
+     * fixed climb is moved here, its "attacks" mark is kept (no jump up into the abyss: as before, a horde dragon never makes Divine's
+     * jump), the red one's healing pulse is held and the blue and yellow pulses from last tick are taken off.
+     */
+    public static void onUpdate(LivingUpdateEvent e) {
+        if (!member(e.entityLiving) || e.entityLiving.getHealth() <= 0) return;
+        EntityAyeraco a = (EntityAyeraco) e.entityLiving;
+        dropTasks(a.tasks);
+        dropTasks(a.targetTasks);
+        dropPulses(a);
+        steer(a);
+        a.attacks = true;
+        a.waitTick = DIVINE_WAIT;
+        a.moveX = a.motionX;
+        a.moveZ = a.motionZ;
+        if (a.motionY != DIVINE_CLIMB) a.moveEntity(0, a.motionY - DIVINE_CLIMB, 0);
+        if (a instanceof EntityAyeracoRed) ((EntityAyeracoRed) a).healTick = RED_HEAL_HOLD;
+    }
+
+    /** All AI tasks of the dragon go (running ones are reset): the horde flies by steer alone. */
+    static void dropTasks(EntityAITasks tasks) {
+        if (tasks.taskEntries.isEmpty()) return;
+        for (Object o : new ArrayList<Object>(tasks.taskEntries)) tasks.removeTask(((EntityAITasks.EntityAITaskEntry) o).action);
+    }
+
+    /** Divine's one-tick ability pulses at half health (blue strength, yellow speed) are taken off: the horde has its own auras. */
+    static void dropPulses(EntityLivingBase a) {
+        PotionEffect s = a.getActivePotionEffect(Potion.damageBoost);
+        if (s != null && s.getDuration() <= 1 && s.getAmplifier() == PULSE_STRENGTH) a.removePotionEffect(Potion.damageBoost.id);
+        PotionEffect v = a.getActivePotionEffect(Potion.moveSpeed);
+        if (v != null && v.getDuration() <= 1 && v.getAmplifier() == PULSE_SPEED) a.removePotionEffect(Potion.moveSpeed.id);
+    }
 
     public static boolean steer(EntityLiving e) {
         if (!member(e) || e.worldObj.isRemote) return false;
