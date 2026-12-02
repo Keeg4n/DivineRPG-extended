@@ -10,8 +10,8 @@ import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
@@ -60,15 +60,12 @@ public final class Infusion {
     }
 
     public static boolean tempered(ItemStack s) {
-        return s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(TEMPERED);
+        return ItemData.getBoolean(s, TEMPERED, false);
     }
 
     public static ItemStack wings(Trinket t, boolean tempered) {
         ItemStack s = new ItemStack(ModItems.trinket, 1, t.ordinal());
-        if (tempered) {
-            s.setTagCompound(new NBTTagCompound());
-            s.getTagCompound().setBoolean(TEMPERED, true);
-        }
+        if (tempered) ItemData.setBoolean(s, TEMPERED, true);
         return s;
     }
 

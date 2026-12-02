@@ -18,6 +18,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
 
 /**
@@ -440,12 +441,11 @@ public final class FishingLoot {
     public static void gild(Random r, Zone zone, Bait bait, ItemStack loot) {
         if (zone != Zone.EDEN || loot == null || loot.getItem() != ModItems.fish) return;
         if (r.nextFloat() >= GILD_CHANCE * (bait == Bait.SUN_LURE ? 2 : 1)) return;
-        if (!loot.hasTagCompound()) loot.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
-        loot.getTagCompound().setBoolean(GILDED, true);
+        ItemData.setBoolean(loot, GILDED, true);
     }
 
     public static boolean gilded(ItemStack s) {
-        return s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(GILDED);
+        return ItemData.getBoolean(s, GILDED, false);
     }
 
     /** Quest fish (Leorna's tasks). */

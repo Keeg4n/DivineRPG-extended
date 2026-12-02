@@ -6,6 +6,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.divinerpgextended.core.ItemData;
+
 /**
  * Divine throwable weapons (shurikens, Sneaky Hurricane, twilight slicers) accumulate in a single item up to {@link #MAX}: in
  * 1.7.10 a stack cannot exceed 64, and you need a lot of shurikens. A gathered stack is one item with the number {@link #COUNT} in NBT
@@ -35,7 +37,7 @@ public final class ThrowStack {
 
     /** Number of the gathered stack (0 - an ordinary stack). */
     public static int count(ItemStack s) {
-        return s != null && s.hasTagCompound() && s.getTagCompound().hasKey(COUNT) ? Math.max(0, s.getTagCompound().getInteger(COUNT)) : 0;
+        return Math.max(0, ItemData.getInt(s, COUNT, 0));
     }
 
     /** How many pieces in total are in this stack. */
@@ -48,15 +50,11 @@ public final class ThrowStack {
     /** Write the number: two or more - a gathered stack (one item), one - an ordinary item, zero - empty. */
     public static void setTotal(ItemStack s, int n) {
         if (n >= 2) {
-            if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-            s.getTagCompound().setInteger(COUNT, n);
+            ItemData.setInt(s, COUNT, n);
             s.stackSize = 1;
             return;
         }
-        if (s.hasTagCompound()) {
-            s.getTagCompound().removeTag(COUNT);
-            if (s.getTagCompound().hasNoTags()) s.setTagCompound(null);
-        }
+        ItemData.strip(s, COUNT);
         s.stackSize = Math.max(0, n);
     }
 

@@ -18,6 +18,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemTomahawk;
 import com.divinerpgextended.registry.ModItems;
 
@@ -199,9 +200,8 @@ public class EntityTomahawk extends Entity {
         if (owner == null) return;
         net.minecraft.item.Item it = item().getItem();
         for (ItemStack s : owner.inventory.mainInventory) {
-            if (s == null || s.getItem() != it || !s.hasTagCompound() || !s.getTagCompound().hasKey(ItemTomahawk.OUT)) continue;
-            ItemTomahawk.setOut(s, 0);
-            if (s.getTagCompound().hasNoTags()) s.setTagCompound(null); // the disc stacks with identical ones again
+            if (s == null || s.getItem() != it || !ItemData.has(s, ItemTomahawk.OUT)) continue;
+            ItemData.strip(s, ItemTomahawk.OUT); // the disc stacks with identical ones again
         }
     }
 

@@ -13,6 +13,7 @@ import net.minecraft.nbt.NBTTagList;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
@@ -107,8 +108,7 @@ public final class Sockets {
     }
 
     private static NBTTagList list(ItemStack armor) {
-        if (armor == null || !armor.hasTagCompound() || !armor.getTagCompound().hasKey(TAG)) return null;
-        return armor.getTagCompound().getTagList(TAG, 10);
+        return ItemData.getList(armor, TAG, 10);
     }
 
     /** Whether the accessory will fit into this part (together with the same ones already planned for it). */
@@ -140,8 +140,7 @@ public final class Sockets {
     public static void insert(ItemStack armor, ItemStack acc) {
         ItemStack one = acc.copy();
         one.stackSize = 1;
-        if (!armor.hasTagCompound()) armor.setTagCompound(new NBTTagCompound());
-        NBTTagCompound tag = armor.getTagCompound();
+        NBTTagCompound tag = ItemData.tag(armor);
         NBTTagList l = tag.hasKey(TAG) ? tag.getTagList(TAG, 10) : new NBTTagList();
         l.appendTag(one.writeToNBT(new NBTTagCompound()));
         tag.setTag(TAG, l);
@@ -160,7 +159,7 @@ public final class Sockets {
     /** Take everything out (the armor goes into a craft or to smelting). */
     public static List<ItemStack> extractAll(ItemStack armor) {
         List<ItemStack> out = contents(armor);
-        if (armor != null && armor.hasTagCompound()) armor.getTagCompound().removeTag(TAG);
+        if (armor != null) ItemData.remove(armor, TAG);
         return out;
     }
 

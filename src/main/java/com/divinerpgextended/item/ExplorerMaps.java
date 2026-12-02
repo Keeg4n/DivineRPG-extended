@@ -8,6 +8,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
+import com.divinerpgextended.core.ItemData;
+
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -68,7 +70,7 @@ public final class ExplorerMaps {
 
     /** The map's target {x, z} or null. */
     public static int[] target(ItemStack s) {
-        if (s == null || s.getItem() != Items.filled_map || !s.hasTagCompound() || !s.getTagCompound().hasKey(TARGET)) return null;
+        if (s == null || s.getItem() != Items.filled_map || !ItemData.has(s, TARGET)) return null;
         int[] t = s.getTagCompound().getIntArray(TARGET);
         return t.length == 2 ? t : null;
     }

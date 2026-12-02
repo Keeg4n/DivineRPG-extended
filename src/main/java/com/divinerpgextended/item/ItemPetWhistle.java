@@ -25,6 +25,8 @@ import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.core.ItemData;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -213,7 +215,7 @@ public class ItemPetWhistle extends Item {
 
         /** An egg with a pet: who is inside. */
         public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
-            if (e.itemStack == null || !e.itemStack.hasTagCompound() || !e.itemStack.getTagCompound().hasKey(PET)) return;
+            if (!ItemData.has(e.itemStack, PET)) return;
             e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + com.divinerpgextended.client.TooltipShift.KEEP
                 + StatCollector.translateToLocalFormatted("dre.tooltip.egg_pet", e.itemStack.getTagCompound().getString("DrePetName")));
         }
@@ -254,7 +256,7 @@ public class ItemPetWhistle extends Item {
         public static void onUseEgg(PlayerInteractEvent e) {
             if (e.world.isRemote || e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) return;
             ItemStack held = e.entityPlayer.getHeldItem();
-            if (held == null || !held.hasTagCompound() || !held.getTagCompound().hasKey(PET)) return;
+            if (!ItemData.has(held, PET)) return;
             e.useItem = cpw.mods.fml.common.eventhandler.Event.Result.DENY;
             e.setCanceled(true);
             // only what the whistle puts into this kind of egg: the tag can be edited (creative, NBT editors) to hold any entity

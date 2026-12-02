@@ -5,8 +5,9 @@ import java.util.List;
 import java.util.Random;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
+
+import com.divinerpgextended.core.ItemData;
 
 /**
  * Reforge properties at Captain Merik. Only for Divine swords. There are bad ones (a risk when
@@ -53,17 +54,17 @@ public enum Reforge {
     }
 
     public static Reforge of(ItemStack s) {
-        if (s == null || !s.hasTagCompound() || !s.getTagCompound().hasKey(TAG)) return null;
+        String name = ItemData.getString(s, TAG, null);
+        if (name == null) return null;
         try {
-            return valueOf(s.getTagCompound().getString(TAG));
+            return valueOf(name);
         } catch (IllegalArgumentException e) {
             return null;
         }
     }
 
     public void apply(ItemStack s) {
-        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-        s.getTagCompound().setString(TAG, name());
+        ItemData.setString(s, TAG, name());
     }
 
     /** Random property for a sword of this world (properties of other worlds do not drop). */

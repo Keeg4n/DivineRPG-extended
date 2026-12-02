@@ -10,6 +10,7 @@ import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.PlayerData;
 
 /**
@@ -86,19 +87,13 @@ public final class Ammo {
     }
 
     public static int loaded(ItemStack w) {
-        return w != null && w.hasTagCompound() ? Math.max(0, w.getTagCompound().getInteger(LOADED)) : 0;
+        return Math.max(0, ItemData.getInt(w, LOADED, 0));
     }
 
     /** Write the loaded amount (server: loading, shot, unloading). */
     public static void setLoaded(ItemStack w, int n) {
-        if (n > 0) {
-            if (!w.hasTagCompound()) w.setTagCompound(new NBTTagCompound());
-            w.getTagCompound().setInteger(LOADED, n);
-        } else if (w.hasTagCompound()) {
-            w.getTagCompound().removeTag(LOADED);
-            w.getTagCompound().removeTag(STORM_AMMO);
-            if (w.getTagCompound().hasNoTags()) w.setTagCompound(null);
-        }
+        if (n > 0) ItemData.setInt(w, LOADED, n);
+        else ItemData.strip(w, LOADED, STORM_AMMO);
     }
 
     /** How much fits in the weapon: {@link #STACKS} stacks of its ammunition. */
@@ -310,7 +305,7 @@ public final class Ammo {
 
     /** A cartridge borrowed for a shot before 0.99.67 and left after a failure (marked with {@link #TAG}). */
     static boolean borrowed(ItemStack s) {
-        return s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(TAG);
+        return ItemData.getBoolean(s, TAG, false);
     }
 
     /**
@@ -321,9 +316,7 @@ public final class Ammo {
     public static void settle(EntityPlayer p, boolean storm, boolean borrowed) {
         if (storm && !p.worldObj.isRemote) for (ItemStack s : p.inventory.mainInventory) refundOldStorm(p, s);
         if (borrowed) for (ItemStack s : p.inventory.mainInventory) {
-            if (!borrowed(s)) continue;
-            s.getTagCompound().removeTag(TAG);
-            if (s.getTagCompound().hasNoTags()) s.setTagCompound(null);
+            if (borrowed(s)) ItemData.strip(s, TAG);
         }
         unstash(p);
     }

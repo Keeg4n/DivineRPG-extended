@@ -12,6 +12,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.perk.Perk;
 import com.divinerpgextended.world.ArmorTier;
 
@@ -37,15 +38,9 @@ public final class ArmorData {
     private ArmorData() {}
 
     private static NBTTagCompound root(ItemStack stack, boolean create) {
-        if (stack.getTagCompound() == null) {
-            if (!create) return null;
-            stack.setTagCompound(new NBTTagCompound());
-        }
-        NBTTagCompound tag = stack.getTagCompound();
-        if (!tag.hasKey(ROOT)) {
-            if (!create) return null;
-            tag.setTag(ROOT, new NBTTagCompound());
-        }
+        if (!create) return ItemData.getCompound(stack, ROOT);
+        NBTTagCompound tag = ItemData.tag(stack);
+        if (!tag.hasKey(ROOT)) tag.setTag(ROOT, new NBTTagCompound());
         return tag.getCompoundTag(ROOT);
     }
 

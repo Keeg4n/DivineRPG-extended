@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -51,8 +52,7 @@ public class EntityWarriorKing extends EntityGroveGuardian {
         tasks.addTask(2, new EntityAIAttackOnCollide(this, EntityPlayer.class, 1.0D, false));
         // the blade is for looks only: an empty modifier list - the blade's damage is not added to the King's damage
         ItemStack blade = new ItemStack(net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBlade);
-        blade.setTagCompound(new NBTTagCompound());
-        blade.getTagCompound().setTag("AttributeModifiers", new net.minecraft.nbt.NBTTagList());
+        ItemData.tag(blade).setTag("AttributeModifiers", new net.minecraft.nbt.NBTTagList());
         setCurrentItemOrArmor(0, blade);
         applyRound(0);
     }

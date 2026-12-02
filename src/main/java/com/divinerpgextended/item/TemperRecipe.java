@@ -8,6 +8,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;
@@ -26,7 +27,7 @@ public class TemperRecipe implements IRecipe {
     public static final String TAG = "dreTempered";
 
     public static boolean tempered(ItemStack s) {
-        return s != null && s.hasTagCompound() && s.getTagCompound().getBoolean(TAG);
+        return ItemData.getBoolean(s, TAG, false);
     }
 
     /** The item's dimension (armor piece or bow) or null. */
@@ -86,9 +87,9 @@ public class TemperRecipe implements IRecipe {
         for (int i = 0; i < mats.length; i++) if (mats[i] != need[i]) return null;
         ItemStack out = base.copy();
         out.stackSize = 1;
-        if (!out.hasTagCompound()) out.setTagCompound(new NBTTagCompound());
-        out.getTagCompound().setBoolean(TAG, true);
-        if (!out.getTagCompound().hasKey("ench")) out.getTagCompound().setTag("ench", new NBTTagList()); // glow without enchantments
+        NBTTagCompound t = ItemData.tag(out);
+        t.setBoolean(TAG, true);
+        if (!t.hasKey("ench")) t.setTag("ench", new NBTTagList()); // glow without enchantments
         return out;
     }
 

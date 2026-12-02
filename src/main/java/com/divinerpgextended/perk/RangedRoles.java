@@ -19,6 +19,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -420,7 +421,7 @@ public class RangedRoles {
 
     /** Remove the temporary Infinity from a bow that is no longer being drawn. */
     public static void returnInfinity(ItemStack bow) {
-        if (bow == null || !bow.hasTagCompound() || !bow.getTagCompound().getBoolean(TMP_INF)) return;
+        if (!ItemData.getBoolean(bow, TMP_INF, false)) return;
         bow.getTagCompound().removeTag(TMP_INF);
         net.minecraft.nbt.NBTTagList ench = bow.getEnchantmentTagList();
         if (ench != null) {
@@ -440,7 +441,7 @@ public class RangedRoles {
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             ItemStack s = inv[i];
-            if (s == null || !s.hasTagCompound() || !s.getTagCompound().getBoolean(TMP_INF)) continue; // returnInfinity would do nothing
+            if (!ItemData.getBoolean(s, TMP_INF, false)) continue; // returnInfinity would do nothing
             if (!(p.isUsingItem() && s == p.getHeldItem())) returnInfinity(s); // we do not touch a bow being drawn
         }
     }

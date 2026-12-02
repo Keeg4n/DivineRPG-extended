@@ -21,6 +21,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.accessory.WearData;
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemWandererArmor;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
@@ -163,8 +164,7 @@ public class AccessoryWear {
 
         /** The socket list as {@link Sockets#contents} reads it, without creating items (null - none). */
         private static NBTTagList socketList(ItemStack a) {
-            if (a == null || !a.hasTagCompound() || !a.getTagCompound().hasKey(Sockets.TAG)) return null;
-            return a.getTagCompound().getTagList(Sockets.TAG, 10);
+            return ItemData.getList(a, Sockets.TAG, 10);
         }
     }
 

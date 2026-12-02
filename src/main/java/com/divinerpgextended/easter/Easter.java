@@ -14,6 +14,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.ItemData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -102,7 +103,7 @@ public final class Easter {
 
     /** The suit helmet in the form of Gordon's glasses (otherwise - the Mark IV helmet). */
     public static boolean goggles(ItemStack s) {
-        return hev(s) && s.getItem() == VanillaItemsArmor.realmiteHelmet && s.hasTagCompound() && s.getTagCompound().getBoolean(STYLE);
+        return hev(s) && s.getItem() == VanillaItemsArmor.realmiteHelmet && ItemData.getBoolean(s, STYLE, false);
     }
 
     public static final String STYLE = "DreHevGoggles";
@@ -167,15 +168,14 @@ public final class Easter {
 
     /** Musou no Hitotachi: an Arcana Storm Sword transformed by lightning (a mark in the item). */
     public static boolean musou(ItemStack s) {
-        return on() && s != null && s.getItem() == ArcanaItems.stormSword && s.hasTagCompound() && s.getTagCompound().getBoolean(MUSOU);
+        return on() && s != null && s.getItem() == ArcanaItems.stormSword && ItemData.getBoolean(s, MUSOU, false);
     }
 
     /** Transform the Storm Sword: mark and name; true - succeeded (it is a Storm Sword and not yet transformed). */
     public static boolean awaken(ItemStack s) {
         if (!on() || s == null || s.getItem() != ArcanaItems.stormSword) return false;
-        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-        if (s.getTagCompound().getBoolean(MUSOU)) return false;
-        s.getTagCompound().setBoolean(MUSOU, true);
+        if (ItemData.getBoolean(s, MUSOU, false)) return false;
+        ItemData.setBoolean(s, MUSOU, true);
         s.setStackDisplayName(EnumChatFormatting.RESET + MUSOU_NAME); // without the italics of renamed ones
         return true;
     }

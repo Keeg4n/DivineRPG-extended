@@ -10,7 +10,6 @@ import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
@@ -18,6 +17,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
+
+import com.divinerpgextended.core.ItemData;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -91,9 +92,8 @@ public class ItemStormBow extends ItemBow {
         if (EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, s) > 0) arrow.setFire(100);
         if (infinite) arrow.canBePickedUp = 2;
         else com.divinerpgextended.perk.Ammo.spendShot(p.inventory, ammo()); // first the bow's charge, then the inventory
-        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-        int shots = s.getTagCompound().getInteger(SHOTS) + 1;
-        s.getTagCompound().setInteger(SHOTS, shots % 1000);
+        int shots = ItemData.getInt(s, SHOTS, 0) + 1;
+        ItemData.setInt(s, SHOTS, shots % 1000);
         if (storm(w) || shots % EVERY == 0) arrow.getEntityData().setBoolean(TAG, true);
         w.playSoundAtEntity(p, "random.bow", 1.0F, 1.0F / (itemRand.nextFloat() * 0.4F + 1.2F) + f * 0.5F);
         if (!w.isRemote) {

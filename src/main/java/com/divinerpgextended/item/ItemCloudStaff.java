@@ -5,13 +5,13 @@ import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.block.BlockCloud;
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -38,7 +38,7 @@ public class ItemCloudStaff extends Item {
     }
 
     public static long readyAt(ItemStack s) {
-        return s.hasTagCompound() ? s.getTagCompound().getLong(READY) : 0;
+        return ItemData.getLong(s, READY, 0L);
     }
 
     @Override
@@ -48,8 +48,7 @@ public class ItemCloudStaff extends Item {
         if (!w.isRemote) {
             int n = platform(w, p);
             if (n > 0) {
-                if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-                s.getTagCompound().setLong(READY, now + COOLDOWN);
+                ItemData.setLong(s, READY, now + COOLDOWN);
                 w.playSoundAtEntity(p, "dig.cloth", 1.0F, 0.6F);
             }
         }

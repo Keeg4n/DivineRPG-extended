@@ -7,11 +7,11 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.entity.EntityTomahawk;
 
 import cpw.mods.fml.relauncher.Side;
@@ -47,13 +47,12 @@ public class ItemTomahawk extends ItemSword {
 
     /** Whether it is flying now (the marker is removed on return or after {@link EntityTomahawk#LIFE} ticks). */
     public static boolean out(ItemStack s, long now) {
-        return s.hasTagCompound() && s.getTagCompound().getLong(OUT) > now;
+        return ItemData.getLong(s, OUT, 0L) > now;
     }
 
     public static void setOut(ItemStack s, long until) {
-        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-        if (until <= 0) s.getTagCompound().removeTag(OUT);
-        else s.getTagCompound().setLong(OUT, until);
+        if (until <= 0) ItemData.remove(s, OUT);
+        else ItemData.setLong(s, OUT, until);
     }
 
     @Override
@@ -76,7 +75,7 @@ public class ItemTomahawk extends ItemSword {
 
     @Override
     public void onUpdate(ItemStack s, World w, Entity e, int slot, boolean held) {
-        if (!w.isRemote && s.hasTagCompound() && s.getTagCompound().hasKey(OUT) && !out(s, w.getTotalWorldTime())) setOut(s, 0);
+        if (!w.isRemote && ItemData.has(s, OUT) && !out(s, w.getTotalWorldTime())) setOut(s, 0);
     }
 
     @Override

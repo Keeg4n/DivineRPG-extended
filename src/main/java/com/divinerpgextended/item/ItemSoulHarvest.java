@@ -11,6 +11,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.ItemData;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -39,11 +41,6 @@ public class ItemSoulHarvest extends ItemSword {
         return false;
     }
 
-    private static NBTTagCompound tag(ItemStack s) {
-        if (!s.hasTagCompound()) s.setTagCompound(new NBTTagCompound());
-        return s.getTagCompound();
-    }
-
     /** Souls right now (accounting for dissipation; writes the remainder back). */
     public static int souls(ItemStack s, long now) {
         if (s == null || !s.hasTagCompound()) return 0;
@@ -61,7 +58,7 @@ public class ItemSoulHarvest extends ItemSword {
     }
 
     public static void setSouls(ItemStack s, int n, long now) {
-        NBTTagCompound t = tag(s);
+        NBTTagCompound t = ItemData.tag(s);
         t.setInteger(SOULS, Math.max(0, Math.min(MAX, n)));
         t.setLong(TIME, now);
     }
@@ -80,7 +77,7 @@ public class ItemSoulHarvest extends ItemSword {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void addInformation(ItemStack s, EntityPlayer p, List l, boolean adv) {
-        int n = s.hasTagCompound() ? s.getTagCompound().getInteger(SOULS) : 0;
+        int n = ItemData.getInt(s, SOULS, 0);
         l.add(EnumChatFormatting.RED + StatCollector.translateToLocalFormatted("dre.tooltip.soul_harvest", (int) (PER_SOUL * 100), (int) (PER_SOUL * MAX * 100), DECAY_TICKS / 20));
         l.add(EnumChatFormatting.DARK_RED + StatCollector.translateToLocalFormatted("dre.tooltip.soul_harvest_blast", (int) (BLAST_SHARE * 100)));
         l.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.soul_harvest_now", n, MAX));

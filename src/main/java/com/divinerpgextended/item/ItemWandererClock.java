@@ -9,11 +9,12 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.core.ItemData;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -64,15 +65,12 @@ public class ItemWandererClock extends Item {
     }
 
     public static int tier(ItemStack stack) {
-        return stack.getTagCompound() == null ? 1 : Math.max(1, stack.getTagCompound()
-            .getInteger("tier"));
+        return Math.max(1, ItemData.getInt(stack, "tier", 0));
     }
 
     public static ItemStack withTier(Item item, int tier) {
         ItemStack s = new ItemStack(item);
-        s.setTagCompound(new NBTTagCompound());
-        s.getTagCompound()
-            .setInteger("tier", tier);
+        ItemData.setInt(s, "tier", tier);
         return s;
     }
 

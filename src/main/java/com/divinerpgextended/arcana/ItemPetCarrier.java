@@ -26,6 +26,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
+import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.registry.ModItems;
 
@@ -62,7 +63,7 @@ public class ItemPetCarrier extends Item {
     }
 
     private static NBTTagCompound pet(ItemStack s) {
-        return s.hasTagCompound() && s.getTagCompound().hasKey(PET) ? s.getTagCompound().getCompoundTag(PET) : null;
+        return ItemData.getCompound(s, PET);
     }
 
     @Override
@@ -132,8 +133,7 @@ public class ItemPetCarrier extends Item {
                     p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_items"));
                     return;
                 }
-                if (!held.hasTagCompound()) held.setTagCompound(new NBTTagCompound());
-                held.getTagCompound().setTag(PET, tag);
+                ItemData.setCompound(held, PET, tag);
                 t.setDead();
                 com.divinerpgextended.audit.Audit.log(p, "Pet capture", t.getCommandSenderName());
                 p.worldObj.playSoundAtEntity(p, "random.pop", 0.6F, 1.4F);
