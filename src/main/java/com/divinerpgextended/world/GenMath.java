@@ -24,6 +24,16 @@ public final class GenMath {
         return x * 341873128712L + z * 132897987541L + world + salt;
     }
 
+    /**
+     * The seed FML's GameRegistry.generateWorld gives the random before each world generator of chunk (chunkX, chunkZ). Written as in FML:
+     * "nextLong() >> 2 + 1L" is a shift by 3.
+     */
+    public static long fmlChunkSeed(long world, int chunkX, int chunkZ) {
+        java.util.Random r = new java.util.Random(world);
+        long xSeed = r.nextLong() >> 2 + 1L, zSeed = r.nextLong() >> 2 + 1L;
+        return (xSeed * chunkX + zSeed * chunkZ) ^ world;
+    }
+
     /** Distance from (dx, dz) to the nearest of count points evenly spaced on a ring of radius ring, starting at angle phase. */
     public static double ringDist(double dx, double dz, double ring, int count, double phase) {
         double a = Math.atan2(dz, dx) - phase, step = Math.PI * 2 / count;

@@ -17,9 +17,6 @@ import com.divinerpgextended.item.ItemWandererClock;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.GuiHandler;
-import com.divinerpgextended.world.IceikaDecor;
-import com.divinerpgextended.world.WorldGenThrone;
-import com.divinerpgextended.world.WorldGenLairs;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -88,24 +85,7 @@ public class CommonProxy {
         fishingRecipes();
         DreAchievements.register();
 
-        GameRegistry.registerWorldGenerator(new WorldGenLairs(), 50);
-
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenJungleLair(), 50);
-        GameRegistry.registerWorldGenerator(new IceikaDecor(), 100);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.vethea.VetheaLakes(), 100);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.ArcanaFountain(), 100);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.IceikaXmasTree(), 101);
-        GameRegistry.registerWorldGenerator(new WorldGenThrone(), 60);
-        GameRegistry.registerWorldGenerator(new WorldGenThrone.Seal(), 100000); // last, after the generators of other mods
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.LairDomes(), 99000); // log domes - on top of chunk population
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenNests(), 62);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.WorldGenTwilightFeatures(), 64);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenOuterLairs(), 99000); // Nether and End lairs - after lakes and other things from other mods
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.ArcanaDoors(), 70);
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.ArcanaChests(), 110); // after the fountain halls: the hall rebuilds the room
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.Reliquaries.Ships(), 66); // Skythern ships with the Skythern reliquary
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.twilight.CloudIslands(), 67); // cloud islands with a pond (fishing in the clouds)
-        GameRegistry.registerWorldGenerator(new com.divinerpgextended.world.WorldGenTomb(), 55);
+        com.divinerpgextended.world.Generators.register(); // world generators by weight, equal weights in a fixed order
 
         // Lair maps: paper surrounded by the biome's materials
         GameRegistry.addRecipe(new ItemStack(ModItems.lairMap, 1, 0), "CCC", "CPC", "CCC", 'C',

@@ -155,10 +155,7 @@ public class WorldGenLairs implements IWorldGenerator {
      * is the one that would have been built in that population.
      */
     static Random populateRandom(long seed, int chunkX, int chunkZ) {
-        Random r = new Random(seed);
-        long xSeed = r.nextLong() >> 2 + 1L, zSeed = r.nextLong() >> 2 + 1L;
-        r.setSeed((xSeed * chunkX + zSeed * chunkZ) ^ seed);
-        return r;
+        return new Random(GenMath.fmlChunkSeed(seed, chunkX, chunkZ));
     }
 
     /**
