@@ -50,6 +50,7 @@ import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
 import com.divinerpgextended.perk.ThrowStack;
+import com.divinerpgextended.perk.WeaponLightning;
 import com.divinerpgextended.portal.PortalFrames;
 import com.divinerpgextended.portal.TeleportGuard;
 import com.divinerpgextended.station.AltarLogic;
@@ -111,6 +112,7 @@ public class PlayerActions {
             NetherArsenal::onMusicUse,
             ThrowStack::onUse,
             DiskThrow::onUse,
+            WeaponLightning::onUse,
             SeaWeapons::onAttractorUse,
             ArcanaRules::onPotionUse);
     }
@@ -129,7 +131,9 @@ public class PlayerActions {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void attackEntityLowest(AttackEntityEvent e) {
-        Steps.run(e, MeleeRoles::onSwing);
+        Steps.run(e,
+            MeleeRoles::onSwing,
+            WeaponLightning::onAttack); // right before the weapon's own hit effect
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
