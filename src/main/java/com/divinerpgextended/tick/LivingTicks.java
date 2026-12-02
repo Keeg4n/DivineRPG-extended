@@ -16,6 +16,7 @@ import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.core.Steps;
+import com.divinerpgextended.magic.ArcanePhases;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.ColorGear;
 import com.divinerpgextended.perk.FrostBite;
@@ -63,6 +64,7 @@ public class LivingTicks {
         // the fights the add-on gives Divine bosses: their turns run after the rules above, right before Divine's own onLivingUpdate
         if (Steps.live(e) && divineBoss) MortumArenaBosses.onUpdate(e);
         if (Steps.live(e) && divineBoss) MortumBosses.onUpdate(e);
+        if (Steps.live(e) && divineBoss) ArcanePhases.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }

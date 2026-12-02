@@ -12,7 +12,8 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
-import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.boss.MortumArenaBosses;
@@ -60,8 +61,20 @@ public class ArcanePhases {
 
     static final String HINT_AT = "dreArcBossHint";
 
+    /** A regular hit on Dramix or Parasecta does not land ({@link #blocksRegularHit}): a step of Combat, before the other hit rules. */
+    public static void onAttack(LivingAttackEvent e) {
+        if (arcanaBoss(e.entityLiving) && !e.entityLiving.worldObj.isRemote && blocksRegularHit(e.entityLiving, e.source)) e.setCanceled(true);
+    }
+
+    /** Parasecta's chitin cocoon is visible: shell crumbs around her while she is shelled (a step of LivingTicks, on the server). */
+    public static void onUpdate(LivingUpdateEvent e) {
+        EntityLivingBase b = e.entityLiving;
+        if (b instanceof EntityParasecta && b.ticksExisted % 5 == 0 && shelled(b))
+            ((WorldServer) b.worldObj).func_147487_a("blockcrack_49_0", b.posX, b.posY + b.height * 0.5, b.posZ, 6, b.width * 0.5, b.height * 0.4, b.width * 0.5, 0.02);
+    }
+
     /**
-     * Called by Dramix and Parasecta from attackEntityFrom: true - a regular hit does not land (no damage, no knockback); the attacker gets
+     * For a hit on Dramix or Parasecta ({@link #onAttack}): true - a regular hit does not land (no damage, no knockback); the attacker gets
      * a hint once every 10 s. An Arcana sword's regular part misses, its arcane hit is queued for the next tick.
      */
     public static boolean blocksRegularHit(EntityLivingBase boss, DamageSource source) {

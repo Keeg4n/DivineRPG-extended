@@ -83,6 +83,7 @@ public class Combat {
         Steps.run(e,
             MortumArenaBosses::onAttack, // the hit rules of Divine bosses come first: they refuse a hit before anything counts it
             MortumBosses::onAttack,
+            ArcanePhases::onAttack,
             ArcanaCombat::onAttack,
             FrostBite::onAttack,
             AyeracoHorde::onAttack,
