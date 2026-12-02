@@ -343,6 +343,7 @@ public class RangedRoles {
                 inv[i] = null;
                 continue;
             }
+            ThrowStack.mark(s); // a stack gathered before the mark existed
             storm |= Ammo.oldStorm(s);
             borrowed |= Ammo.borrowed(s);
         }

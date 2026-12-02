@@ -48,6 +48,7 @@ import com.divinerpgextended.perk.MiningTiers;
 import com.divinerpgextended.perk.PerkEffects;
 import com.divinerpgextended.perk.RangedRoles;
 import com.divinerpgextended.perk.SmeltNoFortune;
+import com.divinerpgextended.perk.ThrowStack;
 import com.divinerpgextended.portal.PortalFrames;
 import com.divinerpgextended.station.AltarLogic;
 import com.divinerpgextended.vethea.DiskThrow;
@@ -104,6 +105,7 @@ public class PlayerActions {
             // the add-on performs itself (Divine's use denied on the server; the client cannot deny and is set to show the server's result)
             AmmoShots::onUse,
             NetherArsenal::onMusicUse,
+            ThrowStack::onUse,
             DiskThrow::onUse);
     }
 
