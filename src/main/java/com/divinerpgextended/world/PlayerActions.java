@@ -1,6 +1,7 @@
 package com.divinerpgextended.world;
 
 import net.minecraftforge.event.entity.item.ItemTossEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -55,6 +56,7 @@ import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
+import com.divinerpgextended.world.twilight.SkythernWinds;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
@@ -136,6 +138,12 @@ public class PlayerActions {
         Steps.run(e,
             DivineMerchants::onInteract,
             OverHealth::onFeed);
+    }
+
+    /** After Divine's set jump bonuses (EventArmorFullSet.onJump, NORMAL). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void jumpLowest(LivingJumpEvent e) {
+        SkythernWinds.onJump(e);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)

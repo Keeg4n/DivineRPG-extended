@@ -5,6 +5,7 @@ import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.WorldTickEvent;
 
 import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.Vatticus;
@@ -92,6 +93,7 @@ public class Ticks {
         DoubleJump.onTick(e);
         FishSchools.onPlayerTick(e);
         TrinketEffects.onTick(e);
+        MinersAmulet.onTick(e); // after Divine's EventArmorTick (registered before the add-on)
         Vatticus.onPlayerTick(e);
         WarGeneral.onPlayerTick(e);
         ArcanaMerchants.onPlayerTick(e);
