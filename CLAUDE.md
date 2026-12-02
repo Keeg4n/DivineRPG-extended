@@ -68,7 +68,9 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Smoke on the modpack: copy ~/mc/server-pack (Forge server with the RedServer Magic mods and the pack's DivineRPG 1.4.1.5) into a
   directory of your own without world/ and logs/, replace mods/DivineRPG-Extended-*.jar with the built jar, set your own
   server-port, run `java -Xmx4G -jar forge-1.7.10-10.13.4.1614-1.7.10-universal.jar nogui` under the flock, wait for "Done (",
-  send `stop`. It must reach Done with no exception from com.divinerpgextended in the log.
+  send `stop`. It must reach Done with no exception from com.divinerpgextended in the log. Smoke a second copy (own directory and
+  port) with ~/mc/divfix-jars/DivineRPG-1.4.1.5-divfix.jar in place of mods/DivineRPG-1.4.1.5.jar: the admin may take any of those
+  fixes, and the log line "DivineRPG: bosses are IBossDisplayData: ..." shows what the add-on found in each Divine.
 - tools/cmpmetrics.py compares code metrics with Botania, original DivineRPG and the pre-fork add-on.
 
 ## Commits
