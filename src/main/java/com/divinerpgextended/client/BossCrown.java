@@ -1,15 +1,10 @@
 package com.divinerpgextended.client;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.Tessellator;
 
 import org.lwjgl.opengl.GL11;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.SideOnly;
 import cpw.mods.fml.relauncher.Side;
 
@@ -21,10 +16,9 @@ import cpw.mods.fml.relauncher.Side;
 @SideOnly(Side.CLIENT)
 public final class BossCrown {
 
-    private static final Map<String, ModelRenderer> PARTS = new HashMap<String, ModelRenderer>();
     private static final int GOLD = 0xF6D25E, GOLD_DARK = 0xC49A2A;
 
-    private final String part;
+    private final ModelRenderer part;
     private final float cx, top, cz, size;
     private final int gem;
     /** Rotation of the whole model around the vertical, degrees: some Divine models draw all parts inside glRotatef(yaw, 0, 1, 0). */
@@ -32,8 +26,11 @@ public final class BossCrown {
     /** Turn of the crown on the part around the vertical, degrees: the front gem looks at -z of the part, 180 - at +z. */
     private float turn;
 
-    /** part - a Divine model field; (cx, top, cz) - the middle of the part's top in its coordinates; size - crown width. */
-    public BossCrown(String part, float cx, float top, float cz, float size, int gem) {
+    /**
+     * part - a part of the model the crown is drawn with (a Divine model's field, public by the access transformer); (cx, top, cz) - the
+     * middle of the part's top in its coordinates; size - crown width.
+     */
+    public BossCrown(ModelRenderer part, float cx, float top, float cz, float size, int gem) {
         this.part = part;
         this.cx = cx;
         this.top = top;
@@ -57,24 +54,12 @@ public final class BossCrown {
         return this;
     }
 
-    private ModelRenderer find(ModelBase m) {
-        String key = m.getClass().getName() + "#" + part;
-        if (PARTS.containsKey(key)) return PARTS.get(key);
-        ModelRenderer r = null;
-        try {
-            r = (ModelRenderer) ReflectionHelper.getPrivateValue((Class) m.getClass(), m, part);
-        } catch (Throwable ignored) {}
-        PARTS.put(key, r);
-        return r;
-    }
-
     /** Draw after the model (the parts are already rotated), scale - model scale (0.0625). */
-    public void render(ModelBase model, float scale) {
-        ModelRenderer p = find(model);
-        if (p == null || p.isHidden || !p.showModel) return;
+    public void render(float scale) {
+        if (part == null || part.isHidden || !part.showModel) return;
         GL11.glPushMatrix();
         if (modelYaw != 0) GL11.glRotatef(modelYaw, 0F, 1F, 0F);
-        p.postRender(scale);
+        part.postRender(scale);
         GL11.glTranslatef(cx * scale, top * scale, cz * scale);
         if (turn != 0) GL11.glRotatef(turn, 0F, 1F, 0F);
         GL11.glScalef(scale, scale, scale);

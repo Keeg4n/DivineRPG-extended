@@ -1,5 +1,6 @@
 package com.divinerpgextended.client;
 
+import net.divinerpg.client.render.entity.vanilla.model.ModelDramcryx;
 import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -18,16 +19,17 @@ public class RenderAncientDramcryx extends RenderLiving {
 
     private static final ResourceLocation TEX = new ResourceLocation("divinerpg", "textures/mobs/jungleDramcryx.png");
     /** A crown between the ears: to tell it from ordinary Jungle Dramcryxes. */
-    private static final BossCrown CROWN = new BossCrown("WolfHead", 2F, -3F, 0F, 5F, 0x5AD05A);
+    private final BossCrown crown;
 
     public RenderAncientDramcryx() {
-        super(new net.divinerpg.client.render.entity.vanilla.model.ModelDramcryx(), 2.4F);
+        super(new ModelDramcryx(), 2.4F);
+        crown = new BossCrown(((ModelDramcryx) mainModel).WolfHead, 2F, -3F, 0F, 5F, 0x5AD05A);
     }
 
     @Override
     protected void renderModel(EntityLivingBase e, float f, float f1, float f2, float f3, float f4, float scale) {
         super.renderModel(e, f, f1, f2, f3, f4, scale);
-        if (!e.isInvisible()) CROWN.render(mainModel, scale);
+        if (!e.isInvisible()) crown.render(scale);
     }
 
     @Override

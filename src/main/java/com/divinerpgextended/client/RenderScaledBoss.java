@@ -31,7 +31,7 @@ public class RenderScaledBoss extends RenderLiving {
         this.b = b;
     }
 
-    /** A crown on the model (a boss among ordinary mobs of the same kind). */
+    /** A crown on a part of this renderer's model (a boss among ordinary mobs of the same kind). */
     public RenderScaledBoss crown(BossCrown c) {
         crown = c;
         return this;
@@ -40,7 +40,7 @@ public class RenderScaledBoss extends RenderLiving {
     @Override
     protected void renderModel(EntityLivingBase e, float f, float f1, float f2, float f3, float f4, float scale) {
         super.renderModel(e, f, f1, f2, f3, f4, scale);
-        if (crown != null && !e.isInvisible()) crown.render(mainModel, scale);
+        if (crown != null && !e.isInvisible()) crown.render(scale);
     }
 
     @Override

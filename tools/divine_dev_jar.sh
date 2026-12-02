@@ -31,6 +31,9 @@ for raw in open(at):
         s2 = re.sub(r'\b(?:private|protected)\s+((?:static\s+)?class\s+' + inner + r'\b)', r'public \1', s, count=1)
     else:
         s2 = re.sub(r'\b(?:private|protected)(\s+(?:static\s+)?(?:final\s+)?[\w<>\[\],. ]+?\s+' + member + r'\s*[;=])', r'public\1', s, count=1)
+        if s2 == s: # a package-private field (model parts): the first declaration line of the member gets "public"
+            s2 = re.sub(r'(?m)^([ \t]+)(?!(?:return|throw|new|else|case|public|private|protected)\b)((?:static\s+)?(?:final\s+)?[\w<>\[\].]+\s+'
+                        + member + r'\s*[;=])', r'\1public \2', s, count=1)
     if s2 == s: sys.exit('not applied: ' + ' '.join(line))
     open(path, 'w', encoding='utf-8').write(s2)
     print('applied:', ' '.join(line[1:]))

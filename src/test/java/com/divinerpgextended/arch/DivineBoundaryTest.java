@@ -70,7 +70,21 @@ public class DivineBoundaryTest {
         "public net.divinerpg.items.base.ItemThrowable damage",
         "public net.divinerpg.items.arcana.ItemArcanaPotion amountToAdd",
         "public net.divinerpg.blocks.base.portal.BlockModPortal dimensionID",
-        "public net.divinerpg.blocks.base.portal.BlockModPortal blockFrame");
+        "public net.divinerpg.blocks.base.portal.BlockModPortal blockFrame",
+        "public net.divinerpg.entities.arcana.EntityWraith age",
+        "public net.divinerpg.items.vethea.ItemVetheanFood food",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem rightShoulder",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem rightArm",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem rightHand",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem leftShoulder",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem leftArm",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem leftHand",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem rightLeg",
+        "public net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem leftLeg",
+        "public net.divinerpg.client.render.entity.vanilla.model.ModelLiopleurodon head",
+        "public net.divinerpg.client.render.entity.vanilla.model.ModelCrab RearEnd",
+        "public net.divinerpg.client.render.entity.vanilla.model.ModelGlacon head",
+        "public net.divinerpg.client.render.entity.vanilla.model.ModelDramcryx WolfHead");
 
     /** The coremod's transformers in the order of DreCorePlugin (without the dump wrappers): 8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG (Arcana, Goggles). */
     static final List<String> TRANSFORMERS = Arrays.asList(

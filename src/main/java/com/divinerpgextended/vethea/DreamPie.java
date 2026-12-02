@@ -1,12 +1,10 @@
 package com.divinerpgextended.vethea;
 
-import java.lang.reflect.Field;
-
+import net.divinerpg.items.vethea.ItemVetheanFood;
 import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.DivineRPGExtended;
@@ -38,27 +36,16 @@ public final class DreamPie {
     }
 
     /**
-     * Hunger restored by Divine food: the vanilla field (what is actually restored) and Divine's own copy (its tooltip "Fills ...").
-     * Both are set once at load, the item is the same for everyone.
+     * Hunger restored by Divine's Vethea food: the vanilla field (what is actually restored) and Divine's own copy (its tooltip
+     * "Replenishes ...", ItemVetheanFood.food, public by the access transformer). Both are set once at load, the item is the same for everyone.
      */
     static void setFood(Item item, int food) {
-        if (!(item instanceof ItemFood)) {
-            DivineRPGExtended.LOG.warn("Dream Pie: could not change how much it fills (not a food item: {})", item);
+        if (!(item instanceof ItemVetheanFood)) {
+            DivineRPGExtended.LOG.warn("Dream Pie: could not change how much it fills (not Divine's Vethea food: {})", item);
             return;
         }
-        ((ItemFood) item).healAmount = food;
-        // Divine's own copy is a field of a Divine class (not public): by name
-        for (Class<?> c = item.getClass(); c != null && c != ItemFood.class; c = c.getSuperclass()) {
-            try {
-                Field own = c.getDeclaredField("food");
-                own.setAccessible(true);
-                own.setInt(item, food);
-                return;
-            } catch (NoSuchFieldException e) {
-                // look in the parent class
-            } catch (Exception e) {
-                return; // the tooltip keeps the old number, the food itself is already changed
-            }
-        }
+        ItemVetheanFood f = (ItemVetheanFood) item;
+        f.healAmount = food;
+        f.food = food;
     }
 }

@@ -17,7 +17,6 @@ import net.minecraft.world.World;
 public class EntityArcaneWraith extends EntityWraith implements ArcaneMinion {
 
     public static final float BASE_DAMAGE = 10F, UPKEEP = AnchorSummons.UPKEEP; // like all summons
-    private static java.lang.reflect.Field age;
     private int cooldown, life;
     private final AnchorSummons.Aim aim = new AnchorSummons.Aim();
     /** The owner directly: in Divine he is looked up by name among the world's players, every tick. */
@@ -42,11 +41,8 @@ public class EntityArcaneWraith extends EntityWraith implements ArcaneMinion {
 
     @Override
     public void onUpdate() {
-        // Divine's duration (6 s) does not apply: it stays while arcana is paid
-        try {
-            if (age == null) age = cpw.mods.fml.relauncher.ReflectionHelper.findField(EntityWraith.class, "age");
-            age.setInt(this, 120);
-        } catch (Throwable ignored) {}
+        // Divine's duration (6 s) does not apply: it stays while arcana is paid (EntityWraith.age, public by the access transformer)
+        age = 120;
         noClip = true;
         setIsBatHanging(false);
         super.onUpdate();

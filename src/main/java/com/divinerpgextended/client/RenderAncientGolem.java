@@ -1,7 +1,5 @@
 package com.divinerpgextended.client;
 
-import java.lang.reflect.Field;
-
 import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelTwilightGolem;
 import net.minecraft.client.Minecraft;
@@ -21,32 +19,21 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Ancient Golem: the Wildwood Golem model from Divine, larger and darker, mossy. Knocked-off parts are not drawn (the Divine model
- * fields are not public - taken by reflection), without legs the body settles on the ground. The Forest Tracker sees the joints - sparks on the
- * living parts.
+ * Ancient Golem: the Wildwood Golem model from Divine, larger and darker, mossy. Knocked-off parts are not drawn (the Divine model's
+ * part fields, public by the access transformer), without legs the body settles on the ground. The Forest Tracker sees the joints - sparks
+ * on the living parts.
  */
 @SideOnly(Side.CLIENT)
 public class RenderAncientGolem extends RenderLiving {
 
-    private static final String[][] PARTS = { { "rightShoulder", "rightArm", "rightHand" }, { "leftShoulder", "leftArm", "leftHand" },
-        { "rightLeg", "leftLeg" } };
-    private static ModelRenderer[][] parts;
+    /** The parts by EntityAncientGolem's breakable pieces: right arm, left arm, legs. */
+    private final ModelRenderer[][] parts;
 
     public RenderAncientGolem() {
         super(new ModelTwilightGolem(), 2.0F);
-        parts = new ModelRenderer[PARTS.length][];
-        for (int i = 0; i < PARTS.length; i++) {
-            parts[i] = new ModelRenderer[PARTS[i].length];
-            for (int j = 0; j < PARTS[i].length; j++) {
-                try {
-                    Field f = ModelTwilightGolem.class.getDeclaredField(PARTS[i][j]);
-                    f.setAccessible(true);
-                    parts[i][j] = (ModelRenderer) f.get(mainModel);
-                } catch (Exception e) {
-                    parts[i][j] = null;
-                }
-            }
-        }
+        ModelTwilightGolem m = (ModelTwilightGolem) mainModel;
+        parts = new ModelRenderer[][] { { m.rightShoulder, m.rightArm, m.rightHand }, { m.leftShoulder, m.leftArm, m.leftHand },
+            { m.rightLeg, m.leftLeg } };
     }
 
     @Override

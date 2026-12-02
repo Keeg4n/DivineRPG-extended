@@ -3,11 +3,13 @@ package com.divinerpgextended;
 import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.vanilla.model.ModelCrab;
 import net.divinerpg.client.render.entity.vanilla.model.ModelGlacon;
+import net.divinerpg.client.render.entity.vanilla.model.ModelLiopleurodon;
 import net.divinerpg.utils.items.IceikaItems;
 import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 
+import com.divinerpgextended.client.BossCrown;
 import com.divinerpgextended.client.RenderFrostColossus;
 import com.divinerpgextended.client.RenderGreatCadillion;
 import com.divinerpgextended.client.RenderLichKing;
@@ -104,11 +106,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntitySkyCart.class, new com.divinerpgextended.client.RenderSkyCart());
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityTomahawk.class, new com.divinerpgextended.client.RenderTomahawk());
         // Liopleurodon boss: the Divine model is larger, with a crown; anchor summons use the Divine crab and shark models
+        ModelLiopleurodon liopleurodon = new ModelLiopleurodon();
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityLiopleurodonBoss.class,
-            new RenderScaledBoss(new net.divinerpg.client.render.entity.vanilla.model.ModelLiopleurodon(), 1.5F,
+            new RenderScaledBoss(liopleurodon, 1.5F,
                 new net.minecraft.util.ResourceLocation("divinerpg", "textures/mobs/liopleurodon.png"), 0.85F, 0.95F, 1.0F)
                     // the model draws its parts turned by 180 (the head is at +z): the crown too, the gem toward the snout
-                    .crown(new com.divinerpgextended.client.BossCrown("head", 6F, 0F, 6.5F, 6F, 0x40C8FF).modelYaw(180F).turn(180F)));
+                    .crown(new BossCrown(liopleurodon.head, 6F, 0F, 6.5F, 6F, 0x40C8FF).modelYaw(180F).turn(180F)));
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWaterJet.class, new net.minecraft.client.renderer.entity.Render() {
 
             @Override
@@ -150,13 +153,15 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.fishing.EntityDreHook.class,
             new com.divinerpgextended.client.RenderDreHook());
         // Carcinus is a King Crab enlarged 4 times
+        ModelCrab carcinus = new ModelCrab();
         RenderingRegistry.registerEntityRenderingHandler(EntityCarcinus.class,
-            new RenderScaledBoss(new ModelCrab(), 4.0F, EntityResourceLocation.crab, 1.0F, 0.85F, 0.8F) // kingCrab.png is 64x64 - not for the crab model (64x32), it got stretched
-                .crown(new com.divinerpgextended.client.BossCrown("RearEnd", 1F, -4F, 0F, 5F, 0x4AB0FF))); // crown on the shell: to tell it apart from the entourage
+            new RenderScaledBoss(carcinus, 4.0F, EntityResourceLocation.crab, 1.0F, 0.85F, 0.8F) // kingCrab.png is 64x64 - not for the crab model (64x32), it got stretched
+                .crown(new BossCrown(carcinus.RearEnd, 1F, -4F, 0F, 5F, 0x4AB0FF))); // crown on the shell: to tell it apart from the entourage
         // Snow Glacon is a Glacon, enlarged and with a cold tint
+        ModelGlacon glacon = new ModelGlacon();
         RenderingRegistry.registerEntityRenderingHandler(EntitySnowGlacon.class,
-            new RenderScaledBoss(new ModelGlacon(), 2.2F, EntityResourceLocation.glacon, 0.8F, 0.9F, 1.0F)
-                .crown(new com.divinerpgextended.client.BossCrown("head", 0F, -4F, -0.5F, 5F, 0xA8E8FF))); // crown on the head
+            new RenderScaledBoss(glacon, 2.2F, EntityResourceLocation.glacon, 0.8F, 0.9F, 1.0F)
+                .crown(new BossCrown(glacon.head, 0F, -4F, -0.5F, 5F, 0xA8E8FF))); // crown on the head
         RenderingRegistry.registerEntityRenderingHandler(EntityFrostCharge.class,
             new RenderSnowball(IceikaItems.snowflake));
         RenderingRegistry.registerEntityRenderingHandler(EntityFrostColossus.class, new RenderFrostColossus());
