@@ -1,0 +1,74 @@
+# DivineRPG Extended - rules for agents
+
+An add-on for DivineRPG 1.4.1.5 (Minecraft 1.7.10, Forge 10.13.4.1614, Java 8). It ships as a separate jar next to the server
+admin's unmodified DivineRPG, so it works only through Forge events, the access transformer and its own code. Read
+docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerpgextended/arch keep the rules below.
+
+## Where code goes
+
+- Own items, blocks and entities keep their logic in their own class (onItemRightClick, onBlockActivated, onUpdate,
+  attackEntityFrom, addInformation, their renderer).
+- A rule over a class of DivineRPG, vanilla or another mod is a static step `Feature.onX(Event)` in the feature's class, listed in a
+  rule pipeline: combat/Combat, tick/Ticks, tick/LivingTicks, world/EntityRules, world/PlayerActions, world/PlayerSessions,
+  world/WorldRules, client/ClientTicks, client/ClientRender, client/Tooltips. Put the line where it belongs in the order.
+- One @SubscribeEvent per event type and priority, in the pipeline. Steps of a cancellable event go through `Steps.run`.
+- Add a new @SubscribeEvent only when no listener exists for that event type and priority, and give the reason in the commit
+  message: the server admin counts the listeners. MetricsRatchetTest pins the count; raise it in the same commit.
+- Register handlers only through core/EventHub, from CommonProxy or ClientProxy.
+
+## DivineRPG
+
+- Never edit DivineRPG, and never make it call the add-on.
+- A private or protected Divine member: add a line to the DivineRPG section of
+  src/main/resources/META-INF/divinerpgextended_at.cfg, run `tools/divine_dev_jar.sh` (rebuilds libs/DivineRPG-1.4.1.5-dev.jar)
+  and add the line to DivineBoundaryTest.DIVINE_AT. No reflection into Divine.
+- No ASM patch on a Divine class without the owner's approval; each one is listed in docs/asm-patches.md and in DivineBoundaryTest.
+- Do not re-implement pure Divine bug fixes in the add-on: report them for the admin.
+- Replacing a Divine item's action (deny the use, do it ourselves) copies Divine's logic faithfully, on both sides where the client
+  would predict otherwise.
+
+## State
+
+- Player data: core/PlayerData (persisted, survives death). Item NBT: core/ItemData (getters never create a tag).
+- NBT keys are constants owned by their feature (`public static final String SOULS = "dreSouls";`): a "dre..." literal appears only
+  in the constant declaration. A saved key is never renamed.
+- Static collections only as caches. One keyed by a World, an Entity or a TileEntity is weak (WeakHashMap, MapMaker().weakKeys())
+  or is cleared by a step of WorldRules.worldUnload / PlayerSessions logout (ClientProxy.worldUnloadClient on the client).
+- One concept = one enum with fields (Boss, Realm, DivineSet, TwilightWorld, Lair): put the behaviour on the enum, do not switch on
+  it outside the enum.
+- Saved enums never change order and only grow at the end (SavedEnumsTest, SavedWorldNumbersTest, BossOrderTest pin them). The
+  same holds for network discriminators in core/Net, item metadata and registry names.
+
+## Code
+
+- Imports, never fully qualified class names in code.
+- catch only around foreign or reflective code, log once (DivineRPGExtended.LOG); never an empty catch.
+- Network messages are registered only in core/Net; a new one takes a free number.
+- Client-only code lives in client/ (and @SideOnly); common code reaches it through the proxy.
+- core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
+- A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (perk/Protection,
+  portal/TeleportGuard). Valuable item and progress actions go to audit/Audit.
+- Debatable balance numbers go into Config with a description.
+- Comments in English, ASCII only, plain hyphen "-".
+
+## Build and test
+
+- JDK 8: `export JAVA_HOME=~/mc/jdk8`. libs/ and gradle/wrapper/gradle-wrapper.jar are not in git; libs/ holds
+  DivineRPG-1.4.1.5-dev.jar, NotEnoughItems-2.8.160-GTNH.jar, CodeChickenCore-1.4.22.jar and Thaumcraft-1.7.10-4.2.3.5.jar.
+- The dev jar: `tools/divine_dev_jar.sh [DivineRPG clone, default ~/mc/divinerpg]` compiles clean DivineRPG 1.4.1.5
+  (Keeg4n/DivineRPG at 56bf38b55) with the AT's DivineRPG lines applied. Rerun it after every change to those lines.
+- Build with tests: `./gradlew --no-daemon build -PtestJars=<modpack mods folder>`; the jar is in build/libs. -PtestJars feeds
+  TransformerTargetsTest (default libs/). One class: `./gradlew --no-daemon test --tests '*PackageRulesTest'`.
+- On the shared dev machine wrap every Gradle build and server run in `flock /tmp/dre-heavy.lock ...`.
+- When MetricsRatchetTest prints "lower <key> to <n>", write <n> into src/test/resources/arch/ratchet.properties.
+- Smoke on the modpack: copy ~/mc/server-pack (Forge server with the RedServer Magic mods and the pack's DivineRPG 1.4.1.5) into a
+  directory of your own without world/ and logs/, replace mods/DivineRPG-Extended-*.jar with the built jar, set your own
+  server-port, run `java -Xmx4G -jar forge-1.7.10-10.13.4.1614-1.7.10-universal.jar nogui` under the flock, wait for "Done (",
+  send `stop`. It must reach Done with no exception from com.divinerpgextended in the log.
+- tools/cmpmetrics.py compares code metrics with Botania, original DivineRPG and the pre-fork add-on.
+
+## Commits
+
+- Identity exactly `Keeg4n <Keeg4n@users.noreply.github.com>`: check `git config user.name` and `git config user.email` first.
+- One short English line, no trailers, one commit per feature (or a tight group). Do not push unless asked.
+- Moving a package or class is a pure-move commit: only the move and the package/import lines, no other edits.
