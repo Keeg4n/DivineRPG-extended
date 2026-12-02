@@ -10,6 +10,8 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
+import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
@@ -18,6 +20,7 @@ import com.divinerpgextended.world.twilight.ColumnStructure;
 import com.divinerpgextended.world.twilight.Voxels;
 
 import cpw.mods.fml.common.IWorldGenerator;
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * The Frozen Throne in Iceika - an underground arena down to bedrock.
@@ -306,13 +309,13 @@ public class WorldGenThrone implements IWorldGenerator {
         return (h ^ h >>> 15) & 0x7fffffff;
     }
 
-    /**
-     * A point inside the Throne or right next to it: the arena dome with the vault (with a margin for the size of a lake or dungeon) and the citadel
-     * with spires. Iceika population generators do not place anything here ({@link #generateOutside}).
-     */
     /** How many blocks from their own point Iceika population generators reach. */
     static final int REACH = 32;
 
+    /**
+     * A point inside the Throne or right next to it: the arena dome with the vault (with a margin for the size of a lake or dungeon) and the citadel
+     * with spires (no natural spawns here, {@link NoSpawns}).
+     */
     public static boolean shields(World w, int x, int y, int z) {
         if (!Realm.ICEIKA.is(w) || Config.throneSpacing <= 0) return false;
         int[] c = nearest(w.getSeed(), x, z);
@@ -654,20 +657,42 @@ public class WorldGenThrone implements IWorldGenerator {
         }
     }
 
-    /** Run a generator of another world's population unless it would build inside the Throne (Iceika population calls this). */
-    public static boolean generateOutside(net.minecraft.world.gen.feature.WorldGenerator g, World w, java.util.Random r, int x, int y, int z) {
-        if (shields(w, x, y, z) || g instanceof net.minecraft.world.gen.feature.WorldGenLakes && lakeShielded(w, x, y, z)) return false;
-        return g.generate(w, r, x, y, z);
-    }
-
     /**
-     * WorldGenLakes does not dig where it is called: it shifts to the corner (x - 8, z - 8), drops through air to the first solid block
-     * and digs 4 blocks below it. A lake called high in the air passed the check at its own point, then landed on the ground right above
-     * the outer part of the dome and dug down to the vault. Check the point where it really digs.
+     * Iceika population kept out of the Throne through Forge's terrain events, for a DivineRPG build whose Iceika provider posts them like
+     * vanilla: dungeons as PopulateChunkEvent.Populate DUNGEON, ice lakes as LAKE, lamp posts, houses and Santa houses as CUSTOM (chunk
+     * coordinates), giant trees as DecorateBiomeEvent.Decorate TREE (block coordinates of the chunk corner, as vanilla's BiomeDecorator).
+     * DivineRPG 1.4.1.5 posts none of them: then only {@link #clean} and {@link Seal} repair what its population built into the Throne.
+     * <p>
+     * The events name only the chunk, so the whole span its population may use counts: a feature's point lies up to {@link #SPAN} blocks
+     * from the middle of the chunk's population area (Divine places at chunk * 16 + rand(16), lakes 8 further) and the feature reaches
+     * {@link #REACH} beyond it. Deep features (dungeons, lakes) stay off the dome with its vault, surface ones (trees, houses, lamp posts)
+     * off the citadel and the part of the dome whose vault lies within 20 blocks under the ground (about the whole dome).
      */
-    private static boolean lakeShielded(World w, int x, int y, int z) {
-        int ly = y;
-        while (ly > 5 && w.isAirBlock(x - 8, ly, z - 8)) ly--;
-        return shields(w, x, ly - 4, z);
+    public static final class Guard {
+
+        static final int SPAN = 23;
+
+        private Guard() {}
+
+        public static void onPopulate(PopulateChunkEvent.Populate e) {
+            PopulateChunkEvent.Populate.EventType t = e.type;
+            boolean deep = t == PopulateChunkEvent.Populate.EventType.DUNGEON || t == PopulateChunkEvent.Populate.EventType.LAKE
+                || t == PopulateChunkEvent.Populate.EventType.LAVA;
+            if (!deep && t != PopulateChunkEvent.Populate.EventType.CUSTOM) return;
+            if (keepsOut(e.world, e.chunkX * 16 + 16, e.chunkZ * 16 + 16, deep)) e.setResult(Event.Result.DENY);
+        }
+
+        public static void onDecorate(DecorateBiomeEvent.Decorate e) {
+            if (e.type != DecorateBiomeEvent.Decorate.EventType.TREE) return;
+            if (keepsOut(e.world, e.chunkX + 16, e.chunkZ + 16, false)) e.setResult(Event.Result.DENY);
+        }
+
+        /** The population area whose middle is (x, z) may reach into the Throne: deep - down to the dome, otherwise its surface. */
+        static boolean keepsOut(World w, int x, int z, boolean deep) {
+            if (!Realm.ICEIKA.is(w) || Config.throneSpacing <= 0) return false;
+            int[] c = nearest(w.getSeed(), x, z);
+            double reach = (deep ? R + REACH : R) + SPAN, dx = x - c[0], dz = z - c[2];
+            return dx * dx + dz * dz <= reach * reach;
+        }
     }
 }

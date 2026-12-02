@@ -1,5 +1,6 @@
 package com.divinerpgextended.world;
 
+import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.world.ChunkDataEvent;
@@ -9,6 +10,7 @@ import net.minecraftforge.event.world.WorldEvent;
 
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.core.Steps;
+import com.divinerpgextended.world.twilight.WorldGenNests;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -69,6 +71,17 @@ public class WorldRules {
         Steps.run(e, NoteInstruments::onPlay);
     }
 
+    /** A chunk provider starts populating a chunk (vanilla, Divine's Vethea and Mortum, and Divine builds that post it everywhere). */
+    @SubscribeEvent
+    public void populatePre(PopulateChunkEvent.Pre e) {
+        PopulationResend.onPre(e);
+    }
+
+    @SubscribeEvent
+    public void populatePost(PopulateChunkEvent.Post e) {
+        PopulationResend.onPost(e);
+    }
+
     /** On MinecraftForge.TERRAIN_GEN_BUS. */
     public static class Generation {
 
@@ -81,6 +94,13 @@ public class WorldRules {
         @SubscribeEvent
         public void populate(PopulateChunkEvent.Populate e) {
             VanillaClearance.onPopulate(e);
+            WorldGenThrone.Guard.onPopulate(e);
+        }
+
+        @SubscribeEvent
+        public void decorate(DecorateBiomeEvent.Decorate e) {
+            WorldGenThrone.Guard.onDecorate(e);
+            WorldGenNests.TempleGuard.onDecorate(e);
         }
     }
 }
