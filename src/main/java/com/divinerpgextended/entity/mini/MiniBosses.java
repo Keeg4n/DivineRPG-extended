@@ -14,6 +14,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.vethea.VetheaFloors;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -32,19 +33,13 @@ public class MiniBosses {
     /** Per second of blizzard: the spruce appears in the first tens of seconds. */
     public static double SPRUCE_CHANCE = 0.05;
 
-    private static NBTTagCompound data(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     /** When this player can expect the next mini-boss. */
     public static long next(EntityPlayer p) {
-        return data(p).getLong(NEXT);
+        return PlayerData.get(p).getLong(NEXT);
     }
 
     public static void setNext(EntityPlayer p, long at) {
-        data(p).setLong(NEXT, at);
+        PlayerData.get(p).setLong(NEXT, at);
     }
 
     /** The mini-boss of the player's dimension (null - there are none here). */
@@ -93,7 +88,7 @@ public class MiniBosses {
     public static EntityMiniBoss tick(EntityPlayer p) {
         if (!Config.miniBosses || p.capabilities.isCreativeMode || Realm.ICEIKA.is(p.dimension)) return null; // the spruce comes with the blizzard
         long now = p.worldObj.getTotalWorldTime();
-        if (!data(p).hasKey(NEXT)) setNext(p, now + FIRST_DELAY);
+        if (!PlayerData.get(p).hasKey(NEXT)) setNext(p, now + FIRST_DELAY);
         if (now < next(p) || p.worldObj.rand.nextDouble() >= CHANCE) return null;
         if (Config.miniBossConditions && !ready(p)) return null;
         EntityMiniBoss m = spawnNear(p);

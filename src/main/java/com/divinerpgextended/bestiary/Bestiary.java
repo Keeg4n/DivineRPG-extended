@@ -29,6 +29,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
@@ -166,20 +167,14 @@ public final class Bestiary {
 
     // ---------------------------------------------------------------- player progress
 
-    static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static NBTTagCompound kills(EntityPlayer p) {
-        NBTTagCompound pd = persisted(p);
+        NBTTagCompound pd = PlayerData.get(p);
         if (!pd.hasKey(KILLS)) pd.setTag(KILLS, new NBTTagCompound());
         return pd.getCompoundTag(KILLS);
     }
 
     public static int claimed(EntityPlayer p) {
-        return persisted(p).getInteger(CLAIMED);
+        return PlayerData.get(p).getInteger(CLAIMED);
     }
 
     /** How many mobs of the chapter are studied (by kills data). */
@@ -293,7 +288,7 @@ public final class Bestiary {
             com.divinerpgextended.audit.Audit.log(p, "Bestiary", "hunter's mark: " + c.key());
             given++;
         }
-        persisted(p).setInteger(CLAIMED, mask);
+        PlayerData.get(p).setInteger(CLAIMED, mask);
         if (given == 0) {
             // closest to closing
             Chapter best = null;

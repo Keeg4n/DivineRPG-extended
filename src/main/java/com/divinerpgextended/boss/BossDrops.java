@@ -8,6 +8,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 
+import com.divinerpgextended.core.PlayerData;
+
 /**
  * Personal boss loot (except accessories - those are in {@link com.divinerpgextended.trinket.AccessorySources}): for every player who hit the boss,
  * the first victory (if the item is guaranteed) - always, afterwards with a chance. Drops at the boss body, marked with the owner and
@@ -42,13 +44,12 @@ public final class BossDrops {
     /** Give an item: first victory - guaranteed (if first), otherwise with a chance. Returns what dropped or null. */
     public static EntityItem give(EntityPlayer p, String key, ItemStack s, boolean first, float chance, Entity at) {
         if (s == null || s.getItem() == null) return null;
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        NBTTagCompound got = d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(GOT);
+        NBTTagCompound ps = PlayerData.get(p);
+        NBTTagCompound got = ps.getCompoundTag(GOT);
         boolean firstTime = first && !got.getBoolean(key);
         if (!firstTime && roll(p) >= chance) return null;
         got.setBoolean(key, true);
-        d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).setTag(GOT, got);
+        ps.setTag(GOT, got);
         ItemStack own = com.divinerpgextended.halite.Halite.own(s, p);
         Entity src = at != null && at.worldObj == p.worldObj ? at : p;
         EntityItem it = new EntityItem(p.worldObj, src.posX, src.posY + 1, src.posZ, own);

@@ -18,6 +18,7 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.trinket.Trinket;
 
 /**
@@ -69,7 +70,7 @@ public class Accessories implements IInventory {
         Accessories a = LIVE.get(p.getUniqueID());
         if (a == null || a.player != p) {
             a = new Accessories(p, unlocked(p));
-            a.load(persisted(p).getTagList(TAG, 10));
+            a.load(PlayerData.get(p).getTagList(TAG, 10));
             LIVE.put(p.getUniqueID(), a);
         }
         a.unlocked = unlocked(p);
@@ -138,12 +139,6 @@ public class Accessories implements IInventory {
         return Sockets.wearsItem(p, item);
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     private void load(NBTTagList list) {
         for (int i = 0; i < list.tagCount(); i++) {
             NBTTagCompound c = list.getCompoundTagAt(i);
@@ -162,7 +157,7 @@ public class Accessories implements IInventory {
             stacks[i].writeToNBT(c);
             list.appendTag(c);
         }
-        persisted(player).setTag(TAG, list);
+        PlayerData.get(player).setTag(TAG, list);
     }
 
     /** Nothing is put into the old slots - only take what is left. */

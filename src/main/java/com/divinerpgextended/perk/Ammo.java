@@ -10,6 +10,8 @@ import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.divinerpgextended.core.PlayerData;
+
 /**
  * Loaded ammo inside a weapon: each shooter has one kind of ammunition ({@link #of}), so what is stored inside is not an inventory but a single
  * number in NBT ({@link #LOADED}). No window and no items inside - nothing to dupe.
@@ -269,15 +271,9 @@ public final class Ammo {
         for (int rest = n - in; rest > 0; rest -= max) p.dropPlayerItemWithRandomChoice(new ItemStack(a, Math.min(rest, max)), false);
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound data = p.getEntityData();
-        if (!data.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) data.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     /** Return an item set aside for a shot by version 0.86 (if one is left in the player's data): to its slot, to the inventory or under their feet. */
     public static void unstash(EntityPlayer p) {
-        NBTTagCompound pd = persisted(p);
+        NBTTagCompound pd = PlayerData.get(p);
         if (!pd.hasKey(STASH)) return;
         NBTTagCompound st = pd.getCompoundTag(STASH);
         pd.removeTag(STASH);

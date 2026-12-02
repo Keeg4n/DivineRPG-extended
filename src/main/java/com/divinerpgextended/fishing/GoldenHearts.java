@@ -6,11 +6,11 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.PlayerData;
 
 /**
  * Golden Fish: eat it - permanently +1 heart (+2 health), up to {@link #MAX} in total. The count is stored in the player's persistent data
@@ -22,14 +22,8 @@ public class GoldenHearts {
     private static final String KEY = "dreGoldenHearts";
     private static final UUID ID = UUID.fromString("6b3e2f1a-9c4d-4e8b-a2f7-1d5c8e9b0a42");
 
-    private static NBTTagCompound data(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static int hearts(EntityPlayer p) {
-        return data(p).getInteger(KEY);
+        return PlayerData.get(p).getInteger(KEY);
     }
 
     /** Apply the health bonus by the count. */
@@ -49,7 +43,7 @@ public class GoldenHearts {
             DreUtil.tell(p, EnumChatFormatting.GRAY, "dre.chat.golden_fish_max", MAX);
             return;
         }
-        data(p).setInteger(KEY, n + 1);
+        PlayerData.get(p).setInteger(KEY, n + 1);
         apply(p);
         p.heal(2.0F);
         DreUtil.tell(p, EnumChatFormatting.GOLD, "dre.chat.golden_fish", n + 1, MAX);

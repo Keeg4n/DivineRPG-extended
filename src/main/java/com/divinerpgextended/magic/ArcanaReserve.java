@@ -1,7 +1,8 @@
 package com.divinerpgextended.magic;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
+
+import com.divinerpgextended.core.PlayerData;
 
 /**
  * The arcana reserve of a player (DivineRPG had it fixed at 200): 200 + 25 for each Lord Vatticus task, +50 with a full Korma set.
@@ -19,8 +20,7 @@ public final class ArcanaReserve {
 
     public static int tasks(EntityPlayer p) {
         if (p == null) return 0;
-        NBTTagCompound d = p.getEntityData();
-        return d.hasKey(EntityPlayer.PERSISTED_NBT_TAG) ? d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getInteger(TASKS) : 0;
+        return PlayerData.peek(p).getInteger(TASKS);
     }
 
     public static float max(EntityPlayer p) {

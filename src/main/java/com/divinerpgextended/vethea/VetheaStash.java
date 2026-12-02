@@ -12,6 +12,7 @@ import org.apache.logging.log4j.Logger;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -47,16 +48,14 @@ public class VetheaStash {
     public static void onTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.player.worldObj.isRemote || e.player.ticksExisted % 40 != 0) return;
         if (e.player.isDead || e.player.getHealth() <= 0) return;
-        NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.peek(e.player);
         if (ps.hasKey(STASH)) give(e.player, ps);
     }
 
     /** Return Divine's locked copy at once (once), remove both Divine copies. */
     private static void migrate(EntityPlayer p) {
         if (divineSwap()) return; // the separate inventory is enabled deliberately - we do not interfere
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) return;
-        NBTTagCompound ps = d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.peek(p);
         if (!ps.hasKey("VetheaInv") && !ps.hasKey("OverworldInv")) return;
         String real = Realm.VETHEA.is(p.dimension) ? "OverworldInv" : "VetheaInv";
         NBTTagList locked = ps.getTagList(real, 10);

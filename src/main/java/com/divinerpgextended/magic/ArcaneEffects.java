@@ -17,6 +17,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.PlayerData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -133,7 +134,7 @@ public class ArcaneEffects {
     public static void onTick(TickEvent.PlayerTickEvent e) {
         EntityPlayer p = e.player;
         if (e.phase != TickEvent.Phase.END || p.worldObj.isRemote || p.ticksExisted % 20 != 0) return;
-        NBTTagCompound ps = p.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.peek(p);
         if (!ps.hasKey(TAG)) return;
         NBTTagCompound d = ps.getCompoundTag(TAG);
         MinecraftServer s = MinecraftServer.getServer();

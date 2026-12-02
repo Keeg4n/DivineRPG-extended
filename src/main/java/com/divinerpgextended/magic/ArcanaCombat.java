@@ -25,6 +25,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -481,13 +482,11 @@ public class ArcanaCombat {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         ArcanaHelper h = ArcanaHelper.getProperties(e.player);
         if (h == null) return;
-        NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-        ps.setFloat(SAVED, h.getBarValue());
-        e.player.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, ps);
+        PlayerData.get(e.player).setFloat(SAVED, h.getBarValue());
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        NBTTagCompound ps = e.player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.peek(e.player);
         if (ps.hasKey(SAVED)) e.player.getEntityData().setFloat(SAVED, ps.getFloat(SAVED));
     }
 

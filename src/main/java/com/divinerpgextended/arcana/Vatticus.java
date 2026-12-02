@@ -12,7 +12,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
@@ -22,6 +21,7 @@ import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.fishing.FishingEvents;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -75,9 +75,7 @@ public class Vatticus {
         Object[][] t = task(done);
         if (t != null && has(p, t)) {
             if (!p.capabilities.isCreativeMode) for (Object[] r : t) DreUtil.take(p, (Item) r[0], -1, (Integer) r[1]);
-            NBTTagCompound ps = p.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-            ps.setInteger(ArcanaReserve.TASKS, done + 1);
-            p.getEntityData().setTag(EntityPlayer.PERSISTED_NBT_TAG, ps);
+            PlayerData.get(p).setInteger(ArcanaReserve.TASKS, done + 1);
             sync(p);
             p.inventoryContainer.detectAndSendChanges();
             p.worldObj.playSoundAtEntity(p, "random.levelup", 0.7F, 1.4F);

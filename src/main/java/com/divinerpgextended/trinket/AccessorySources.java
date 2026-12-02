@@ -25,6 +25,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
@@ -60,9 +61,7 @@ public class AccessorySources {
      */
     public static EntityItem reward(EntityPlayer p, Trinket t, net.minecraft.entity.Entity at) {
         if (t == null || p.worldObj.isRemote) return null;
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        NBTTagCompound ps = d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.get(p);
         long got = ps.getLong(GOT), bit = 1L << t.ordinal();
         boolean first = (got & bit) == 0;
         if (!first && p.worldObj.rand.nextFloat() >= 0.1F) {

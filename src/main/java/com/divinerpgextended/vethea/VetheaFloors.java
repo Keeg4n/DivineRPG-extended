@@ -42,6 +42,7 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.GenMath;
@@ -234,7 +235,7 @@ public class VetheaFloors {
     /** The player's dream gifts (one bit per boss): on the server - from player data, on the client - sent by the server. */
     public static int dreamMask(EntityPlayer p) {
         if (p.worldObj != null && p.worldObj.isRemote) return com.divinerpgextended.boss.ProgressSync.dream(p);
-        return persisted(p).getInteger(GIFT_DONE);
+        return PlayerData.get(p).getInteger(GIFT_DONE);
     }
 
     /** Vethea bosses (gifts for them). */
@@ -247,14 +248,8 @@ public class VetheaFloors {
         return true;
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static int allowedFloor(EntityPlayer p) {
-        return 1 + Math.max(persisted(p).getInteger(TIER), wingTier(p));
+        return 1 + Math.max(PlayerData.get(p).getInteger(TIER), wingTier(p));
     }
 
     private static void sendDown(EntityPlayerMP p, int floor, int need) {
@@ -284,7 +279,7 @@ public class VetheaFloors {
         State s = STATE.get(p.getUniqueID());
         if (s == null) STATE.put(p.getUniqueID(), s = new State());
         int tier = wingTier(p);
-        if (tier > persisted(p).getInteger(TIER)) persisted(p).setInteger(TIER, tier);
+        if (tier > PlayerData.get(p).getInteger(TIER)) PlayerData.get(p).setInteger(TIER, tier);
         if (p.ticksExisted % 20 == 0) carveNear(p);
         if (p.capabilities.isCreativeMode) return;
         // normal flight does not work in the dream
@@ -399,7 +394,7 @@ public class VetheaFloors {
     }
 
     static void mark(EntityPlayer p, Gift g) {
-        NBTTagCompound d = persisted(p);
+        NBTTagCompound d = PlayerData.get(p);
         int bit = 1 << g.ordinal(), done = d.getInteger(GIFT_DONE);
         if ((done & bit) != 0) return;
         d.setInteger(GIFT_DONE, done | bit);
@@ -409,7 +404,7 @@ public class VetheaFloors {
     }
 
     private static void deliverGifts(EntityPlayer p) {
-        NBTTagCompound d = persisted(p);
+        NBTTagCompound d = PlayerData.get(p);
         int pending = d.getInteger(GIFT_PENDING);
         if (pending == 0) return;
         d.setInteger(GIFT_PENDING, 0);

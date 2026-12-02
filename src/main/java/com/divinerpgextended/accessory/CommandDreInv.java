@@ -23,6 +23,7 @@ import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.station.GuiHandler;
 import com.mojang.authlib.GameProfile;
 
@@ -119,7 +120,7 @@ public class CommandDreInv extends CommandBase {
 
     /** Snapshot of an offline player's old slots. */
     private static Accessories offline(NBTTagCompound root) {
-        NBTTagCompound ps = root.getCompoundTag("ForgeData").getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.ofSave(root);
         NBTTagList list = ps.getTagList(Accessories.TAG, 10);
         int mask = ps.getInteger(com.divinerpgextended.boss.BossProgress.KEY), unlocked = Accessories.BASE;
         for (Boss b : Accessories.UNLOCKS) if ((mask & b.bit()) != 0) unlocked++;

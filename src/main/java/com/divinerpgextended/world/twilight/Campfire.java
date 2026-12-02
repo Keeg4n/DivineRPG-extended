@@ -10,6 +10,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.block.BlockBrazier;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -36,7 +37,7 @@ public class Campfire {
             e.setCanceled(true);
             return;
         }
-        NBTTagCompound ps = persisted(p);
+        NBTTagCompound ps = PlayerData.get(p);
         int[] cur = ps.getIntArray(KEY);
         int[] here = { e.world.provider.dimensionId, e.x, e.y, e.z };
         if (java.util.Arrays.equals(cur, here)) {
@@ -51,12 +52,6 @@ public class Campfire {
         e.setCanceled(true);
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     /** Respawn: if a campfire is remembered, stands and burns - move to it. */
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.player instanceof EntityPlayerMP) || e.player.worldObj.isRemote) return;
@@ -64,13 +59,13 @@ public class Campfire {
     }
 
     public static boolean respawn(EntityPlayerMP p) {
-        int[] c = persisted(p).getIntArray(KEY);
+        int[] c = PlayerData.get(p).getIntArray(KEY);
         if (c.length != 4) return false;
         WorldServer target = p.mcServer.worldServerForDimension(c[0]);
         if (target == null) return false;
         target.theChunkProviderServer.loadChunk(c[1] >> 4, c[3] >> 4);
         if (target.getBlock(c[1], c[2], c[3]) != ModBlocks.brazier || !BlockBrazier.isLit(target, c[1], c[2], c[3])) {
-            persisted(p).removeTag(KEY);
+            PlayerData.get(p).removeTag(KEY);
             p.addChatMessage(new ChatComponentTranslation("dre.chat.campfire_lost"));
             return false;
         }

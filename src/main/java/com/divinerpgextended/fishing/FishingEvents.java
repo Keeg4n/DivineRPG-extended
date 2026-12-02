@@ -26,6 +26,7 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
@@ -153,12 +154,6 @@ public class FishingEvents {
         list.add(offer);
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound data = p.getEntityData();
-        if (!data.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) data.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     private static long day(World w) {
         return w.getWorldTime() / 24000L;
     }
@@ -178,7 +173,7 @@ public class FishingEvents {
         ItemStack held = p.getCurrentEquippedItem();
         boolean holdsFish = held != null && held.getItem() == ModItems.fish;
         if (!p.isSneaking() && !holdsFish) return false;
-        NBTTagCompound tag = persisted(p);
+        NBTTagCompound tag = PlayerData.get(p);
         boolean doneToday = tag.hasKey(QUEST_DAY) && tag.getLong(QUEST_DAY) == day(w);
         String name = StatCollector.translateToLocal("item.dre.fish." + f.key() + ".name");
         String zone = StatCollector.translateToLocal("dre.zone." + f.zone.key());
@@ -239,7 +234,7 @@ public class FishingEvents {
     }
 
     public static int quests(EntityPlayer p) {
-        return persisted(p).getInteger(QUESTS);
+        return PlayerData.get(p).getInteger(QUESTS);
     }
 
     /** "Completed N, next reward - X at task M". */

@@ -9,11 +9,11 @@ import net.divinerpg.entities.arcana.EntityZelus;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.core.PlayerData;
 
 /**
  * Arcana merchants. They appear by progress (gate - the boss after which the merchant comes to Arcana; null - right
@@ -52,14 +52,8 @@ public enum ArcanaMerchant {
         return gate == null || BossProgress.has(p, gate);
     }
 
-    private static NBTTagCompound persisted(EntityPlayer p) {
-        NBTTagCompound data = p.getEntityData();
-        if (!data.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) data.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static int metMask(EntityPlayer p) {
-        return persisted(p).getInteger(MET);
+        return PlayerData.get(p).getInteger(MET);
     }
 
     public boolean met(EntityPlayer p) {
@@ -70,7 +64,7 @@ public enum ArcanaMerchant {
     public boolean meet(EntityPlayer p) {
         int m = metMask(p);
         if ((m & 1 << ordinal()) != 0) return false;
-        persisted(p).setInteger(MET, m | 1 << ordinal());
+        PlayerData.get(p).setInteger(MET, m | 1 << ordinal());
         return true;
     }
 

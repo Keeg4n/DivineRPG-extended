@@ -2,7 +2,6 @@ package com.divinerpgextended.world.twilight;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
@@ -10,6 +9,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.HomeArmor;
 import com.divinerpgextended.perk.Perk;
@@ -27,18 +27,12 @@ public class EdenSun {
     public static final float FULL_SECONDS = 300F, SHADE_COOL = 1F, WATER_COOL = 5F, AWAY_COOL = 5F;
     private static final String KEY = "dreSunHeat";
 
-    private static NBTTagCompound data(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static float heat(EntityPlayer p) {
-        return data(p).getFloat(KEY);
+        return PlayerData.get(p).getFloat(KEY);
     }
 
     public static void setHeat(EntityPlayer p, float v) {
-        data(p).setFloat(KEY, v);
+        PlayerData.get(p).setFloat(KEY, v);
     }
 
     /** How many times faster than normal this player heats up in the sun. */

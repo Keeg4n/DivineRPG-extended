@@ -30,6 +30,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.ProgressSync;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.registry.ModItems;
 
 
@@ -147,9 +148,7 @@ public class JackOMan {
         int rate = junkRate(held.getItem());
         long night = p.worldObj.getWorldTime() / 24000L;
         // the cap lives in the persisted data: plain entity data does not survive death, and dying reset the nightly cap
-        net.minecraft.nbt.NBTTagCompound root = p.getEntityData();
-        if (!root.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) root.setTag(EntityPlayer.PERSISTED_NBT_TAG, new net.minecraft.nbt.NBTTagCompound());
-        net.minecraft.nbt.NBTTagCompound d = root.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        net.minecraft.nbt.NBTTagCompound d = PlayerData.get(p);
         int sold = d.getLong("dreJackNight") == night ? d.getInteger("dreJackSold") : 0;
         int left = NIGHT_CAP - sold;
         if (left <= 0) {

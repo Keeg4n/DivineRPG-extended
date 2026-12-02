@@ -25,6 +25,7 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.core.PlayerData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -143,9 +144,7 @@ public class WarGeneral {
     // ---------------- Player data ----------------
 
     private static NBTTagCompound data(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        NBTTagCompound ps = d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        NBTTagCompound ps = PlayerData.get(p);
         if (!ps.hasKey(TAG)) {
             NBTTagCompound g = new NBTTagCompound();
             g.setInteger("order", -1);

@@ -27,6 +27,7 @@ import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.item.ArmorData;
 import com.divinerpgextended.perk.Perk;
@@ -64,12 +65,6 @@ public class ColdHandler {
         FOOD.put(Items.baked_potato, 10);
     }
 
-    private static NBTTagCompound data(EntityPlayer p) {
-        NBTTagCompound d = p.getEntityData();
-        if (!d.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) d.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
-        return d.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
-    }
-
     public static boolean inIceika(Entity e) {
         return isIceika(e.worldObj);
     }
@@ -103,7 +98,7 @@ public class ColdHandler {
             p.velocityChanged = true;
         }
         if (p.ticksExisted % 20 != 0) return;
-        NBTTagCompound d = data(p);
+        NBTTagCompound d = PlayerData.get(p);
         float cold = d.getFloat(KEY), before = cold;
         int warm = d.getInteger(WARM), heat = d.getInteger(HEAT);
 
@@ -179,7 +174,7 @@ public class ColdHandler {
     /** Add cold (boss abilities). Does not work in creative mode. */
     public static void addCold(EntityPlayer p, float amount) {
         if (p.capabilities.isCreativeMode) return;
-        NBTTagCompound d = data(p);
+        NBTTagCompound d = PlayerData.get(p);
         float cold = Math.max(0, Math.min(100, d.getFloat(KEY) + amount));
         d.setFloat(KEY, cold);
         sync(p, d, cold, d.getInteger(WARM));
@@ -191,7 +186,7 @@ public class ColdHandler {
         if (p.worldObj.isRemote || event.item == null) return;
         Integer warmth = FOOD.get(event.item.getItem());
         if (warmth == null) return;
-        NBTTagCompound d = data(p);
+        NBTTagCompound d = PlayerData.get(p);
         float cold = Math.max(0, d.getFloat(KEY) - warmth);
         d.setFloat(KEY, cold);
         sync(p, d, cold, d.getInteger(WARM));
