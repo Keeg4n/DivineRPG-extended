@@ -44,6 +44,7 @@ import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.perk.AmmoShots;
 import com.divinerpgextended.perk.AquatoothEffects;
+import com.divinerpgextended.perk.ArmorSets;
 import com.divinerpgextended.perk.CorruptedGear;
 import com.divinerpgextended.perk.EarlyWeapons;
 import com.divinerpgextended.perk.IceikaCombat;
@@ -64,7 +65,6 @@ import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
-import com.divinerpgextended.world.twilight.SkythernWinds;
 import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.DivineRPGExtended;
@@ -162,10 +162,10 @@ public class PlayerActions {
             OverHealth::onFeed);
     }
 
-    /** After Divine's set jump bonuses (EventArmorFullSet.onJump, NORMAL). */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void jumpLowest(LivingJumpEvent e) {
-        SkythernWinds.onJump(e);
+    /** Set jump boosts at the priority of Divine's EventArmorFullSet.onJump, which ArmorSets took off the bus. */
+    @SubscribeEvent
+    public void jump(LivingJumpEvent e) {
+        ArmorSets.onJump(e);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -209,6 +209,7 @@ public class PlayerActions {
 
     @SubscribeEvent
     public void harvestDrops(BlockEvent.HarvestDropsEvent e) {
+        ArmorSets.onHarvest(e); // first, where Divine's EventArmorFullSet.onBlockDrops ran (registered before the add-on)
         PerkEffects.onHarvest(e);
         TwilightCrafts.RailDrops.onDrops(e);
         PortalFrames.Drops.onHarvest(e);

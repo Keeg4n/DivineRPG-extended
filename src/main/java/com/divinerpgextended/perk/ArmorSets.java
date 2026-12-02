@@ -1,58 +1,77 @@
 package com.divinerpgextended.perk;
 
+import java.util.List;
 import java.util.Locale;
 
+import net.divinerpg.blocks.base.BlockMod;
 import net.divinerpg.utils.Util;
+import net.divinerpg.utils.events.EventArmorFullSet;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.magic.ArcanaCombat;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.Nightmare;
+import com.divinerpgextended.world.twilight.SkythernWinds;
 
 
 /**
- * Properties of Divine full sets - the same numbers as in EventArmorFullSet, but armor is read from the right player right in
- * the handler and only on the server.
+ * Properties of Divine full sets - the numbers of DivineRPG's EventArmorFullSet, but armor is read from the right player right in
+ * the step. DivineRPG's own handler is taken off the event bus at startup ({@link #replaceDivine}), so these steps are the only set
+ * bonuses: hurt and attack (server), the jump (on the side that moves the player) and the Eden ore drops (server).
  * <p>
- * In Vethea, sets not from Vethea give nothing (nightmare in reverse). Explosion protection (Bedrock, Ender) - only for those who defeated
- * the Watcher: his fight is about explosions, and the reward for it must not cancel them in advance. The Jungle set spares only the poison
- * tick, the Divine set's melee bonus grows with the target ({@link PerkEffects#divineMelee}), arcane hits are not melee.
- * <p>
- * DivineRPG's own hurt and attack set handlers (EventArmorFullSet, NORMAL, registered before the add-on) still run. What they did to a hit
- * is taken back first ({@link #undoDivineAttack}, {@link #undoDivineHurt}, at the start of Combat's NORMAL listeners), and the add-on's
- * rules below apply at their place in Combat, as they did when Divine's handlers were off.
+ * In Vethea, sets not from Vethea give nothing on hurt and attack (nightmare in reverse). Explosion protection (Bedrock, Ender) - only for
+ * those who defeated the Watcher: his fight is about explosions, and the reward for it must not cancel them in advance. The Jungle set
+ * spares only the poison tick, the Divine set's melee bonus grows with the target ({@link PerkEffects#divineMelee}), arcane hits are not
+ * melee. The jump boosts and the Eden drops are Divine's as they are, except the Skythern set, which floats instead ({@link SkythernWinds}).
  */
 public class ArmorSets {
 
     /** Divine's set numbers (EventArmorFullSet), kept by the add-on. */
     static final float ARLEMITE_SHOTS = 0.3F, RUPEE_MOBS = 0.3F, SANTA_ICEIKA = 0.2F, CORRUPTED_SHOTS = 1.2F, SANTA_MELEE = 6.0F,
-        HALITE_MELEE = 16.0F, DIVINE_MELEE = 6.0F;
+        HALITE_MELEE = 16.0F;
+    /** Divine's jump boosts (EventArmorFullSet.onJump): upward speed added to the jump. */
+    static final double DIVINE_JUMP = 0.2, SKYTHERN_JUMP = 0.5;
+    /** Divine's Eden set: copies of the first drop added to a twilight ore mined without silk touch (EventArmorFullSet.onBlockDrops). */
+    static final int EDEN_ORE_EXTRA = 3;
+    /** Which head of a Vethea set the hood is ({@link Gear#head}). */
+    private static final int HOOD = 2;
 
-    /** The Vethea sets: protection by the head worn and the melee bonus with the helmet (Divine's numbers). */
+    /** DivineRPG's set handler is off the bus and these steps apply the set bonuses; false - it could not be taken off, they stand down. */
+    private static boolean replaced;
+
+    /** The Vethea sets: protection by the head worn, the melee bonus with the helmet and the jump with the hood (Divine's numbers). */
     enum Vethean {
-        DEGRADED(DivineSet.DEGRADED, 0.82F, 0), FINISHED(DivineSet.FINISHED, 0.773F, 0), GLISTENING(DivineSet.GLISTENING, 0.7F, 3),
-        DEMONIZED(DivineSet.DEMONIZED, 0.625F, 6), TORMENTED(DivineSet.TORMENTED, 0.348F, 9);
+        DEGRADED(DivineSet.DEGRADED, 0.82F, 0, 0), FINISHED(DivineSet.FINISHED, 0.773F, 0, 0), GLISTENING(DivineSet.GLISTENING, 0.7F, 3, 0.2),
+        DEMONIZED(DivineSet.DEMONIZED, 0.625F, 6, 0.3), TORMENTED(DivineSet.TORMENTED, 0.348F, 9, 0.4);
 
         final DivineSet set;
         /** Damage taken x guard against what the head worn protects from. */
         final float guard;
         /** Melee damage dealt + melee with the full set (the helmet as the head). */
         final float melee;
+        /** Jump + hoodJump with the set and its hood. */
+        final double hoodJump;
 
-        Vethean(DivineSet set, float guard, float melee) {
+        Vethean(DivineSet set, float guard, float melee, double hoodJump) {
             this.set = set;
             this.guard = guard;
             this.melee = melee;
+            this.hoodJump = hoodJump;
         }
 
         /** Chestplate, leggings, boots worn: the helmet protects against melee, the mask against arrows, the hood against magic. */
@@ -61,6 +80,12 @@ public class ArmorSets {
             int head = Gear.head(p, set);
             boolean proj = s.isProjectile(), magic = s.isMagicDamage();
             return head == 0 && !proj && !magic || head == 1 && proj && !magic || head == 2 && magic;
+        }
+
+        /** The Vethea set worn with its hood, null - none. */
+        static Vethean hooded(EntityPlayer p) {
+            for (Vethean v : values()) if (Gear.wearsBody(p, v.set) && Gear.head(p, v.set) == HOOD) return v;
+            return null;
         }
 
         String label() {
@@ -72,10 +97,36 @@ public class ArmorSets {
         Trace.note(e, s);
     }
 
+    // ---------------- DivineRPG's set handler replaced ----------------
+
+    /**
+     * postInit, after DivineRPG registered its EventArmorFullSet (preInit): the handler goes off the Forge bus, so Divine's hurt,
+     * attack, jump and ore drop set bonuses never run and the steps of this class are the only ones. When it is not on the bus (another
+     * DivineRPG build) or the bus cannot be read, these steps stand down so no bonus counts twice, and the Skythern set does not float.
+     */
+    public static void replaceDivine() {
+        String why;
+        try {
+            replaced = EventHub.offForeign(EventArmorFullSet.class) > 0;
+            why = "it is not on the event bus";
+        } catch (LinkageError e) { // another DivineRPG build without the class, or the access transformer line not applied
+            replaced = false;
+            why = e.toString();
+        }
+        if (replaced) DivineRPGExtended.LOG.info("DivineRPG armor set handler replaced by the add-on's ArmorSets");
+        else DivineRPGExtended.LOG.warn("DivineRPG's armor set handler (EventArmorFullSet) was not taken off: " + why
+            + ". DivineRPG's own set bonuses apply; the add-on's set rules stand down so no bonus counts twice");
+    }
+
+    /** The add-on applies the set bonuses (DivineRPG's handler is off the bus). */
+    public static boolean replaced() {
+        return replaced;
+    }
+
     // ---------------- Protection: player is attacked ----------------
 
     public static void onAttack(LivingAttackEvent e) {
-        if (!(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
+        if (!replaced || !(e.entityLiving instanceof EntityPlayer) || e.entityLiving.worldObj.isRemote) return;
         EntityPlayer p = (EntityPlayer) e.entityLiving;
         if (Nightmare.active(p)) return; // there are no Vethea sets among these
         DamageSource s = e.source;
@@ -104,7 +155,7 @@ public class ArmorSets {
     // ---------------- Damage: victim's protection and attacker's bonus ----------------
 
     public static void onHurt(LivingHurtEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
+        if (!replaced || e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityPlayer) defend(e, (EntityPlayer) e.entityLiving);
         if (e.isCanceled()) return;
         Entity src = e.source.getEntity();
@@ -178,88 +229,41 @@ public class ArmorSets {
         }
     }
 
-    // ---------------- DivineRPG's own set handlers, taken back ----------------
+    // ---------------- Jump and ore drops ----------------
 
     /**
-     * Server thread: the last hit and the last damage that passed Combat's HIGH listeners uncancelled - still live before Divine's set
-     * handlers (NORMAL). Cleared at NORMAL. Only such an event is taken back: a refusal from elsewhere stays.
+     * Jump step, on the side that moves the player (Divine's EventArmorFullSet.onJump, the same boosts): the Divine set, the Skythern
+     * set when it does not float, a Vethea set with its hood.
      */
-    private static LivingAttackEvent attackLive;
-    private static LivingHurtEvent hurtLive;
-
-    /** Last step of Combat's HIGH attack listener. */
-    public static void liveAttack(LivingAttackEvent e) {
-        if (!e.entityLiving.worldObj.isRemote) attackLive = e;
+    public static void onJump(LivingJumpEvent e) {
+        if (!replaced || !(e.entityLiving instanceof EntityPlayer)) return;
+        EntityPlayer p = (EntityPlayer) e.entityLiving;
+        double up = jumpBoost(Gear.wears(p, DivineSet.DIVINE), Gear.wears(p, DivineSet.SKYTHERN), SkythernWinds.wearsSet(p), Vethean.hooded(p));
+        if (up > 0) p.addVelocity(0, up, 0);
     }
 
-    /** Last step of Combat's HIGH hurt listener. */
-    public static void liveHurt(LivingHurtEvent e) {
-        if (!e.entityLiving.worldObj.isRemote) hurtLive = e;
+    /** What the sets worn add to the jump: floats - the Skythern set gives weak gravity instead of its boost; hooded - null for none. */
+    static double jumpBoost(boolean divine, boolean skythern, boolean floats, Vethean hooded) {
+        double up = 0;
+        if (divine) up += DIVINE_JUMP;
+        if (skythern && !floats) up += SKYTHERN_JUMP;
+        if (hooded != null) up += hooded.hoodJump;
+        return up;
     }
 
-    /**
-     * Start of Combat's NORMAL attack listener (it also sees cancelled hits): Divine's onPlayerAttackEvent refuses drowning, cactus and
-     * blocks, wither and any magic to its sets; that refusal is taken back, {@link #onAttack} decides again.
-     */
-    public static void undoDivineAttack(LivingAttackEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        boolean live = attackLive == e;
-        attackLive = null;
-        if (!live || !e.isCanceled() || !(e.entityLiving instanceof EntityPlayer) || !divineRefuses((EntityPlayer) e.entityLiving, e.source)) return;
-        e.setCanceled(false);
-        note(e.entityLiving, "Divine's set refusal taken back, the add-on's set rules decide");
+    /** Drops step (Divine's EventArmorFullSet.onBlockDrops): the full Eden set mines twilight ores with more drops. */
+    public static void onHarvest(HarvestDropsEvent e) {
+        EntityPlayer p = e.harvester;
+        if (!replaced || p == null || e.isSilkTouching || !(e.block instanceof BlockMod) || !((BlockMod) e.block).isTwilightOre()
+            || !Gear.wears(p, DivineSet.EDEN)) return;
+        if (edenDrops(e.drops)) note(p, "Eden set: twilight ore drops +" + EDEN_ORE_EXTRA);
     }
 
-    /** Divine's EventArmorFullSet.onPlayerAttackEvent: the hit is refused to this player. */
-    static boolean divineRefuses(EntityPlayer p, DamageSource s) {
-        return (Gear.wears(p, DivineSet.AQUASTRIVE) || Gear.wears(p, DivineSet.KRAKEN)) && s == DamageSource.drown
-            || Gear.wears(p, DivineSet.APALACHIA) && (s == DamageSource.cactus || s == DamageSource.fallingBlock || s == DamageSource.anvil
-                || s == DamageSource.inWall || s == Util.trapSource)
-            || Gear.wears(p, DivineSet.WITHER_REAPER) && s == DamageSource.wither
-            || Gear.wears(p, DivineSet.JUNGLE) && s == DamageSource.magic;
-    }
-
-    /**
-     * Start of Combat's NORMAL hurt listener (it also sees cancelled damage): Divine's onPlayerHurtEvent (the victim's set) and
-     * onLivingHurtEvent (the attacker's set) changed the amount - it is computed back; Divine's explosion immunity of Bedrock and Ender is
-     * taken back. {@link #onHurt} then applies the add-on's rules. Divine's two handlers are taken as the victim's first, then the
-     * attacker's: the other order differs only when a player with a melee bonus set hits a player whose set lowers melee damage.
-     */
-    public static void undoDivineHurt(LivingHurtEvent e) {
-        if (e.entityLiving.worldObj.isRemote) return;
-        boolean live = hurtLive == e;
-        hurtLive = null;
-        if (!live) return;
-        DamageSource s = e.source;
-        EntityPlayer victim = e.entityLiving instanceof EntityPlayer ? (EntityPlayer) e.entityLiving : null;
-        if (e.isCanceled()) {
-            if (victim == null || !s.isExplosion() || !Gear.wears(victim, DivineSet.BEDROCK) && !Gear.wears(victim, DivineSet.ENDER)) return;
-            e.setCanceled(false);
-            note(victim, "Divine's explosion immunity taken back, the add-on's set rules decide");
-        }
-        float times = victim == null ? 1.0F : divineGuard(victim, s), plus = 0;
-        Entity src = s.getEntity();
-        if (src instanceof EntityPlayer) {
-            EntityPlayer a = (EntityPlayer) src;
-            boolean melee = !s.isProjectile() && !s.isMagicDamage();
-            if (melee && Gear.wears(a, DivineSet.SANTA) && Realm.ICEIKA.is(e.entityLiving.worldObj)) plus += SANTA_MELEE;
-            if (melee && Gear.wears(a, DivineSet.HALITE)) plus += HALITE_MELEE;
-            if (melee && Gear.wears(a, DivineSet.DIVINE)) plus += DIVINE_MELEE;
-            if (s.isProjectile() && Gear.wears(a, DivineSet.CORRUPTED)) times *= CORRUPTED_SHOTS;
-            for (Vethean v : Vethean.values()) if (melee && v.melee > 0 && Gear.wears(a, v.set)) plus += v.melee;
-        }
-        if (times == 1.0F && plus == 0) return;
-        e.ammount = (e.ammount - plus) / times;
-        if (Trace.on(e.entityLiving)) note(e.entityLiving, "Divine's set numbers taken back: x" + times + " +" + plus);
-    }
-
-    /** Divine's EventArmorFullSet.onPlayerHurtEvent: what the victim's set multiplies the damage by. */
-    static float divineGuard(EntityPlayer p, DamageSource s) {
-        float m = 1.0F;
-        if (Gear.wears(p, DivineSet.ARLEMITE) && (s.isProjectile() || "thrown".equals(s.damageType))) m *= ARLEMITE_SHOTS;
-        if (Gear.wears(p, DivineSet.RUPEE) && "mob".equals(s.damageType) && !s.isProjectile()) m *= RUPEE_MOBS;
-        if (Gear.wears(p, DivineSet.SANTA) && Realm.ICEIKA.is(p.worldObj)) m *= SANTA_ICEIKA;
-        for (Vethean v : Vethean.values()) if (v.guards(p, s)) m *= v.guard;
-        return m;
+    /** Adds {@link #EDEN_ORE_EXTRA} copies of the first drop (Divine reads it without a check: here no drop - nothing). */
+    static boolean edenDrops(List<ItemStack> drops) {
+        ItemStack first = drops.isEmpty() ? null : drops.get(0);
+        if (first == null) return false;
+        for (int i = 0; i < EDEN_ORE_EXTRA; i++) drops.add(first.copy());
+        return true;
     }
 }

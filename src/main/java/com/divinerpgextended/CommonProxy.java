@@ -14,6 +14,7 @@ import net.minecraftforge.oredict.RecipeSorter;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.item.ClockUpgradeRecipe;
 import com.divinerpgextended.item.ItemWandererClock;
+import com.divinerpgextended.perk.ArmorSets;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.GuiHandler;
@@ -233,6 +234,7 @@ public class CommonProxy {
         com.divinerpgextended.perk.ColorGear.setup();
         com.divinerpgextended.perk.MeleeRoles.setup();
         com.divinerpgextended.world.ForeignTweaks.apply(); // bedrock armor, Tinkers islands
+        ArmorSets.replaceDivine(); // DivineRPG's armor set handler off the bus, the add-on applies every set bonus
         // entrance to Vethea - the Nightmare Bed only with the Spirit of the Universe
         DreUtil.removeRecipes(net.divinerpg.utils.items.VetheaItems.nightmareBed);
         com.divinerpgextended.halite.HaliteRecipes.register();

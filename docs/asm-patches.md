@@ -32,6 +32,10 @@ denied when their destination is pinned or protected (`portal/TeleportGuard`); t
 add-on and Divine's own spend for it refused (through the arcana patch); the arcana potion is drinkable at a full bar and
 gives an effect (`magic/ArcanaRules`).
 
+DivineRPG's armor set handler (`EventArmorFullSet`) is taken off the Forge bus in postInit instead of being patched
+(`perk/ArmorSets.replaceDivine`, through the access transformer line on `EventBus.listeners`): `perk/ArmorSets` applies every
+full-set bonus (hurt, attack, jump, Eden ore drops), so Divine's shared-fields bug in that class no longer runs.
+
 ## DivineRPG bug fixes
 
 In this tree (branch `extended-for-rs` of https://github.com/Keeg4n/DivineRPG) DivineRPG 1.4.1.5 and the add-on are built into

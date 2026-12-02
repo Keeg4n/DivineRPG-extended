@@ -14,7 +14,7 @@ The admin's build also drops `UpdateChecker`, `DevHatEvent`, `EventClientLogin`,
 | 1.4.1.5 swaps the inventory into NBT on entering Vethea (VetheaSwapTransformer) | the swap is still there: `BlockNightmareBed` and `BlockVetheaPortal` still write `OverworldInv`/`VetheaInv` and clear the inventory; only the shared `persistantData` field of the bed became a local variable, and the bed got a light check message | still needed |
 | Bosses lack `IBossDisplayData` (BossStatusTransformer) | not fixed | still needed |
 | Infinite furnaces and hoppers (FurnaceTransformer) | `TileEntityInfiniteFurnace` identical to the original | still needed |
-| Armor set bonuses in shared static fields (ArmorSetTransformer) | `EventArmorFullSet` identical | still needed |
+| Armor set bonuses in shared static fields (ArmorSetTransformer) | `EventArmorFullSet` identical | not needed with the add-on: it takes `EventArmorFullSet` off the event bus and applies the set bonuses itself (`perk/ArmorSets`); still a bug of a build without it |
 | Storm Sword / Serenade lightning (LightningTransformer) | identical | still needed |
 | Ender Scepter, Teleportation Crystal through claims (TeleportTransformer) | identical | still needed |
 | Mob and boss sounds in the master category | `sounds.json` identical (190 master) | still needed |

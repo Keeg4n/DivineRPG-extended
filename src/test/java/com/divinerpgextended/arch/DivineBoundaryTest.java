@@ -13,6 +13,8 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.Test;
 
@@ -82,6 +84,14 @@ public class DivineBoundaryTest {
         "ArcanaTransformer: net.divinerpg.utils.events.ArcanaHelper", "ArcanaTransformer: net.divinerpg.utils.events.ClientTicker",
         "ArcanaTransformer: net.divinerpg.client.ArcanaRenderer", "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor");
 
+    /**
+     * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full
+     * names: the armor set handler (perk/ArmorSets).
+     */
+    static final List<String> DIVINE_HANDLERS_OFF = Arrays.asList("net.divinerpg.utils.events.EventArmorFullSet");
+
+    private static final Pattern OFF_FOREIGN = Pattern.compile("EventHub\\s*\\.\\s*offForeign\\s*\\(\\s*([\\w.]+?)\\s*\\.\\s*class\\b");
+
     /** The DivineRPG lines of the access transformer as they are now. */
     static List<String> divineAtLines() throws IOException {
         List<String> out = new ArrayList<String>();
@@ -103,6 +113,24 @@ public class DivineBoundaryTest {
             fail("The DivineRPG lines of " + AT + " changed: update DivineBoundaryTest.DIVINE_AT in the same commit (and run "
                 + "tools/divine_dev_jar.sh).\n  added: " + added + "\n  removed: " + removed);
         }
+    }
+
+    @Test
+    public void divineHandlersTakenOff() throws IOException {
+        List<String> now = new ArrayList<String>();
+        for (Source s : SourceTree.all()) {
+            Matcher m = OFF_FOREIGN.matcher(s.bare);
+            while (m.find()) {
+                String name = m.group(1);
+                if (name.indexOf('.') < 0) { // a simple name: its import
+                    Matcher imp = Pattern.compile("import\\s+([\\w.]+\\." + name + ")\\s*;").matcher(s.code);
+                    name = imp.find() ? imp.group(1) : s.className() + ": " + name;
+                }
+                if (name.startsWith("net.divinerpg.")) now.add(name);
+            }
+        }
+        assertEquals("the add-on takes DivineRPG handlers off the event bus: each one replaces Divine's own rules, a conscious edit of "
+            + "DivineBoundaryTest.DIVINE_HANDLERS_OFF", DIVINE_HANDLERS_OFF, now);
     }
 
     @Test

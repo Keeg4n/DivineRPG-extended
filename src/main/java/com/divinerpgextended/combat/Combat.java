@@ -94,13 +94,11 @@ public class Combat {
             AyeracoHorde::onAttack,
             Scythe::onAttack,
             ItemPetWhistle.Events::onHurt,
-            BossMinions::onAttack,
-            ArmorSets::liveAttack); // last: the hit is still live before Divine's set handler (NORMAL)
+            BossMinions::onAttack);
     }
 
-    @SubscribeEvent(receiveCanceled = true)
+    @SubscribeEvent
     public void attack(LivingAttackEvent e) {
-        ArmorSets.undoDivineAttack(e); // also sees cancelled hits: Divine's set refusals are taken back, ArmorSets decides below
         Steps.run(e,
             ArcaneSummons::onAttack,
             AnchorSummons::onAttack,
@@ -123,13 +121,11 @@ public class Combat {
     public void hurtHigh(LivingHurtEvent e) {
         Steps.run(e,
             ArcanaCombat::onHurtDealt,
-            MeleeRoles::onHurt,
-            ArmorSets::liveHurt); // last: the damage is still live before Divine's set handlers (NORMAL)
+            MeleeRoles::onHurt);
     }
 
-    @SubscribeEvent(receiveCanceled = true)
+    @SubscribeEvent
     public void hurt(LivingHurtEvent e) {
-        ArmorSets.undoDivineHurt(e); // also sees cancelled damage: Divine's set numbers are taken back, ArmorSets applies its own below
         Steps.run(e,
             EarlyWeapons::onHurt,
             AyeracoHorde::onHurt,

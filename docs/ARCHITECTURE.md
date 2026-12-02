@@ -57,7 +57,7 @@ is the listed exception).
 | `tick/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
 | `tick/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
 | `world/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
-| `world/PlayerActions` | PlayerInteract, AttackEntity, EntityInteract, BreakSpeed, BreakEvent, HarvestDrops, PlaceEvent, ItemPickup, PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 28 |
+| `world/PlayerActions` | PlayerInteract, AttackEntity, EntityInteract, LivingJump, BreakSpeed, BreakEvent, HarvestDrops, PlaceEvent, ItemPickup, PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 28 |
 | `world/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
 | `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunk | 9 |
 | `client/ClientTicks` | ClientTick | 1 |
@@ -165,6 +165,11 @@ sees Divine as a library and works through Forge events, the access transformer 
   `DivineBoundaryTest.DIVINE_AT`.
 - **The coremod.** No transformer touches a Divine class. A patch on Divine needs the owner's approval, a section in
   `docs/asm-patches.md` and its line in `DivineBoundaryTest` (which pins the transformer list and the Divine names in the patch code).
+- **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
+  twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
+  bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `perk/ArmorSets` applies
+  every full-set bonus. When it is not found, a warning is logged and the add-on's set steps stand down, so Divine's own numbers
+  apply and nothing counts twice. `DivineBoundaryTest.DIVINE_HANDLERS_OFF` lists the Divine handlers taken off.
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
   Iceika chunk providers do not post PopulateChunkEvent (Vethea and Mortum do), so population after them is an `IWorldGenerator`
   (`world/Generators`). Divine's bosses do not implement `IBossDisplayData`: `Boss.isBoss` also accepts `EntityDivineRPGBoss`.
