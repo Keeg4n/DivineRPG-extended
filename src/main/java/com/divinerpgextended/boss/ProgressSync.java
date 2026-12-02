@@ -33,6 +33,11 @@ public class ProgressSync {
         return p == com.divinerpgextended.DivineRPGExtended.proxy.clientPlayer() ? clientDream : -1;
     }
 
+    /** The client player's killed bosses as last sent ({@link BossProgress#mask} on the server). */
+    public static int clientMask() {
+        return clientMask;
+    }
+
     /** Whether the boss is killed - on the server from the player's data, on the client from the sent mask. */
     public static boolean has(EntityPlayer p, Boss b) {
         if (p.worldObj.isRemote) return (clientMask & b.bit()) != 0;

@@ -239,9 +239,19 @@ public class ProgressSpawns {
     static final int VETHEA_MORTUM = com.divinerpgextended.halite.RecipeTwilightSpirit.NEED;
 
     static int mortumBosses(EntityPlayer p) {
+        return mortumBosses(BossProgress.mask(p));
+    }
+
+    private static int mortumBosses(int mask) {
         int m = 0;
-        for (Boss b : MORTUM_SIX) if (BossProgress.has(p, b)) m++;
+        for (Boss b : MORTUM_SIX) if ((mask & b.bit()) != 0) m++;
         return m;
+    }
+
+    /** Vethea by the killed-boss mask: {@link #VETHEA_NEED} and {@link #VETHEA_MORTUM} different Mortum bosses. A mask, so the client can tell too. */
+    public static boolean vetheaOpen(int mask) {
+        for (Boss b : VETHEA_NEED) if ((mask & b.bit()) == 0) return false;
+        return mortumBosses(mask) >= VETHEA_MORTUM;
     }
 
     /**
@@ -257,10 +267,7 @@ public class ProgressSpawns {
             case APALACHIA: return BossProgress.has(p, Boss.CADILLION_WILDWOOD);
             case SKYTHERN: return BossProgress.has(p, Boss.CADILLION_APALACHIA);
             case MORTUM: return BossProgress.has(p, Boss.CADILLION_SKYTHERN);
-            case VETHEA: {
-                for (Boss b : VETHEA_NEED) if (!BossProgress.has(p, b)) return false;
-                return mortumBosses(p) >= VETHEA_MORTUM;
-            }
+            case VETHEA: return vetheaOpen(BossProgress.mask(p));
             default: return true;
         }
     }

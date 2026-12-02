@@ -20,6 +20,7 @@ import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.boss.Milestone;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.fishing.FishingEvents;
@@ -32,11 +33,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * 200 -> 400). The maximum works through {@link ArcanaReserve}.
  */
 public class Vatticus {
-
-    /** Progression steps in order: the first unkilled boss is the next step. */
-    private static final Boss[] STEPS = { Boss.CARCINUS, Boss.SNOW_GLACON, Boss.LICH_KING, Boss.ANCIENT_ENTITY, Boss.WATCHER,
-        Boss.CADILLION_EDEN, Boss.CADILLION_WILDWOOD, Boss.CADILLION_APALACHIA, Boss.CADILLION_SKYTHERN, Boss.TWILIGHT_DEMON,
-        Boss.KAROT };
 
     private static Object[][] task(int i) {
         switch (i) {
@@ -102,9 +98,10 @@ public class Vatticus {
         return true;
     }
 
+    /** The first milestone not passed; past Karot the hint ends (Vethea keeps its secrets). */
     private static String nextStep(EntityPlayer p) {
-        for (Boss b : STEPS) if (!BossProgress.has(p, b)) return b.name().toLowerCase();
-        return "end";
+        Milestone next = Milestone.next(BossProgress.mask(p));
+        return next == null || next.compareTo(Milestone.KAROT) > 0 ? "end" : next.boss.name().toLowerCase();
     }
 
     /** Side tip: a random one from what the player has not done yet. */

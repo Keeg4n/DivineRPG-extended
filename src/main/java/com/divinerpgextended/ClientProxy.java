@@ -64,7 +64,7 @@ public class ClientProxy extends CommonProxy {
         com.divinerpgextended.client.ClientRender render = new com.divinerpgextended.client.ClientRender(); // everything hooked into drawing, in order
         com.divinerpgextended.core.EventHub.forge(render);
         com.divinerpgextended.core.EventHub.fml(render); // the frame tick
-        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.AccessoryButton());
+        com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.ClientScreens()); // widgets in screens of others: inventory
         com.divinerpgextended.core.EventHub.forge(new com.divinerpgextended.client.Tooltips()); // every tooltip line, in order
         // DebugClient is on the buses only while the server has /dredebug on for this player (Debug.StateHandler)
         RenderingRegistry.registerEntityRenderingHandler(com.divinerpgextended.entity.EntityWanderer.class, new com.divinerpgextended.client.RenderWanderer());

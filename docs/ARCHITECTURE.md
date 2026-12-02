@@ -64,10 +64,10 @@ is the listed exception).
 | `client/ClientTicks` | ClientTick | 1 |
 | `client/ClientRender` | HUD overlay, player and living render Pre/Post and specials, armor model, world last, fog, RenderTick (FML), TextureStitch | 18 |
 | `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |
+| `client/ClientScreens` | GuiScreen InitGui Post, DrawScreen Pre and Post, ActionPerformed Pre: the widgets in the inventory model frame (`AccessoryButton`, `MilestoneBadge`) | 4 |
 
-That is 103 listeners. Ten more live outside the pipelines: `client/AccessoryButton` (4, inventory screen events),
-`client/HevSounds.Events` (3, sound, chat and client tick of the Half-Life easter egg), `client/MaulSwingClient` (2, mouse and
-keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+That is 107 listeners. Six more live outside the pipelines: `client/HevSounds.Events` (3, sound, chat and client tick of the
+Half-Life easter egg), `client/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
 `debug/` are on the buses only while someone has /dredebug on.
 
 Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register
@@ -104,7 +104,7 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 
 ### client, compat, asm, debug, nei
 
-- `client` - everything that exists only on the client: renderers, models, GUIs, HUDs, tooltip lines and the three client pipelines.
+- `client` - everything that exists only on the client: renderers, models, GUIs, HUDs, tooltip lines and the four client pipelines.
   Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
   client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
   client hooks, tooltip, model and particle helpers).

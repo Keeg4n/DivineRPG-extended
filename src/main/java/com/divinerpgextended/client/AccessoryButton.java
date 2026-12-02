@@ -1,5 +1,6 @@
 package com.divinerpgextended.client;
 
+import java.util.Collections;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -15,12 +16,10 @@ import org.lwjgl.opengl.GL11;
 import com.divinerpgextended.accessory.AccessoryMessages;
 import com.divinerpgextended.core.Net;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-
 /**
  * A small star button for the old accessory slots in the lower right corner of the frame with the player model (the regular inventory
  * and the inventory tab in creative). Visible only while something is left in the old slots
- * ({@link com.divinerpgextended.accessory.Accessories#clientLeftovers}).
+ * ({@link com.divinerpgextended.accessory.Accessories#clientLeftovers}). Steps of {@link ClientScreens}.
  */
 public class AccessoryButton {
 
@@ -55,13 +54,11 @@ public class AccessoryButton {
         }
     }
 
-    private StarButton button;
+    private static StarButton button;
 
-    @SubscribeEvent
     @SuppressWarnings("unchecked")
-    public void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
-        boolean inv = e.gui instanceof GuiInventory, creative = e.gui instanceof GuiContainerCreative;
-        if (!inv && !creative) return;
+    static void onInit(GuiScreenEvent.InitGuiEvent.Post e) {
+        if (!(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         button = new StarButton(0, 0);
         place(button, e.gui);
         e.buttonList.add(button);
@@ -90,31 +87,21 @@ public class AccessoryButton {
         }
     }
 
-    @SubscribeEvent
-    public void onDrawPre(GuiScreenEvent.DrawScreenEvent.Pre e) {
+    static void onDrawPre(GuiScreenEvent.DrawScreenEvent.Pre e) {
         if (button != null && (e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) place(button, e.gui);
     }
 
-    @SubscribeEvent
-    public void onAction(GuiScreenEvent.ActionPerformedEvent.Pre e) {
+    static void onAction(GuiScreenEvent.ActionPerformedEvent.Pre e) {
         if (e.button.id != ID || !(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         Net.CH.sendToServer(new AccessoryMessages.Open());
         e.setCanceled(true);
     }
 
     /** The "Accessories" tooltip on hover. */
-    @SubscribeEvent
-    public void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
+    static void onDraw(GuiScreenEvent.DrawScreenEvent.Post e) {
         if (button == null || !button.visible || !(e.gui instanceof GuiInventory || e.gui instanceof GuiContainerCreative)) return;
         if (e.mouseX < button.xPosition || e.mouseY < button.yPosition || e.mouseX >= button.xPosition + SIZE
             || e.mouseY >= button.yPosition + SIZE) return;
-        String text = StatCollector.translateToLocal("dre.accessories.title");
-        Minecraft mc = Minecraft.getMinecraft();
-        int x = e.mouseX + 12, y = e.mouseY - 12, tw = mc.fontRenderer.getStringWidth(text);
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
-        Gui.drawRect(x - 3, y - 3, x + tw + 3, y + 11, 0xF0100010);
-        Gui.drawRect(x - 3, y - 3, x + tw + 3, y - 2, 0x505000FF);
-        mc.fontRenderer.drawStringWithShadow(text, x, y, 0xFFFFFF);
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        HoverBox.draw(Collections.singletonList(StatCollector.translateToLocal("dre.accessories.title")), e.mouseX, e.mouseY, e.gui);
     }
 }

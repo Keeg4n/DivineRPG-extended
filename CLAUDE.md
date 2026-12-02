@@ -10,7 +10,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
   attackEntityFrom, addInformation, their renderer).
 - A rule over a class of DivineRPG, vanilla or another mod is a static step `Feature.onX(Event)` in the feature's class, listed in a
   rule pipeline: combat/Combat, tick/Ticks, tick/LivingTicks, world/EntityRules, world/PlayerActions, world/PlayerSessions,
-  world/WorldRules, client/ClientTicks, client/ClientRender, client/Tooltips. Put the line where it belongs in the order.
+  world/WorldRules, client/ClientTicks, client/ClientRender, client/Tooltips, client/ClientScreens. Put the line where it belongs in
+  the order.
 - One @SubscribeEvent per event type and priority, in the pipeline. Steps of a cancellable event go through `Steps.run`.
 - Add a new @SubscribeEvent only when no listener exists for that event type and priority, and give the reason in the commit
   message: the server admin counts the listeners. MetricsRatchetTest pins the count; raise it in the same commit.
