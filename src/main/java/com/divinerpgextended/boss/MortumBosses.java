@@ -99,7 +99,7 @@ public class MortumBosses {
 
     // ---------------- steps of the rule listeners
 
-    /** The server turns of the Demon and Karot (a step of LivingTicks; it runs before Divine's own onLivingUpdate, as the turns did from inside it). */
+    /** The server turns of the Demon and Karot (a step of LivingTicks; it runs before Divine's own onLivingUpdate). */
     public static void onUpdate(LivingUpdateEvent e) {
         if (e.entityLiving instanceof EntityTwilightDemon) demonTurn((EntityTwilightDemon) e.entityLiving);
         else if (e.entityLiving instanceof EntityKarot) karotTurn((EntityKarot) e.entityLiving);

@@ -1,6 +1,6 @@
 # DivineRPG Extended
 
-An add-on for [DivineRPG](https://modrinth.com/mod/divinerpg) 1.4.2.3 for Minecraft 1.7.10 (Forge 10.13.4.1614). It turns DivineRPG into a connected RPG progression: dimensions open in order, one armor set grows with you through the whole game, and bosses unlock abilities and new merchants.
+An add-on for [DivineRPG](https://modrinth.com/mod/divinerpg) 1.4.1.5 for Minecraft 1.7.10 (Forge 10.13.4.1614). It turns DivineRPG into a connected RPG progression: dimensions open in order, one armor set grows with you through the whole game, and bosses unlock abilities and new merchants.
 
 ## Features
 
@@ -15,30 +15,47 @@ An add-on for [DivineRPG](https://modrinth.com/mod/divinerpg) 1.4.2.3 for Minecr
 
 ## Installation
 
-Put DivineRPG 1.4.2.3 into the `mods` folder next to the add-on (DivineRPG 1.4.1.5 is supported as well). NEI is optional.
+Put the add-on into the `mods` folder next to DivineRPG 1.4.1.5: the plain release or a build with fixes (below). The add-on
+does not change the DivineRPG jar. NEI is optional.
 
-The DivineRPG config must have `Vethea Inventory = false`.
+DivineRPG bug fixes are not part of the add-on: they are commits of the `redserver-fixes` branch of
+[Keeg4n/DivineRPG](https://github.com/Keeg4n/DivineRPG/tree/redserver-fixes), described one by one in `FIXES-REDSERVER.md` there;
+a server may build DivineRPG 1.4.1.5 with any of them. At startup the add-on logs what the installed DivineRPG does itself (the line
+"DivineRPG: bosses are IBossDisplayData: ...").
+
+A DivineRPG build with those fixes has two settings in `config/DivineRPG.cfg` that the add-on asks to turn off; while one is on, the
+server log names the exact line to change:
+
+- `B:"Enable Vethea-exclusive inventory system"=false` in the `vethea inventory` section: otherwise DivineRPG swaps the inventory at
+  the Nightmare Bed and the Vethea portal (asked while the add-on's Vethea nightmare is on, `vetheaNightmare` in its config);
+- `B:"Require Band of Heiva Hunting to hurt L Heiva"=false` in the `vethea mobs` section: the add-on's Vethea rules expect L'Heiva to
+  be beaten without the Band of Heiva Hunting.
+
+Plain DivineRPG 1.4.1.5 has neither setting: it always swaps the Vethea inventory and always needs the belt for L'Heiva, and the
+add-on only notes that in the log.
 
 ## Building
 
 Requires JDK 8.
 
 1. Put into `libs/` (they are not in the repository - these are other authors' mods):
-   - `DivineRPG-1.4.2.3.jar`
-   - `NotEnoughItems-2.8.160-GTNH.jar`
-   - `CodeChickenCore-1.4.22.jar`
+   - `DivineRPG-1.4.1.5-dev.jar` - built by `tools/divine_dev_jar.sh [DivineRPG clone, default ~/mc/divinerpg]` from a clone of
+     Keeg4n/DivineRPG (with its Gradle wrapper jar): clean DivineRPG 1.4.1.5 (commit 56bf38b55) compiled with the
+     DivineRPG lines of the add-on's access transformer applied, so the add-on compiles against the members it sees in game. Run it
+     again after changing those lines;
+   - `NotEnoughItems-2.8.160-GTNH.jar`, `CodeChickenCore-1.4.22.jar`, `Thaumcraft-1.7.10-4.2.3.5.jar` (to compile the integrations).
 2. Run `./gradlew build`. The jar appears in `build/libs/`.
-
-DivineRPG with the bug fixes made in its own source (instead of the add-on's load-time patches) is in the `fixes` branch of
-[Keeg4n/DivineRPG](https://github.com/Keeg4n/DivineRPG/tree/fixes); with it the add-on does not patch those bugs again. See
-`docs/asm-patches.md`.
 
 ## Tests
 
 - Unit tests (`src/test`, JUnit 4) run without the game: `./gradlew test`, also part of `./gradlew build`.
 - `TransformerTargetsTest` runs every coremod patch over the real mod jars and fails when a target no longer matches
   (a rebuilt DivineRPG, a new version of another mod). It checks the jars of `-PtestJars=<jars or folders>` (separated by the
-  path separator; by default `libs`), for example the mods folder of the modpack client.
+  path separator; by default `libs`), for example the mods folder of the modpack. Every jar with DivineRPG classes is checked as a
+  DivineRPG of its own: both DivineRPG patches must apply and every DivineRPG line of the access transformer must name a member it
+  has. To check both DivineRPG builds, pass a folder with each: the modpack's mods folder (plain DivineRPG 1.4.1.5) and a folder with
+  the jar built from the `redserver-fixes` branch (`./gradlew build` there):
+  `./gradlew build -PtestJars=<modpack>/mods:<folder with the fixes build>`.
 
 ## Versions
 

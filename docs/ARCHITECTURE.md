@@ -5,7 +5,7 @@ server admin's build of 1.4.1.5, which the add-on never changes). The jar holds:
 
 - the mod `divinerpgextended` (`DivineRPGExtended`, `dependencies = "required-after:divinerpg"`);
 - a coremod, `asm/DreCorePlugin` (manifest `FMLCorePlugin`, `FMLCorePluginContainsFMLMod`), with bytecode patches on Minecraft, Forge
-  and other mods of the modpack - none on DivineRPG;
+  and other mods of the modpack, and two on DivineRPG that the server admin approved (the arcana bar, the goggles interfaces);
 - an access transformer, `META-INF/divinerpgextended_at.cfg` (manifest `FMLAT`), for vanilla, Forge and DivineRPG members.
 
 Everything below is about `src/main/java/com/divinerpgextended`. The short rules for whoever writes code here are in
@@ -57,16 +57,16 @@ is the listed exception).
 | `tick/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
 | `tick/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
 | `world/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
-| `world/PlayerActions` | PlayerInteract, AttackEntity, EntityInteract, LivingJump, BreakSpeed, BreakEvent, HarvestDrops, PlaceEvent, ItemPickup, PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 28 |
+| `world/PlayerActions` | PlayerInteract (HIGH, NORMAL, LOWEST), AttackEntity (HIGHEST, LOWEST), EntityInteract (HIGHEST, HIGH, LOWEST), LivingJump, BreakSpeed (HIGH, NORMAL), BreakEvent (HIGH, NORMAL, LOWEST), HarvestDrops (NORMAL, LOWEST), PlaceEvent (HIGH, NORMAL), ItemPickup (NORMAL, LOW), PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 30 |
 | `world/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
-| `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunk | 9 |
+| `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play, PopulateChunkEvent Pre/Post; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunkEvent.Populate, DecorateBiomeEvent.Decorate | 12 |
 | `client/ClientTicks` | ClientTick | 1 |
 | `client/ClientRender` | HUD overlay, player and living render Pre/Post and specials, armor model, world last, fog, RenderTick (FML), TextureStitch | 18 |
 | `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |
 
-That is 98 listeners. Ten more live outside the pipelines: `client/AccessoryButton` (4, inventory screen events),
+That is 103 listeners. Ten more live outside the pipelines: `client/AccessoryButton` (4, inventory screen events),
 `client/HevSounds.Events` (3, sound, chat and client tick of the Half-Life easter egg), `client/MaulSwingClient` (2, mouse and
-keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 108 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
 `debug/` are on the buses only while someone has /dredebug on.
 
 Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register
@@ -110,7 +110,7 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 - `compat` - other mods and server plugins the add-on never links against: `Bukkit` (claims, PvP flag, teleports on a hybrid
   server), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `DivineFeatures` - what the admin's DivineRPG
   build does itself (see below). Uses only core (and the mod's logger, a listed exception).
-- `asm` - the coremod: `DreCorePlugin` lists 14 transformers (8 on Minecraft and Forge, 6 on other mods), `asm/hooks` holds the
+- `asm` - the coremod: `DreCorePlugin` lists 16 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG), `asm/hooks` holds the
   static methods the patched code calls, `Dump` writes the changed classes with `-Ddre.asm.dump=true`. `docs/asm-patches.md`
   describes each patch; `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar
   with DivineRPG classes (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply
@@ -163,17 +163,24 @@ sees Divine as a library and works through Forge events, the access transformer 
   uses, delay, soundName), arrow and projectile state it reads (`EntityDivineArrow`, `EntityHeatSeekingProjectile`,
   `EntityShooterBullet`), the armor it rebalances (`ItemDivineArmor` - `world/ForeignTweaks` makes Bedrock armor unbreakable and
   sets `fullReduction` and `damageReduction` of the Skeleman, Jack O'Man and Wither Reaper sets from `Config`), the arcana owner
-  (`ArcanaHelper.player`) and the infusion recipes it lists. A new line also needs the dev jar rebuilt and a line in
-  `DivineBoundaryTest.DIVINE_AT`.
-- **The coremod.** No transformer touches a Divine class. A patch on Divine needs the owner's approval, a section in
-  `docs/asm-patches.md` and its line in `DivineBoundaryTest` (which pins the transformer list and the Divine names in the patch code).
+  (`ArcanaHelper.player`), the infusion recipes it lists, the counters of Divine bosses whose AI it holds (King of Scorchers, Hive
+  Queen, Ayeraco), the weapon settings of the item actions it performs itself (shooters, bows, La Vekor, throwables, the arcana
+  potion), Divine's portal (`BlockModPortal` dimension and frame), the Wraith's lifetime (`EntityWraith.age`, the add-on's ghost
+  summon), the Dream Pie's tooltip number (`ItemVetheanFood.food`) and, on the client, parts of Divine models it draws (the Ancient
+  Golem's knocked-off limbs, the boss crowns). Model parts are package-private in Divine: `tools/divine_dev_jar.sh` handles those
+  too. A Divine field that shadows a Minecraft field is named by its SRG name of Divine's release jar (`EntityDivineArrow`). A new
+  line also needs the dev jar rebuilt and a line in `DivineBoundaryTest.DIVINE_AT`.
+- **The coremod.** Two transformers touch Divine classes, approved by the owner: `ArcanaTransformer` (the arcana bar above 200 and
+  spending by the add-on's rules) and `GogglesTransformer` (Thaumcraft interfaces on `ItemDivineArmor`). A new patch on Divine needs
+  the owner's approval, a section in `docs/asm-patches.md` and its line in `DivineBoundaryTest` (which pins the transformer list and
+  the Divine names in the patch code).
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
   bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `perk/ArmorSets` applies
   every full-set bonus. When it is not found, a warning is logged and the add-on's set steps stand down, so Divine's own numbers
   apply and nothing counts twice. `DivineBoundaryTest.DIVINE_HANDLERS_OFF` lists the Divine handlers taken off.
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
-  Iceika chunk providers do not post PopulateChunkEvent (Vethea and Mortum do), so population after them is an `IWorldGenerator`
+  Iceika chunk providers do not post PopulateChunkEvent (Mortum posts Pre and Post, Vethea only Post), so population after them is an `IWorldGenerator`
   (`world/Generators`). Divine's bosses do not implement `IBossDisplayData`: `Boss.isBoss` also accepts `EntityDivineRPGBoss`.
 - **Divine builds with fixes.** The admin may take any subset of the fixes of Keeg4n/DivineRPG redserver-fixes (FIXES-REDSERVER.md
   there). `compat/DivineFeatures` finds in postInit, without reflection, what his build does itself and logs it as one line ("DivineRPG:
@@ -186,9 +193,9 @@ sees Divine as a library and works through Forge events, the access transformer 
   Divine entity's update (cancelling LivingUpdateEvent) only when no other way exists.
 - **Divine bugs** are not fixed by the add-on; they are listed for the admin (`docs/redserver-magic-divine.md` compares his build
   with our fixes).
-- **Old reflection into Divine**, to move to AT lines when touched: `EntityArcaneWraith` (`EntityWraith.age`),
-  `RenderAncientGolem` (parts of `ModelTwilightGolem`), `TwilightCrafts` (`BlockModPortal.blockFrame`), `perk/Ammo`
-  (`ItemModBow.arrow`, `ItemProjectileShooter.ammo`), `DreamPie` (Divine's own `food` field).
+- **No reflection into Divine members.** What stays reflective only looks at public things: `arcana/WeaponOrigin` and
+  `vethea/Nightmare` list the public static item fields of Divine's item holders (`VanillaItemsWeapons`, `VetheaItems` and others),
+  `vethea/NightmareHands` asks which methods an item class overrides.
 
 ## Saved data
 

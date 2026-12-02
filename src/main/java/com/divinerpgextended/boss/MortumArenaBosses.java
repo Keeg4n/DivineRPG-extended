@@ -135,8 +135,8 @@ public class MortumArenaBosses {
     }
 
     /**
-     * The arena bosses' turns (a step of LivingTicks, on the server; it runs before Divine's own onLivingUpdate of the boss, as the turns
-     * did from inside it): the twins' duel, the archer's volleys and rains, the Soul Fiend's graves, Vamacheron's charge.
+     * The arena bosses' turns (a step of LivingTicks, on the server; it runs before Divine's own onLivingUpdate of the boss): the twins'
+     * duel, the archer's volleys and rains, the Soul Fiend's graves, Vamacheron's charge.
      */
     public static void onUpdate(LivingUpdateEvent e) {
         EntityLivingBase m = e.entityLiving;

@@ -129,8 +129,8 @@ public class WatcherHunt {
     static final int HOLD_COURSE = 10, HOLD_SHOT = -40;
 
     /**
-     * The Watcher's turn (a step of LivingTicks, on the server; it runs before Divine's onLivingUpdate of the tick, as it did from its
-     * start): in his lair he flies and shoots by {@link #act}, and Divine's own drift (the waypoint course) and shot never come due.
+     * The Watcher's turn (a step of LivingTicks, on the server; it runs before Divine's onLivingUpdate of the tick): in his lair he flies
+     * and shoots by {@link #act}, and Divine's own drift (the waypoint course) and shot never come due.
      * Divine's AI nudge toward its spawn point stays, as it did.
      */
     public static void onUpdate(LivingUpdateEvent e) {
@@ -148,12 +148,12 @@ public class WatcherHunt {
             && roaring((EntityTheWatcher) e.entityLiving)) e.setCanceled(true);
     }
 
-    /** The Watcher in his lair (on the server): his own flight and shot from Divine are disabled. */
+    /** The Watcher in his lair (on the server): Divine's own flight and shot are held there ({@link #onUpdate}). */
     public static boolean lair(EntityTheWatcher w) {
         return !w.worldObj.isRemote && inVault(w);
     }
 
-    /** The Watcher's turn (instead of his turn from Divine); false - not in a lair, behaves as in Divine. */
+    /** The Watcher's flight and shot in his lair, in place of Divine's; false - not in a lair, behaves as in Divine. */
     public static boolean act(EntityTheWatcher w) {
         if (w.worldObj.isRemote) return false;
         int[] c = vault(w.worldObj, w.posX, w.posY + w.height / 2, w.posZ);

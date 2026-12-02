@@ -18,8 +18,8 @@ import org.objectweb.asm.tree.MethodNode;
 
 /**
  * Loaded ammo inside the weapon ({@link com.divinerpgextended.perk.Ammo}) for the vanilla bow: its "is there ammo" and "consume ammo"
- * inventory calls go through {@link AmmoHooks}. DivineRPG's shooters call Ammo themselves. The bow arrives here with game names
- * (yx.b/yx.a with descriptor (Ladb;)Z).
+ * inventory calls go through {@link AmmoHooks}. DivineRPG's shooters and bows get loaded ammo through events
+ * ({@link com.divinerpgextended.perk.AmmoShots}). The bow arrives here with game names (yx.b/yx.a with descriptor (Ladb;)Z).
  */
 public class AmmoTransformer implements IClassTransformer, Opcodes {
 

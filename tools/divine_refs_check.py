@@ -1,5 +1,5 @@
 """Checking the addon against DivineRPG: all bytecode references to net/divinerpg classes, fields and methods must be present in the target Divine jar
-(the addon is built against 1.4.2.3, but people also play on 1.4.1.5 - there a missing field crashes the game when the class loads).
+(the addon is built against the 1.4.1.5 dev jar, servers run their own DivineRPG builds - a missing member crashes the game when the class loads).
 Run: python3 divine_refs_check.py <addon jar> <Divine jar> [Minecraft/Forge jar ...]. The Minecraft/Forge jars are needed for
 inherited members (Forge SRG jar and forgeSrc: the first has SRG names, the second has methods added by Forge such as getEntityData).
 Reflection (getField by name) is not checked - it is soft anyway. Exit code 1 means there are gaps."""

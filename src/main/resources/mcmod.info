@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "divinerpgextended",
 		"name": "DivineRPG Extended",
-		"description": "Unofficial add-on for DivineRPG 1.4.2.3: a connected RPG progression - worlds open in order, one Wanderer armor grows with you through the whole game, bosses unlock perks, traders and new mechanics.",
+		"description": "Unofficial add-on for DivineRPG 1.4.1.5:a connected RPG progression - worlds open in order, one Wanderer armor grows with you through the whole game, bosses unlock perks, traders and new mechanics.",
 		"version": "${version}",
 		"mcversion": "${mcversion}",
 		"url": "https://github.com/Keeg4n/DivineRPG-extended",

@@ -242,7 +242,10 @@ public final class ArcanaRules {
 
     static final String POTION_OWNER = "ItemArcanaPotion";
 
-    /** Instant arcana from Divine's code: for potions - the "Arcana Regeneration" effect, the rest as before. */
+    /**
+     * Arcana given to the bar ({@link #onPotionDrunk} passes Divine's potion amount): for an arcana potion the "Arcana Regeneration" effect
+     * instead, other owners get Divine's instant arcana.
+     */
     public static void forceRegen(ArcanaHelper h, float amount, String owner) {
         if (h == null) return;
         EntityPlayer p = player(h);
