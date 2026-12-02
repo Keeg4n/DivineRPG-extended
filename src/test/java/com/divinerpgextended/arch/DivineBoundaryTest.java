@@ -96,7 +96,8 @@ public class DivineBoundaryTest {
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
         "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
-        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer", "VetheaGenTransformer", "VetheaSwapTransformer");
+        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer", "VetheaGenTransformer", "VetheaSwapTransformer",
+        "LheivaTransformer");
 
     /**
      * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
@@ -108,6 +109,7 @@ public class DivineBoundaryTest {
         "BossStatusTransformer: net.divinerpg.entities.base.EntityDivineRPGBoss",
         "FurnaceTransformer: net.divinerpg.blocks.base.tileentity.TileEntityInfiniteFurnace",
         "GogglesTransformer: net.divinerpg.items.base.ItemDivineArmor",
+        "LheivaTransformer: net.divinerpg.entities.vethea.EntityLheiva",
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.eden.ChunkProviderEden",
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood",
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",

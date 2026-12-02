@@ -448,6 +448,10 @@ public class TransformerTargetsTest {
             MethodNode m = Bridge.method(n, entry.substring(0, entry.indexOf(' ')));
             return VetheaSwapTransformer.swapCalls(m).isEmpty() || readsSetting(m);
         }
+        if ("LheivaTransformer".equals(bridge)) {
+            MethodNode m = Bridge.method(n, LheivaTransformer.HURT);
+            return LheivaTransformer.beltChecks(m).isEmpty() || readsSetting(m);
+        }
         throw new IllegalArgumentException("no fix check for the bridge " + bridge);
     }
 
