@@ -15,6 +15,7 @@ import com.divinerpgextended.boss.AltarGuard;
 import com.divinerpgextended.boss.ArenaCalm;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.boss.KingRace;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
@@ -69,6 +70,7 @@ public class EntityRules {
         Steps.run(e,
             MortumArenaBosses::onJoin, // Divine projectiles and spawns that the add-on's boss fights replace never join
             MortumBosses::onJoin,
+            KingRace::onJoin,
             ArcanaCombat::onJoin,
             ArrowCleanup::onJoin,
             EarlyWeapons::onJoin,

@@ -12,6 +12,7 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.boss.KingRace;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
@@ -69,6 +70,7 @@ public class LivingTicks {
         if (Steps.live(e) && divineBoss) ArcanePhases.onUpdate(e);
         if (Steps.live(e) && divineBoss) HiveSwarm.onUpdate(e);
         if (Steps.live(e) && divineBoss) LunaFight.onUpdate(e);
+        if (Steps.live(e) && divineBoss) KingRace.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }

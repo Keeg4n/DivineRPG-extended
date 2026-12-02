@@ -9,13 +9,18 @@ import java.util.WeakHashMap;
 import net.divinerpg.entities.vanilla.EntityKingOfScorchers;
 import net.divinerpg.entities.vanilla.EntityScorcher;
 import net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersMeteor;
+import net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersShot;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.item.Item;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.world.ScorcherPit;
@@ -24,8 +29,9 @@ import com.divinerpgextended.world.WorldGenOuterLairs;
 
 
 /**
- * The King of Scorchers' race in his chamber ({@link ScorcherPit}); each king owns one ({@link EntityKingOfScorchers#race}) and runs
- * {@link #turn} instead of Divine's attacks while he is in such a chamber. Elsewhere he fights as in Divine.
+ * The King of Scorchers' race in his chamber ({@link ScorcherPit}); each king owns one ({@link #of}) and runs {@link #turn} instead of
+ * Divine's attacks while he is in such a chamber ({@link #onUpdate}): Divine's meteor volley is held back through its counter, Divine's
+ * shot every 15 ticks does not join the world ({@link #onJoin}). Elsewhere he fights as in Divine.
  * <ul>
  * <li>Laps along the markings (radius {@link #LAP_R}) at high speed. A fire trail ({@link #TRAIL_LIFE} ticks) follows him:
  * standing in it means fire. If he hits a fighter - a ram with knockback and ignition. While running he shoots fire and every {@link #METEORS_EVERY}
@@ -52,6 +58,10 @@ public class KingRace {
     private int mode = RACE, timer, fireball, meteors = 120, scorchers = 200;
     private double angle, travelled, cutX, cutZ;
     private boolean init;
+    /** He raced on his last turn: he is in a chamber of the new kind. */
+    private boolean racing;
+    /** The race's own shot is being fired (Divine's shot of a racing King is dropped, this one is not). */
+    private static boolean ownShot;
     private final List<double[]> trail = new ArrayList<double[]>(); // x, z, fade tick
     private final Map<Entity, Long> rammed = new WeakHashMap<Entity, Long>();
     private final List<Entity> minions = new ArrayList<Entity>();
@@ -87,6 +97,7 @@ public class KingRace {
     /** A server tick of his AI: true - he is in a chamber of the new kind and races; false - Divine's attacks. */
     public boolean turn() {
         int[] c = pit(king.worldObj, king.posX, king.posY + 1, king.posZ);
+        racing = c != null;
         if (c == null) return false;
         race(c[0] + 0.5, c[2] + 0.5);
         return true;
@@ -154,7 +165,12 @@ public class KingRace {
         ram(now);
         if (--fireball <= 0) {
             fireball = low ? FIREBALL_EVERY * 2 / 3 : FIREBALL_EVERY;
-            king.attackEntityWithRangedAttack(t);
+            ownShot = true;
+            try {
+                king.attackEntityWithRangedAttack(t);
+            } finally {
+                ownShot = false;
+            }
         }
         if (--meteors <= 0) {
             meteors = METEORS_EVERY;
@@ -164,6 +180,25 @@ public class KingRace {
             scorchers = SCORCHERS_EVERY;
             spawnScorchers(2);
         }
+    }
+
+    /**
+     * The King's turn (a step of LivingTicks, on the server, before Divine's AI of this tick; as Divine's updateAITasks, not while he dies).
+     * In a chamber of the new kind he races, and Divine's meteor volley stays at rest: its counter (special) is zero at every turn, and Divine
+     * arms it only at zero every 250 ticks, then drops the first meteors five ticks later.
+     */
+    public static void onUpdate(LivingUpdateEvent e) {
+        if (!(e.entityLiving instanceof EntityKingOfScorchers) || e.entityLiving.getHealth() <= 0) return;
+        EntityKingOfScorchers k = (EntityKingOfScorchers) e.entityLiving;
+        if (of(k).turn()) k.special = 0;
+    }
+
+    /** Divine's own shot of a racing King (every 15 ticks from its AI) does not join the world: he shoots by the race (a step of EntityRules). */
+    public static void onJoin(EntityJoinWorldEvent e) {
+        if (e.world.isRemote || ownShot || !(e.entity instanceof EntityKingOfScorchersShot)) return;
+        EntityLivingBase k = ((EntityThrowable) e.entity).getThrower();
+        KingRace r = k instanceof EntityKingOfScorchers ? RACES.get(k) : null;
+        if (r != null && r.racing) e.setCanceled(true);
     }
 
     private static double wrap(double a) {
