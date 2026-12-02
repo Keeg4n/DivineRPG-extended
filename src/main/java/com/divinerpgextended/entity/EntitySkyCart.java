@@ -11,6 +11,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.divinerpgextended.block.BlockSkyRail;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.block.SkyTrack;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
@@ -344,7 +345,7 @@ public class EntitySkyCart extends Entity {
     public void applyEntityCollision(net.minecraft.entity.Entity e) {
         if (worldObj.isRemote || e == riddenByEntity || e.ridingEntity == this || riddenByEntity instanceof EntityPlayer) return;
         if (e instanceof net.minecraft.entity.EntityLivingBase && !(e instanceof EntityPlayer) && !(e instanceof net.minecraft.entity.monster.EntityIronGolem)
-            && !(e instanceof net.minecraft.entity.boss.IBossDisplayData) && riddenByEntity == null && e.ridingEntity == null && momentum > 0.05) {
+            && !Boss.isBoss(e) && riddenByEntity == null && e.ridingEntity == null && momentum > 0.05) {
             e.mountEntity(this);
             return;
         }

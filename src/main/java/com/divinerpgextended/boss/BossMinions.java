@@ -56,14 +56,14 @@ public class BossMinions {
 
     public static void onTurn(LivingEvent.LivingUpdateEvent e) {
         EntityLivingBase b = e.entityLiving;
-        turn = !b.worldObj.isRemote && b instanceof net.minecraft.entity.boss.IBossDisplayData && b.getHealth() > 0
+        turn = !b.worldObj.isRemote && Boss.isBoss(b) && b.getHealth() > 0
             && b.getClass().getName().startsWith("net.divinerpg.") ? b : null;
     }
 
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
         EntityLivingBase b = turn;
         if (b == null || e.world.isRemote || b.worldObj != e.world || !(e.entity instanceof EntityLiving) || e.entity == b
-            || e.entity instanceof net.minecraft.entity.boss.IBossDisplayData || e.entity instanceof net.minecraft.entity.player.EntityPlayer
+            || Boss.isBoss(e.entity) || e.entity instanceof net.minecraft.entity.player.EntityPlayer
             || isMinion(e.entity) || b.getHealth() <= 0 || e.entity.getDistanceSqToEntity(b) > 32 * 32) return;
         for (StackTraceElement f : new Throwable().getStackTrace()) // a spawner near the arena is not a minion
             if (f.getClassName().contains("MobSpawnerBaseLogic") || f.getClassName().contains("TileEntityMobSpawner")) return;

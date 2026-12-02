@@ -156,7 +156,7 @@ public class TorchWards {
 
     public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
         if (e.world.isRemote || !(e.entityLiving instanceof IMob) || !e.entityLiving.getClass().getName().startsWith("net.divinerpg.")
-            || e.entityLiving instanceof net.minecraft.entity.boss.IBossDisplayData) return;
+            || Boss.isBoss(e.entityLiving)) return;
         if (warded(e.world, e.entityLiving, MathHelper.floor_double(e.x), MathHelper.floor_double(e.y), MathHelper.floor_double(e.z)))
             e.setResult(Event.Result.DENY);
     }
