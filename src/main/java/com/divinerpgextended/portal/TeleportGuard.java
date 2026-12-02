@@ -1,12 +1,24 @@
 package com.divinerpgextended.portal;
 
+import net.divinerpg.items.arcana.ItemEnderScepter;
+import net.divinerpg.items.vanilla.ItemTeleportationCrystal;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import org.apache.logging.log4j.LogManager;
 
 import com.divinerpgextended.compat.Bukkit;
+import com.divinerpgextended.perk.EnderGear;
+
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Fast player teleports (the Ender armor's void step and rescue, the Ender scepter, the teleportation crystal) ask the server for permission:
@@ -54,10 +66,52 @@ public final class TeleportGuard {
      */
     public static boolean itemTeleport(EntityPlayer p, double x, double y, double z) {
         if (p.worldObj.isRemote) return true;
-        if (com.divinerpgextended.perk.EnderGear.pinned(p)) {
+        if (EnderGear.pinned(p)) {
             p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
             return false;
         }
         return check(p, x, y, z);
+    }
+
+    /**
+     * Right click into the air with the Ender Scepter or the Teleportation Crystal (server): their destination, found as Divine finds it,
+     * is checked by {@link #itemTeleport}; a refusal denies Divine's use - no teleport, no arcana spent, no charge used.
+     */
+    public static void onItemUse(PlayerInteractEvent e) {
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_AIR || e.world.isRemote || e.useItem == Event.Result.DENY) return;
+        EntityPlayer p = e.entityPlayer;
+        ItemStack s = p.getHeldItem();
+        Item i = s == null ? null : s.getItem();
+        double[] to = i instanceof ItemEnderScepter ? scepterTarget(p) : i instanceof ItemTeleportationCrystal ? crystalTarget(p) : null;
+        if (to != null && !itemTeleport(p, to[0], to[1], to[2])) e.useItem = Event.Result.DENY;
+    }
+
+    /** Where ItemEnderScepter.onItemRightClick puts the player: the block face looked at within 50 blocks (null - none). */
+    static double[] scepterTarget(EntityPlayer p) {
+        Vec3 from = Vec3.createVectorHelper(p.posX, p.posY + 1.62D - (double) p.yOffset, p.posZ);
+        float cy = MathHelper.cos(-p.rotationYaw * 0.01745329F - (float) Math.PI), sy = MathHelper.sin(-p.rotationYaw * 0.01745329F - (float) Math.PI);
+        float cp = -MathHelper.cos(-p.rotationPitch * 0.01745329F), sp = MathHelper.sin(-p.rotationPitch * 0.01745329F);
+        double reach = 50.0D;
+        MovingObjectPosition hit = p.worldObj.rayTraceBlocks(from, from.addVector((double) (sy * cp) * reach, (double) sp * reach, (double) (cy * cp) * reach));
+        if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return null;
+        int x = hit.blockX, y = hit.blockY, z = hit.blockZ;
+        switch (hit.sideHit) {
+            case 0: y--; break;
+            case 1: y++; break;
+            case 2: z--; break;
+            case 3: z++; break;
+            case 4: x--; break;
+            case 5: x++; break;
+            default:
+        }
+        return new double[] { x + 0.5D, y, z + 0.5D };
+    }
+
+    /** Where ItemTeleportationCrystal takes the player: the bed, otherwise the Overworld spawn (null - Divine does nothing). */
+    static double[] crystalTarget(EntityPlayer p) {
+        if (!(p instanceof EntityPlayerMP) || p.isRiding()) return null;
+        ChunkCoordinates to = p.getBedLocation(0);
+        if (to == null) to = ((EntityPlayerMP) p).mcServer.worldServerForDimension(0).getSpawnPoint();
+        return new double[] { to.posX + 0.5D, to.posY, to.posZ + 0.5D };
     }
 }
