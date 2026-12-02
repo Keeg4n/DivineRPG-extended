@@ -57,6 +57,7 @@ import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.NightmareHands;
 import com.divinerpgextended.vethea.VetheaFloors;
 import com.divinerpgextended.world.twilight.Campfire;
+import com.divinerpgextended.world.twilight.SeaWeapons;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
@@ -108,7 +109,8 @@ public class PlayerActions {
             AmmoShots::onUse,
             NetherArsenal::onMusicUse,
             ThrowStack::onUse,
-            DiskThrow::onUse);
+            DiskThrow::onUse,
+            SeaWeapons::onAttractorUse);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)

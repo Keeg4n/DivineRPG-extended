@@ -3,6 +3,7 @@ package com.divinerpgextended.registry;
 import net.minecraft.item.Item;
 
 import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.entity.EntityAttractorPull;
 import com.divinerpgextended.entity.EntityCarcinus;
 import com.divinerpgextended.entity.EntityCarolNote;
 import com.divinerpgextended.entity.EntityMusicNote;
@@ -270,7 +271,7 @@ public final class ModItems {
             net.minecraft.init.Items.stick);
     }
 
-    /** The add-on's entities (mod entity ids 0-47) and their names for the minimap. */
+    /** The add-on's entities (mod entity ids 0-48) and their names for the minimap. */
     private static void registerEntities() {
         EntityRegistry.registerModEntity(EntityGreatCadillion.class, "GreatCadillion", 0, DivineRPGExtended.instance,
             80, 3, true);
@@ -326,6 +327,7 @@ public final class ModItems {
         // projectiles of Divine weapons whose use the add-on performs: tracked as Divine tracks its projectiles, drawn by Divine's renderers
         EntityRegistry.registerModEntity(EntityMusicNote.class, "MusicNote", 46, DivineRPGExtended.instance, 250, 5, true);
         EntityRegistry.registerModEntity(EntityCarolNote.class, "CarolNote", 47, DivineRPGExtended.instance, 250, 5, true);
+        EntityRegistry.registerModEntity(EntityAttractorPull.class, "AttractorPull", 48, DivineRPGExtended.instance, 250, 5, true);
         listForMinimap();
     }
 
