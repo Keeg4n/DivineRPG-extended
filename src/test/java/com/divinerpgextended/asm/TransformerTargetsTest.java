@@ -435,6 +435,13 @@ public class TransformerTargetsTest {
         }
         if ("BossStatusTransformer".equals(bridge)) return n.interfaces.contains(BossStatusTransformer.BOSS);
         if ("TreeShiftTransformer".equals(bridge)) return TreeShiftTransformer.unshifted(Bridge.method(n, TreeShiftTransformer.POPULATE)).isEmpty();
+        if ("VetheaGenTransformer".equals(bridge)) {
+            for (String entry : VetheaGenTransformer.methods(VetheaGenTransformer.row(cls))) {
+                MethodNode m = Bridge.method(n, entry.substring(0, entry.indexOf(' ')));
+                if (m != null && !VetheaGenTransformer.worldCalls(m).isEmpty()) return false;
+            }
+            return true;
+        }
         throw new IllegalArgumentException("no fix check for the bridge " + bridge);
     }
 

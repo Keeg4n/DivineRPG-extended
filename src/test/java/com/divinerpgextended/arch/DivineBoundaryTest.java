@@ -96,7 +96,7 @@ public class DivineBoundaryTest {
         "AmmoCountTransformer", "EasterArmorTransformer", "MiningGuardTransformer", "ArmorTickTransformer",
         "AreaBreakTransformer", "BaublesTransformer", "BiomeMutationTransformer", "BiomeRitualTransformer",
         "MorphModelTransformer", "MoverTransformer", "ArcanaTransformer", "GogglesTransformer",
-        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer");
+        "FurnaceTransformer", "BossStatusTransformer", "TreeShiftTransformer", "VetheaGenTransformer");
 
     /**
      * "File: DivineRPG name" of every DivineRPG class named in the coremod's patch code (asm/, not its hooks). Two patches with the owner's
@@ -112,7 +112,22 @@ public class DivineBoundaryTest {
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.wildwood.ChunkProviderWildwood",
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.apalachia.ChunkProviderApalachia",
         "TreeShiftTransformer: net.divinerpg.dimensions.twilight.skythern.ChunkProviderSkythern",
-        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum");
+        "TreeShiftTransformer: net.divinerpg.dimensions.twilight.mortum.ChunkProviderMortum",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.ChunkProviderVethea",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.WorldGenVetheanFlower",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.all.CeilingTexture",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.all.WorldGenConeDown",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.all.WorldGenConeUp",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.all.WorldGenInverseTree",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer1.WorldGenLayer1BigTree",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer1.WorldGenLayer1Forest",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer2.WorldGenLayer2Forest",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer3.Tree7",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer3.Tree8",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer3.WorldGenLayer3SmallTree",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer4.Layer4Tree1",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.layer4.Layer4Tree2",
+        "VetheaGenTransformer: net.divinerpg.dimensions.vethea.village.WorldGenVillageIsland");
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full
