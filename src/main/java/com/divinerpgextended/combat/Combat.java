@@ -82,6 +82,7 @@ public class Combat {
     public void attackHigh(LivingAttackEvent e) {
         Steps.run(e,
             MortumArenaBosses::onAttack, // the hit rules of Divine bosses come first: they refuse a hit before anything counts it
+            MortumBosses::onAttack,
             ArcanaCombat::onAttack,
             FrostBite::onAttack,
             AyeracoHorde::onAttack,
@@ -206,7 +207,9 @@ public class Combat {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void dropsHigh(LivingDropsEvent e) {
-        Steps.run(e, HaliteDrops::onDrops);
+        Steps.run(e,
+            MortumBosses::onDrops, // trophies join the drops first, as Divine's dropFewItems would put them
+            HaliteDrops::onDrops);
     }
 
     @SubscribeEvent

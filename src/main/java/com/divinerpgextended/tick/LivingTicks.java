@@ -14,6 +14,7 @@ import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.perk.AquatoothEffects;
 import com.divinerpgextended.perk.ColorGear;
@@ -61,6 +62,7 @@ public class LivingTicks {
         if (Steps.live(e)) BossMinions.onUpdate(e);
         // the fights the add-on gives Divine bosses: their turns run after the rules above, right before Divine's own onLivingUpdate
         if (Steps.live(e) && divineBoss) MortumArenaBosses.onUpdate(e);
+        if (Steps.live(e) && divineBoss) MortumBosses.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }
 }

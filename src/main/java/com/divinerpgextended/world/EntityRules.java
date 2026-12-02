@@ -17,6 +17,7 @@ import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.boss.ProgressSpawns;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WatcherHunt;
@@ -67,6 +68,7 @@ public class EntityRules {
     public void join(EntityJoinWorldEvent e) {
         Steps.run(e,
             MortumArenaBosses::onJoin, // Divine projectiles and spawns that the add-on's boss fights replace never join
+            MortumBosses::onJoin,
             ArcanaCombat::onJoin,
             ArrowCleanup::onJoin,
             EarlyWeapons::onJoin,

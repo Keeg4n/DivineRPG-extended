@@ -7,13 +7,18 @@ import java.util.WeakHashMap;
 
 import net.divinerpg.entities.twilight.EntityKarot;
 import net.divinerpg.entities.twilight.EntityTwilightDemon;
+import net.divinerpg.entities.twilight.projectile.EntityTwilightDemonShot;
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
@@ -23,7 +28,11 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.google.common.collect.Multimap;
@@ -88,7 +97,44 @@ public class MortumBosses {
         return l;
     }
 
-    /** The Demon's server turn (from his onLivingUpdate): runes, the offer, tower floors, spells and summons. */
+    // ---------------- steps of the rule listeners
+
+    /** The server turns of the Demon and Karot (a step of LivingTicks; it runs before Divine's own onLivingUpdate, as the turns did from inside it). */
+    public static void onUpdate(LivingUpdateEvent e) {
+        if (e.entityLiving instanceof EntityTwilightDemon) demonTurn((EntityTwilightDemon) e.entityLiving);
+        else if (e.entityLiving instanceof EntityKarot) karotTurn((EntityKarot) e.entityLiving);
+    }
+
+    /** The Demon dodges ({@link #demonDodges}), Karot's mirror reflects ({@link #mirrorReflects}): a step of Combat, before the other hit rules. */
+    public static void onAttack(LivingAttackEvent e) {
+        EntityLivingBase v = e.entityLiving;
+        if (v.worldObj.isRemote) return;
+        if (v instanceof EntityTwilightDemon && demonDodges((EntityTwilightDemon) v, e.source)
+            || v instanceof EntityKarot && mirrorReflects((EntityKarot) v, e.source, e.ammount)) e.setCanceled(true);
+    }
+
+    /**
+     * The trophies of the Demon and Karot join the drops first (a step of Combat, the first drop rule), where Divine's dropFewItems puts its
+     * own: only while mobs drop loot (the doMobLoot rule), and the later drop rules see them.
+     */
+    public static void onDrops(LivingDropsEvent e) {
+        EntityLivingBase v = e.entityLiving;
+        if (v.worldObj.isRemote || !(v instanceof EntityTwilightDemon || v instanceof EntityKarot) || v.isChild()
+            || !v.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot")) return;
+        List<ItemStack> won = v instanceof EntityTwilightDemon ? trophies((EntityTwilightDemon) v) : trophies((EntityKarot) v);
+        for (ItemStack s : won) {
+            EntityItem item = new EntityItem(v.worldObj, v.posX, v.posY + 1, v.posZ, s); // as entityDropItem(s, 1) puts it
+            item.delayBeforeCanPickup = 10;
+            e.drops.add(item);
+        }
+    }
+
+    /** The Demon casts spells instead of Divine's projectiles (nausea): his shots never join the world (a step of EntityRules). */
+    public static void onJoin(EntityJoinWorldEvent e) {
+        if (!e.world.isRemote && e.entity instanceof EntityTwilightDemonShot && ((EntityThrowable) e.entity).getThrower() instanceof EntityTwilightDemon) e.setCanceled(true);
+    }
+
+    /** The Demon's server turn ({@link #onUpdate}): runes, the offer, tower floors, spells and summons. */
     public static void demonTurn(EntityTwilightDemon d) {
         NBTTagCompound tag = d.getEntityData();
         WorldServer ws = (WorldServer) d.worldObj;
@@ -381,7 +427,7 @@ public class MortumBosses {
     }
 
     /**
-     * Called by the Demon from attackEntityFrom: true - the hit does not go through. In the tower he can't be reached while you are not on
+     * For a hit on the Demon ({@link #onAttack}): true - the hit does not go through. In the tower he can't be reached while you are not on
      * his floor (from outside, through windows, from the stairs); in the crown hall - while the main focus burns. A hit during the offer is
      * a refusal: the fight continues, the phase advances.
      */
@@ -424,18 +470,22 @@ public class MortumBosses {
         d.setDead();
     }
 
-    /** From the Demon's dropFewItems: a full victory (phase 3) - a statue and more souls. Halite weapons are taken out by HaliteDrops. */
-    public static void trophies(EntityTwilightDemon d) {
-        if (phase(d) < 2) return;
-        d.entityDropItem(new ItemStack(TwilightItemsOther.mortumSoul, 16), 1);
-        d.entityDropItem(new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.twilightDemonStatue)), 1);
+    /** The Demon's trophies ({@link #onDrops}): a full victory (phase 3) - a statue and more souls. Halite weapons are taken out by HaliteDrops. */
+    public static List<ItemStack> trophies(EntityTwilightDemon d) {
+        List<ItemStack> l = new ArrayList<ItemStack>();
+        if (phase(d) < 2) return l;
+        l.add(new ItemStack(TwilightItemsOther.mortumSoul, 16));
+        l.add(new ItemStack(Item.getItemFromBlock(VanillaBlocks.twilightDemonStatue)));
+        return l;
     }
 
-    /** From Karot's dropFewItems: souls by the strongest gear he mirrored, a statue for top gear. */
-    public static void trophies(EntityKarot k) {
+    /** Karot's trophies ({@link #onDrops}): souls by the strongest gear he mirrored, a statue for top gear. */
+    public static List<ItemStack> trophies(EntityKarot k) {
+        List<ItemStack> l = new ArrayList<ItemStack>();
         float power = k.getEntityData().getFloat(MAX_POWER);
-        k.entityDropItem(new ItemStack(TwilightItemsOther.mortumSoul, 4 + (int) (power * 4)), 1);
-        if (power >= 1.5F) k.entityDropItem(new ItemStack(net.minecraft.item.Item.getItemFromBlock(net.divinerpg.utils.blocks.VanillaBlocks.karotStatue)), 1);
+        l.add(new ItemStack(TwilightItemsOther.mortumSoul, 4 + (int) (power * 4)));
+        if (power >= 1.5F) l.add(new ItemStack(Item.getItemFromBlock(VanillaBlocks.karotStatue)));
+        return l;
     }
 
     // ---------------- Karot ----------------
@@ -456,7 +506,7 @@ public class MortumBosses {
         return weapon / 10F + armor / 20F;
     }
 
-    /** Karot's server turn (from his onLivingUpdate): mirrors the fighter's gear, looks into the mirror on schedule. */
+    /** Karot's server turn ({@link #onUpdate}): mirrors the fighter's gear, looks into the mirror on schedule. */
     public static void karotTurn(EntityKarot k) {
         if (k.ticksExisted % 10 == 0) mirror(k);
         gazeTick(k);
@@ -518,7 +568,7 @@ public class MortumBosses {
         return false;
     }
 
-    /** Called by Karot from attackEntityFrom: true - a projectile at him while he is not looking into the mirror is reflected back at the shooter. */
+    /** For a hit on Karot ({@link #onAttack}): true - a projectile at him while he is not looking into the mirror is reflected back at the shooter. */
     public static boolean mirrorReflects(EntityKarot k, DamageSource source, float amount) {
         if (LairSummons.home(k) == null) return false;
         Entity direct = source.getSourceOfDamage(), owner = source.getEntity();
