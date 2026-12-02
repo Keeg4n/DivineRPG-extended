@@ -63,7 +63,7 @@ public class Vatticus {
         return new ChatComponentTranslation("%s", sb.toString());
     }
 
-    /** Sneak + right click on Lord Vatticus (from EntityVatticus.talk, server): accessory lore, Arcana tasks, the handbook. */
+    /** Sneak + right click on Lord Vatticus (from DivineMerchants, server): accessory lore, Arcana tasks, the handbook. */
     public static void talk(EntityPlayer p) {
         // with an accessory in hand - he tells about it (the tooltip on the item itself is short, the player learns the rest from him)
         net.minecraft.item.ItemStack held = p.getHeldItem();

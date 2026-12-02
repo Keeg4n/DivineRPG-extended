@@ -15,6 +15,7 @@ import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
+import com.divinerpgextended.arcana.DivineMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.arcana.ItemPetCarrier;
 import com.divinerpgextended.arcana.PetTraining;
@@ -27,6 +28,7 @@ import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.boss.TorchWards;
 import com.divinerpgextended.boss.WorldGates;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.EntityClicks;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.fishing.ItemWormShovel;
@@ -71,6 +73,7 @@ public class PlayerActions {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactHigh(PlayerInteractEvent e) {
         Steps.run(e,
+            EntityClicks::onUse, // client: no use of the held item after an entity click the add-on answered
             ItemPetWhistle.Events::onUseEgg,
             BossArena::onInteract,
             NightmareHands::onInteract);
@@ -124,6 +127,12 @@ public class PlayerActions {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void interactEntityHigh(EntityInteractEvent e) {
         Steps.run(e, NightmareHands::onEntityInteract);
+    }
+
+    /** What is left of the click after every other listener is the entity's own interact: the add-on's answers in its place. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void interactEntityLowest(EntityInteractEvent e) {
+        Steps.run(e, DivineMerchants::onInteract);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)

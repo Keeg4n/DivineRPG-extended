@@ -7,6 +7,7 @@ import java.util.Map;
 import net.divinerpg.entities.arcana.EntityDatticon;
 import net.divinerpg.entities.arcana.EntityVatticus;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
+import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -16,13 +17,14 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.common.ChestGenHooks;
 
+import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
- * Trade lists of Divine merchants ({@link #adjust}, from EntityDivineRPGVillager.getRecipes). Trades never run out. Prices of arcane
+ * Trade lists of Divine merchants ({@link #adjust}, from DivineMerchants before the window opens). Trades never run out. Prices of arcane
  * weapons at Arcana traders - by usefulness and stage (in Divine from 1 to 30 mixed up). Lord Vatticus no longer sells arcana potions
  * (they now come from chests and are brewed), but sells the Arcane Ward and the Crystal of Clarity. Datticon sells furnace modules.
  */
@@ -68,18 +70,20 @@ public class ArcanaPrices {
     }
 
     /**
-     * The merchant's trade list, every time it is read - on both sides (the Divine trading window builds the list on the client too), so
-     * every change here is idempotent. In Divine a trade closes after 7 purchases and its reset never comes (a condition in Divine code
-     * is never met) - here a closed trade opens again.
+     * The merchant's trade list right before the trading window opens - on both sides (the Divine trading window builds the list on the
+     * client too), so every change here is idempotent. In Divine a trade closes after 7 purchases and its reset never comes (a condition
+     * in Divine code is never met) - here every trade becomes Divine's own InfiniteTrade (in place, the order stays), which never
+     * closes, also within one open window.
      */
+    @SuppressWarnings("unchecked")
     public static void adjust(EntityDivineRPGVillager v, MerchantRecipeList list) {
         if (list == null) return;
-        for (Object o : list) {
-            MerchantRecipe r = (MerchantRecipe) o;
-            if (r.isRecipeDisabled()) r.func_82783_a(7);
-        }
         prices(v, list);
-        if (v instanceof EntityDatticon) com.divinerpgextended.arcana.FurnaceRoles.datticonTrades(list);
+        if (v instanceof EntityDatticon) FurnaceRoles.datticonTrades(list);
+        for (int i = 0; i < list.size(); i++) {
+            MerchantRecipe r = (MerchantRecipe) list.get(i);
+            if (!(r instanceof InfiniteTrade)) list.set(i, new InfiniteTrade(r.writeToTags()));
+        }
     }
 
     /** Price in the trade list: fixes the purchase, at Lord Vatticus replaces potions with arcana accessories. */

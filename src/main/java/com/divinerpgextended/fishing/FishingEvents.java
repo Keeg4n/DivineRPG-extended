@@ -51,7 +51,7 @@ public class FishingEvents {
         if (StatCollector.canTranslate(special)) e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(special));
     }
 
-    /** From EntityDivineRPGVillager.interact before trading, on both sides: rods and other trades at the end of lists; false - Leorna's task, not a trade. */
+    /** From DivineMerchants before trading, on both sides: rods and other trades at the end of lists; false - Leorna's task, not a trade. */
     public static boolean beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         // Divine's trade window builds the list on the client itself (it does not get it from the server), so the rods
         // are appended on both sides identically: at the end of the list, trade numbers match.

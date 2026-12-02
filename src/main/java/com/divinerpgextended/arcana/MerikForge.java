@@ -35,7 +35,7 @@ public class MerikForge {
     private static final int CONFIRM_TICKS = 100;
     private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>(); // time, slot
 
-    /** Sneak + right click on Captain Merik (from EntityCaptianMerik.talk, both sides): false - no sword in hand, ordinary trading. */
+    /** Sneak + right click on Captain Merik (from DivineMerchants, both sides): false - no sword in hand, ordinary trading. */
     public static boolean talk(EntityPlayer p) {
         ItemStack held = p.getCurrentEquippedItem();
         if (held == null || !(held.getItem() instanceof ItemSword)) return false; // sneaked without a sword - ordinary trading

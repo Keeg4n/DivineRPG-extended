@@ -2,6 +2,7 @@ package com.divinerpgextended.tick;
 
 import com.divinerpgextended.boss.Boss;
 import net.divinerpg.entities.base.EntityDivineRPGBoss;
+import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.IBossDisplayData;
@@ -9,6 +10,7 @@ import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
+import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossMinions;
@@ -56,6 +58,7 @@ public class LivingTicks {
         if (Steps.live(e) && m instanceof EntityMob) SkythernWinds.onUpdate(e);
         if (Steps.live(e) && Boss.isBoss(m)) BossArena.onUpdate(e);
         if (Steps.live(e) && player) ColorGear.onUpdate(e);
+        if (Steps.live(e) && m instanceof EntityDivineRPGVillager) ArcanaMerchants.onUpdate(e); // a summoned merchant leaves
         if (Steps.live(e)) BossMinions.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client
     }

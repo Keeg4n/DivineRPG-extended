@@ -91,13 +91,13 @@ public class JackOMan {
         return 0;
     }
 
-    /** Sneak + right click on Jack (from EntityJackOMan.talk, server): an order at night; by day he does not talk. */
+    /** Sneak + right click on Jack (from DivineMerchants, server): an order at night; by day he does not talk. */
     public static void talk(EntityPlayer p) {
         if (p.worldObj.isDaytime()) DreUtil.say(p, EnumChatFormatting.GRAY, "dre.jack.day");
         else order(p);
     }
 
-    /** From EntityDivineRPGVillager.interact before trading, on both sides: false - Jack does not trade now. */
+    /** From DivineMerchants before trading, on both sides: false - Jack does not trade now. */
     public static boolean beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         if (!(v instanceof EntityJackOMan)) return true;
         // Jack trades only at night (the check is the same on the client and the server - world time is shared)
