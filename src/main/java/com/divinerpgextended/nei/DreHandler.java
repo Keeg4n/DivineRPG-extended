@@ -11,11 +11,11 @@ import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
 
+import com.divinerpgextended.fishing.FishingLoot.View;
+
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
-
-import com.divinerpgextended.fishing.FishingLoot.View;
 
 /** Shared by the addon's NEI pages: a grid of cells with a colored frame by rarity, a title and explanations. */
 public abstract class DreHandler extends TemplateRecipeHandler {

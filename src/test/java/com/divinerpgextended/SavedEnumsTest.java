@@ -10,6 +10,10 @@ import java.util.List;
 
 import org.junit.Test;
 
+import com.divinerpgextended.arcana.ArcanaMerchant;
+import com.divinerpgextended.bestiary.Bestiary;
+import com.divinerpgextended.boss.Boss;
+
 /**
  * Enums whose number is saved: item metadata (accessories, boss eggs, halite items, twilight materials) or bits of a mask in the
  * player's persisted NBT (accessories received, bestiary chapters claimed, Arcana merchants met, Vethea gifts done). A value moved,
@@ -37,8 +41,8 @@ public class SavedEnumsTest {
     /** The reading of names matches the real order where the enum loads without the game. */
     @Test
     public void namesAreReadInOrdinalOrder() throws Exception {
-        for (Class<? extends Enum<?>> e : Arrays.<Class<? extends Enum<?>>> asList(com.divinerpgextended.bestiary.Bestiary.Chapter.class,
-            com.divinerpgextended.arcana.ArcanaMerchant.class, com.divinerpgextended.boss.Boss.class)) {
+        for (Class<? extends Enum<?>> e : Arrays.<Class<? extends Enum<?>>> asList(Bestiary.Chapter.class,
+            ArcanaMerchant.class, Boss.class)) {
             List<String> real = new ArrayList<String>();
             for (Enum<?> v : e.getEnumConstants()) real.add(v.name());
             assertEquals(e.getName(), real, constants(e.getName()));

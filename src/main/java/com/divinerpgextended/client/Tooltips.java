@@ -3,6 +3,17 @@ package com.divinerpgextended.client;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.arcana.MerikForge;
+import com.divinerpgextended.client.render.FrostRender;
+import com.divinerpgextended.client.tooltip.ColorTooltip;
+import com.divinerpgextended.client.tooltip.EarlyWeaponsTooltip;
+import com.divinerpgextended.client.tooltip.EnchantTooltip;
+import com.divinerpgextended.client.tooltip.InfusionTooltip;
+import com.divinerpgextended.client.tooltip.PickTierTooltip;
+import com.divinerpgextended.client.tooltip.SocketTooltip;
+import com.divinerpgextended.client.tooltip.TemperTooltip;
+import com.divinerpgextended.client.tooltip.TooltipRu;
+import com.divinerpgextended.client.tooltip.TooltipShift;
+import com.divinerpgextended.client.tooltip.TooltipWrap;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.halite.HaliteDrops;

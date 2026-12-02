@@ -6,7 +6,6 @@ import net.minecraft.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 
-
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.WorldWeather;
 

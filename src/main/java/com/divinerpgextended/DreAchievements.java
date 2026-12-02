@@ -5,6 +5,8 @@ import java.util.List;
 
 import net.divinerpg.entities.vanilla.EntityCrab;
 import net.divinerpg.entities.vanilla.EntityKingCrab;
+import net.divinerpg.libs.DivineRPGAchievements;
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
@@ -15,23 +17,23 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.Achievement;
-import net.divinerpg.libs.DivineRPGAchievements;
-import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.ArcanaMerchant;
 import com.divinerpgextended.arcana.WarGeneral;
-import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
+import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.Rod;
-import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.magic.ArcanaReserve;
+import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -161,8 +163,8 @@ public final class DreAchievements {
         }
 
         /** Numbed: frostbite from the cold of Iceika. */
-        public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
-            if (e.entityLiving instanceof EntityPlayer && e.source == com.divinerpgextended.cold.ColdHandler.FROSTBITE) {
+        public static void onHurt(LivingHurtEvent e) {
+            if (e.entityLiving instanceof EntityPlayer && e.source == ColdHandler.FROSTBITE) {
                 give((EntityPlayer) e.entityLiving, frostbite);
             }
         }

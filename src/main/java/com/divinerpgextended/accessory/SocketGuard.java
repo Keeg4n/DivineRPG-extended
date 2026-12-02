@@ -6,6 +6,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 
+import com.divinerpgextended.audit.Audit;
+
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 
 /**
@@ -34,7 +36,7 @@ public class SocketGuard {
         if (Sockets.count(armor) == 0) return;
         List<ItemStack> out = Sockets.extractAll(armor); // first from the armor
         for (ItemStack s : out) {
-            com.divinerpgextended.audit.Audit.log(p, "Sockets", why + " consumed " + armor.getDisplayName() + " - returned " + s.getDisplayName());
+            Audit.log(p, "Sockets", why + " consumed " + armor.getDisplayName() + " - returned " + s.getDisplayName());
             if (!p.inventory.addItemStackToInventory(s) || s.stackSize > 0) p.dropPlayerItemWithRandomChoice(s, false); // then to the player
         }
     }

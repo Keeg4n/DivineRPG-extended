@@ -15,7 +15,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
 
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
-import com.divinerpgextended.boss.WorldGates;
+import com.divinerpgextended.progress.WorldGates;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

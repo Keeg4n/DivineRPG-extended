@@ -5,9 +5,12 @@ import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -18,7 +21,7 @@ public class ItemTrainingDummy extends Item {
     public ItemTrainingDummy() {
         setUnlocalizedName("dre.trainingDummy");
         setTextureName("divinerpgextended:training_dummy");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         setMaxStackSize(16);
     }
 
@@ -29,7 +32,7 @@ public class ItemTrainingDummy extends Item {
         if (!w.isAirBlock(x, y + 1, z) || !w.isAirBlock(x, y + 2, z)) return false;
         DummyLimit limit = DummyLimit.get();
         if (limit.full()) {
-            p.addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.dummy.limit", DummyLimit.MAX));
+            p.addChatMessage(new ChatComponentTranslation("dre.dummy.limit", DummyLimit.MAX));
             return false;
         }
         EntityTrainingDummy d = new EntityTrainingDummy(w);

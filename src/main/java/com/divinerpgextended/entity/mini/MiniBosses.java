@@ -1,8 +1,6 @@
 package com.divinerpgextended.entity.mini;
 
-import com.divinerpgextended.boss.Boss;
 import net.minecraft.block.Block;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -12,11 +10,15 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
-import com.divinerpgextended.boss.TorchWards;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.cold.Blizzard;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.VetheaFloors;
+import com.divinerpgextended.world.TorchWards;
+import com.divinerpgextended.world.twilight.EdenSun;
+import com.divinerpgextended.world.twilight.WorldWeather;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -52,7 +54,7 @@ public class MiniBosses {
         if (Realm.APALACHIA.is(d)) return new EntityStonebreaker(w);
         if (Realm.SKYTHERN.is(d)) return new EntitySkyGrabber(w);
         if (Realm.MORTUM.is(d)) return new EntityMourner(w);
-        if (Realm.ICEIKA.is(d)) return com.divinerpgextended.cold.Blizzard.get(w).phase == com.divinerpgextended.cold.Blizzard.STORM ? new EntityBlizzardSpruce(w) : null;
+        if (Realm.ICEIKA.is(d)) return Blizzard.get(w).phase == Blizzard.STORM ? new EntityBlizzardSpruce(w) : null;
         if (Realm.VETHEA.is(d) && VetheaFloors.floorOf(p.posY) == 3) { // floors 1-2 - too early, 4 - the arena bosses
             EntitySleepwalker s = new EntitySleepwalker(w);
             s.setFloor(3);
@@ -106,11 +108,11 @@ public class MiniBosses {
     }
 
     /** A second of blizzard: the spruce comes once per blizzard, to whoever the wind reaches. true - it came. */
-    public static boolean spruceStep(World w, com.divinerpgextended.cold.Blizzard b) {
+    public static boolean spruceStep(World w, Blizzard b) {
         if (!Config.miniBosses || b.spruceCame || w.rand.nextDouble() >= SPRUCE_CHANCE) return false;
         for (Object o : w.playerEntities) {
             EntityPlayer p = (EntityPlayer) o;
-            if (p.capabilities.isCreativeMode || !com.divinerpgextended.cold.Blizzard.exposed(p) || spawnNear(p) == null) continue;
+            if (p.capabilities.isCreativeMode || !Blizzard.exposed(p) || spawnNear(p) == null) continue;
             b.spruceCame = true;
             b.markDirty();
             return true;
@@ -140,8 +142,8 @@ public class MiniBosses {
         World w = p.worldObj;
         int d = p.dimension;
         if (Realm.EDEN.is(d)) return !Config.edenSun || heating(p);
-        if (Realm.WILDWOOD.is(d)) return !Config.wildwoodRain || com.divinerpgextended.world.twilight.WorldWeather.rain(w);
-        if (Realm.APALACHIA.is(d)) return !Config.apalachiaRockfall || com.divinerpgextended.world.twilight.WorldWeather.quake(w);
+        if (Realm.WILDWOOD.is(d)) return !Config.wildwoodRain || WorldWeather.rain(w);
+        if (Realm.APALACHIA.is(d)) return !Config.apalachiaRockfall || WorldWeather.quake(w);
         if (Realm.SKYTHERN.is(d)) return nearVoid(p);
         if (Realm.MORTUM.is(d)) return streak(p) >= MORTUM_KILLS;
         if (Realm.VETHEA.is(d)) return streak(p) >= VETHEA_KILLS;
@@ -150,8 +152,8 @@ public class MiniBosses {
 
     /** Eden: overheated to half and still heating (the scale grows under open sky, out of water). */
     static boolean heating(EntityPlayer p) {
-        return com.divinerpgextended.world.twilight.EdenSun.heat(p) >= 50 && !p.isInWater() && com.divinerpgextended.world.twilight.WorldWeather.open(p)
-            && com.divinerpgextended.world.twilight.EdenSun.rate(p) > 0;
+        return EdenSun.heat(p) >= 50 && !p.isInWater() && WorldWeather.open(p)
+            && EdenSun.rate(p) > 0;
     }
 
     /** How deep a drop counts as the abyss (Skythern has clouds and stone far below - the world bottom itself is not empty). */

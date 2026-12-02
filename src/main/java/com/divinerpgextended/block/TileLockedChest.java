@@ -12,6 +12,8 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 
+import com.divinerpgextended.world.ArcanaChests;
+
 /** Locked Chest: 27 cells, whether it is locked, side (2-5 as with a vanilla chest), the lid opens as with a vanilla one. */
 public class TileLockedChest extends TileEntity implements IInventory {
 
@@ -29,7 +31,7 @@ public class TileLockedChest extends TileEntity implements IInventory {
     public void unlock(Random r) {
         if (!locked) return;
         locked = false;
-        java.util.List<ItemStack> loot = com.divinerpgextended.world.ArcanaChests.loot(kind(), r);
+        java.util.List<ItemStack> loot = ArcanaChests.loot(kind(), r);
         for (ItemStack s : loot) {
             for (int tries = 0; tries < 40; tries++) {
                 int slot = r.nextInt(items.length);

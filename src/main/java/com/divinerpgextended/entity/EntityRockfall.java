@@ -2,6 +2,8 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.nbt.NBTTagCompound;
@@ -10,6 +12,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.entity.mini.EntityStonebreaker;
 import com.divinerpgextended.world.twilight.WorldWeather;
 
 /**
@@ -58,13 +61,13 @@ public class EntityRockfall extends EntityThrowable {
     /** Ground impact. */
     public void strike() {
         if (worldObj instanceof WorldServer) {
-            int stone = net.minecraft.block.Block.getIdFromBlock(net.divinerpg.utils.blocks.TwilightBlocks.twilightStone);
+            int stone = Block.getIdFromBlock(TwilightBlocks.twilightStone);
             ((WorldServer) worldObj).func_147487_a("blockcrack_" + stone + "_0", posX, posY + 0.5, posZ, 30, 0.8, 0.4, 0.8, 0.2);
         }
         worldObj.playSoundAtEntity(this, "dig.stone", 2.0F, 0.5F);
         worldObj.playSoundAtEntity(this, "random.explode", 0.5F, 1.5F);
-        for (Object o : worldObj.getEntitiesWithinAABB(com.divinerpgextended.entity.mini.EntityStonebreaker.class, boundingBox.expand(RADIUS, RADIUS, RADIUS)))
-            ((com.divinerpgextended.entity.mini.EntityStonebreaker) o).breakSkin();
+        for (Object o : worldObj.getEntitiesWithinAABB(EntityStonebreaker.class, boundingBox.expand(RADIUS, RADIUS, RADIUS)))
+            ((EntityStonebreaker) o).breakSkin();
         @SuppressWarnings("unchecked")
         List<EntityPlayer> near = worldObj.getEntitiesWithinAABB(EntityPlayer.class, boundingBox.expand(RADIUS, RADIUS, RADIUS));
         for (EntityPlayer p : near) {

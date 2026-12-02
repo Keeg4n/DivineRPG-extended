@@ -3,19 +3,20 @@ package com.divinerpgextended.nei;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.common.MinecraftForge;
+
+import com.divinerpgextended.core.EventHub;
+import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.fishing.Zone;
+import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.registry.ModItems;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 import codechicken.nei.api.API;
 import codechicken.nei.event.NEIRegisterHandlerInfosEvent;
 import codechicken.nei.recipe.GuiRecipeTab;
 import codechicken.nei.recipe.HandlerInfo;
 import codechicken.nei.recipe.IRecipeHandler;
-
-import com.divinerpgextended.fishing.Rod;
-import com.divinerpgextended.fishing.Zone;
-import com.divinerpgextended.registry.ModItems;
-
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * For NEI from GTNH only (classic NEI has none of these classes and methods - this class is not loaded there): fishing rods as
@@ -28,9 +29,9 @@ public class NeiGtnh {
         API.addRecipeCatalyst(new ItemStack(Items.fishing_rod), fishing);
         for (Item rod : ModItems.rods) if (rod != null) API.addRecipeCatalyst(new ItemStack(rod), fishing);
         // the Arcane Brewing Stand is a brewing catalyst
-        API.addRecipeCatalyst(new ItemStack(com.divinerpgextended.registry.ModBlocks.arcaneBrewer), brewing);
+        API.addRecipeCatalyst(new ItemStack(ModBlocks.arcaneBrewer), brewing);
         infos();
-        com.divinerpgextended.core.EventHub.forge(new NeiGtnh());
+        EventHub.forge(new NeiGtnh());
     }
 
     /** NEI rereads tab descriptions on load, so we register ours every time. */
@@ -43,7 +44,7 @@ public class NeiGtnh {
         put(FishingHandler.class, new ItemStack(ModItems.rods[Rod.ARCANA.ordinal()]), FishingHandler.maxHeight());
         put(CrateHandler.class, new ItemStack(ModItems.crate, 1, Zone.OCEAN.ordinal()), CrateHandler.maxHeight());
         put(TradeHandler.class, new ItemStack(ModItems.rods[Rod.GOLDEN.ordinal()]), TradeHandler.maxHeight());
-        put(BrewingHandler.class, new ItemStack(com.divinerpgextended.registry.ModBlocks.arcaneBrewer), BrewingHandler.maxHeight());
+        put(BrewingHandler.class, new ItemStack(ModBlocks.arcaneBrewer), BrewingHandler.maxHeight());
     }
 
     private static void put(Class<? extends IRecipeHandler> c, ItemStack icon, int height) {

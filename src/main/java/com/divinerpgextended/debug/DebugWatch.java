@@ -1,11 +1,5 @@
 package com.divinerpgextended.debug;
 
-import com.divinerpgextended.boss.Boss;
-import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelOutboundHandlerAdapter;
-import io.netty.channel.ChannelPipeline;
-import io.netty.channel.ChannelPromise;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -18,7 +12,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IMerchant;
-import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
@@ -30,11 +23,18 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.AchievementEvent;
 
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.accessory.Sockets;
+import com.divinerpgextended.boss.Boss;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
+
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelOutboundHandlerAdapter;
+import io.netty.channel.ChannelPipeline;
+import io.netty.channel.ChannelPromise;
 
 /**
  * Shared debug watchers - they see the result of any mechanic without changes to it:
@@ -148,7 +148,7 @@ public class DebugWatch {
     private static List<String> accessories(EntityPlayerMP p) {
         List<String> l = new ArrayList<String>();
         for (ItemStack armor : p.inventory.armorInventory) {
-            for (ItemStack s : com.divinerpgextended.accessory.Sockets.contents(armor)) l.add(s.getDisplayName() + " (" + armor.getDisplayName() + ")");
+            for (ItemStack s : Sockets.contents(armor)) l.add(s.getDisplayName() + " (" + armor.getDisplayName() + ")");
         }
         Accessories a = Accessories.of(p);
         for (int i = 0; i < a.getSizeInventory(); i++) {

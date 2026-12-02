@@ -15,7 +15,7 @@ import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
 /**
- * Spawn by rank ({@link com.divinerpgextended.boss.ProgressSpawns}) - at the level of mob kind selection:
+ * Spawn by rank ({@link com.divinerpgextended.progress.ProgressSpawns}) - at the level of mob kind selection:
  * <ul>
  * <li>WorldServer.spawnRandomCreature (ordinary spawn of all types): the list of kinds for a pack is taken through
  * {@link SpawnHooks#potentialSpawns} instead of ForgeEventFactory.getPotentialSpawns - the same Forge call, and then a copy of the

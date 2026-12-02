@@ -1956,7 +1956,7 @@ message.vatticus.strength=Аркана, снизойди на меня, дай �
 tooltip.frozencharge=Взрывает запертые двери в Подземелье Арканы
 tile.plankDesign.name=Узорчатые доски
 tile.slimeLight.name=Слизневый светильник
-# описания Divine, вписанные в код по-английски (client/TooltipRu)
+# описания Divine, вписанные в код по-английски (client/tooltip/TooltipRu)
 dre.tip.fills=Утоляет %s ед. голода
 dre.tip.saturation=%s насыщения
 dre.tip.pet_food_yes=Корм для питомцев: да

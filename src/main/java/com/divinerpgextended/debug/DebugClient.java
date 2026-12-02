@@ -2,8 +2,10 @@ package com.divinerpgextended.debug;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraftforge.client.event.GuiOpenEvent;
 
 import org.lwjgl.input.Keyboard;
@@ -207,7 +209,7 @@ public class DebugClient {
      * drawing of new chunks lags), render distance, graphics; in singleplayer - the average tick of its own server.
      */
     private String perf(Minecraft mc) {
-        int updates = net.minecraft.client.renderer.WorldRenderer.chunksUpdated;
+        int updates = WorldRenderer.chunksUpdated;
         StringBuilder b = new StringBuilder();
         b.append("frames ").append(frames).append(", worst frame ").append(worstFrame / 1000000).append(" ms");
         b.append(", rebuilt chunks ").append(Math.max(0, updates - lastChunkUpdates));
@@ -219,7 +221,7 @@ public class DebugClient {
         }
         b.append(", render distance ").append(mc.gameSettings.renderDistanceChunks).append(mc.gameSettings.fancyGraphics ? ", fancy graphics" : ", fast graphics");
         b.append(", loaded chunks ").append(mc.theWorld.getChunkProvider().getLoadedChunkCount());
-        net.minecraft.server.integrated.IntegratedServer s = mc.getIntegratedServer();
+        IntegratedServer s = mc.getIntegratedServer();
         if (s != null) {
             long sum = 0;
             for (long t : s.tickTimeArray) sum += t;

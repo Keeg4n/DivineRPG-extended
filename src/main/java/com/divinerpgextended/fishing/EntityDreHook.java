@@ -1,15 +1,12 @@
 package com.divinerpgextended.fishing;
 
-import com.divinerpgextended.core.Trace;
-
-import io.netty.buffer.ByteBuf;
-
 import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,16 +14,32 @@ import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.item.ItemFishingRod;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.block.BlockArcaneConcentrate;
+import com.divinerpgextended.block.BlockDreamWater;
+import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.EntityLiopleurodonBoss;
+import com.divinerpgextended.item.ItemStormBow;
+import com.divinerpgextended.magic.ArcaneEffects;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.world.twilight.TwilightWorld;
+
 import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * The mod's fishing bobber. Repeats the vanilla one (flight, bobbing, bite, the line is drawn by vanilla RenderFish), but:
@@ -235,7 +248,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
     public boolean dreamWaterAbove() {
         int x = MathHelper.floor_double(posX), z = MathHelper.floor_double(posZ);
         for (int y = MathHelper.floor_double(boundingBox.minY); y <= MathHelper.floor_double(boundingBox.maxY + 0.6); y++)
-            if (worldObj.getBlock(x, y, z) instanceof com.divinerpgextended.block.BlockDreamWater) return true;
+            if (worldObj.getBlock(x, y, z) instanceof BlockDreamWater) return true;
         return false;
     }
 
@@ -258,8 +271,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
 
     /** The bobber is in arcane concentrate. */
     public boolean arcane() {
-        return com.divinerpgextended.block.BlockArcaneConcentrate.at(worldObj, posX, posY, posZ)
-            || com.divinerpgextended.block.BlockArcaneConcentrate.at(worldObj, posX, posY - 0.5, posZ);
+        return BlockArcaneConcentrate.at(worldObj, posX, posY, posZ)
+            || BlockArcaneConcentrate.at(worldObj, posX, posY - 0.5, posZ);
     }
 
     /** Vanilla bite logic, the wait is shortened by fishing power. In dream water it bites only on the Fishing Rod of the Hunger. */
@@ -268,8 +281,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             ticksCaughtDelay = ticksCatchableDelay = ticksCatchable = 0;
             if (!toldArcane && field_146042_b != null) {
                 toldArcane = true;
-                net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation("dre.chat.arcane_rod");
-                m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.LIGHT_PURPLE).setItalic(true);
+                ChatComponentTranslation m = new ChatComponentTranslation("dre.chat.arcane_rod");
+                m.getChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE).setItalic(true);
                 field_146042_b.addChatMessage(m);
             }
             return;
@@ -278,8 +291,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             ticksCaughtDelay = ticksCatchableDelay = ticksCatchable = 0;
             if (!toldDream && field_146042_b != null) {
                 toldDream = true;
-                net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation("dre.chat.dream_water_rod");
-                m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.DARK_AQUA).setItalic(true);
+                ChatComponentTranslation m = new ChatComponentTranslation("dre.chat.dream_water_rod");
+                m.getChatStyle().setColor(EnumChatFormatting.DARK_AQUA).setItalic(true);
                 field_146042_b.addChatMessage(m);
             }
             return;
@@ -336,7 +349,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             Zone zone = Zone.at(worldObj, posX, posY, posZ, lava);
             int p = power(bait, zone);
             float mult = 60F / (60F + p) * rod.waitMultiplier() * (bait == null ? 1.0F : bait.waitMultiplier(zone))
-                * com.divinerpgextended.magic.ArcaneEffects.biteFactor(field_146042_b); // Fisher's Fortune
+                * ArcaneEffects.biteFactor(field_146042_b); // Fisher's Fortune
             if (FishSchools.near(worldObj, posX, posY, posZ)) mult /= FishSchools.BITE; // school: bites three times faster
             ticksCaughtDelay = (int) (MathHelper.getRandomIntegerInRange(rand, 100, 900) * mult);
             ticksCaughtDelay -= EnchantmentHelper.func_151387_h(field_146042_b) * 20 * 5;
@@ -369,12 +382,12 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             float crate = rod.crateBonus() + (bait == null ? 0 : bait.crateBonus());
             int count = rand.nextFloat() < rod.doubleChance() ? 2 : 1;
             boolean school = FishSchools.near(worldObj, posX, posY, posZ);
-            float rareMult = rod.rareMultiplier() * com.divinerpgextended.magic.ArcaneEffects.rareFactor(p) * (school ? FishSchools.RARE : 1F);
+            float rareMult = rod.rareMultiplier() * ArcaneEffects.rareFactor(p) * (school ? FishSchools.RARE : 1F);
             StringBuilder caught = new StringBuilder();
             for (int i = 0; i < count; i++) {
                 // special catches: golden fish (not boosted by anything), Storm Catfish in a downpour, Mortum's drowned
                 ItemStack loot = FishingLoot.golden(rand, zone);
-                if (loot == null) loot = FishingLoot.storm(rand, zone, com.divinerpgextended.item.ItemStormBow.storm(worldObj), bait != null, power, rareMult);
+                if (loot == null) loot = FishingLoot.storm(rand, zone, ItemStormBow.storm(worldObj), bait != null, power, rareMult);
                 if (loot == null) loot = FishingLoot.cave(rand, zone, bait, rareMult); // Cave Angler on Cyclops Eye Bait
                 if (loot == null && zone == Zone.MORTUM && bait != null && rand.nextFloat() < DROWNED_CHANCE) {
                     drowned(p);
@@ -386,7 +399,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
                 caught.append(caught.length() == 0 ? "" : ", ").append(loot == null ? "nothing" : loot.getDisplayName()
                     + (loot.stackSize > 1 ? " x" + loot.stackSize : ""));
                 if (loot != null) toss(p, loot);
-                if (loot != null) com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.fishFirst);
+                if (loot != null) DreAchievements.give(p, DreAchievements.fishFirst);
             }
             ItemStack relic = bait == null ? null : FishingLoot.relic(rand, zone, power);
             if (Trace.on(p)) Trace.note(p, "Fishing: catch " + caught + (relic != null ? " + RELIC " + relic.getDisplayName() : "") + " | zone " + zone
@@ -396,7 +409,7 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
             if (relic != null) {
                 toss(p, relic);
                 FishingGear.announceRelic(p, relic);
-                com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.relic);
+                DreAchievements.give(p, DreAchievements.relic);
             }
             worldObj.spawnEntityInWorld(new EntityXPOrb(p.worldObj, p.posX, p.posY + 0.5, p.posZ + 0.5, rand.nextInt(6) + 1));
             if (bait != null && !p.capabilities.isCreativeMode && rand.nextFloat() >= rod.baitSave()
@@ -420,26 +433,26 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
      * none nearby yet). The bait is spent. true - summoned.
      */
     public boolean summonLio(EntityPlayer p) {
-        if (!com.divinerpgextended.Config.liopleurodonBoss || p == null || com.divinerpgextended.registry.ModItems.bloodBait == null) return false;
+        if (!Config.liopleurodonBoss || p == null || ModItems.bloodBait == null) return false;
         int slot = -1;
         for (int i = 0; i < p.inventory.mainInventory.length; i++) {
             ItemStack s = p.inventory.mainInventory[i];
-            if (s != null && s.getItem() == com.divinerpgextended.registry.ModItems.bloodBait) {
+            if (s != null && s.getItem() == ModItems.bloodBait) {
                 slot = i;
                 break;
             }
         }
         if (slot < 0 || lava || Zone.at(worldObj, posX, posY, posZ, false) != Zone.OCEAN) return false;
-        if (!com.divinerpgextended.entity.EntityLiopleurodonBoss.ocean(this)) {
-            net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation("dre.chat.lio_need_ocean");
-            m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.GRAY);
+        if (!EntityLiopleurodonBoss.ocean(this)) {
+            ChatComponentTranslation m = new ChatComponentTranslation("dre.chat.lio_need_ocean");
+            m.getChatStyle().setColor(EnumChatFormatting.GRAY);
             p.addChatMessage(m);
             return false;
         }
-        if (!worldObj.getEntitiesWithinAABB(com.divinerpgextended.entity.EntityLiopleurodonBoss.class, boundingBox.expand(96, 64, 96)).isEmpty()) return false;
+        if (!worldObj.getEntitiesWithinAABB(EntityLiopleurodonBoss.class, boundingBox.expand(96, 64, 96)).isEmpty()) return false;
         if (!p.capabilities.isCreativeMode) p.inventory.decrStackSize(slot, 1);
         p.inventoryContainer.detectAndSendChanges();
-        com.divinerpgextended.entity.EntityLiopleurodonBoss b = new com.divinerpgextended.entity.EntityLiopleurodonBoss(worldObj);
+        EntityLiopleurodonBoss b = new EntityLiopleurodonBoss(worldObj);
         b.setLocationAndAngles(posX, posY - 2.5, posZ, rand.nextFloat() * 360F, 0F);
         b.setAttackTarget(p);
         worldObj.spawnEntityInWorld(b);
@@ -448,8 +461,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
         for (Object o : worldObj.playerEntities) {
             EntityPlayer q = (EntityPlayer) o;
             if (q.getDistanceSqToEntity(this) > 64 * 64) continue;
-            net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation("dre.chat.lio_rises");
-            m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.DARK_AQUA).setBold(true);
+            ChatComponentTranslation m = new ChatComponentTranslation("dre.chat.lio_rises");
+            m.getChatStyle().setColor(EnumChatFormatting.DARK_AQUA).setBold(true);
             q.addChatMessage(m);
         }
         return true;
@@ -460,8 +473,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
 
     /** Mortum's drowned one surfaces at the bobber. */
     private void drowned(EntityPlayer p) {
-        Class<? extends net.minecraft.entity.EntityLiving>[] mobs = com.divinerpgextended.world.twilight.TwilightWorld.MORTUM.mobs();
-        net.minecraft.entity.EntityLiving m = com.divinerpgextended.DreUtil.newEntity(mobs[rand.nextInt(mobs.length)], worldObj);
+        Class<? extends EntityLiving>[] mobs = TwilightWorld.MORTUM.mobs();
+        EntityLiving m = DreUtil.newEntity(mobs[rand.nextInt(mobs.length)], worldObj);
         if (m == null) return;
         m.setLocationAndAngles(posX, posY, posZ, rand.nextFloat() * 360F, 0F);
         m.onSpawnWithEgg(null);
@@ -469,8 +482,8 @@ public class EntityDreHook extends EntityFishHook implements IEntityAdditionalSp
         m.setAttackTarget(p);
         if (worldObj instanceof WorldServer) ((WorldServer) worldObj).func_147487_a("bubble", posX, posY + 0.5, posZ, 30, 0.5, 0.3, 0.5, 0.1);
         playSound("random.splash", 1.0F, 0.6F);
-        net.minecraft.util.ChatComponentTranslation msg = new net.minecraft.util.ChatComponentTranslation("dre.chat.drowned");
-        msg.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.DARK_RED).setItalic(true);
+        ChatComponentTranslation msg = new ChatComponentTranslation("dre.chat.drowned");
+        msg.getChatStyle().setColor(EnumChatFormatting.DARK_RED).setItalic(true);
         p.addChatMessage(msg);
     }
 

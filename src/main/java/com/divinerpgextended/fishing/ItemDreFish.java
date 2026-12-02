@@ -8,12 +8,14 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.cold.ColdHandler;
 
 import cpw.mods.fml.relauncher.Side;
@@ -30,7 +32,7 @@ public class ItemDreFish extends ItemFood {
         setHasSubtypes(true);
         setMaxDamage(0);
         setUnlocalizedName("dre.fish");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private static Fish fish(ItemStack s) {
@@ -82,7 +84,7 @@ public class ItemDreFish extends ItemFood {
         if (w.isRemote) return;
         if (f.effect != null) p.addPotionEffect(new PotionEffect(f.effect.id, f.duration, f.amplifier));
         if (f == Fish.SNOW_BURBOT) ColdHandler.addCold(p, -40); // warms in Iceika
-        if (FishingLoot.gilded(s)) p.addPotionEffect(new PotionEffect(net.minecraft.potion.Potion.digSpeed.id, 1200, 1)); // gilded - Haste II
+        if (FishingLoot.gilded(s)) p.addPotionEffect(new PotionEffect(Potion.digSpeed.id, 1200, 1)); // gilded - Haste II
         if (f == Fish.GOLDEN_FISH) GoldenHearts.eat(p);
     }
 

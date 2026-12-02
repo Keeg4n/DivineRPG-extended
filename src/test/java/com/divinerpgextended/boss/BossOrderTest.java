@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import net.divinerpg.entities.base.EntityDivineRPGBoss;
 import net.minecraft.entity.boss.IBossDisplayData;
 
 import org.junit.Test;
@@ -79,6 +80,6 @@ public class BossOrderTest {
     /** DivineRPG 1.4.1.5 bosses are not IBossDisplayData: Boss.isBoss must still count them. */
     @Test
     public void divineBossesCountAsBosses() {
-        assertTrue(Boss.isBossClass(net.divinerpg.entities.base.EntityDivineRPGBoss.class));
+        assertTrue(Boss.isBossClass(EntityDivineRPGBoss.class));
     }
 }

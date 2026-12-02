@@ -13,9 +13,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -27,7 +27,7 @@ public class ItemMemoryCrystal extends Item {
         setUnlocalizedName("dre.memoryCrystal");
         setTextureName("divinerpgextended:memoryCrystal");
         setMaxStackSize(1);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

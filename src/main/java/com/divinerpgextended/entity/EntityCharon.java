@@ -1,5 +1,6 @@
 package com.divinerpgextended.entity;
 
+import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
@@ -8,6 +9,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.MortumArenas;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -31,14 +33,14 @@ public class EntityCharon extends EntityWanderer {
         if (worldObj.isRemote) return true;
         ItemStack h = p.getHeldItem();
         MortumArenas.Type t = h == null ? null : MortumArenas.ofCrystal(h.getItem());
-        if (h != null && h.getItem() == net.divinerpg.utils.items.TwilightItemsOther.mortumSoul) {
+        if (h != null && h.getItem() == TwilightItemsOther.mortumSoul) {
             if (h.stackSize < GONDOLA) {
                 say(p, "dre.charon.price", GONDOLA);
                 return true;
             }
             h.stackSize -= GONDOLA;
             if (h.stackSize <= 0) p.inventory.setInventorySlotContents(p.inventory.currentItem, null);
-            if (!p.inventory.addItemStackToInventory(new ItemStack(com.divinerpgextended.registry.ModItems.gondola))) p.dropPlayerItemWithRandomChoice(new ItemStack(com.divinerpgextended.registry.ModItems.gondola), false);
+            if (!p.inventory.addItemStackToInventory(new ItemStack(ModItems.gondola))) p.dropPlayerItemWithRandomChoice(new ItemStack(ModItems.gondola), false);
             say(p, "dre.charon.sold");
             worldObj.playSoundAtEntity(this, "random.orb", 0.6F, 0.6F);
             return true;

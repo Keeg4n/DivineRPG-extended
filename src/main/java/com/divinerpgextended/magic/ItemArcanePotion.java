@@ -14,6 +14,10 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.client.tooltip.TooltipShift;
+import com.divinerpgextended.registry.ModItems;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -32,11 +36,11 @@ public class ItemArcanePotion extends Item {
         setHasSubtypes(true);
         setMaxStackSize(1); // like vanilla potions - they do not stack
         setUnlocalizedName("dre.arcanePotion");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     public static ItemStack of(ArcaneEffect e, boolean strong, boolean longer, boolean shared) {
-        return new ItemStack(com.divinerpgextended.registry.ModItems.arcanePotion, 1,
+        return new ItemStack(ModItems.arcanePotion, 1,
             e.ordinal() | (strong ? STRONG : 0) | (longer ? LONG : 0) | (shared ? SHARED : 0));
     }
 
@@ -87,12 +91,12 @@ public class ItemArcanePotion extends Item {
         int m = s.getItemDamage();
         ArcaneEffect e = ArcaneEffect.of(m);
         if (e.removed()) {
-            list.add(com.divinerpgextended.client.TooltipShift.KEEP + EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.potion.removed"));
+            list.add(TooltipShift.KEEP + EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.potion.removed"));
             return;
         }
         boolean strong = (m & STRONG) != 0 && e.leveled();
         int sec = e.seconds * ((m & LONG) != 0 ? 2 : 1);
-        list.add(com.divinerpgextended.client.TooltipShift.KEEP + EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.effect." + e.key())
+        list.add(TooltipShift.KEEP + EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.effect." + e.key())
             + (strong ? " II" : "") + String.format(" (%d:%02d)", sec / 60, sec % 60));
         list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.potion." + e.key() + (strong ? ".desc2" : ".desc1")));
         if ((m & SHARED) != 0) list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.potion.shared.desc"));

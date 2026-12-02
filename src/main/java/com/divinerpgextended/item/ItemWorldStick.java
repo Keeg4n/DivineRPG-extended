@@ -11,6 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.world.twilight.WorldWood;
 
 import cpw.mods.fml.relauncher.Side;
@@ -26,7 +27,7 @@ public class ItemWorldStick extends Item {
         setMaxDamage(0);
         setFull3D();
         setUnlocalizedName("dre.worldStick");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

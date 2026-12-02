@@ -3,7 +3,9 @@ package com.divinerpgextended.fishing;
 import java.util.Iterator;
 import java.util.List;
 
+import net.divinerpg.entities.arcana.EntityCaptianMerik;
 import net.divinerpg.entities.arcana.EntityLeorna;
+import net.divinerpg.entities.arcana.EntityWarGeneral;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.vanilla.EntityJackOMan;
@@ -26,9 +28,14 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.item.ItemArcanePick;
+import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.vethea.DreamItem;
 
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */
 public class FishingEvents {
@@ -64,9 +71,9 @@ public class FishingEvents {
             trade(v, p, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 12), rod(Rod.RUPEE), rod(Rod.ARCANA)));
         } else if (v instanceof EntityJackOMan) {
             trade(v, p, new InfiniteTrade(new ItemStack(Items.bone, 40), new ItemStack(Blocks.pumpkin, 16), rod(Rod.JACK)));
-        } else if (v instanceof net.divinerpg.entities.arcana.EntityWarGeneral) {
+        } else if (v instanceof EntityWarGeneral) {
             arcanePick(v, p);
-        } else if (v instanceof net.divinerpg.entities.arcana.EntityCaptianMerik) {
+        } else if (v instanceof EntityCaptianMerik) {
             wraithbane(v, p);
         } else if (v instanceof EntityTheHunger) {
             hunger(v, p);
@@ -84,12 +91,12 @@ public class FishingEvents {
         if (list == null) return;
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
-            if (sell != null && sell.getItem() instanceof com.divinerpgextended.item.ItemArcanePick) it.remove();
+            if (sell != null && sell.getItem() instanceof ItemArcanePick) it.remove();
         }
-        if (com.divinerpgextended.item.ItemArcanePick.mortumDone(p))
-            list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, com.divinerpgextended.item.ItemArcanePick.PRICE), null, new ItemStack(ModItems.arcanePick)));
-        if (com.divinerpgextended.item.ItemArcanePick.divineDone(p)) list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium,
-            com.divinerpgextended.item.ItemArcanePick.CHARGE_PRICE), new ItemStack(ModItems.arcanePick), new ItemStack(ModItems.arcanePickCharged)));
+        if (ItemArcanePick.mortumDone(p))
+            list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, ItemArcanePick.PRICE), null, new ItemStack(ModItems.arcanePick)));
+        if (ItemArcanePick.divineDone(p)) list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium,
+            ItemArcanePick.CHARGE_PRICE), new ItemStack(ModItems.arcanePick), new ItemStack(ModItems.arcanePickCharged)));
     }
 
     /** Price of the ghost bone from Captain Merik (arcanium). */
@@ -103,7 +110,7 @@ public class FishingEvents {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ArcanaItems.wraithbane) it.remove();
         }
-        if (com.divinerpgextended.boss.ProgressSync.has(p, com.divinerpgextended.boss.Boss.CADILLION_SKYTHERN))
+        if (ProgressSync.has(p, Boss.CADILLION_SKYTHERN))
             list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, WRAITHBANE_PRICE), null, new ItemStack(ArcanaItems.wraithbane)));
     }
 
@@ -126,9 +133,9 @@ public class FishingEvents {
             if (sell != null && sell.getItem() == ModItems.dreamItem) it.remove();
         }
         list.add(new InfiniteTrade(new ItemStack(VetheaItems.dirtyPearls, WINGS_TEMPLATE_PRICE), null,
-            com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.WINGS_TEMPLATE)));
+            DreamItem.stack(DreamItem.WINGS_TEMPLATE)));
         list.add(new InfiniteTrade(new ItemStack(VetheaItems.cleanPearls, MIDNIGHT_TEMPLATE_PRICE), null,
-            com.divinerpgextended.vethea.DreamItem.stack(com.divinerpgextended.vethea.DreamItem.QUEEN_TEMPLATE)));
+            DreamItem.stack(DreamItem.QUEEN_TEMPLATE)));
     }
 
     private static boolean holdsFish(EntityPlayer p) {
@@ -228,7 +235,7 @@ public class FishingEvents {
             case 20: return new ItemStack(ModItems.angler[1]);
             case 25: return new ItemStack(ModItems.angler[2]);
             case 30: return new ItemStack(ModItems.fishGuide);
-            case 50: return new ItemStack(ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.TACKLE_BOX.ordinal());
+            case 50: return new ItemStack(ModItems.trinket, 1, Trinket.TACKLE_BOX.ordinal());
             default: return null;
         }
     }

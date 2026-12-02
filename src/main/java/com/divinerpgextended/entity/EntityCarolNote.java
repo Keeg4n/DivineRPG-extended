@@ -4,7 +4,7 @@ import net.divinerpg.entities.iceika.projectile.EntityCarol;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.boss.NetherArsenal;
+import com.divinerpgextended.ranged.NetherArsenal;
 
 /**
  * The Sound of Carols' note as the add-on fires it ({@link NetherArsenal#onMusicUse}): DivineRPG's carol (damage, particles, look) that

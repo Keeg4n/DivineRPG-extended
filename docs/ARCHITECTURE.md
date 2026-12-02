@@ -17,9 +17,9 @@ Everything below is about `src/main/java/com/divinerpgextended`. The short rules
 ```
 DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
 core                                                  EventHub, Steps, Net, PlayerData, ItemData, Trace
-combat, tick, world (rule classes), client (rule classes)   the rule pipelines: one listener per event type and priority
+rules, client (its four pipeline classes)             the rule pipelines: one listener per event type and priority
 feature packages                                      items, blocks, entities and the steps of their rules
-client                                                renderers, models, GUIs, HUDs, tooltips (client only)
+client/render, gui, hud, tooltip, input               renderers and models, screens, HUDs, tooltip lines, input (client only)
 compat, asm, debug, nei                               other mods and plugins, the coremod, /dredebug, NEI pages
 ```
 
@@ -54,20 +54,20 @@ is the listed exception).
 
 | Class | Events (priorities) | Listeners |
 |---|---|---|
-| `combat/Combat` | LivingAttack (HIGH, NORMAL, LOWEST), LivingHurt (HIGH, NORMAL, LOW, LOWEST), LivingDeath (HIGH, NORMAL, LOW), LivingDrops (HIGH, NORMAL, LOWEST) | 13 |
-| `tick/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
-| `tick/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
-| `world/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
-| `world/PlayerActions` | PlayerInteract (HIGH, NORMAL, LOWEST), AttackEntity (HIGHEST, LOWEST), EntityInteract (HIGHEST, HIGH, LOWEST), LivingJump, BreakSpeed (HIGH, NORMAL), BreakEvent (HIGH, NORMAL, LOWEST), HarvestDrops (NORMAL, LOWEST), PlaceEvent (HIGH, NORMAL), ItemPickup (NORMAL, LOW), PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 30 |
-| `world/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
-| `world/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play, PopulateChunkEvent Pre/Post; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunkEvent.Populate, DecorateBiomeEvent.Decorate | 12 |
+| `rules/Combat` | LivingAttack (HIGH, NORMAL, LOWEST), LivingHurt (HIGH, NORMAL, LOW, LOWEST), LivingDeath (HIGH, NORMAL, LOW), LivingDrops (HIGH, NORMAL, LOWEST) | 13 |
+| `rules/Ticks` | PlayerTick (NORMAL, LOWEST), WorldTick, ServerTick (FML bus) | 4 |
+| `rules/LivingTicks` | LivingUpdate (HIGHEST, NORMAL) | 2 |
+| `rules/EntityRules` | EntityJoinWorld (HIGHEST, NORMAL), CheckSpawn (HIGH, NORMAL), SetAttackTarget, LivingFall, LivingHeal, StruckByLightning, Explosion.Detonate, EnderTeleport (HIGH) | 10 |
+| `rules/PlayerActions` | PlayerInteract (HIGH, NORMAL, LOWEST), AttackEntity (HIGHEST, LOWEST), EntityInteract (HIGHEST, HIGH, LOWEST), LivingJump, BreakSpeed (HIGH, NORMAL), BreakEvent (HIGH, NORMAL, LOWEST), HarvestDrops (NORMAL, LOWEST), PlaceEvent (HIGH, NORMAL), ItemPickup (NORMAL, LOW), PlayerUseItem Start/Tick/Finish, ArrowNock, ArrowLoose, FillBucket, PlayerDestroyItem, AnvilUpdate, AnvilRepair; ItemCrafted (FML) | 30 |
+| `rules/PlayerSessions` | login, logout, respawn, dimension change (FML, two priorities each); PlayerEvent.Clone (Forge) | 9 |
+| `rules/WorldRules` | WorldEvent Load/Unload, ChunkEvent Load/Unload, ChunkDataEvent Load/Save, NoteBlockEvent.Play, PopulateChunkEvent Pre/Post; `WorldRules.Generation` on the terrain bus: InitMapGen, PopulateChunkEvent.Populate, DecorateBiomeEvent.Decorate | 12 |
 | `client/ClientTicks` | ClientTick | 1 |
 | `client/ClientRender` | HUD overlay, player and living render Pre/Post and specials, armor model, world last, fog, RenderTick (FML), TextureStitch | 18 |
 | `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |
 | `client/ClientScreens` | GuiScreen InitGui Post, DrawScreen Pre and Post, ActionPerformed Pre: the widgets in the inventory model frame (`AccessoryButton`, `MilestoneBadge`) | 4 |
 
 That is 107 listeners. Six more live outside the pipelines: `client/HevSounds.Events` (3, sound, chat and client tick of the
-Half-Life easter egg), `client/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+Half-Life easter egg), `client/input/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
 `debug/` are on the buses only while someone has /dredebug on.
 
 Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register
@@ -83,29 +83,36 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `audit` | the admin audit log (logs/dre-audit.log, HawkEye when present) |
 | `bestiary` | the bestiary book and its chapters |
 | `block` | own blocks and tile entities (rails, Dream Water, Lethe, lair spawner, locked chests, altars, torches) |
-| `boss` | the `Boss` enum, boss progress and ranks, arenas, lairs and summons, boss rules over Divine bosses (Watcher, Ayeraco horde, Mortum, King of Scorchers) |
-| `cold` | Iceika cold and blizzard |
+| `boss` | the `Boss` enum, arenas, lairs and summons, boss loot and minions, boss rules over Divine bosses (Watcher, Ayeraco horde, Mortum, King of Scorchers) |
+| `claims` | protected regions (`Protection`) and fast teleports into them (`TeleportGuard`) |
+| `cold` | Iceika cold and blizzard, cold mobs |
 | `dummy` | the training dummy |
 | `easter` | easter eggs (renamed items, the sofa, Half-Life sounds) |
 | `entity`, `entity/mini` | own entities: bosses, projectiles, the Wanderer, mini-bosses |
 | `fishing` | rods, baits, zones, fish, crates, Leorna's quests |
-| `gear` | `DivineSet` (Divine armor sets) and `Gear` (what a player wears) |
+| `gear` | `DivineSet` (Divine armor sets), `Gear` (what a player wears) and the rules over Divine armor: set bonuses, home armor, colors and corruption, End armor |
 | `halite` | halite and the dimension spirits |
-| `item` | own items: Wanderer armor and its NBT (`ArmorData`), lair maps, reliquary weapons, recipes |
+| `item` | own items: lair maps, clocks and time gears, reliquary weapons, tempering, recipes |
 | `magic` | arcana combat and costs, arcane potions and brewer, summons |
-| `perk` | rules over weapons and armor: Divine sets, ranged and melee roles, ammo, enchantments, mining tiers, `Protection` |
-| `portal` | portal frames, the twilight teleporter, `TeleportGuard` |
+| `mining` | mining rules: unbreakable blocks for the wrong tool (`MiningGuard`), pickaxe tiers, smelting |
+| `portal` | portal frames, the twilight teleporter |
+| `progress` | the player's progress: killed bosses (`BossProgress`, synced to the client), the progression chain (`Milestone`), Divine mobs by rank, passes to the worlds, /dreboss, /drerank |
+| `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
 | `registry` | `ModItems`, `ModBlocks`, textures derived from Divine's |
 | `station` | the Wanderer Anvil and the corruption altar (logic, containers, GUIs) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
 | `vethea` | the Vethea nightmare, floors, infusion, Vethea combat |
-| `world`, `world/twilight` | world generation (lairs, Frozen Throne, tomb, Arcana rooms), `Lair`, saved world data; the twilight worlds (`TwilightWorld`, weather, Mortum, groves, reliquaries) |
+| `wanderer` | Wanderer armor: the item, its NBT (`ArmorData`), tiers, perks and their effects, the core, the crown, dyeing, /dreflyspeed |
+| `weapon` | melee weapons: roles, the add-on's enchantments, Overworld weapons, Aquatooth, ender and ice weapons, the scythe, relic effects |
+| `world`, `world/twilight` | world generation (lairs, Frozen Throne, tomb, Arcana rooms), `Lair`, saved world data, spawns and torches; the twilight worlds (`TwilightWorld`, weather, Mortum, groves, reliquaries) |
+| `world/gen/core` | what the generators share: `ColumnStructure` (a structure laid column by column), `GenMath`, `RegionTally`, `WhiteStone` |
 
 ### client, compat, asm, debug, nei
 
-- `client` - everything that exists only on the client: renderers, models, GUIs, HUDs, tooltip lines and the four client pipelines.
-  Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
+- `client` - everything that exists only on the client. The package itself holds the four client pipelines and the sounds;
+  `client/render` renderers, models, textures and particles, `client/gui` screens and inventory widgets, `client/hud` overlays,
+  `client/tooltip` tooltip lines, `client/input` keys and movement. Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
   client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
   client hooks, tooltip, model and particle helpers).
 - `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
@@ -189,7 +196,7 @@ sees Divine as a library and works through Forge events, the access transformer 
   `vethea/VetheaCombat`) follow it. See "Temporary bridges" in `docs/asm-patches.md`.
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
-  bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `perk/ArmorSets` applies
+  bus's handler map through the AT line `public cpw.mods.fml.common.eventhandler.EventBus listeners`); `gear/ArmorSets` applies
   every full-set bonus. When it is not found, a warning is logged and the add-on's set steps stand down, so Divine's own numbers
   apply and nothing counts twice. `DivineBoundaryTest.DIVINE_HANDLERS_OFF` lists the Divine handlers taken off.
 - **What Divine posts.** Divine's `ItemModBow` posts ArrowNockEvent and ArrowLooseEvent. The Eden, Wildwood, Skythern, Apalachia and
@@ -216,7 +223,7 @@ sees Divine as a library and works through Forge events, the access transformer 
 ## Bukkit
 
 On a hybrid server the add-on asks the region and claim plugins before its own block placing and removal, weapon and armor effects
-on players and peaceful creatures, and fast teleports (`perk/Protection`, `portal/TeleportGuard`). It never needs Bukkit to build or
+on players and peaceful creatures, and fast teleports (`claims/Protection`, `claims/TeleportGuard`). It never needs Bukkit to build or
 run: `compat/Bukkit` chooses one route at the first question (`Bukkit.Route`) and logs it in postInit ("Claims: ..."):
 
 | Route | When | How |
@@ -266,7 +273,7 @@ A static collection is only a cache. When its key (or element) is a World, an En
 in memory, so it is either weak or swept:
 
 - weak: `new WeakHashMap<...>()`, `new MapMaker().weakKeys().makeMap()`, `Collections.newSetFromMap(new WeakHashMap<...>())`;
-- swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `perk/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
+- swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `weapon/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
   `AnchorSummons`, `AyeracoHorde`, `WatcherHunt`), of `ClientProxy.worldUnloadClient` (`FrostBite.CLIENT`, `DoubleJump` carpets,
   `GuiBestiary` models) or of the logout listeners of `PlayerSessions`.
 
@@ -317,8 +324,8 @@ client/. `PackageRulesTest` lists today's exceptions; the list only shrinks.
 not the full name in the code. `MetricsRatchetTest` counts the full names left (`fqn_names`); there are thousands from older code,
 and the number only goes down.
 
-**Protected regions.** A mechanic that breaks or places blocks, hits an area or teleports asks `perk/Protection` (`canBuild`,
-`canBreak`, `spare`) or `portal/TeleportGuard` first.
+**Protected regions.** A mechanic that breaks or places blocks, hits an area or teleports asks `claims/Protection` (`canBuild`,
+`canBreak`, `spare`) or `claims/TeleportGuard` first.
 
 ## The ratchet
 

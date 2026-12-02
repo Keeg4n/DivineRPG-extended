@@ -19,10 +19,17 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.perk.Ammo;
-import com.divinerpgextended.perk.Perk;
+import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.trinket.ItemTrinket;
+import com.divinerpgextended.wanderer.ArmorCore;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
+import com.divinerpgextended.wanderer.Perk;
+import com.divinerpgextended.wanderer.PerkEffects;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -145,18 +152,18 @@ public class GuiWandererAnvil extends GuiContainer {
                 return StatCollector.translateToLocalFormatted(key, container.param);
             case READY_CORE:
             case CORE_SAME:
-                return StatCollector.translateToLocalFormatted(key, t("dre.core." + com.divinerpgextended.item.ArmorCore.values()[container.param].key() + ".name"));
+                return StatCollector.translateToLocalFormatted(key, t("dre.core." + ArmorCore.values()[container.param].key() + ".name"));
             case READY_R8:
             case READY_CROWN:
             case CROWN_SAME:
             case CROWN_R8_ONLY:
-                return StatCollector.translateToLocalFormatted(key, t("dre.crown." + com.divinerpgextended.item.ArmorCrown.values()[Math.max(0, Math.min(2, container.param))].key() + ".name"));
+                return StatCollector.translateToLocalFormatted(key, t("dre.crown." + ArmorCrown.values()[Math.max(0, Math.min(2, container.param))].key() + ".name"));
             case READY_PERK:
             case PERK_PRESENT:
                 return StatCollector.translateToLocalFormatted(key, t(Perk.values()[container.param].langKey()));
             case SOCKET_PART: {
                 ItemStack acc = station(AnvilLogic.DONOR + Math.max(0, Math.min(3, container.param)));
-                String parts = acc == null ? "?" : com.divinerpgextended.trinket.ItemTrinket.partNames(Sockets.parts(acc)).getUnformattedText();
+                String parts = acc == null ? "?" : ItemTrinket.partNames(Sockets.parts(acc)).getUnformattedText();
                 return StatCollector.translateToLocalFormatted(key, donorName(), parts);
             }
             case SOCKET_FULL:
@@ -165,7 +172,7 @@ public class GuiWandererAnvil extends GuiContainer {
                 return StatCollector.translateToLocalFormatted(key, donorName());
             case FOREIGN: {
                 ItemStack a = station(AnvilLogic.ARMOR + Math.max(0, Math.min(AnvilLogic.DONOR + 3, container.param))); // a part on top or a donor
-                String who = a == null ? null : com.divinerpgextended.item.ArmorData.ownerName(a);
+                String who = a == null ? null : ArmorData.ownerName(a);
                 return StatCollector.translateToLocalFormatted(key, who == null || who.isEmpty() ? "?" : who);
             }
             case READY_UNLOAD:
@@ -200,8 +207,8 @@ public class GuiWandererAnvil extends GuiContainer {
             out.add(t("dre.help.0.how"));
             out.add("");
             out.add("§e" + t("dre.gui.donor_upgrade"));
-            String speed = new java.text.DecimalFormat("0.##").format(com.divinerpgextended.perk.PerkEffects.shadowSpeed(true));
-            for (com.divinerpgextended.item.ArmorCore c : com.divinerpgextended.item.ArmorCore.values()) {
+            String speed = new java.text.DecimalFormat("0.##").format(PerkEffects.shadowSpeed(true));
+            for (ArmorCore c : ArmorCore.values()) {
                 out.add("§7" + t("dre.core." + c.key() + ".name") + ": §f" + c.fuelCount() + " x " + new ItemStack(c.fuel()).getDisplayName());
                 out.add("§8" + StatCollector.translateToLocalFormatted("dre.core." + c.key() + ".desc", speed));
             }
@@ -210,7 +217,7 @@ public class GuiWandererAnvil extends GuiContainer {
             out.add("");
             out.add("§6" + t("dre.gui.tiers_hint"));
             for (int tier = 2; tier <= 8; tier++) out.add("§7" + t("dre.gui.tier_hint." + tier));
-            for (com.divinerpgextended.item.ArmorCrown c : com.divinerpgextended.item.ArmorCrown.values())
+            for (ArmorCrown c : ArmorCrown.values())
                 out.add("§7  " + t("dre.crown." + c.key() + ".name") + ": §f" + t("dre.donor." + c.perk.name().toLowerCase()) + " §8- " + t("dre.crown." + c.key() + ".desc"));
             out.add("§8" + t("dre.gui.crown_swap"));
             out.add("");
@@ -310,7 +317,7 @@ public class GuiWandererAnvil extends GuiContainer {
 
     /** The second socket of Wanderer armor is closed for this player (the part's boss is not defeated). */
     private boolean locked(ItemStack armor, int k) {
-        return k >= 1 && armor.getItem() instanceof com.divinerpgextended.item.ItemWandererArmor
+        return k >= 1 && armor.getItem() instanceof ItemWandererArmor
             && (container.bossMask & Sockets.SECOND[Sockets.type(armor)].bit()) == 0;
     }
 
@@ -396,8 +403,8 @@ public class GuiWandererAnvil extends GuiContainer {
         if (locked(armor, s[1])) {
             tip.add(EnumChatFormatting.GRAY + t("dre.gui.socket_locked"));
             tip.add(EnumChatFormatting.GOLD + t(Sockets.SECOND[Sockets.type(armor)].langKey()));
-            if (Sockets.type(armor) == 0 && com.divinerpgextended.accessory.Goggles.available()) tip.add(EnumChatFormatting.GRAY + t("dre.gui.socket_goggles"));
-        } else if (s[1] >= 1 && !(armor.getItem() instanceof com.divinerpgextended.item.ItemWandererArmor)) {
+            if (Sockets.type(armor) == 0 && Goggles.available()) tip.add(EnumChatFormatting.GRAY + t("dre.gui.socket_goggles"));
+        } else if (s[1] >= 1 && !(armor.getItem() instanceof ItemWandererArmor)) {
             tip.add(EnumChatFormatting.GRAY + t("dre.gui.socket_goggles"));
         } else {
             tip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.gui.socket_empty", t("dre.sockets.part." + Sockets.type(armor))));

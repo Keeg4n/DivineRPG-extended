@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.utils.material.ToolMaterialMod;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -11,6 +12,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
 
 import cpw.mods.fml.relauncher.Side;
@@ -20,7 +22,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Soul Harvest (Mortum reliquary): a sword on Divine's Mortum material, does not break. Each kill with it gives a soul (up to {@link #MAX}),
  * each soul is +{@link #PER_SOUL} damage; without kills souls dissipate one per {@link #DECAY_TICKS} ticks. At a full supply
  * the next hit spends all souls on a soul blast: {@link #BLAST_SHARE} of the hit's damage to all mobs around (radius
- * {@link #BLAST_RADIUS}), does not touch players or other people's pets ({@link com.divinerpgextended.perk.RelicEffects}).
+ * {@link #BLAST_RADIUS}), does not touch players or other people's pets ({@link com.divinerpgextended.weapon.RelicEffects}).
  */
 public class ItemSoulHarvest extends ItemSword {
 
@@ -29,11 +31,11 @@ public class ItemSoulHarvest extends ItemSword {
     public static final float PER_SOUL = 0.02F, BLAST_SHARE = 0.5F, BLAST_RADIUS = 4F;
 
     public ItemSoulHarvest() {
-        super(net.divinerpg.utils.material.ToolMaterialMod.Mortum);
+        super(ToolMaterialMod.Mortum);
         setMaxDamage(0);
         setUnlocalizedName("dre.soulHarvest");
         setTextureName("divinerpgextended:soul_harvest");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

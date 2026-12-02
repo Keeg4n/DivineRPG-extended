@@ -12,6 +12,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -62,7 +63,7 @@ public abstract class EntityGroveGuardian extends EntityGroveBoss {
 
     /** Call a minion to a point (with a marker), null - no room found. */
     public EntityLiving summonAt(Class<? extends EntityLiving> kind, double x, double y, double z) {
-        EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+        EntityLiving m = DreUtil.newEntity(kind, worldObj);
         if (m == null) return null;
         m.setLocationAndAngles(x, y, z, rand.nextFloat() * 360, 0);
         if (!worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) return null;

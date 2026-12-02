@@ -8,10 +8,13 @@ import java.util.Set;
 
 import net.divinerpg.entities.vanilla.EntityTheWatcher;
 import net.divinerpg.entities.vanilla.projectile.EntityWatcherShot;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -22,8 +25,13 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.entity.EntityWatcherEye;
+import com.divinerpgextended.entity.ThroneCombat;
+import com.divinerpgextended.ranged.NetherArsenal;
+import com.divinerpgextended.world.ScorcherPit;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
@@ -65,9 +73,9 @@ public class WatcherHunt {
     public static final float RAM_RANGED = 0.15F, RAM_MELEE = 2.0F;
 
     /** The weapons best for hitting the Watcher at point blank: End swords (of any color) and Bedrock sword and maul. */
-    public static boolean ramBreaker(net.minecraft.item.Item i) {
-        return com.divinerpgextended.perk.EnderGear.enderSword(new net.minecraft.item.ItemStack(i)) || i == net.divinerpg.utils.items.VanillaItemsWeapons.bedrockSword
-            || i == net.divinerpg.utils.items.VanillaItemsWeapons.bedrockMaul;
+    public static boolean ramBreaker(Item i) {
+        return com.divinerpgextended.weapon.EnderGear.enderSword(new ItemStack(i)) || i == VanillaItemsWeapons.bedrockSword
+            || i == VanillaItemsWeapons.bedrockMaul;
     }
 
     /** Fight state (for the boss's lifetime; no need to save). */
@@ -90,7 +98,7 @@ public class WatcherHunt {
     }
 
     /** A world unloads: its lairs are checked again when it is back (another save in single player has other lairs). A step of WorldRules. */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         TIDY.remove(e.world.provider.dimensionId);
     }
 
@@ -425,13 +433,13 @@ public class WatcherHunt {
 
     // ---------------------------------------------------------------- damage
 
-    static final Set<net.minecraft.item.Item> FIRE_SWORDS = new HashSet<net.minecraft.item.Item>();
+    static final Set<Item> FIRE_SWORDS = new HashSet<Item>();
 
-    static boolean fireSword(net.minecraft.item.Item i) {
+    static boolean fireSword(Item i) {
         if (FIRE_SWORDS.isEmpty()) {
-            FIRE_SWORDS.add(net.divinerpg.utils.items.VanillaItemsWeapons.infernoSword);
-            FIRE_SWORDS.add(net.divinerpg.utils.items.VanillaItemsWeapons.moltenSword);
-            FIRE_SWORDS.add(net.divinerpg.utils.items.VanillaItemsWeapons.flamingFury);
+            FIRE_SWORDS.add(VanillaItemsWeapons.infernoSword);
+            FIRE_SWORDS.add(VanillaItemsWeapons.moltenSword);
+            FIRE_SWORDS.add(VanillaItemsWeapons.flamingFury);
         }
         return i != null && FIRE_SWORDS.contains(i);
     }
@@ -461,7 +469,7 @@ public class WatcherHunt {
         double ex = w.posX, ey = w.posY + w.height / 2, ez = w.posZ;
         float mult = 1F;
         boolean hot = s.heat > 0, wasOpen = open(s); // overheating and the open eye from this same hit - from the next one
-        net.minecraft.item.Item melee = com.divinerpgextended.entity.ThroneCombat.melee(e.source);
+        Item melee = ThroneCombat.melee(e.source);
         if (NetherArsenal.ghastCannon(e.source)) {
             mult = NETHER_MULT;
             if (wasOpen) { // knocked down the charge or windup: stunned and overheated
@@ -476,19 +484,19 @@ public class WatcherHunt {
                 w.worldObj.playSoundAtEntity(w, "random.break", 2.0F, 0.5F);
             }
         } else if (NetherArsenal.maelstrom(e.source)) mult = NETHER_MULT;
-        else if (fireSword(melee) || com.divinerpgextended.entity.ThroneCombat.isArrow(e.source, "infernoArrow")) {
+        else if (fireSword(melee) || ThroneCombat.isArrow(e.source, "infernoArrow")) {
             if (++s.warmth >= WARMTH) {
                 s.warmth = 0;
                 s.heat = Math.max(s.heat, HEAT);
                 ws.func_147487_a("flame", ex, ey, ez, 40, 1.5, 1.5, 1.5, 0.05);
                 w.worldObj.playSoundAtEntity(w, "fire.ignite", 2.0F, 0.6F);
             }
-        } else if (com.divinerpgextended.entity.ThroneCombat.isArrow(e.source, "bluefireArrow")) {
+        } else if (ThroneCombat.isArrow(e.source, "bluefireArrow")) {
             s.blind = BLIND;
             s.charge = s.wind = 0;
             ws.func_147487_a("magicCrit", ex, ey, ez, 30, 1.5, 1.5, 1.5, 0.1);
         }
-        if (melee != null && com.divinerpgextended.arcana.WeaponOrigin.of(new net.minecraft.item.ItemStack(melee)) == com.divinerpgextended.arcana.WeaponOrigin.NETHER)
+        if (melee != null && WeaponOrigin.of(new ItemStack(melee)) == WeaponOrigin.NETHER)
             mult = Math.max(mult, NETHER_MULT);
         if (melee != null && ramBreaker(melee)) mult = Math.max(mult, RAM_MELEE); // the best against him at point blank - End and Bedrock
         if (wasOpen && e.source.isProjectile()) mult *= OPEN_MULT;
@@ -529,7 +537,7 @@ public class WatcherHunt {
             if (WorldGenOuterLairs.enabled(WorldGenOuterLairs.SCORCHERS) && world.provider.dimensionId == WorldGenOuterLairs.dim(WorldGenOuterLairs.SCORCHERS)
                 && WorldGenOuterLairs.inside(world, WorldGenOuterLairs.SCORCHERS, p.posX, p.posY + 1, p.posZ)) {
                 int[] k = WorldGenOuterLairs.nearest(world.getSeed(), WorldGenOuterLairs.SCORCHERS, p.posX, p.posZ);
-                if (k != null && com.divinerpgextended.world.ScorcherPit.isNew(world, k[0], k[2]) && tidied(world).add(key(k)))
+                if (k != null && ScorcherPit.isNew(world, k[0], k[2]) && tidied(world).add(key(k)))
                     changed += WatcherVault.seal(world, k[0], k[2]); // Scorcher chamber before 0.99.56 - patch the windows
             }
             int[] c = vault(world, p.posX, p.posY + 1, p.posZ);

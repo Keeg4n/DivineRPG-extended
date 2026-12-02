@@ -3,9 +3,12 @@ package com.divinerpgextended.block;
 import java.util.Random;
 
 import net.minecraft.block.material.Material;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.IIcon;
@@ -15,10 +18,11 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
 
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.world.ChunkScan;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-
-import com.divinerpgextended.realm.Realm;
 
 /**
  * Dream Water is the inverted water of the lakes in the ceiling of Vethea floors: flows upward (density below zero), the surface faces
@@ -63,7 +67,7 @@ public class BlockDreamWater extends BlockFluidClassic {
         super.onBlockAdded(w, x, y, z);
         if (w.isRemote || Realm.VETHEA.is(w)) return;
         DreamWaterWorlds.mark(w);
-        com.divinerpgextended.world.ChunkScan.unsettle(w.getChunkFromBlockCoords(x, z));
+        ChunkScan.unsettle(w.getChunkFromBlockCoords(x, z));
     }
 
     public static boolean isSource(World w, int x, int y, int z) {
@@ -110,7 +114,7 @@ public class BlockDreamWater extends BlockFluidClassic {
         java.util.List<?> list = w.loadedEntityList;
         for (int i = 0, n = list.size(); i < n && i < list.size(); i++) {
             Object o = list.get(i);
-            if (!(o instanceof net.minecraft.entity.item.EntityItem) && !(o instanceof net.minecraft.entity.item.EntityXPOrb)) continue;
+            if (!(o instanceof EntityItem) && !(o instanceof EntityXPOrb)) continue;
             Entity e = (Entity) o;
             int ex = MathHelper.floor_double(e.posX), ez = MathHelper.floor_double(e.posZ);
             if (!w.checkChunksExist(ex - 1, 0, ez - 1, ex + 1, 0, ez + 1) || !inside(e)) continue;
@@ -129,7 +133,7 @@ public class BlockDreamWater extends BlockFluidClassic {
         @SideOnly(Side.CLIENT)
         public static void onClient(cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent ev) {
             if (ev.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.START) return;
-            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+            Minecraft mc = Minecraft.getMinecraft();
             if (mc.isGamePaused()) return;
             sinkLoose(mc.theWorld);
         }

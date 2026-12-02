@@ -2,12 +2,20 @@ package com.divinerpgextended.halite;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemAxe;
 import net.minecraft.item.ItemPickaxe;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.EnumHelper;
+import net.minecraftforge.event.entity.player.UseHoeEvent;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.item.ToolInfo;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -32,28 +40,28 @@ public final class HaliteTools {
             setMaxDamage(0);
             setUnlocalizedName("dre.halitePickaxe");
             setTextureName("divinerpgextended:halitePickaxe");
-            setCreativeTab(com.divinerpgextended.DreTab.TAB);
+            setCreativeTab(DreTab.TAB);
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
-        public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
-            com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        public void addInformation(ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
+            ToolInfo.add(list, s, efficiencyOnProperMaterial);
         }
 
         /** Hoe: like the vanilla one (grass and dirt to farmland, UseHoeEvent event for other mods). */
         @Override
-        public boolean onItemUse(ItemStack s, net.minecraft.entity.player.EntityPlayer p, net.minecraft.world.World w, int x, int y, int z, int side,
+        public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side,
             float hx, float hy, float hz) {
             if (!p.canPlayerEdit(x, y, z, side, s)) return false;
-            net.minecraftforge.event.entity.player.UseHoeEvent ev = new net.minecraftforge.event.entity.player.UseHoeEvent(p, s, w, x, y, z);
-            if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev)) return false;
+            UseHoeEvent ev = new UseHoeEvent(p, s, w, x, y, z);
+            if (MinecraftForge.EVENT_BUS.post(ev)) return false;
             if (ev.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.ALLOW) return true;
             Block b = w.getBlock(x, y, z);
-            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != net.minecraft.init.Blocks.grass && b != net.minecraft.init.Blocks.dirt)
+            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != Blocks.grass && b != Blocks.dirt)
                 return false;
-            Block farm = net.minecraft.init.Blocks.farmland;
+            Block farm = Blocks.farmland;
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, farm.stepSound.getStepResourcePath(), (farm.stepSound.getVolume() + 1) / 2,
                 farm.stepSound.getPitch() * 0.8F);
             if (!w.isRemote) w.setBlock(x, y, z, farm);
@@ -67,28 +75,28 @@ public final class HaliteTools {
             setMaxDamage(0);
             setUnlocalizedName("dre.haliteAxe");
             setTextureName("divinerpgextended:haliteAxe");
-            setCreativeTab(com.divinerpgextended.DreTab.TAB);
+            setCreativeTab(DreTab.TAB);
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
-        public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
-            com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        public void addInformation(ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
+            ToolInfo.add(list, s, efficiencyOnProperMaterial);
         }
 
         /** Hoe: like the vanilla one (grass and dirt to farmland, UseHoeEvent event for other mods). */
         @Override
-        public boolean onItemUse(ItemStack s, net.minecraft.entity.player.EntityPlayer p, net.minecraft.world.World w, int x, int y, int z, int side,
+        public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side,
             float hx, float hy, float hz) {
             if (!p.canPlayerEdit(x, y, z, side, s)) return false;
-            net.minecraftforge.event.entity.player.UseHoeEvent ev = new net.minecraftforge.event.entity.player.UseHoeEvent(p, s, w, x, y, z);
-            if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev)) return false;
+            UseHoeEvent ev = new UseHoeEvent(p, s, w, x, y, z);
+            if (MinecraftForge.EVENT_BUS.post(ev)) return false;
             if (ev.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.ALLOW) return true;
             Block b = w.getBlock(x, y, z);
-            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != net.minecraft.init.Blocks.grass && b != net.minecraft.init.Blocks.dirt)
+            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != Blocks.grass && b != Blocks.dirt)
                 return false;
-            Block farm = net.minecraft.init.Blocks.farmland;
+            Block farm = Blocks.farmland;
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, farm.stepSound.getStepResourcePath(), (farm.stepSound.getVolume() + 1) / 2,
                 farm.stepSound.getPitch() * 0.8F);
             if (!w.isRemote) w.setBlock(x, y, z, farm);
@@ -102,28 +110,28 @@ public final class HaliteTools {
             setMaxDamage(0);
             setUnlocalizedName("dre.haliteShovel");
             setTextureName("divinerpgextended:haliteShovel");
-            setCreativeTab(com.divinerpgextended.DreTab.TAB);
+            setCreativeTab(DreTab.TAB);
         }
 
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
-        public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
-            com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        public void addInformation(ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
+            ToolInfo.add(list, s, efficiencyOnProperMaterial);
         }
 
         /** Hoe: like the vanilla one (grass and dirt to farmland, UseHoeEvent event for other mods). */
         @Override
-        public boolean onItemUse(ItemStack s, net.minecraft.entity.player.EntityPlayer p, net.minecraft.world.World w, int x, int y, int z, int side,
+        public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side,
             float hx, float hy, float hz) {
             if (!p.canPlayerEdit(x, y, z, side, s)) return false;
-            net.minecraftforge.event.entity.player.UseHoeEvent ev = new net.minecraftforge.event.entity.player.UseHoeEvent(p, s, w, x, y, z);
-            if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev)) return false;
+            UseHoeEvent ev = new UseHoeEvent(p, s, w, x, y, z);
+            if (MinecraftForge.EVENT_BUS.post(ev)) return false;
             if (ev.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.ALLOW) return true;
             Block b = w.getBlock(x, y, z);
-            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != net.minecraft.init.Blocks.grass && b != net.minecraft.init.Blocks.dirt)
+            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != Blocks.grass && b != Blocks.dirt)
                 return false;
-            Block farm = net.minecraft.init.Blocks.farmland;
+            Block farm = Blocks.farmland;
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, farm.stepSound.getStepResourcePath(), (farm.stepSound.getVolume() + 1) / 2,
                 farm.stepSound.getPitch() * 0.8F);
             if (!w.isRemote) w.setBlock(x, y, z, farm);
@@ -141,7 +149,7 @@ public final class HaliteTools {
             setMaxDamage(0);
             setUnlocalizedName("dre.haliteMultitool");
             setTextureName("divinerpgextended:haliteMultitool");
-            setCreativeTab(com.divinerpgextended.DreTab.TAB);
+            setCreativeTab(DreTab.TAB);
         }
 
         static boolean diggable(Block b) {
@@ -169,22 +177,22 @@ public final class HaliteTools {
         @Override
         @SideOnly(Side.CLIENT)
         @SuppressWarnings("rawtypes")
-        public void addInformation(ItemStack s, net.minecraft.entity.player.EntityPlayer p, java.util.List list, boolean adv) {
-            com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        public void addInformation(ItemStack s, EntityPlayer p, java.util.List list, boolean adv) {
+            ToolInfo.add(list, s, efficiencyOnProperMaterial);
         }
 
         /** Hoe: like the vanilla one (grass and dirt to farmland, UseHoeEvent event for other mods). */
         @Override
-        public boolean onItemUse(ItemStack s, net.minecraft.entity.player.EntityPlayer p, net.minecraft.world.World w, int x, int y, int z, int side,
+        public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side,
             float hx, float hy, float hz) {
             if (!p.canPlayerEdit(x, y, z, side, s)) return false;
-            net.minecraftforge.event.entity.player.UseHoeEvent ev = new net.minecraftforge.event.entity.player.UseHoeEvent(p, s, w, x, y, z);
-            if (net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev)) return false;
+            UseHoeEvent ev = new UseHoeEvent(p, s, w, x, y, z);
+            if (MinecraftForge.EVENT_BUS.post(ev)) return false;
             if (ev.getResult() == cpw.mods.fml.common.eventhandler.Event.Result.ALLOW) return true;
             Block b = w.getBlock(x, y, z);
-            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != net.minecraft.init.Blocks.grass && b != net.minecraft.init.Blocks.dirt)
+            if (side == 0 || !w.getBlock(x, y + 1, z).isAir(w, x, y + 1, z) || b != Blocks.grass && b != Blocks.dirt)
                 return false;
-            Block farm = net.minecraft.init.Blocks.farmland;
+            Block farm = Blocks.farmland;
             w.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, farm.stepSound.getStepResourcePath(), (farm.stepSound.getVolume() + 1) / 2,
                 farm.stepSound.getPitch() * 0.8F);
             if (!w.isRemote) w.setBlock(x, y, z, farm);

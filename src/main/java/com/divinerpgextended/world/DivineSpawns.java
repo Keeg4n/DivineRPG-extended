@@ -3,8 +3,8 @@ package com.divinerpgextended.world;
 import net.minecraft.entity.EntityList;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.eventhandler.Event;
 

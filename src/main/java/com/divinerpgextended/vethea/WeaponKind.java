@@ -8,6 +8,8 @@ import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 
+import com.divinerpgextended.entity.EntityTomahawk;
+
 /**
  * The kind of Vethean weapon that dealt the hit. Projectiles are recognized by class (Divine's names are the same across versions),
  * melee - by the weapon in hand. A foreign (non-Vethean) weapon - null.
@@ -34,8 +36,8 @@ public enum WeaponKind {
             return k != null && k.group() == 0 ? k : null;
         }
         if (direct == null) return null;
-        if (direct instanceof com.divinerpgextended.entity.EntityTomahawk) return ((com.divinerpgextended.entity.EntityTomahawk) direct).disk()
-            && ofItem(((com.divinerpgextended.entity.EntityTomahawk) direct).item()) == DISK ? DISK : null;
+        if (direct instanceof EntityTomahawk) return ((EntityTomahawk) direct).disk()
+            && ofItem(((EntityTomahawk) direct).item()) == DISK ? DISK : null;
         for (Class<?> c = direct.getClass(); c != null && c != Entity.class; c = c.getSuperclass()) {
             String n = c.getSimpleName();
             if (n.equals("EntityDisk")) return DISK;

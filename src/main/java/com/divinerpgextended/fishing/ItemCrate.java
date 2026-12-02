@@ -13,6 +13,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.DreTab;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -33,7 +36,7 @@ public class ItemCrate extends Item {
         setMaxDamage(0);
         setMaxStackSize(16);
         setUnlocalizedName("dre.crate");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     private static Zone zone(ItemStack s) {
@@ -63,7 +66,7 @@ public class ItemCrate extends Item {
             }
         }
         w.playSoundAtEntity(p, "random.chestopen", 0.8F, 1.0F);
-        com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.fishCrate);
+        DreAchievements.give(p, DreAchievements.fishCrate);
         if (!p.capabilities.isCreativeMode) s.stackSize--;
         p.inventoryContainer.detectAndSendChanges();
         return s;

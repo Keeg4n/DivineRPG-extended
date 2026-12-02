@@ -2,13 +2,21 @@ package com.divinerpgextended.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
+import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -23,11 +31,11 @@ public class BlockSkyRail extends Block {
 
     public static int renderId = -1;
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    public static net.minecraft.util.IIcon turnedIcon;
+    public static IIcon turnedIcon;
 
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    public void registerBlockIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
+    public void registerBlockIcons(IIconRegister reg) {
         super.registerBlockIcons(reg);
         turnedIcon = reg.registerIcon("divinerpgextended:sky_rail_turned");
     }
@@ -43,7 +51,7 @@ public class BlockSkyRail extends Block {
     }
 
     private static TileSkyRail tile(IBlockAccess w, int x, int y, int z) {
-        net.minecraft.tileentity.TileEntity te = w.getTileEntity(x, y, z);
+        TileEntity te = w.getTileEntity(x, y, z);
         return te instanceof TileSkyRail ? (TileSkyRail) te : null;
     }
 
@@ -155,7 +163,7 @@ public class BlockSkyRail extends Block {
     }
 
     @Override
-    public net.minecraft.tileentity.TileEntity createTileEntity(World w, int meta) {
+    public TileEntity createTileEntity(World w, int meta) {
         return new TileSkyRail();
     }
 
@@ -259,8 +267,8 @@ public class BlockSkyRail extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public net.minecraft.item.Item getItem(World w, int x, int y, int z) {
-        return com.divinerpgextended.registry.ModItems.apalachiaRails;
+    public Item getItem(World w, int x, int y, int z) {
+        return ModItems.apalachiaRails;
     }
 
     @Override
@@ -292,8 +300,8 @@ public class BlockSkyRail extends Block {
 
     /** Breaks into Apalachia Rails: it is placed from them too. */
     @Override
-    public net.minecraft.item.Item getItemDropped(int meta, java.util.Random r, int fortune) {
-        return com.divinerpgextended.registry.ModItems.apalachiaRails;
+    public Item getItemDropped(int meta, java.util.Random r, int fortune) {
+        return ModItems.apalachiaRails;
     }
 
     /** Apalachia Cart track: an overhead rail or any floor one. */
@@ -330,15 +338,15 @@ public class BlockSkyRail extends Block {
          * A rail met by the chunk scan at (lx, y, lz) of the chunk: queued unless it already has a shape. true - it has no tile entity at
          * all (a rail from before 0.99.13 whose chunk was not saved since): the chunk is scanned again on its next load.
          */
-        public static boolean found(World w, net.minecraft.world.chunk.Chunk c, int lx, int y, int lz) {
-            Object t = c.chunkTileEntityMap.get(new net.minecraft.world.ChunkPosition(lx, y, lz));
+        public static boolean found(World w, Chunk c, int lx, int y, int lz) {
+            Object t = c.chunkTileEntityMap.get(new ChunkPosition(lx, y, lz));
             if (t instanceof TileSkyRail && ((TileSkyRail) t).hasShape()) return false;
             queue(w, (c.xPosition << 4) + lx, y, (c.zPosition << 4) + lz);
             return !(t instanceof TileSkyRail);
         }
 
         /** A loading chunk that is not scanned (nothing old in it): only rails whose tile entity has no shape yet (set by a command). */
-        public static void shapeless(World w, net.minecraft.world.chunk.Chunk c) {
+        public static void shapeless(World w, Chunk c) {
             for (Object o : c.chunkTileEntityMap.values()) {
                 if (!(o instanceof TileSkyRail) || ((TileSkyRail) o).hasShape()) continue;
                 TileSkyRail t = (TileSkyRail) o;

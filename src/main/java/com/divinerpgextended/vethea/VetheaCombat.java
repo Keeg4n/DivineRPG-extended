@@ -23,6 +23,9 @@ import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.entity.mini.EntitySleepwalker;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
 
 
 /**
@@ -50,7 +53,7 @@ public class VetheaCombat {
 
     /** Mob weaknesses (null - an ordinary mob). */
     public static synchronized EnumSet<WeaponKind> weakness(Entity e) {
-        if (e instanceof com.divinerpgextended.entity.mini.EntitySleepwalker) return ((com.divinerpgextended.entity.mini.EntitySleepwalker) e).weak();
+        if (e instanceof EntitySleepwalker) return ((EntitySleepwalker) e).weak();
         if (weak == null) {
             weak = new HashMap<String, EnumSet<WeaponKind>>();
             for (String line : Config.vetheaWeakness) {
@@ -104,9 +107,9 @@ public class VetheaCombat {
 
     /** Full Vethean set: {tier 1..5, head 0 helmet / 1 mask / 2 hood} or null. */
     public static int[] vetheanSet(EntityPlayer p) {
-        for (com.divinerpgextended.gear.DivineSet s : com.divinerpgextended.gear.DivineSet.VETHEA) {
-            if (!com.divinerpgextended.gear.Gear.wearsBody(p, s)) continue;
-            int h = com.divinerpgextended.gear.Gear.head(p, s);
+        for (DivineSet s : DivineSet.VETHEA) {
+            if (!Gear.wearsBody(p, s)) continue;
+            int h = Gear.head(p, s);
             if (h >= 0) return new int[] { s.vetheaTier(), h };
         }
         return null;

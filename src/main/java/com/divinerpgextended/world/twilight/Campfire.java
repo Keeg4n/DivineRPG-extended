@@ -9,7 +9,9 @@ import net.minecraft.world.Teleporter;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.block.BlockBrazier;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -33,7 +35,7 @@ public class Campfire {
             return;
         }
         // a campfire in someone else's region: the player would respawn right inside his base
-        if (!com.divinerpgextended.perk.Protection.canBuild(p, e.x, e.y, e.z)) {
+        if (!Protection.canBuild(p, e.x, e.y, e.z)) {
             e.setCanceled(true);
             return;
         }
@@ -47,7 +49,7 @@ public class Campfire {
             ps.setIntArray(KEY, here);
             p.addChatMessage(new ChatComponentTranslation("dre.chat.campfire_set"));
         }
-        com.divinerpgextended.audit.Audit.log(p, "Campfire", ps.hasKey(KEY) ? "respawn point at campfire " + java.util.Arrays.toString(here)
+        Audit.log(p, "Campfire", ps.hasKey(KEY) ? "respawn point at campfire " + java.util.Arrays.toString(here)
             : "respawn point at campfire reset");
         e.setCanceled(true);
     }

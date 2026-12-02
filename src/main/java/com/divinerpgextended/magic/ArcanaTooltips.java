@@ -8,6 +8,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.boss.AyeracoHorde;
+import com.divinerpgextended.gear.EnderColors;
+import com.divinerpgextended.gear.EnderGear;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -18,14 +22,14 @@ public class ArcanaTooltips {
     public static void onTooltip(ItemTooltipEvent e) {
         if (e.itemStack == null || e.itemStack.getItem() instanceof ItemMageStaff) return;
         Item i = e.itemStack.getItem();
-        if (com.divinerpgextended.boss.EnderColors.ender(i)) { // End armor: against which Ayeraco and what the set gives
-            com.divinerpgextended.boss.AyeracoHorde.Hue h = com.divinerpgextended.boss.EnderColors.hue(i);
+        if (EnderColors.ender(i)) { // End armor: against which Ayeraco and what the set gives
+            AyeracoHorde.Hue h = EnderColors.hue(i);
             e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal(h == null ? "dre.tooltip.ender_gray"
                 : "dre.tooltip.ender_vs." + h.name().toLowerCase()));
             e.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.tooltip.ender_set",
-                com.divinerpgextended.boss.EnderGear.RESCUE_CD / 20, (int) com.divinerpgextended.boss.EnderGear.RESCUE_HURT / 2));
+                EnderGear.RESCUE_CD / 20, (int) EnderGear.RESCUE_HURT / 2));
         }
-        if (com.divinerpgextended.boss.EnderColors.sword(e.itemStack)) e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal("dre.tooltip.ender_sword"));
+        if (EnderColors.sword(e.itemStack)) e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocal("dre.tooltip.ender_sword"));
         ArcaneEffect ing = ArcaneEffect.byIngredient(i);
         if (ing != null) e.toolTip.add(EnumChatFormatting.DARK_PURPLE + StatCollector.translateToLocalFormatted("dre.tooltip.potion_ingredient",
             ItemArcanePotion.of(ing, false, false, false).getDisplayName()));

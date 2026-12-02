@@ -6,7 +6,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.item.ArmorData;
+import com.divinerpgextended.wanderer.ArmorData;
 
 
 /**

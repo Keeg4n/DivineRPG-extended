@@ -3,6 +3,8 @@ package com.divinerpgextended.accessory;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.divinerpg.items.base.ItemDivineArmor;
+import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
@@ -12,12 +14,13 @@ import net.minecraft.nbt.NBTTagList;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.ItemData;
-import com.divinerpgextended.item.ItemWandererArmor;
+import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
 
 /**
  * Accessory sockets in armor. Only the Wanderer Anvil ({@link com.divinerpgextended.station.AnvilLogic}) inserts and removes them:
@@ -48,7 +51,7 @@ public final class Sockets {
     public static boolean socketable(ItemStack s) {
         if (s == null || !(s.getItem() instanceof ItemArmor)) return false;
         int t = ((ItemArmor) s.getItem()).armorType;
-        return t >= 0 && t <= 3 && (s.getItem() instanceof ItemWandererArmor || s.getItem() instanceof net.divinerpg.items.base.ItemDivineArmor);
+        return t >= 0 && t <= 3 && (s.getItem() instanceof ItemWandererArmor || s.getItem() instanceof ItemDivineArmor);
     }
 
     public static int type(ItemStack armor) {
@@ -79,8 +82,8 @@ public final class Sockets {
     /** Which parts it is built into (bits {@link Trinket#HEAD}..{@link Trinket#FEET}). */
     public static int parts(ItemStack acc) {
         if (acc.getItem() == ModItems.trinket) return ItemTrinket.of(acc).armorParts();
-        if (acc.getItem() == net.divinerpg.utils.items.VetheaItems.minersAmulet) return Trinket.HEAD;
-        if (acc.getItem() == net.divinerpg.utils.items.VetheaItems.heivaBelt) return Trinket.LEGS;
+        if (acc.getItem() == VetheaItems.minersAmulet) return Trinket.HEAD;
+        if (acc.getItem() == VetheaItems.heivaBelt) return Trinket.LEGS;
         if (Goggles.is(acc)) return Trinket.HEAD;
         return 0;
     }
@@ -88,7 +91,7 @@ public final class Sockets {
     /** Cost of insertion, in levels. */
     public static int levels(ItemStack acc) {
         if (acc.getItem() == ModItems.trinket) return ItemTrinket.of(acc).levels();
-        return acc.getItem() == net.divinerpg.utils.items.VetheaItems.heivaBelt ? 15 : 10;
+        return acc.getItem() == VetheaItems.heivaBelt ? 15 : 10;
     }
 
     /** What is inside (copies - change via {@link #insert} and {@link #extract}). */
@@ -192,7 +195,7 @@ public final class Sockets {
 
     /** Another player's Wanderer armor (worn in this armor slot): its sockets are silent on this player. */
     private static boolean foreign(EntityPlayer p, int slot, ItemStack armor) {
-        return armor != null && armor.getItem() instanceof ItemWandererArmor && !com.divinerpgextended.item.ArmorData.ownsWorn(p, slot);
+        return armor != null && armor.getItem() instanceof ItemWandererArmor && !ArmorData.ownsWorn(p, slot);
     }
 
     /** Whether the item (a Divine accessory) is built into the worn armor. */

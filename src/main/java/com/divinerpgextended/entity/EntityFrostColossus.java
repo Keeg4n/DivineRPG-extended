@@ -8,6 +8,7 @@ import net.divinerpg.entities.iceika.EntityHastreus;
 import net.divinerpg.utils.items.IceikaItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -26,6 +27,7 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockFrostIce;
+import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -190,7 +192,7 @@ public class EntityFrostColossus extends EntityDreBoss {
             if (m == boss || m instanceof EntityFrostColossus || m instanceof EntityLichKing) continue;
             m.setAttackTarget(boss);
             m.setRevengeTarget(boss);
-            if (m instanceof net.minecraft.entity.EntityCreature) ((net.minecraft.entity.EntityCreature) m).setTarget(boss);
+            if (m instanceof EntityCreature) ((EntityCreature) m).setTarget(boss);
             if (m.getActivePotionEffect(Potion.moveSpeed) == null) {
                 m.addPotionEffect(new PotionEffect(Potion.moveSpeed.id, 160, 3));
                 m.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 160, 1));
@@ -229,7 +231,7 @@ public class EntityFrostColossus extends EntityDreBoss {
         h.motionY = 0.5;
         h.getEntityData()
             .setBoolean(ThroneCombat.MINION_TAG, true);
-        com.divinerpgextended.boss.BossMinions.mark(h, this);
+        BossMinions.mark(h, this);
         worldObj.spawnEntityInWorld(h);
         worldObj.playSoundAtEntity(this, "mob.irongolem.throw", 3.0F, 0.4F);
         FrostPowers.tell(this, "dre.chat.hastreus_thrown");

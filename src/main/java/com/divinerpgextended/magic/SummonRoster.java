@@ -10,8 +10,12 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
+import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
+
+import com.divinerpgextended.claims.Protection;
 
 /**
  * One family of summons ({@link AnchorSummons}, the ghosts of {@link ArcaneSummons}): each owner's live summons in call order and the target
@@ -43,7 +47,7 @@ final class SummonRoster<T extends EntityLiving> {
      */
     static boolean present(Entity e) {
         return !e.isDead && e.worldObj.getEntityByID(e.getEntityId()) == e
-            && net.minecraftforge.common.DimensionManager.getWorld(e.worldObj.provider.dimensionId) == e.worldObj;
+            && DimensionManager.getWorld(e.worldObj.provider.dimensionId) == e.worldObj;
     }
 
     /** Place of the summon on its owner's list (0 without an owner): the first one pays for all, the place sets its spot around the owner. */
@@ -64,7 +68,7 @@ final class SummonRoster<T extends EntityLiving> {
     }
 
     /** A world unloads: its summons leave their owners' lists (the owners stay, as with {@link #present}). */
-    void worldUnload(net.minecraft.world.World w) {
+    void worldUnload(World w) {
         for (List<T> l : live.values()) l.removeIf(m -> m.worldObj == w);
     }
 
@@ -92,7 +96,7 @@ final class SummonRoster<T extends EntityLiving> {
         Entity e = (Entity) ((java.lang.ref.Reference<?>) t[0]).get(); // null only when nothing holds it: not in a loaded world
         if (e == null || e.isDead || !(e instanceof EntityLivingBase) || ((EntityLivingBase) e).getHealth() <= 0 || e.worldObj != p.worldObj
             || p.worldObj.getTotalWorldTime() - (Long) t[1] > memory || e.getDistanceSqToEntity(p) > 24 * 24
-            || com.divinerpgextended.perk.Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim
+            || Protection.spare(p, e)) { // a player or a peaceful creature in a no-PvP claim
             target.remove(p.getUniqueID());
             return null;
         }
@@ -105,7 +109,7 @@ final class SummonRoster<T extends EntityLiving> {
     }
 
     void mark(EntityPlayer p, Entity t) {
-        if (t == p || AnchorSummons.own(p, t) || com.divinerpgextended.perk.Protection.spare(p, t)) return; // other people's summons - allowed (PvP); claims protect players and peaceful creatures
+        if (t == p || AnchorSummons.own(p, t) || Protection.spare(p, t)) return; // other people's summons - allowed (PvP); claims protect players and peaceful creatures
         target.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
     }
 
@@ -114,11 +118,11 @@ final class SummonRoster<T extends EntityLiving> {
         if (e.entityLiving.worldObj.isRemote) return;
         Entity a = e.source.getEntity();
         if (a instanceof EntityPlayer && live.containsKey(a.getUniqueID())
-            && (!(e.entityLiving instanceof EntityPlayer) || !com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) a, e.entityLiving); // a player - where PvP is allowed
+            && (!(e.entityLiving instanceof EntityPlayer) || !Protection.spare(a, e.entityLiving))) mark((EntityPlayer) a, e.entityLiving); // a player - where PvP is allowed
         // someone hits the owner - the summons go at the attacker (many mobs use the old AI and never announce their target);
         // a projectile counts by its shooter, a player only where PvP is allowed
         if (e.entityLiving instanceof EntityPlayer && a instanceof EntityLivingBase && a != e.entityLiving && live.containsKey(e.entityLiving.getUniqueID())
-            && !(a instanceof EntityPlayer && com.divinerpgextended.perk.Protection.spare(a, e.entityLiving))) mark((EntityPlayer) e.entityLiving, a);
+            && !(a instanceof EntityPlayer && Protection.spare(a, e.entityLiving))) mark((EntityPlayer) e.entityLiving, a);
     }
 
     /** The owner has been targeted - the summons go at this enemy (if the owner is not hitting anyone himself). */

@@ -1,5 +1,7 @@
 package com.divinerpgextended.asm.hooks;
 
+import net.minecraft.client.renderer.GLAllocation;
+
 /** Calls from Morph ({@link MorphModelTransformer}); client only. */
 public final class MorphHooks {
 
@@ -8,7 +10,7 @@ public final class MorphHooks {
     /** Delete the display list of a model part; if it is no longer tracked by GLAllocation (deleted earlier) - nothing. */
     public static void deleteList(int list) {
         try {
-            net.minecraft.client.renderer.GLAllocation.deleteDisplayLists(list);
+            GLAllocation.deleteDisplayLists(list);
         } catch (NullPointerException ignored) {}
     }
 }

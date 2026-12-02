@@ -18,6 +18,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.item.ToolInfo;
+import com.divinerpgextended.mining.MiningGuard;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -43,7 +46,7 @@ public class ItemNightmareDrill extends ItemPickaxe {
         setMaxDamage(0);
         setUnlocalizedName("dre.nightmareDrill");
         setTextureName("divinerpgextended:nightmareDrill");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         for (String c : CLASSES) setHarvestLevel(c, 10);
     }
 
@@ -84,7 +87,7 @@ public class ItemNightmareDrill extends ItemPickaxe {
         if (w.isRemote || breaking || !Config.drillArea || p.isSneaking() || !(p instanceof EntityPlayerMP)) return false;
         MovingObjectPosition hit = getMovingObjectPositionFromPlayer(w, p, false);
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return false;
-        float center = com.divinerpgextended.perk.MiningGuard.real(w.getBlock(x, y, z), w, x, y, z);
+        float center = MiningGuard.real(w.getBlock(x, y, z), w, x, y, z);
         int side = hit.sideHit;
         breaking = true;
         try {
@@ -104,7 +107,7 @@ public class ItemNightmareDrill extends ItemPickaxe {
                     }
                     Block nb = w.getBlock(nx, ny, nz);
                     if (nb.getMaterial() == Material.air || nb.getMaterial().isLiquid()) continue;
-                    float h = com.divinerpgextended.perk.MiningGuard.real(nb, w, nx, ny, nz);
+                    float h = MiningGuard.real(nb, w, nx, ny, nz);
                     if (h < 0 || h > center * 4 + 2) continue; // does not take bedrock, does not tear obsidian off around the ground
                     ((EntityPlayerMP) p).theItemInWorldManager.tryHarvestBlock(nx, ny, nz);
                 }
@@ -119,7 +122,7 @@ public class ItemNightmareDrill extends ItemPickaxe {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "unchecked", "rawtypes" })
     public void addInformation(ItemStack s, EntityPlayer p, List list, boolean adv) {
-        com.divinerpgextended.item.ToolInfo.add(list, s, efficiencyOnProperMaterial);
+        ToolInfo.add(list, s, efficiencyOnProperMaterial);
         list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.tooltip.drill1"));
         if (Config.drillArea) list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal("dre.tooltip.drill2"));
         list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.tooltip.drill3"));

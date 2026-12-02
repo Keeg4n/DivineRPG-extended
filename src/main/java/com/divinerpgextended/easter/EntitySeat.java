@@ -4,6 +4,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.registry.ModBlocks;
+
 /** An invisible sofa seat: the player sits on it, stood up (or the sofa is broken) - the seat disappears. */
 public class EntitySeat extends Entity {
 
@@ -30,7 +32,7 @@ public class EntitySeat extends Entity {
     public void onUpdate() {
         super.onUpdate();
         if (worldObj.isRemote) return;
-        if (riddenByEntity == null || worldObj.getBlock((int) Math.floor(posX), (int) Math.floor(posY), (int) Math.floor(posZ)) != com.divinerpgextended.registry.ModBlocks.sofa) setDead();
+        if (riddenByEntity == null || worldObj.getBlock((int) Math.floor(posX), (int) Math.floor(posY), (int) Math.floor(posZ)) != ModBlocks.sofa) setDead();
     }
 
     @Override

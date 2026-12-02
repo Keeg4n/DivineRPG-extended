@@ -1,14 +1,24 @@
 package com.divinerpgextended.client;
 
-import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
-import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
-
 import com.divinerpgextended.block.BlockDreamWater;
-import com.divinerpgextended.boss.EnderGear;
-import com.divinerpgextended.perk.Satiety;
+import com.divinerpgextended.client.hud.ArcanaText;
+import com.divinerpgextended.client.hud.ColdHud;
+import com.divinerpgextended.client.hud.WeatherHud;
+import com.divinerpgextended.client.input.DreamWaterView;
+import com.divinerpgextended.client.input.FinsClient;
+import com.divinerpgextended.client.input.GhostFlight;
+import com.divinerpgextended.client.input.HevHop;
+import com.divinerpgextended.client.input.ShadowBowMove;
+import com.divinerpgextended.client.render.CameraTilt;
+import com.divinerpgextended.client.render.NoteParticles;
+import com.divinerpgextended.client.render.TwilightRelight;
+import com.divinerpgextended.gear.EnderGear;
 import com.divinerpgextended.trinket.DoubleJump;
+import com.divinerpgextended.wanderer.Satiety;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
+import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
 
 /**
  * The client's timed rules in one place, in order: the player's tick on the client (after the common ones in Ticks) and the client

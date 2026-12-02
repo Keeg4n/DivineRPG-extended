@@ -5,27 +5,24 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import net.divinerpg.entities.vanilla.EntityFrost;
-import net.divinerpg.entities.vanilla.EntityGlacon;
 import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.entity.EntityList;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
-import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -136,8 +133,8 @@ public class WorldGenLairs implements IWorldGenerator {
 
     /** Chunks of the area that no player sees (loaded by {@link #fill}) - to the unload queue. */
     private static void release(World w, int x, int z) {
-        if (!(w instanceof net.minecraft.world.WorldServer)) return;
-        net.minecraft.world.WorldServer ws = (net.minecraft.world.WorldServer) w;
+        if (!(w instanceof WorldServer)) return;
+        WorldServer ws = (WorldServer) w;
         if (ws.getPlayerManager() == null) return; // the world is still being created - too early to unload
         int[] a = area(x, z);
         for (int ax = a[0]; ax <= a[1] + 1; ax++) for (int az = a[2]; az <= a[3] + 1; az++)

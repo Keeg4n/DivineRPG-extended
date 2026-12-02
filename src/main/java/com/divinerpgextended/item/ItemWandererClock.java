@@ -2,19 +2,26 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.blocks.base.portal.BlockModPortal;
 import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.twilight.TwilightCrafts;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -32,35 +39,35 @@ public class ItemWandererClock extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.wandererClock");
         setTextureName("divinerpgextended:wanderer_clock_1");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** Icon by level: a pocket watch, the case metal and the dimension stones change with the level. */
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    private net.minecraft.util.IIcon[] icons;
+    private IIcon[] icons;
 
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    public void registerIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
-        icons = new net.minecraft.util.IIcon[MAX_TIER];
+    public void registerIcons(IIconRegister reg) {
+        icons = new IIcon[MAX_TIER];
         for (int t = 1; t <= MAX_TIER; t++) icons[t - 1] = reg.registerIcon("divinerpgextended:wanderer_clock_" + t);
         itemIcon = icons[0];
     }
 
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    private net.minecraft.util.IIcon iconFor(ItemStack s) {
+    private IIcon iconFor(ItemStack s) {
         return icons == null ? itemIcon : icons[Math.max(1, Math.min(MAX_TIER, tier(s))) - 1];
     }
 
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    public net.minecraft.util.IIcon getIconIndex(ItemStack s) {
+    public IIcon getIconIndex(ItemStack s) {
         return iconFor(s);
     }
 
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    public net.minecraft.util.IIcon getIcon(ItemStack s, int pass) {
+    public IIcon getIcon(ItemStack s, int pass) {
         return iconFor(s);
     }
 
@@ -77,8 +84,8 @@ public class ItemWandererClock extends Item {
     /** Which clock level is needed to light a portal from this block (0 - not a portal block). */
     private static int requiredTier(Block block) {
         if (block == VanillaBlocks.divineRock) return 1;
-        if (com.divinerpgextended.Config.gateStones) {
-            for (int i = 0; i < 4; i++) if (block == com.divinerpgextended.registry.ModBlocks.gateStone[i]) return i + 2;
+        if (Config.gateStones) {
+            for (int i = 0; i < 4; i++) if (block == ModBlocks.gateStone[i]) return i + 2;
             return 0;
         }
         if (block == TwilightBlocks.edenBlock) return 2;
@@ -102,8 +109,8 @@ public class ItemWandererClock extends Item {
             }
             return true;
         }
-        net.divinerpg.blocks.base.portal.BlockModPortal portal = com.divinerpgextended.Config.gateStones
-            ? com.divinerpgextended.world.twilight.TwilightCrafts.portalOf(world.getBlock(x, y, z)) : null;
+        BlockModPortal portal = Config.gateStones
+            ? TwilightCrafts.portalOf(world.getBlock(x, y, z)) : null;
         if (portal == null) {
             world.setBlock(x, y + 1, z, TwilightBlocks.blueFire);
             return true;

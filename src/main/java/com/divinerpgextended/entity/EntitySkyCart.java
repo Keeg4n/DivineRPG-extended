@@ -3,16 +3,21 @@ package com.divinerpgextended.entity;
 import java.util.List;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.divinerpgextended.block.BlockSkyRail;
-import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.block.SkyTrack;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModItems;
 
@@ -71,7 +76,7 @@ public class EntitySkyCart extends Entity {
         cx = nx = x;
         cy = ny = y;
         cz = nz = z;
-        int f = net.minecraft.util.MathHelper.floor_double(yaw * 4.0F / 360.0F + 0.5D) & 3;
+        int f = MathHelper.floor_double(yaw * 4.0F / 360.0F + 0.5D) & 3;
         int[][] h = { { 0, 1 }, { -1, 0 }, { 0, -1 }, { 1, 0 } };
         sx = h[f][0];
         sz = h[f][1];
@@ -212,7 +217,7 @@ public class EntitySkyCart extends Entity {
         // the player throttles with the "forward" button, by view: standing - starts that way, moving against the view - turns around
         boolean driven = pilot != null && pilot.moveForward > 0;
         if (driven && !moving) { // starting: where it looks (does not turn while moving - on a loop the view is not along the path)
-            net.minecraft.util.Vec3 look = pilot.getLookVec();
+            Vec3 look = pilot.getLookVec();
             if (t == 0) { // at the middle of the rail - choose the exit anew
                 nx = cx;
                 ny = cy;
@@ -287,7 +292,7 @@ public class EntitySkyCart extends Entity {
         double x = cx + 0.5 - f.offsetX * 0.6, y = f == ForgeDirection.UP ? cy - 1.0 : cy, z = cz + 0.5 - f.offsetZ * 0.6;
         if (f == ForgeDirection.DOWN) y = cy + 0.1;
         e.fallDistance = 0;
-        if (e instanceof net.minecraft.entity.EntityLivingBase) ((net.minecraft.entity.EntityLivingBase) e).setPositionAndUpdate(x, y, z);
+        if (e instanceof EntityLivingBase) ((EntityLivingBase) e).setPositionAndUpdate(x, y, z);
         else e.setPosition(x, y, z);
     }
 
@@ -342,9 +347,9 @@ public class EntitySkyCart extends Entity {
      * the mob it bumped into (not a player or an iron golem).
      */
     @Override
-    public void applyEntityCollision(net.minecraft.entity.Entity e) {
+    public void applyEntityCollision(Entity e) {
         if (worldObj.isRemote || e == riddenByEntity || e.ridingEntity == this || riddenByEntity instanceof EntityPlayer) return;
-        if (e instanceof net.minecraft.entity.EntityLivingBase && !(e instanceof EntityPlayer) && !(e instanceof net.minecraft.entity.monster.EntityIronGolem)
+        if (e instanceof EntityLivingBase && !(e instanceof EntityPlayer) && !(e instanceof EntityIronGolem)
             && !Boss.isBoss(e) && riddenByEntity == null && e.ridingEntity == null && momentum > 0.05) {
             e.mountEntity(this);
             return;
@@ -392,7 +397,7 @@ public class EntitySkyCart extends Entity {
 
     /** Middle button in creative - the cart item. */
     @Override
-    public ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {
+    public ItemStack getPickedResult(MovingObjectPosition target) {
         return new ItemStack(ModItems.skyCart);
     }
 

@@ -17,7 +17,6 @@ import net.divinerpg.entities.vethea.EntityRaglok;
 import net.divinerpg.entities.vethea.EntityWreck;
 import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.divinerpg.utils.items.VanillaItemsOther;
-import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -38,18 +37,18 @@ import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.progress.ProgressSync;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
-import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
-import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Vethea's vertical. Floors are dreamstone slabs 16 blocks thick every 48 (surfaces at y 16, 64, 112, 160).
@@ -234,7 +233,7 @@ public class VetheaFloors {
 
     /** The player's dream gifts (one bit per boss): on the server - from player data, on the client - sent by the server. */
     public static int dreamMask(EntityPlayer p) {
-        if (p.worldObj != null && p.worldObj.isRemote) return com.divinerpgextended.boss.ProgressSync.dream(p);
+        if (p.worldObj != null && p.worldObj.isRemote) return ProgressSync.dream(p);
         return PlayerData.get(p).getInteger(GIFT_DONE);
     }
 

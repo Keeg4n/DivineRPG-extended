@@ -2,6 +2,7 @@ package com.divinerpgextended.block;
 
 import java.util.Random;
 
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -44,7 +45,7 @@ public class BlockArcaneConcentrate extends BlockFluidClassic {
     @Override
     public void onEntityCollidedWithBlock(World w, int x, int y, int z, Entity e) {
         if (w.isRemote || !(e instanceof EntityPlayer)) return;
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties((EntityPlayer) e);
+        ArcanaHelper h = ArcanaHelper.getProperties((EntityPlayer) e);
         if (h != null) h.regen(REGEN);
     }
 

@@ -26,6 +26,9 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
+import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.registry.ModItems;
@@ -47,7 +50,7 @@ public class ItemPetCarrier extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.petCarrier");
         setTextureName("divinerpgextended:petCarrier");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /**
@@ -82,13 +85,13 @@ public class ItemPetCarrier extends Item {
         Entity e = carriable(ItemPetWhistle.savedClass(tag)) && !ItemPetWhistle.holdsItems(tag) ? EntityList.createEntityFromNBT(tag, w) : null;
         if (!(e instanceof EntityTameable) || !((EntityTameable) e).isTamed()) {
             p.addChatMessage(new ChatComponentTranslation("dre.chat.carrier_refused"));
-            com.divinerpgextended.audit.Audit.log(p, "Pet release refused", tag.getString("id"));
+            Audit.log(p, "Pet release refused", tag.getString("id"));
             return true; // the carrier keeps it
         }
         e.setLocationAndAngles(x + 0.5 + Facing.offsetsXForSide[side], y + Facing.offsetsYForSide[side], z + 0.5 + Facing.offsetsZForSide[side],
             p.rotationYaw, 0);
         if (!w.spawnEntityInWorld(e)) return false; // release is forbidden (protected region etc.) - the pet stays in the carrier
-        com.divinerpgextended.audit.Audit.log(p, "Pet release", e.getCommandSenderName() + " @ " + x + " " + y + " " + z);
+        Audit.log(p, "Pet release", e.getCommandSenderName() + " @ " + x + " " + y + " " + z);
         s.getTagCompound().removeTag(PET);
         w.playSoundAtEntity(e, "random.pop", 0.6F, 0.8F);
         return true;
@@ -135,9 +138,9 @@ public class ItemPetCarrier extends Item {
                 }
                 ItemData.setCompound(held, PET, tag);
                 t.setDead();
-                com.divinerpgextended.audit.Audit.log(p, "Pet capture", t.getCommandSenderName());
+                Audit.log(p, "Pet capture", t.getCommandSenderName());
                 p.worldObj.playSoundAtEntity(p, "random.pop", 0.6F, 1.4F);
-                com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.petCarrier);
+                DreAchievements.give(p, DreAchievements.petCarrier);
                 p.inventoryContainer.detectAndSendChanges();
                 return;
             }

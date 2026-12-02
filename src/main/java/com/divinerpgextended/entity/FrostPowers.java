@@ -17,6 +17,7 @@ import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.block.BlockBrazier;
 import com.divinerpgextended.block.BlockFrostIce;
+import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -91,7 +92,7 @@ public final class FrostPowers {
                 .isEmpty()) continue;
             mob.getEntityData()
                 .setBoolean(ThroneCombat.MINION_TAG, true);
-            com.divinerpgextended.boss.BossMinions.mark(mob, boss);
+            BossMinions.mark(mob, boss);
             w.spawnEntityInWorld(mob);
             particles(w, "spell", mob.posX, mob.posY + 1, mob.posZ, 20, 0.4, 0.05);
         }

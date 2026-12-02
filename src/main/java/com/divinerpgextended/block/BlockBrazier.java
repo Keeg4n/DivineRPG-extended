@@ -5,7 +5,6 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -13,6 +12,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.claims.Protection;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -31,7 +33,7 @@ public class BlockBrazier extends Block {
         setResistance(6000000.0F);
         setStepSound(soundTypeStone);
         setBlockName("dre.brazier");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     public static boolean isLit(IBlockAccess w, int x, int y, int z) {
@@ -65,7 +67,7 @@ public class BlockBrazier extends Block {
         if (held == null || isLit(world, x, y, z)
             || held.getItem() != Items.flint_and_steel && held.getItem() != Items.fire_charge) return false;
         if (world.isRemote) return true;
-        if (!com.divinerpgextended.perk.Protection.canBuild(player, x, y, z)) return true; // not someone else's brazier in his region
+        if (!Protection.canBuild(player, x, y, z)) return true; // not someone else's brazier in his region
         world.setBlockMetadataWithNotify(x, y, z, 1, 3);
         world.playSoundEffect(x + 0.5, y + 1, z + 0.5, "fire.ignite", 1.0F, 0.9F);
         if (!player.capabilities.isCreativeMode) {

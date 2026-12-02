@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.divinerpg.entities.iceika.projectile.EntityMusic;
 import net.divinerpg.entities.vanilla.EntityKingOfScorchers;
 import net.divinerpg.entities.vanilla.EntityScorcher;
 import net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersMeteor;
@@ -23,6 +24,10 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
+import com.divinerpgextended.entity.ThroneCombat;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.world.ScorcherPit;
 import com.divinerpgextended.world.WatcherVault;
 import com.divinerpgextended.world.WorldGenOuterLairs;
@@ -306,15 +311,15 @@ public class KingRace {
 
     /** A full Inferno or Netherite set. */
     public static boolean heatproof(EntityPlayer p) {
-        return com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.INFERNO)
-            || com.divinerpgextended.gear.Gear.wears(p, com.divinerpgextended.gear.DivineSet.NETHERITE);
+        return Gear.wears(p, DivineSet.INFERNO)
+            || Gear.wears(p, DivineSet.NETHERITE);
     }
 
     /** The king or his projectiles. */
     static boolean fromKing(DamageSource src) {
         Entity a = src.getEntity(), b = src.getSourceOfDamage();
         return a instanceof EntityKingOfScorchers || b instanceof EntityKingOfScorchers || b instanceof EntityKingOfScorchersMeteor
-            || b instanceof net.divinerpg.entities.vanilla.projectile.EntityKingOfScorchersShot;
+            || b instanceof EntityKingOfScorchersShot;
     }
 
     /** Damage to the king (the flame shield, water weapons) and from him (heat armor); a step of Combat. */
@@ -325,10 +330,10 @@ public class KingRace {
             return;
         }
         if (!(e.entityLiving instanceof EntityKingOfScorchers)) return;
-        Item melee = com.divinerpgextended.entity.ThroneCombat.melee(e.source);
+        Item melee = ThroneCombat.melee(e.source);
         boolean stop = of((EntityKingOfScorchers) e.entityLiving).pitStop();
         if (melee != null) e.ammount *= aquatic(melee) ? (stop ? PIT_AQUA : AQUA) : (stop ? 1F : SHIELD);
-        else if (NetherArsenal.maelstrom(e.source) || e.source.getSourceOfDamage() instanceof net.divinerpg.entities.iceika.projectile.EntityMusic) e.ammount *= RANGED;
+        else if (NetherArsenal.maelstrom(e.source) || e.source.getSourceOfDamage() instanceof EntityMusic) e.ammount *= RANGED;
     }
 
 }

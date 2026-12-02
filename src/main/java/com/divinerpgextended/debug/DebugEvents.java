@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import net.divinerpg.utils.events.ArcanaHelper;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityTameable;
@@ -18,7 +20,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.DamageSource;
@@ -43,6 +44,13 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.accessory.Sockets;
+import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.magic.ArcanaReserve;
+import com.divinerpgextended.progress.ProgressSpawns;
+import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.vethea.Nightmare;
+import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -346,7 +354,7 @@ public class DebugEvents {
             IChatComponent c = new Debug.DebugText("[effect] " + sign);
             c.appendSibling(new ChatComponentTranslation(pot.getName()));
             c.appendText(tail);
-            c.setChatStyle(new ChatStyle().setColor(com.divinerpgextended.vethea.Nightmare.bad(pot) ? EnumChatFormatting.DARK_PURPLE : EnumChatFormatting.DARK_AQUA));
+            c.setChatStyle(new ChatStyle().setColor(Nightmare.bad(pot) ? EnumChatFormatting.DARK_PURPLE : EnumChatFormatting.DARK_AQUA));
             p.addChatMessage(c);
         }
         if (fl.file) Debug.file(p, "effect", sign + pot.getName(), tail.trim());
@@ -363,19 +371,19 @@ public class DebugEvents {
         if (p.getAbsorptionAmount() > 0) b.append(" +").append(f(p.getAbsorptionAmount()));
         b.append(" | food ").append(p.getFoodStats().getFoodLevel()).append(" sat ").append(f(p.getFoodStats().getSaturationLevel()));
         b.append(" | lvl ").append(p.experienceLevel).append(" | fall ").append(f(p.fallDistance));
-        b.append(" | rank ").append(com.divinerpgextended.boss.ProgressSpawns.rank(p)).append(" armor tier ")
-            .append(com.divinerpgextended.item.ArmorData.effectiveTier(p));
-        if (p.getEntityData().hasKey(com.divinerpgextended.cold.ColdHandler.KEY)) b.append(" | cold ").append(f(p.getEntityData().getFloat(com.divinerpgextended.cold.ColdHandler.KEY)));
-        net.divinerpg.utils.events.ArcanaHelper ar = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
-        if (ar != null) b.append(" | arcana ").append(f(ar.getBarValue())).append('/').append(f(com.divinerpgextended.magic.ArcanaReserve.max(p)));
+        b.append(" | rank ").append(ProgressSpawns.rank(p)).append(" armor tier ")
+            .append(ArmorData.effectiveTier(p));
+        if (p.getEntityData().hasKey(ColdHandler.KEY)) b.append(" | cold ").append(f(p.getEntityData().getFloat(ColdHandler.KEY)));
+        ArcanaHelper ar = ArcanaHelper.getProperties(p);
+        if (ar != null) b.append(" | arcana ").append(f(ar.getBarValue())).append('/').append(f(ArcanaReserve.max(p)));
         b.append(" | held ").append(stack(p.getHeldItem())).append(" | armor");
         for (int i = 3; i >= 0; i--) b.append(' ').append(stack(p.inventory.armorItemInSlot(i)));
         b.append(" | in sockets");
         for (ItemStack armor : p.inventory.armorInventory) {
-            for (ItemStack s : com.divinerpgextended.accessory.Sockets.contents(armor)) b.append(' ').append(s.getDisplayName());
+            for (ItemStack s : Sockets.contents(armor)) b.append(' ').append(s.getDisplayName());
         }
-        if (p.getHeldItem() != null && com.divinerpgextended.perk.Ammo.of(p.getHeldItem()) != null)
-            b.append(" | loaded ammo ").append(com.divinerpgextended.perk.Ammo.loaded(p.getHeldItem()));
+        if (p.getHeldItem() != null && Ammo.of(p.getHeldItem()) != null)
+            b.append(" | loaded ammo ").append(Ammo.loaded(p.getHeldItem()));
         Accessories a = Accessories.of(p);
         if (a.leftovers()) {
             b.append(" | old slots");
@@ -405,8 +413,8 @@ public class DebugEvents {
         if (fl != null && fl.file) Debug.file(who, category, event, details);
     }
 
-    private static String block(net.minecraft.block.Block b, int meta, int x, int y, int z) {
-        return net.minecraft.block.Block.blockRegistry.getNameForObject(b) + ":" + meta + " @ " + x + " " + y + " " + z;
+    private static String block(Block b, int meta, int x, int y, int z) {
+        return Block.blockRegistry.getNameForObject(b) + ":" + meta + " @ " + x + " " + y + " " + z;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)

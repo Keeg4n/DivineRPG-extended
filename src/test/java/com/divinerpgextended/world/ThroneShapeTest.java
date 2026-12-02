@@ -6,7 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
 
 public class ThroneShapeTest {
 

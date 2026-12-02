@@ -10,13 +10,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.ArcanaChests;
-import com.divinerpgextended.world.GenMath;
-import com.divinerpgextended.world.RegionTally;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.RegionTally;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -81,7 +82,7 @@ public final class Reliquaries {
     /** The world item from a reliquary. */
     public static ItemStack relic(TwilightWorld w) {
         switch (w) {
-            case EDEN: return new ItemStack(ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.SUN_HALO.ordinal());
+            case EDEN: return new ItemStack(ModItems.trinket, 1, Trinket.SUN_HALO.ordinal());
             case WILDWOOD: return new ItemStack(ModItems.stormBow);
             case APALACHIA: return new ItemStack(ModItems.tomahawk);
             case SKYTHERN: return new ItemStack(ModItems.cloudStaff);

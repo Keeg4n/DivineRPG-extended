@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.divinerpg.entities.twilight.EntityBaslisk;
 import net.divinerpg.entities.twilight.EntityDensos;
 import net.divinerpg.entities.twilight.EntityEternalArcher;
 import net.divinerpg.entities.twilight.EntityReyvor;
@@ -13,6 +14,7 @@ import net.divinerpg.entities.twilight.EntitySoulFiend;
 import net.divinerpg.entities.twilight.EntitySoulSpider;
 import net.divinerpg.entities.twilight.EntityVamacheron;
 import net.divinerpg.entities.twilight.projectile.EntitySoulFiendProjectile;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -22,7 +24,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -31,7 +38,12 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.world.BlockEvent;
 
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.entity.EntityShadowBolt;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.MortumArenas;
 
 
@@ -91,7 +103,7 @@ public class MortumArenaBosses {
     }
 
     /** The living twin brother nearby (the other class). */
-    static EntityLivingBase brother(EntityLivingBase t, double r) {
+    public static EntityLivingBase brother(EntityLivingBase t, double r) {
         Class<?> other = t instanceof EntityDensos ? EntityReyvor.class : EntityDensos.class;
         EntityLivingBase best = null;
         double bd = r * r;
@@ -193,7 +205,7 @@ public class MortumArenaBosses {
 
     /** A brother raises a brother: near himself, half health, the same arena. */
     public static EntityLivingBase revive(World w, Class<? extends EntityLivingBase> kind, EntityLivingBase b) {
-        EntityLivingBase t = com.divinerpgextended.DreUtil.newEntity(kind, w);
+        EntityLivingBase t = DreUtil.newEntity(kind, w);
         if (t == null) return null;
         t.setLocationAndAngles(b.posX + 1.5, b.posY, b.posZ, b.rotationYaw, 0);
         int[] h = LairSummons.home(b);
@@ -268,7 +280,7 @@ public class MortumArenaBosses {
 
     /** The other brother harasses across the rift: a shadow projectile; Densos blinds, Reyvor slows. */
     public static void harass(EntityLiving t, EntityPlayer p) {
-        com.divinerpgextended.entity.EntityShadowBolt b = new com.divinerpgextended.entity.EntityShadowBolt(t.worldObj, t);
+        EntityShadowBolt b = new EntityShadowBolt(t.worldObj, t);
         b.setThrowableHeading(p.posX - t.posX, p.posY + p.height / 2 - (t.posY + t.getEyeHeight()), p.posZ - t.posZ, 1.2F, 2);
         t.worldObj.spawnEntityInWorld(b);
         if (t instanceof EntityDensos) p.addPotionEffect(new PotionEffect(Potion.blindness.id, 40, 0));
@@ -278,8 +290,8 @@ public class MortumArenaBosses {
 
     static void tell(Entity src, String key) {
         for (Object o : src.worldObj.getEntitiesWithinAABB(EntityPlayer.class, src.boundingBox.expand(40, 16, 40))) {
-            net.minecraft.util.ChatComponentTranslation m = new net.minecraft.util.ChatComponentTranslation(key);
-            m.getChatStyle().setColor(net.minecraft.util.EnumChatFormatting.DARK_PURPLE).setItalic(true);
+            ChatComponentTranslation m = new ChatComponentTranslation(key);
+            m.getChatStyle().setColor(EnumChatFormatting.DARK_PURPLE).setItalic(true);
             ((EntityPlayer) o).addChatMessage(m);
         }
     }
@@ -350,7 +362,7 @@ public class MortumArenaBosses {
             if (((Entity) o).isEntityAlive() && ((Entity) o).getEntityData().getInteger(ARCHER_ADD) == a.getEntityId()) alive++;
         int made = 0;
         for (int i = 0; i < 2 && alive + made < RUNNERS; i++) {
-            net.divinerpg.entities.twilight.EntityBaslisk r = new net.divinerpg.entities.twilight.EntityBaslisk(a.worldObj);
+            EntityBaslisk r = new EntityBaslisk(a.worldObj);
             double x = h[0] + 0.5 + (i == 0 ? -3 : 3), z = h[2] + 0.5 + MortumArenas.GALLERY_HZ - 3;
             r.setLocationAndAngles(x, h[1], z, 180, 0);
             if (!a.worldObj.getCollidingBoundingBoxes(r, r.boundingBox).isEmpty()) continue;
@@ -440,8 +452,8 @@ public class MortumArenaBosses {
     /** A block can be pierced by a volley: inside the gallery walls, above the floor, not an altar and not indestructible. */
     static boolean pierceable(World w, int x, int y, int z, int cx, int floor, int cz) {
         if (Math.abs(x - cx) > MortumArenas.GALLERY_HX - 1 || Math.abs(z - cz) > MortumArenas.GALLERY_HZ - 1 || y < floor) return false;
-        net.minecraft.block.Block b = w.getBlock(x, y, z);
-        if (b.isAir(w, x, y, z) || b == com.divinerpgextended.registry.ModBlocks.arenaAltar || b.getMaterial().isLiquid()) return false;
+        Block b = w.getBlock(x, y, z);
+        if (b.isAir(w, x, y, z) || b == ModBlocks.arenaAltar || b.getMaterial().isLiquid()) return false;
         return b.getBlockHardness(w, x, y, z) >= 0;
     }
 
@@ -460,10 +472,10 @@ public class MortumArenaBosses {
                 it.remove();
                 continue;
             }
-            net.minecraft.util.Vec3 from = net.minecraft.util.Vec3.createVectorHelper(ar.posX, ar.posY, ar.posZ);
-            net.minecraft.util.Vec3 to = net.minecraft.util.Vec3.createVectorHelper(ar.posX + ar.motionX * 1.3, ar.posY + ar.motionY * 1.3, ar.posZ + ar.motionZ * 1.3);
-            net.minecraft.util.MovingObjectPosition hit = w.func_147447_a(from, to, false, true, false);
-            if (hit == null || hit.typeOfHit != net.minecraft.util.MovingObjectPosition.MovingObjectType.BLOCK) continue;
+            Vec3 from = Vec3.createVectorHelper(ar.posX, ar.posY, ar.posZ);
+            Vec3 to = Vec3.createVectorHelper(ar.posX + ar.motionX * 1.3, ar.posY + ar.motionY * 1.3, ar.posZ + ar.motionZ * 1.3);
+            MovingObjectPosition hit = w.func_147447_a(from, to, false, true, false);
+            if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) continue;
             if (!pierceable(w, hit.blockX, hit.blockY, hit.blockZ, h[0], h[1], h[2])) continue;
             w.func_147480_a(hit.blockX, hit.blockY, hit.blockZ, false);
             ar.getEntityData().setInteger(PIERCED_BLOCKS, done + 1);
@@ -526,7 +538,7 @@ public class MortumArenaBosses {
             if (alive + made >= SOULS) break;
             f.worldObj.func_147480_a(h[0] + g[0], h[1] + 1, h[2] + g[1] + 1, false); // headstone slab
             f.worldObj.func_147480_a(h[0] + g[0], h[1], h[2] + g[1] + 1, false); // headstone stone
-            net.divinerpg.entities.twilight.EntitySoulSpider s = new net.divinerpg.entities.twilight.EntitySoulSpider(f.worldObj);
+            EntitySoulSpider s = new EntitySoulSpider(f.worldObj);
             s.setLocationAndAngles(h[0] + g[0] + 0.5, h[1], h[2] + g[1] + 0.5, f.getRNG().nextFloat() * 360, 0);
             s.getEntityData().setInteger(SOUL, f.getEntityId());
             s.func_110163_bv();
@@ -550,20 +562,20 @@ public class MortumArenaBosses {
 
     /** A living Soul Fiend on the arena nearby (null - none). */
     static EntitySoulFiend fiendNear(World w, double x, double y, double z, double r) {
-        for (Object o : w.getEntitiesWithinAABB(EntitySoulFiend.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - r, y - r / 2, z - r, x + r, y + r / 2, z + r)))
+        for (Object o : w.getEntitiesWithinAABB(EntitySoulFiend.class, AxisAlignedBB.getBoundingBox(x - r, y - r / 2, z - r, x + r, y + r / 2, z + r)))
             if (((Entity) o).isEntityAlive() && arena((Entity) o)) return (EntitySoulFiend) o;
         return null;
     }
 
     /** A broken headstone in the graveyard while the Soul Fiend is alive: he heals, a soul rises from the grave, the one who broke it gets Wither. */
-    public static void onBreak(net.minecraftforge.event.world.BlockEvent.BreakEvent e) {
-        if (e.world.isRemote || com.divinerpgextended.perk.Protection.probing || e.block != Blocks.stonebrick || e.blockMetadata != 3 || e.getPlayer() == null) return;
+    public static void onBreak(BlockEvent.BreakEvent e) {
+        if (e.world.isRemote || Protection.probing || e.block != Blocks.stonebrick || e.blockMetadata != 3 || e.getPlayer() == null) return;
         EntitySoulFiend f = fiendNear(e.world, e.x, e.y, e.z, 40);
         if (f == null || !desecrate(f, e.x, e.y, e.z)) return; // any other chiseled stone brick near him is just a block
         f.heal(f.getMaxHealth() * DESECRATE_HEAL);
         e.getPlayer().addPotionEffect(new PotionEffect(Potion.wither.id, 100, 1));
         if (souls(f).size() >= SOULS) return; // no more of his souls at once than the graves raise
-        net.divinerpg.entities.twilight.EntitySoulSpider s = new net.divinerpg.entities.twilight.EntitySoulSpider(e.world);
+        EntitySoulSpider s = new EntitySoulSpider(e.world);
         s.setLocationAndAngles(e.x + 0.5, e.y, e.z + 0.5, 0, 0);
         s.getEntityData().setInteger(SOUL, f.getEntityId());
         s.func_110163_bv();

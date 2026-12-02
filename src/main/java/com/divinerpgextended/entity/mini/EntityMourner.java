@@ -2,6 +2,7 @@ package com.divinerpgextended.entity.mini;
 
 import java.util.UUID;
 
+import net.divinerpg.entities.twilight.EntityMortumCadillion;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
@@ -70,7 +71,7 @@ public class EntityMourner extends EntityMiniBoss {
         super.onLivingUpdate();
         if (worldObj.isRemote || targetPlayer() == null || --callTimer > 0) return;
         callTimer = CALL_EVERY;
-        call(net.divinerpg.entities.twilight.EntityMortumCadillion.class, 2);
+        call(EntityMortumCadillion.class, 2);
     }
 
     @Override

@@ -5,7 +5,6 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -15,9 +14,10 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.DreTab;
 
 /**
- * Wanderer Anvil. Drawn with a model ({@link com.divinerpgextended.client.RenderWandererAnvil}), not a cube; meta 0-3 -
+ * Wanderer Anvil. Drawn with a model ({@link com.divinerpgextended.client.render.RenderWandererAnvil}), not a cube; meta 0-3 -
  * rotation: facing the player who placed it. Does not block light.
  */
 public class BlockWandererAnvil extends BlockContainer {
@@ -31,7 +31,7 @@ public class BlockWandererAnvil extends BlockContainer {
         setStepSound(soundTypeAnvil);
         setBlockName("dre.wandererAnvil");
         setBlockTextureName("minecraft:anvil_base");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

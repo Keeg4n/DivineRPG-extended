@@ -10,6 +10,10 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.station.GuiHandler;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -24,7 +28,7 @@ public class BlockArcaneBrewer extends BlockBrewingStand {
         setLightLevel(0.2F);
         setBlockName("dre.arcaneBrewer");
         setBlockTextureName("divinerpgextended:arcane_brewer");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -35,7 +39,7 @@ public class BlockArcaneBrewer extends BlockBrewingStand {
     @Override
     public boolean onBlockActivated(World w, int x, int y, int z, EntityPlayer p, int side, float hx, float hy, float hz) {
         if (w.isRemote) return true;
-        if (w.getTileEntity(x, y, z) instanceof TileArcaneBrewer) p.openGui(com.divinerpgextended.DivineRPGExtended.instance, com.divinerpgextended.station.GuiHandler.BREWER, w, x, y, z);
+        if (w.getTileEntity(x, y, z) instanceof TileArcaneBrewer) p.openGui(DivineRPGExtended.instance, GuiHandler.BREWER, w, x, y, z);
         return true;
     }
 

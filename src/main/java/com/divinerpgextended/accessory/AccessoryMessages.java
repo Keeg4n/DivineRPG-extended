@@ -1,8 +1,7 @@
 package com.divinerpgextended.accessory;
 
-import io.netty.buffer.ByteBuf;
-
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.station.GuiHandler;
@@ -10,6 +9,8 @@ import com.divinerpgextended.station.GuiHandler;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /** Client asks to open the old slots window (a button in the inventory while something lies there). */
 public final class AccessoryMessages {
@@ -31,7 +32,7 @@ public final class AccessoryMessages {
         public IMessage onMessage(Open msg, MessageContext ctx) {
             EntityPlayerMP p = ctx.getServerHandler().playerEntity;
             if (!Accessories.of(p).leftovers()) {
-                p.addChatMessage(new net.minecraft.util.ChatComponentTranslation("dre.accessories.gone"));
+                p.addChatMessage(new ChatComponentTranslation("dre.accessories.gone"));
                 return null;
             }
             p.openGui(DivineRPGExtended.instance, GuiHandler.ACCESSORIES, p.worldObj, Accessories.unlocked(p), 0, 0);

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import net.divinerpg.entities.vanilla.EntityEnthralledDramcryx;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -15,12 +17,17 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+
+import com.divinerpgextended.boss.ArenaCalm;
+import com.divinerpgextended.boss.BossMinions;
 
 /**
  * Ancient Dramcryx is the boss of the lair under the Jungle Temple (the Divine Dramcryx model, three times larger, mossy).
@@ -268,7 +275,7 @@ public class EntityAncientDramcryx extends EntityDreBoss {
             if (now % 4 == 0) ws.func_147487_a("mobSpell", s[0], s[1] + 0.6, s[2], 12, SPORE_R / 2, 0.5, SPORE_R / 2, 0.1);
             if (now % 10 != 0) continue;
             for (EntityPlayer p : (List<EntityPlayer>) worldObj.getEntitiesWithinAABB(EntityPlayer.class,
-                net.minecraft.util.AxisAlignedBB.getBoundingBox(s[0] - SPORE_R, s[1] - 1, s[2] - SPORE_R, s[0] + SPORE_R, s[1] + 2.5, s[2] + SPORE_R))) {
+                AxisAlignedBB.getBoundingBox(s[0] - SPORE_R, s[1] - 1, s[2] - SPORE_R, s[0] + SPORE_R, s[1] + 2.5, s[2] + SPORE_R))) {
                 p.addPotionEffect(new PotionEffect(Potion.poison.id, 60, 1));
                 p.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 0));
             }
@@ -280,14 +287,14 @@ public class EntityAncientDramcryx extends EntityDreBoss {
         called = true;
         int n = 0;
         for (int i = 0; i < ADDS; i++) {
-            net.divinerpg.entities.vanilla.EntityEnthralledDramcryx a = new net.divinerpg.entities.vanilla.EntityEnthralledDramcryx(worldObj);
+            EntityEnthralledDramcryx a = new EntityEnthralledDramcryx(worldObj);
             double ang = i * Math.PI * 2 / ADDS;
             a.setLocationAndAngles(posX + Math.cos(ang) * 4, posY + 0.5, posZ + Math.sin(ang) * 4, 0, 0);
             if (!worldObj.getCollidingBoundingBoxes(a, a.boundingBox).isEmpty()) a.setLocationAndAngles(posX, posY + 0.5, posZ, 0, 0);
             a.getEntityData().setInteger(ADD, getEntityId());
-            a.getEntityData().setBoolean(com.divinerpgextended.boss.ArenaCalm.KEEP, true); // calming the arena and the bestiary do not affect them
+            a.getEntityData().setBoolean(ArenaCalm.KEEP, true); // calming the arena and the bestiary do not affect them
             if (getAttackTarget() != null) a.setAttackTarget(getAttackTarget());
-            com.divinerpgextended.boss.BossMinions.mark(a, this);
+            BossMinions.mark(a, this);
             if (worldObj.spawnEntityInWorld(a)) n++;
         }
         playSound("divinerpg:dramcryx", 3.0F, 0.35F);
@@ -297,8 +304,8 @@ public class EntityAncientDramcryx extends EntityDreBoss {
 
     @Override
     protected void dropFewItems(boolean hit, int looting) {
-        entityDropItem(new ItemStack(net.divinerpg.utils.items.VanillaItemsOther.jungleShards, 8 + rand.nextInt(5 + looting)), 1);
-        entityDropItem(new ItemStack(net.divinerpg.utils.items.VanillaItemsOther.jungleStone, 2 + rand.nextInt(2)), 1);
-        entityDropItem(new ItemStack(net.minecraft.init.Items.emerald, 3 + rand.nextInt(4)), 1);
+        entityDropItem(new ItemStack(VanillaItemsOther.jungleShards, 8 + rand.nextInt(5 + looting)), 1);
+        entityDropItem(new ItemStack(VanillaItemsOther.jungleStone, 2 + rand.nextInt(2)), 1);
+        entityDropItem(new ItemStack(Items.emerald, 3 + rand.nextInt(4)), 1);
     }
 }

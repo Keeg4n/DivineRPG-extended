@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import net.divinerpg.entities.twilight.EntityKarot;
+import net.divinerpg.entities.twilight.EntityMortumDemon;
+import net.divinerpg.entities.twilight.EntitySoulSpider;
 import net.divinerpg.entities.twilight.EntityTwilightDemon;
 import net.divinerpg.entities.twilight.projectile.EntityTwilightDemonShot;
 import net.divinerpg.utils.blocks.VanillaBlocks;
@@ -23,9 +25,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -34,10 +38,14 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
-import com.google.common.collect.Multimap;
-
+import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.entity.EntityShadowBolt;
+import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.world.twilight.MortumArenas;
+import com.google.common.collect.Multimap;
 
 
 /**
@@ -169,13 +177,13 @@ public class MortumBosses {
             if (spell == 0) runes(d, target);
             else blink(d, target, BOLTS + (stage >= 2 ? 2 : 0));
         }
-        if ((phase >= 1 || stage >= 1) && d.ticksExisted % 300 == 0) summon(d, net.divinerpg.entities.twilight.EntityMortumDemon.class, phase >= 2 || stage >= 5 ? 3 : 2);
+        if ((phase >= 1 || stage >= 1) && d.ticksExisted % 300 == 0) summon(d, EntityMortumDemon.class, phase >= 2 || stage >= 5 ? 3 : 2);
         if (stage >= 3 && d.ticksExisted % 200 == 100) fumes(d);
         if (stage >= 4 && d.ticksExisted % 240 == 60) gust(d);
         if ((phase >= 2 || stage >= 5) && d.ticksExisted % 200 == 0) {
             for (EntityPlayer p : players(d, 30)) p.addPotionEffect(new PotionEffect(Potion.blindness.id, 70, 0));
             d.worldObj.playSoundAtEntity(d, "mob.wither.ambient", 2.0F, 0.4F);
-            summon(d, net.divinerpg.entities.twilight.EntitySoulSpider.class, 5);
+            summon(d, EntitySoulSpider.class, 5);
         }
     }
 
@@ -201,7 +209,7 @@ public class MortumBosses {
         int[] h = LairSummons.home(d);
         if (h == null || tag.getInteger(STAGE) > 0 || !Realm.MORTUM.is(d.worldObj))
             return null;
-        if (com.divinerpgextended.world.twilight.MortumArenas.typeAt(d.worldObj, h) != com.divinerpgextended.world.twilight.MortumArenas.Type.DEMON) return null;
+        if (MortumArenas.typeAt(d.worldObj, h) != MortumArenas.Type.DEMON) return null;
         s = new int[] { h[0], h[2] };
         tag.setIntArray(SPIRE, s);
         return s;
@@ -209,7 +217,7 @@ public class MortumBosses {
 
     /** Floor of the fight stage (stage 1..6) in the world. */
     public static int floorOf(int stage) {
-        return com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TOP + STAGE_FLOOR[stage - 1];
+        return MortumArenas.SPIRE_TOP + STAGE_FLOOR[stage - 1];
     }
 
     /** The player is on the Demon's floor: inside the tower and between the floor and the ceiling of the stage. */
@@ -217,10 +225,10 @@ public class MortumBosses {
         int stage = d.getEntityData().getInteger(STAGE);
         int[] sp = d.getEntityData().getIntArray(SPIRE);
         if (stage <= 0 || sp.length != 2) return true;
-        double tx = sp[0] + com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TX + 0.5, tz = sp[1] + com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TZ + 0.5;
+        double tx = sp[0] + MortumArenas.SPIRE_TX + 0.5, tz = sp[1] + MortumArenas.SPIRE_TZ + 0.5;
         double dx = p.posX - tx, dz = p.posZ - tz;
         int fl = floorOf(stage);
-        return dx * dx + dz * dz <= (com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TR + 0.5) * (com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TR + 0.5)
+        return dx * dx + dz * dz <= (MortumArenas.SPIRE_TR + 0.5) * (MortumArenas.SPIRE_TR + 0.5)
             && p.posY >= fl && p.posY <= fl + 7;
     }
 
@@ -232,7 +240,7 @@ public class MortumBosses {
         tag.setInteger(STAGE, stage);
         WorldServer ws = (WorldServer) d.worldObj;
         ws.func_147487_a("largesmoke", d.posX, d.posY + 2, d.posZ, 60, 1.2, 2, 1.2, 0.05);
-        int tx = sp[0] + com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TX, tz = sp[1] + com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TZ;
+        int tx = sp[0] + MortumArenas.SPIRE_TX, tz = sp[1] + MortumArenas.SPIRE_TZ;
         int fl = floorOf(stage);
         int[][] spots = { { 0, 3 }, { 0, -3 }, { 3, 0 }, { -3, 0 }, { 2, 2 }, { -2, -2 }, { 0, 0 } };
         int[] at = spots[0];
@@ -249,7 +257,7 @@ public class MortumBosses {
         d.fallDistance = 0;
         d.getNavigator().clearPathEntity();
         d.setPositionAndUpdate(tx + at[0] + 0.5, fl + 1, tz + at[1] + 0.5);
-        LairSummons.leash(d, tx + at[0], fl + 1, tz + at[1], com.divinerpgextended.world.twilight.MortumArenas.SPIRE_TR - 1);
+        LairSummons.leash(d, tx + at[0], fl + 1, tz + at[1], MortumArenas.SPIRE_TR - 1);
         ws.func_147487_a("portal", d.posX, d.posY + 2, d.posZ, 60, 1, 2, 1, 0.6);
         d.worldObj.playSoundAtEntity(d, "mob.endermen.portal", 2.0F, 0.4F);
         if (stage == STAGE_AT.length) {
@@ -259,15 +267,15 @@ public class MortumBosses {
         return true;
     }
 
-    static boolean focusLit(net.minecraft.world.World w, int[] sp) {
-        int[] f = com.divinerpgextended.world.twilight.MortumArenas.crownFocus();
-        return w.getBlock(sp[0] + f[0], f[1], sp[1] + f[2]) == com.divinerpgextended.world.twilight.MortumArenas.focusBlock();
+    static boolean focusLit(World w, int[] sp) {
+        int[] f = MortumArenas.crownFocus();
+        return w.getBlock(sp[0] + f[0], f[1], sp[1] + f[2]) == MortumArenas.focusBlock();
     }
 
     /** Light the main focus on the pedestal of the crown hall. */
     public static void relight(EntityTwilightDemon d, int[] sp) {
-        int[] f = com.divinerpgextended.world.twilight.MortumArenas.crownFocus();
-        d.worldObj.setBlock(sp[0] + f[0], f[1], sp[1] + f[2], com.divinerpgextended.world.twilight.MortumArenas.focusBlock(), 0, 3);
+        int[] f = MortumArenas.crownFocus();
+        d.worldObj.setBlock(sp[0] + f[0], f[1], sp[1] + f[2], MortumArenas.focusBlock(), 0, 3);
         d.getEntityData().setInteger(FOCUS_OUT, 0);
         ((WorldServer) d.worldObj).func_147487_a("witchMagic", sp[0] + f[0] + 0.5, f[1] + 0.5, sp[1] + f[2] + 0.5, 40, 0.5, 0.5, 0.5, 0.1);
     }
@@ -275,7 +283,7 @@ public class MortumBosses {
     /** Crown hall: a thread stretches from the burning focus to the Demon; a broken focus is lit again by the Demon after FOCUS_RELIGHT ticks. */
     private static void crownTick(EntityTwilightDemon d, int[] sp) {
         NBTTagCompound tag = d.getEntityData();
-        int[] f = com.divinerpgextended.world.twilight.MortumArenas.crownFocus();
+        int[] f = MortumArenas.crownFocus();
         double fx = sp[0] + f[0] + 0.5, fy = f[1] + 0.5, fz = sp[1] + f[2] + 0.5;
         if (focusLit(d.worldObj, sp)) {
             if (d.ticksExisted % 4 == 0) {
@@ -350,7 +358,7 @@ public class MortumBosses {
         d.worldObj.playSoundAtEntity(d, "mob.endermen.portal", 1.5F, 0.5F);
         int n = 0;
         for (int i = 0; i < bolts; i++) {
-            com.divinerpgextended.entity.EntityShadowBolt b = new com.divinerpgextended.entity.EntityShadowBolt(d.worldObj, d);
+            EntityShadowBolt b = new EntityShadowBolt(d.worldObj, d);
             double dx = t.posX - d.posX, dy = t.posY + t.height / 2 - (d.posY + d.getEyeHeight()), dz = t.posZ - d.posZ;
             double ang = Math.toRadians((i - (bolts - 1) / 2.0) * 8);
             double rx = dx * Math.cos(ang) - dz * Math.sin(ang), rz = dx * Math.sin(ang) + dz * Math.cos(ang);
@@ -383,12 +391,12 @@ public class MortumBosses {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<EntityPlayer> players(net.minecraft.world.World w, double x, double y, double z, double r) {
-        return w.getEntitiesWithinAABB(EntityPlayer.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(x - r, y - 1, z - r, x + r, y + 3, z + r));
+    private static List<EntityPlayer> players(World w, double x, double y, double z, double r) {
+        return w.getEntitiesWithinAABB(EntityPlayer.class, AxisAlignedBB.getBoundingBox(x - r, y - 1, z - r, x + r, y + 3, z + r));
     }
 
     /** Bowstrings snap near the Demon. */
-    public static void onLoose(net.minecraftforge.event.entity.player.ArrowLooseEvent e) {
+    public static void onLoose(ArrowLooseEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote) return;
         if (p.worldObj.getEntitiesWithinAABB(EntityTwilightDemon.class, p.boundingBox.expand(40, 20, 40)).isEmpty()) return;
@@ -415,7 +423,7 @@ public class MortumBosses {
         for (Object o : boss.worldObj.getEntitiesWithinAABB(EntityLiving.class, boss.boundingBox.expand(30, 15, 30)))
             if (((Entity) o).getEntityData().getInteger(DEMON_ADD) == boss.getEntityId()) alive++;
         for (int i = 0; i < 2 && alive + i < max; i++) {
-            EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, boss.worldObj);
+            EntityLiving m = DreUtil.newEntity(kind, boss.worldObj);
             if (m == null) continue; // no constructor (World)
             double a = boss.worldObj.rand.nextDouble() * Math.PI * 2;
             m.setLocationAndAngles(boss.posX + Math.cos(a) * 5, boss.posY + 0.5, boss.posZ + Math.sin(a) * 5, 0, 0);
@@ -548,7 +556,7 @@ public class MortumBosses {
     public static boolean gaze(EntityKarot k) {
         int[] h = LairSummons.home(k);
         if (h == null) return false;
-        int m = com.divinerpgextended.world.twilight.MortumArenas.MIRROR_H - 3; // Karot is 3.25 wide - he touches the mirrors from closer
+        int m = MortumArenas.MIRROR_H - 3; // Karot is 3.25 wide - he touches the mirrors from closer
         int[][] spots = { { m, -4 }, { m, 4 }, { -m, -4 }, { -m, 4 }, { -4, m }, { 4, m }, { -4, -m }, { 4, -m } };
         int start = k.getRNG().nextInt(spots.length);
         double ox = k.posX, oy = k.posY, oz = k.posZ;
@@ -584,7 +592,7 @@ public class MortumBosses {
     public static void onHurt(LivingHurtEvent e) {
         if (e.entityLiving.worldObj.isRemote) return;
         if (e.entityLiving instanceof EntityTwilightDemon && e.source != DamageSource.outOfWorld
-            && com.divinerpgextended.perk.RangedRoles.kind(e.source.getSourceOfDamage()) != com.divinerpgextended.perk.RangedRoles.PHASER) {
+            && RangedRoles.kind(e.source.getSourceOfDamage()) != RangedRoles.PHASER) {
             e.ammount *= NON_PHASER;
             ((WorldServer) e.entityLiving.worldObj).func_147487_a("witchMagic", e.entityLiving.posX, e.entityLiving.posY + 1.5, e.entityLiving.posZ, 8, 0.5, 0.8, 0.5, 0.05);
         }

@@ -8,17 +8,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.divinerpg.blocks.vanilla.BlockAyeracoBeam;
 import net.divinerpg.entities.vanilla.EntityAyeraco;
 import net.divinerpg.entities.vanilla.EntityAyeracoRed;
+import net.divinerpg.entities.vanilla.EntityEnderTriplets;
+import net.divinerpg.entities.vanilla.EntityEnderWatcher;
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAITasks;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.MathHelper;
@@ -27,9 +35,14 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.world.WorldEvent;
 
+import com.divinerpgextended.gear.EnderColors;
+import com.divinerpgextended.gear.EnderGear;
+import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.world.WorldGenOuterLairs;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -59,7 +72,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class AyeracoHorde {
 
     public static final String TAG = "dreHorde", CX = "dreHordeX", CY = "dreHordeY", CZ = "dreHordeZ";
-    static final String PH = "dreHordePh", UNTIL = "dreHordeUntil", NEXT = "dreHordeAtk", BREATH = "dreHordeBreath", AIM_YAW = "dreHordeYaw",
+    public static final String PH = "dreHordePh", UNTIL = "dreHordeUntil", NEXT = "dreHordeAtk", BREATH = "dreHordeBreath", AIM_YAW = "dreHordeYaw",
         AIM_PITCH = "dreHordePitch";
 
     /** Pack colors in pillar order. */
@@ -170,7 +183,7 @@ public class AyeracoHorde {
         if (p.aliveAt == now) return p.alive;
         p.aliveAt = now;
         p.alive.clear();
-        for (Object o : w.getEntitiesWithinAABB(EntityAyeraco.class, net.minecraft.util.AxisAlignedBB.getBoundingBox(p.x - LEASH - 8, p.y - 24, p.z - LEASH - 8, p.x + LEASH + 8,
+        for (Object o : w.getEntitiesWithinAABB(EntityAyeraco.class, AxisAlignedBB.getBoundingBox(p.x - LEASH - 8, p.y - 24, p.z - LEASH - 8, p.x + LEASH + 8,
             p.y + 64, p.z + LEASH + 8))) {
             EntityLiving e = (EntityLiving) o;
             if (member(e) && e.isEntityAlive()) p.alive.add(e);
@@ -207,7 +220,7 @@ public class AyeracoHorde {
         return e.getEntityData().getInteger(PH);
     }
 
-    static void phase(Entity e, int ph, long until) {
+    public static void phase(Entity e, int ph, long until) {
         e.getEntityData().setInteger(PH, ph);
         e.getEntityData().setLong(UNTIL, until);
     }
@@ -638,7 +651,7 @@ public class AyeracoHorde {
      * A world unloads: the packs forget its Ayeraco (the living list is read again on the next tick; fires and projectiles keep burning and
      * flying, from then on as from a fallen Ayeraco). The pack itself stays: the fight goes on when the world is back. A step of WorldRules.
      */
-    public static void onWorldUnload(net.minecraftforge.event.world.WorldEvent.Unload e) {
+    public static void onWorldUnload(WorldEvent.Unload e) {
         for (Pack p : PACKS.values()) {
             if (p.alive.removeIf(a -> a.worldObj == e.world)) p.aliveAt = -1;
             for (int i = 0; i < p.fireOwners.size(); i++) if (p.fireOwners.get(i) != null && p.fireOwners.get(i).worldObj == e.world) p.fireOwners.set(i, null);
@@ -709,7 +722,7 @@ public class AyeracoHorde {
             for (int z = cz - r; z <= cz + r; z++) {
                 if (!w.blockExists(x, cy, z)) continue;
                 for (int y = cy - 4; y <= cy + 40; y++) {
-                    if (w.getBlock(x, y, z) instanceof net.divinerpg.blocks.vanilla.BlockAyeracoBeam) {
+                    if (w.getBlock(x, y, z) instanceof BlockAyeracoBeam) {
                         w.setBlockToAir(x, y, z);
                         n++;
                     }
@@ -732,7 +745,7 @@ public class AyeracoHorde {
         for (Object o : w.playerEntities) {
             EntityPlayer pl = (EntityPlayer) o;
             if ((pl.posX - p.x) * (pl.posX - p.x) + (pl.posZ - p.z) * (pl.posZ - p.z) < 128 * 128)
-                pl.addChatMessage(new net.minecraft.util.ChatComponentTranslation(key));
+                pl.addChatMessage(new ChatComponentTranslation(key));
         }
     }
 
@@ -784,8 +797,8 @@ public class AyeracoHorde {
     /** The shooter holds the End Bow. */
     static boolean enderBow(Entity shooter) {
         if (!(shooter instanceof EntityPlayer)) return false;
-        net.minecraft.item.ItemStack s = ((EntityPlayer) shooter).getHeldItem();
-        return s != null && s.getItem() == net.divinerpg.utils.items.VanillaItemsWeapons.enderBow;
+        ItemStack s = ((EntityPlayer) shooter).getHeldItem();
+        return s != null && s.getItem() == VanillaItemsWeapons.enderBow;
     }
 
     /** The Ayeraco on this shooter's anchor that he is looking at (within 32 blocks, up to 30 degrees from the view), or null. */
@@ -814,7 +827,7 @@ public class AyeracoHorde {
         List<EntityLiving> out = new ArrayList<EntityLiving>();
         int r = WorldGenOuterLairs.RADIUS[WorldGenOuterLairs.AYERACO] + 24;
         for (Object o : w.getEntitiesWithinAABB(EntityLiving.class,
-            net.minecraft.util.AxisAlignedBB.getBoundingBox(p.x - r, p.y - 40, p.z - r, p.x + r, p.y + 60, p.z + r))) {
+            AxisAlignedBB.getBoundingBox(p.x - r, p.y - 40, p.z - r, p.x + r, p.y + 60, p.z + r))) {
             EntityLiving m = (EntityLiving) o;
             if (m.isEntityAlive() && m.getEntityData().getBoolean(ADD)) out.add(m);
         }
@@ -835,9 +848,9 @@ public class AyeracoHorde {
     static int calm(World w, Pack p) {
         int r = WorldGenOuterLairs.RADIUS[WorldGenOuterLairs.AYERACO] + 24, n = 0;
         for (Object o : w.getEntitiesWithinAABB(EntityLiving.class,
-            net.minecraft.util.AxisAlignedBB.getBoundingBox(p.x - r, p.y - 40, p.z - r, p.x + r, p.y + 60, p.z + r))) {
+            AxisAlignedBB.getBoundingBox(p.x - r, p.y - 40, p.z - r, p.x + r, p.y + 60, p.z + r))) {
             EntityLiving m = (EntityLiving) o;
-            if (!(m instanceof net.minecraft.entity.monster.IMob) || m instanceof EntityAyeraco || m.getEntityData().getBoolean(ADD) || !m.isEntityAlive()) continue;
+            if (!(m instanceof IMob) || m instanceof EntityAyeraco || m.getEntityData().getBoolean(ADD) || !m.isEntityAlive()) continue;
             poof(m);
             n++;
         }
@@ -847,7 +860,7 @@ public class AyeracoHorde {
     /** The pack calls End reinforcements to the target: a triplet or a watcher onto the island ground 5-9 blocks from the player. */
     public static EntityLiving callAdd(World w, Pack p, EntityPlayer t) {
         if (adds(w, p).size() >= MAX_ADDS) return null;
-        EntityLiving m = w.rand.nextInt(3) == 0 ? new net.divinerpg.entities.vanilla.EntityEnderTriplets(w) : new net.divinerpg.entities.vanilla.EntityEnderWatcher(w);
+        EntityLiving m = w.rand.nextInt(3) == 0 ? new EntityEnderTriplets(w) : new EntityEnderWatcher(w);
         for (int tries = 0; tries < 12; tries++) {
             double a = w.rand.nextDouble() * Math.PI * 2, d = 5 + w.rand.nextDouble() * 4;
             int x = MathHelper.floor_double(t.posX + Math.cos(a) * d), z = MathHelper.floor_double(t.posZ + Math.sin(a) * d);
@@ -868,7 +881,7 @@ public class AyeracoHorde {
     }
 
     /** A fallen horde Ayeraco - its color passes to the last one. */
-    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+    public static void onDeath(LivingDeathEvent e) {
         if (!member(e.entityLiving) || e.entityLiving.worldObj.isRemote) return;
         Pack p = pack((EntityLiving) e.entityLiving);
         Hue h = Hue.of(e.entityLiving);

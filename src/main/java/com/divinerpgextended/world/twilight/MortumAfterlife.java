@@ -7,11 +7,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
+import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.entity.EntityLostSoul;
+import com.divinerpgextended.entity.mini.EntityMiniBoss;
+import com.divinerpgextended.realm.Realm;
 
 /**
  * Mortum afterlife: a mob killed by a player leaves a soul ({@link EntityLostSoul}) with chance {@link Config#mortumSoulChance}. The loot
@@ -34,7 +36,7 @@ public class MortumAfterlife {
             v.recentlyHit = 0;
             return;
         }
-        if (!(v instanceof EntityLiving) || !(v instanceof IMob) || com.divinerpgextended.boss.Boss.isBoss(v) || v instanceof com.divinerpgextended.entity.mini.EntityMiniBoss || com.divinerpgextended.boss.Boss.of(v) != null || BossMinions.isMinion(v) || v.getEntityData().hasKey(MortumArenaBosses.SOUL)) return;
+        if (!(v instanceof EntityLiving) || !(v instanceof IMob) || Boss.isBoss(v) || v instanceof EntityMiniBoss || Boss.of(v) != null || BossMinions.isMinion(v) || v.getEntityData().hasKey(MortumArenaBosses.SOUL)) return;
         if (!(e.source.getEntity() instanceof EntityPlayer) || v.getRNG().nextDouble() >= Config.mortumSoulChance) return;
         v.worldObj.spawnEntityInWorld(new EntityLostSoul(v.worldObj, (EntityLiving) v));
     }

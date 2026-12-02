@@ -5,6 +5,7 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
@@ -60,7 +61,7 @@ public class BlockFrostIce extends Block {
 
     /** The boss's temporary ice does not become a permanent block under Silk Touch. */
     @Override
-    public boolean canSilkHarvest(World w, net.minecraft.entity.player.EntityPlayer p, int x, int y, int z, int meta) {
+    public boolean canSilkHarvest(World w, EntityPlayer p, int x, int y, int z, int meta) {
         return false;
     }
 

@@ -9,7 +9,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -135,7 +134,7 @@ public class DivineBoundaryTest {
 
     /**
      * DivineRPG handlers the add-on takes off the Forge bus at startup and does the work of itself (EventHub.offForeign calls), full
-     * names: the armor set handler (perk/ArmorSets).
+     * names: the armor set handler (gear/ArmorSets).
      */
     static final List<String> DIVINE_HANDLERS_OFF = Arrays.asList("net.divinerpg.utils.events.EventArmorFullSet");
 

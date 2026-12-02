@@ -9,6 +9,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.DreUtil;
 
 import cpw.mods.fml.relauncher.Side;
@@ -21,7 +22,7 @@ public class ItemFishGuide extends Item {
         setUnlocalizedName("dre.fishGuide");
         setTextureName("divinerpgextended:fishGuide");
         setMaxStackSize(1);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

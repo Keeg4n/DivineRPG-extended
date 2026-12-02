@@ -7,11 +7,15 @@ import java.util.Map;
 import java.util.Random;
 
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
+import net.minecraft.world.chunk.storage.AnvilChunkLoader;
+import net.minecraft.world.gen.ChunkProviderServer;
 import net.minecraftforge.common.BiomeDictionary;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 /**
  * Overworld lair sites - from the world seed and biome map, in advance, before generation: the lair map knows them even if
@@ -66,8 +70,8 @@ public final class LairSites {
         int[] s = raw(w, type, rx, rz, deadline);
         if (s == UNFINISHED) return s;
         // lairs of one kind no closer than Config.lairGap: of two close ones the one whose region has higher priority remains
-        if (s != null && (type == CARCINUS || type == SNOW) && com.divinerpgextended.Config.lairGap > 0) {
-            int g = com.divinerpgextended.Config.lairGap, n = (g + size - 1) / size;
+        if (s != null && (type == CARCINUS || type == SNOW) && Config.lairGap > 0) {
+            int g = Config.lairGap, n = (g + size - 1) / size;
             for (int i = -n; i <= n && s != null; i++) for (int k = -n; k <= n && s != null; k++) {
                 if (i == 0 && k == 0) continue;
                 int[] o = raw(w, type, rx + i, rz + k, deadline);
@@ -113,21 +117,21 @@ public final class LairSites {
      * changed), there is no lair nearby, and the tomb is not awaiting construction. Such a site is no good for the map; it is remembered as failed.
      */
     public static boolean stale(World w, int type, int x, int z) {
-        if (!(w instanceof net.minecraft.world.WorldServer)) return false;
+        if (!(w instanceof WorldServer)) return false;
         LairData d = LairData.get(w);
         if (d.near(type, x, z, 96) || type == TOMB && WorldGenTomb.pendingNear(w, x, z, 96) || type == CARCINUS && WorldGenLairs.pendingNear(w, x, z, 96))
             return false;
-        if (!settled((net.minecraft.world.WorldServer) w, x >> 4, z >> 4)) return false;
+        if (!settled((WorldServer) w, x >> 4, z >> 4)) return false;
         d.fail(type, x, z);
         return true;
     }
 
     /** The chunk is populated: loaded and populated, or on disk along with the neighbors without which population cannot happen (+x, +z). */
-    static boolean settled(net.minecraft.world.WorldServer w, int cx, int cz) {
-        net.minecraft.world.gen.ChunkProviderServer p = w.theChunkProviderServer;
+    static boolean settled(WorldServer w, int cx, int cz) {
+        ChunkProviderServer p = w.theChunkProviderServer;
         if (p.chunkExists(cx, cz)) return w.getChunkFromChunkCoords(cx, cz).isTerrainPopulated;
-        if (!(p.currentChunkLoader instanceof net.minecraft.world.chunk.storage.AnvilChunkLoader)) return false;
-        net.minecraft.world.chunk.storage.AnvilChunkLoader l = (net.minecraft.world.chunk.storage.AnvilChunkLoader) p.currentChunkLoader;
+        if (!(p.currentChunkLoader instanceof AnvilChunkLoader)) return false;
+        AnvilChunkLoader l = (AnvilChunkLoader) p.currentChunkLoader;
         for (int i = 0; i <= 1; i++) for (int k = 0; k <= 1; k++) if (!p.chunkExists(cx + i, cz + k) && !l.chunkExists(w, cx + i, cz + k)) return false;
         return true;
     }
@@ -223,7 +227,7 @@ public final class LairSites {
         Random r = new Random(GenMath.seedAdd(w.getWorldInfo().getSeed(), rx, rz, 14357617L));
         int cx = rx * 32 + r.nextInt(24), cz = rz * 32 + r.nextInt(24);
         BiomeGenBase b = w.getWorldChunkManager().getBiomeGenAt(cx * 16 + 8, cz * 16 + 8);
-        boolean desert = com.divinerpgextended.Config.scatterInModBiomes ? ScatterGen.desert(b) && !Biomes.jungle(b)
+        boolean desert = Config.scatterInModBiomes ? ScatterGen.desert(b) && !Biomes.jungle(b)
             : b == BiomeGenBase.desert || b == BiomeGenBase.desertHills;
         return desert && ScatterGen.allowed(w, rx, rz) ? new int[] { cx * 16 + 8, cz * 16 + 8 } : null;
     }

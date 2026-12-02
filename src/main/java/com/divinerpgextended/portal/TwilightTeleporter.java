@@ -3,14 +3,16 @@ package com.divinerpgextended.portal;
 import net.divinerpg.dimensions.base.DivineTeleporter;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
-import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.WorldServer;
-import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.AnvilChunkLoader;
-import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import net.minecraft.world.chunk.storage.IChunkLoader;
 import net.minecraft.world.gen.ChunkProviderServer;
+
+import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.world.twilight.TwilightWorld;
+import com.divinerpgextended.world.twilight.WorldGenTwilightFeatures;
 
 /**
  * The teleporter of DivineRPG's portals (twilight worlds and the way back), used by {@link PortalEntry}. DivineRPG finds the paired portal
@@ -39,9 +41,9 @@ public class TwilightTeleporter extends DivineTeleporter {
      */
     @Override
     public boolean makePortal(Entity entity) {
-        net.minecraft.entity.player.EntityPlayer pl = entity instanceof net.minecraft.entity.player.EntityPlayer ? (net.minecraft.entity.player.EntityPlayer) entity : null;
-        com.divinerpgextended.world.twilight.TwilightWorld tw = com.divinerpgextended.world.twilight.TwilightWorld.of(worldServerInstance.provider.dimensionId);
-        if (tw != null && tw != com.divinerpgextended.world.twilight.TwilightWorld.MORTUM) {
+        EntityPlayer pl = entity instanceof EntityPlayer ? (EntityPlayer) entity : null;
+        TwilightWorld tw = TwilightWorld.of(worldServerInstance.provider.dimensionId);
+        if (tw != null && tw != TwilightWorld.MORTUM) {
             int[] land = island(tw, MathHelper.floor_double(entity.posX), MathHelper.floor_double(entity.posZ), pl);
             if (land != null) entity.setLocationAndAngles(land[0] + 0.5, land[1] + 1, land[2] + 0.5, entity.rotationYaw, entity.rotationPitch);
         }
@@ -64,12 +66,12 @@ public class TwilightTeleporter extends DivineTeleporter {
      * Only areas in chunks that may be read ({@link #readable}): islands within 12 blocks are always seen, farther ones in the target chunk
      * and its neighbors or in chunks generated before.
      */
-    int[] island(com.divinerpgextended.world.twilight.TwilightWorld tw, int x0, int z0) {
+    int[] island(TwilightWorld tw, int x0, int z0) {
         return island(tw, x0, z0, null);
     }
 
     /** The same, only where the player may build (null - anywhere). */
-    int[] island(com.divinerpgextended.world.twilight.TwilightWorld tw, int x0, int z0, net.minecraft.entity.player.EntityPlayer pl) {
+    int[] island(TwilightWorld tw, int x0, int z0, EntityPlayer pl) {
         int cx0 = (x0 - ISLAND_SEARCH - 2) >> 4, cz0 = (z0 - ISLAND_SEARCH - 2) >> 4;
         boolean[][] ok = readable(x0, z0, cx0, cz0);
         for (int r = 0; r <= ISLAND_SEARCH; r += 4) {
@@ -108,15 +110,15 @@ public class TwilightTeleporter extends DivineTeleporter {
     }
 
     /** Divine builds within 16 blocks of the point: the player may build at the point and 16 blocks around it (spawn protection, regions). */
-    static boolean free(net.minecraft.entity.player.EntityPlayer p, int x, int y, int z) {
+    static boolean free(EntityPlayer p, int x, int y, int z) {
         int yy = Math.max(1, Math.min(250, y));
         for (int dx = -16; dx <= 16; dx += 16) for (int dz = -16; dz <= 16; dz += 16)
-            if (!com.divinerpgextended.perk.Protection.canBuild(p, x + dx, yy, z + dz)) return false;
+            if (!Protection.canBuild(p, x + dx, yy, z + dz)) return false;
         return true;
     }
 
     /** The nearest point in rings of 8 blocks up to 96 where {@link #free} holds: {x, y, z} (y - above the top solid block if there is one); null - none. */
-    int[] freeSpot(net.minecraft.entity.player.EntityPlayer p, int x0, int y0, int z0) {
+    int[] freeSpot(EntityPlayer p, int x0, int y0, int z0) {
         for (int r = 8; r <= 96; r += 8) {
             for (int dx = -r; dx <= r; dx += 8) for (int dz = -r; dz <= r; dz += 8) {
                 if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
@@ -129,10 +131,10 @@ public class TwilightTeleporter extends DivineTeleporter {
     }
 
     /** Height of flat 5 x 5 ground around (x, z) or -1. */
-    private int flat(com.divinerpgextended.world.twilight.TwilightWorld tw, int x, int z) {
+    private int flat(TwilightWorld tw, int x, int z) {
         int lo = 999, hi = -1;
         for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
-            int y = com.divinerpgextended.world.twilight.WorldGenTwilightFeatures.surface(worldServerInstance, tw, x + dx, z + dz);
+            int y = WorldGenTwilightFeatures.surface(worldServerInstance, tw, x + dx, z + dz);
             if (y < 0) return -1;
             lo = Math.min(lo, y);
             hi = Math.max(hi, y);

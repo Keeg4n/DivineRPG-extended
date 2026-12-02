@@ -4,10 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import net.divinerpg.entities.arcana.EntityFyracryx;
+import net.divinerpg.entities.arcana.EntityGolemOfRejuv;
+import net.divinerpg.entities.arcana.EntityParatiku;
+import net.divinerpg.entities.arcana.EntitySeimer;
+import net.divinerpg.entities.vanilla.EntityGrizzle;
+import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -23,9 +31,15 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.magic.ArcaneMinion;
+import com.divinerpgextended.magic.ArcaneSummons;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -50,7 +64,7 @@ public class ItemPetWhistle extends Item {
     public ItemPetWhistle() {
         setUnlocalizedName("dre.petWhistle");
         setTextureName("divinerpgextended:petWhistle");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
         setMaxStackSize(1);
     }
 
@@ -70,7 +84,7 @@ public class ItemPetWhistle extends Item {
     /** Call: the owner's pets to them, without targets. @return how many came */
     public static int call(EntityPlayer p) {
         int n = 0;
-        com.divinerpgextended.magic.ArcaneSummons.forget(p);
+        ArcaneSummons.forget(p);
         for (Entity e : pets(p)) {
             calm(e);
             if (e instanceof EntityTameable && ((EntityTameable) e).isSitting()) continue;
@@ -88,7 +102,7 @@ public class ItemPetWhistle extends Item {
     static void calm(Entity e) {
         if (e instanceof EntityLiving) ((EntityLiving) e).setAttackTarget(null);
         if (e instanceof EntityCreature) ((EntityCreature) e).setTarget(null);
-        if (e instanceof net.minecraft.entity.EntityLivingBase) ((net.minecraft.entity.EntityLivingBase) e).setRevengeTarget(null);
+        if (e instanceof EntityLivingBase) ((EntityLivingBase) e).setRevengeTarget(null);
     }
 
     /** The player's pets in their world (loaded ones). */
@@ -103,7 +117,7 @@ public class ItemPetWhistle extends Item {
 
     /** A Divine or addon pet (tamed), a ghost from the ghost bone or an arcana summon. */
     public static boolean pet(Entity e) {
-        if (e instanceof com.divinerpgextended.magic.ArcaneMinion) return true;
+        if (e instanceof ArcaneMinion) return true;
         if (!(e instanceof EntityTameable) || !((EntityTameable) e).isTamed()) return false;
         String cls = e.getClass().getName();
         return cls.startsWith("net.divinerpg.") || cls.startsWith("com.divinerpgextended.");
@@ -113,7 +127,7 @@ public class ItemPetWhistle extends Item {
      * The pet's owner or null. Divine records the player's name as the owner, vanilla ones - a UUID; a ghost knows its owner itself.
      */
     public static EntityPlayer owner(Entity e) {
-        if (e instanceof com.divinerpgextended.magic.ArcaneMinion) return ((com.divinerpgextended.magic.ArcaneMinion) e).owner();
+        if (e instanceof ArcaneMinion) return ((ArcaneMinion) e).owner();
         if (!(e instanceof EntityTameable)) return null;
         String s = ((EntityTameable) e).func_152113_b();
         if (s == null || s.isEmpty()) return null;
@@ -162,12 +176,12 @@ public class ItemPetWhistle extends Item {
 
     /** The egg the pet came from (null - not from an egg). */
     public static ItemStack eggOf(Entity e) {
-        if (e instanceof net.divinerpg.entities.vanilla.EntityGrizzle)
-            return new ItemStack(net.divinerpg.utils.items.VanillaItemsOther.grizzleEgg, 1, ((net.divinerpg.entities.vanilla.EntityGrizzle) e).getColor());
-        if (e instanceof net.divinerpg.entities.arcana.EntityFyracryx) return new ItemStack(net.divinerpg.utils.items.ArcanaItems.fyracryxSpawner);
-        if (e instanceof net.divinerpg.entities.arcana.EntitySeimer) return new ItemStack(net.divinerpg.utils.items.ArcanaItems.seimerSpawner);
-        if (e instanceof net.divinerpg.entities.arcana.EntityGolemOfRejuv) return new ItemStack(net.divinerpg.utils.items.ArcanaItems.golemSpawner);
-        if (e instanceof net.divinerpg.entities.arcana.EntityParatiku) return new ItemStack(net.divinerpg.utils.items.ArcanaItems.paratikuSpawner);
+        if (e instanceof EntityGrizzle)
+            return new ItemStack(VanillaItemsOther.grizzleEgg, 1, ((EntityGrizzle) e).getColor());
+        if (e instanceof EntityFyracryx) return new ItemStack(ArcanaItems.fyracryxSpawner);
+        if (e instanceof EntitySeimer) return new ItemStack(ArcanaItems.seimerSpawner);
+        if (e instanceof EntityGolemOfRejuv) return new ItemStack(ArcanaItems.golemSpawner);
+        if (e instanceof EntityParatiku) return new ItemStack(ArcanaItems.paratikuSpawner);
         return null;
     }
 
@@ -214,9 +228,9 @@ public class ItemPetWhistle extends Item {
     public static class Events {
 
         /** An egg with a pet: who is inside. */
-        public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        public static void onTooltip(ItemTooltipEvent e) {
             if (!ItemData.has(e.itemStack, PET)) return;
-            e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + com.divinerpgextended.client.TooltipShift.KEEP
+            e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + TooltipShift.KEEP
                 + StatCollector.translateToLocalFormatted("dre.tooltip.egg_pet", e.itemStack.getTagCompound().getString("DrePetName")));
         }
 
@@ -265,7 +279,7 @@ public class ItemPetWhistle extends Item {
             ItemStack kind = pet == null ? null : eggOf(pet);
             if (kind == null || kind.getItem() != held.getItem() || !pet(pet)) {
                 e.entityPlayer.addChatMessage(new ChatComponentTranslation("dre.chat.egg_refused"));
-                com.divinerpgextended.audit.Audit.log(e.entityPlayer, "Pet egg refused", saved.getString("id") + " in " + held.getDisplayName());
+                Audit.log(e.entityPlayer, "Pet egg refused", saved.getString("id") + " in " + held.getDisplayName());
                 return; // the egg stays as it is
             }
             pet.setLocationAndAngles(e.x + 0.5, e.y + 1, e.z + 0.5, e.entityPlayer.rotationYaw + 180F, 0F);

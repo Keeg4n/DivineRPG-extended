@@ -3,7 +3,7 @@ package com.divinerpgextended.arcana;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.divinerpg.entities.arcana.EntityVatticus;
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
@@ -17,13 +17,15 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
 import com.divinerpgextended.DreUtil;
-import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
-import com.divinerpgextended.boss.Milestone;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.fishing.FishingEvents;
+import com.divinerpgextended.magic.ArcanaReserve;
+import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.progress.Milestone;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.ItemTrinket;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -62,9 +64,9 @@ public class Vatticus {
     /** Sneak + right click on Lord Vatticus (from DivineMerchants, server): accessory lore, Arcana tasks, the handbook. */
     public static void talk(EntityPlayer p) {
         // with an accessory in hand - he tells about it (the tooltip on the item itself is short, the player learns the rest from him)
-        net.minecraft.item.ItemStack held = p.getHeldItem();
-        if (held != null && held.getItem() == com.divinerpgextended.registry.ModItems.trinket) {
-            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.trinket." + com.divinerpgextended.trinket.ItemTrinket.of(held).key() + ".lore");
+        ItemStack held = p.getHeldItem();
+        if (held != null && held.getItem() == ModItems.trinket) {
+            DreUtil.say(p, EnumChatFormatting.GOLD, "dre.trinket." + ItemTrinket.of(held).key() + ".lore");
             return;
         }
         int done = ArcanaReserve.tasks(p);
@@ -141,7 +143,7 @@ public class Vatticus {
     /** On world change and respawn Divine sets arcana to exactly 200 (hardcoded) - we fill it up to the real maximum. */
     private static void refill(EntityPlayer p) {
         if (p.worldObj.isRemote) return;
-        net.divinerpg.utils.events.ArcanaHelper a = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+        ArcanaHelper a = ArcanaHelper.getProperties(p);
         if (a == null) return;
         a.setBarValue(ArcanaReserve.max(p));
         sync(p);

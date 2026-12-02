@@ -19,11 +19,13 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
+import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.IWorldGenerator;
@@ -176,8 +178,8 @@ public class WorldGenTomb implements IWorldGenerator {
 
     /** After building: chunks of the area that no player sees (loaded by {@link #fill}) - go to the unload queue. */
     private static void release(World w, int px, int py, int pz) {
-        if (!(w instanceof net.minecraft.world.WorldServer)) return;
-        net.minecraft.world.WorldServer ws = (net.minecraft.world.WorldServer) w;
+        if (!(w instanceof WorldServer)) return;
+        WorldServer ws = (WorldServer) w;
         if (ws.getPlayerManager() == null) return; // the world is still being created (searching for the spawn point) - too early to unload
         int[] a = area(px, py, pz);
         for (int ax = a[0]; ax <= a[1] + 1; ax++) for (int az = a[2]; az <= a[3] + 1; az++)
@@ -296,7 +298,7 @@ public class WorldGenTomb implements IWorldGenerator {
                 LairLoot.chest(w, rand, x, t + 1, z, Blocks.chest, LairLoot.tomb());
                 set(w, x, t + 2, z, Blocks.stone_slab, 1); // sarcophagus: a sandstone slab on top
                 chests++;
-            } else if (com.divinerpgextended.Config.dungeonSpawners && spawners < 6) {
+            } else if (Config.dungeonSpawners && spawners < 6) {
                 String mob = undead[rand.nextInt(undead.length)];
                 if (mob == null) mob = "Zombie";
                 set(w, x, t, z, Blocks.mob_spawner, 0);

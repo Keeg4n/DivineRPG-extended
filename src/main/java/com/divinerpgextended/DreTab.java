@@ -7,6 +7,7 @@ import java.util.Set;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.fishing.Rod;
 import com.divinerpgextended.registry.ModItems;
@@ -92,26 +93,26 @@ public final class DreTab extends CreativeTabs {
     }
 
     /** Wanderer armor in the list - set by set at the start (one look: helmet, chestplate, leggings, boots). */
-    public static void wandererSetsFirst(java.util.List<net.minecraft.item.ItemStack> list) {
-        java.util.List<java.util.List<net.minecraft.item.ItemStack>> pieces = new java.util.ArrayList<java.util.List<net.minecraft.item.ItemStack>>();
+    public static void wandererSetsFirst(java.util.List<ItemStack> list) {
+        java.util.List<java.util.List<ItemStack>> pieces = new java.util.ArrayList<java.util.List<ItemStack>>();
         java.util.Set<Item> armor = new HashSet<Item>();
         for (Item piece : ModItems.wanderer) {
-            java.util.List<net.minecraft.item.ItemStack> looks = new java.util.ArrayList<net.minecraft.item.ItemStack>();
-            for (net.minecraft.item.ItemStack s : list) if (s != null && s.getItem() == piece) looks.add(s);
+            java.util.List<ItemStack> looks = new java.util.ArrayList<ItemStack>();
+            for (ItemStack s : list) if (s != null && s.getItem() == piece) looks.add(s);
             pieces.add(looks);
             armor.add(piece);
         }
-        java.util.List<net.minecraft.item.ItemStack> sets = new java.util.ArrayList<net.minecraft.item.ItemStack>();
+        java.util.List<ItemStack> sets = new java.util.ArrayList<ItemStack>();
         for (int look = 0;; look++) {
             boolean any = false;
-            for (java.util.List<net.minecraft.item.ItemStack> looks : pieces) if (look < looks.size()) {
+            for (java.util.List<ItemStack> looks : pieces) if (look < looks.size()) {
                 sets.add(looks.get(look));
                 any = true;
             }
             if (!any) break;
         }
-        for (java.util.Iterator<net.minecraft.item.ItemStack> it = list.iterator(); it.hasNext();) {
-            net.minecraft.item.ItemStack s = it.next();
+        for (java.util.Iterator<ItemStack> it = list.iterator(); it.hasNext();) {
+            ItemStack s = it.next();
             if (s != null && armor.contains(s.getItem())) it.remove();
         }
         list.addAll(0, sets);

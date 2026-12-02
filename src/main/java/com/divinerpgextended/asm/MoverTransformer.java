@@ -19,7 +19,7 @@ import org.objectweb.asm.tree.TryCatchBlockNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
 /**
- * Arcana spawners are unbreakable for miners, but they can be moved ({@link com.divinerpgextended.perk.MiningGuard}).
+ * Arcana spawners are unbreakable for miners, but they can be moved ({@link com.divinerpgextended.mining.MiningGuard}).
  * <ul>
  * <li>The "Relocation" focus (Thaumic Tinkerer) refuses at durability below zero: its only durability read
  * is replaced with MiningGuard.forMover.</li>
@@ -32,7 +32,7 @@ public class MoverTransformer implements IClassTransformer, Opcodes {
 
     static final String FOCUS = "thaumic.tinkerer.common.item.foci.ItemFocusDislocation";
     static final String TELEPOSER = "WayofTime.alchemicalWizardry.common.tileEntity.TETeleposer";
-    private static final String GUARD = "com/divinerpgextended/perk/MiningGuard";
+    private static final String GUARD = "com/divinerpgextended/mining/MiningGuard";
     private static final String RENAMED = "dre$update";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
 

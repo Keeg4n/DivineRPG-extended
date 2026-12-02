@@ -9,9 +9,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntitySkyCart;
-import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -23,12 +24,12 @@ public class ItemSkyCart extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.skyCart");
         setTextureName("divinerpgextended:sky_cart");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
     public boolean onItemUse(ItemStack s, EntityPlayer p, World w, int x, int y, int z, int side, float hx, float hy, float hz) {
-        if (!com.divinerpgextended.block.BlockSkyRail.track(w.getBlock(x, y, z))) return false;
+        if (!BlockSkyRail.track(w.getBlock(x, y, z))) return false;
         if (!w.isRemote) {
             w.spawnEntityInWorld(new EntitySkyCart(w, x, y, z, p.rotationYaw));
             if (Trace.on(p)) Trace.note(p, "Apalachia Cart placed at " + x + " " + y + " " + z);

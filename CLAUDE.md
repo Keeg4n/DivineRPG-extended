@@ -9,8 +9,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Own items, blocks and entities keep their logic in their own class (onItemRightClick, onBlockActivated, onUpdate,
   attackEntityFrom, addInformation, their renderer).
 - A rule over a class of DivineRPG, vanilla or another mod is a static step `Feature.onX(Event)` in the feature's class, listed in a
-  rule pipeline: combat/Combat, tick/Ticks, tick/LivingTicks, world/EntityRules, world/PlayerActions, world/PlayerSessions,
-  world/WorldRules, client/ClientTicks, client/ClientRender, client/Tooltips, client/ClientScreens. Put the line where it belongs in
+  rule pipeline: rules/Combat, rules/Ticks, rules/LivingTicks, rules/EntityRules, rules/PlayerActions, rules/PlayerSessions,
+  rules/WorldRules, client/ClientTicks, client/ClientRender, client/Tooltips, client/ClientScreens. Put the line where it belongs in
   the order.
 - One @SubscribeEvent per event type and priority, in the pipeline. Steps of a cancellable event go through `Steps.run`.
 - Add a new @SubscribeEvent only when no listener exists for that event type and priority, and give the reason in the commit
@@ -50,8 +50,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Network messages are registered only in core/Net; a new one takes a free number.
 - Client-only code lives in client/ (and @SideOnly); common code reaches it through the proxy.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
-- A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (perk/Protection,
-  portal/TeleportGuard). Valuable item and progress actions go to audit/Audit.
+- A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (claims/Protection,
+  claims/TeleportGuard). Valuable item and progress actions go to audit/Audit.
 - Bukkit only through compat/, BukkitEventsLib first: compat/BukkitEventsLib is the only class that names RedServer's library or the
   Bukkit API (compileOnly, never bundled; the Magic client has neither), only compat/Bukkit calls it, on its LIBRARY route, with game
   types, boolean or Object in the signatures (BukkitBoundaryTest). Reflection in compat/Bukkit is the fallback for hybrid servers

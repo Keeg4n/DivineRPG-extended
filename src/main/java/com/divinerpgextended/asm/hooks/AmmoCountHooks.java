@@ -3,7 +3,7 @@ package com.divinerpgextended.asm.hooks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.perk.Ammo;
+import com.divinerpgextended.ranged.Ammo;
 
 /** Called from RenderItem, patched by {@link AmmoCountTransformer}: client only. */
 public final class AmmoCountHooks {

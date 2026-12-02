@@ -2,20 +2,22 @@ package com.divinerpgextended.world;
 
 import java.util.Random;
 
-import net.minecraft.inventory.IInventory;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntityChest;
-import net.minecraft.util.MathHelper;
-import net.minecraft.world.chunk.Chunk;
+import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.IceikaItems;
-
-import net.divinerpg.utils.blocks.IceikaBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockContainer;
 import net.minecraft.init.Blocks;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldSavedData;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.feature.WorldGenMinable;
+import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
@@ -72,7 +74,7 @@ public class IceikaDecor implements IWorldGenerator {
             || b == IceikaBlocks.frostArcherSpawner || b == IceikaBlocks.frostedChest || b == Blocks.bedrock
             || b.getMaterial()
                 .isLiquid()
-            || b instanceof net.minecraft.block.BlockContainer;
+            || b instanceof BlockContainer;
     }
 
     /** Cut a cavity without touching dungeons, water and bedrock. */
@@ -229,7 +231,7 @@ public class IceikaDecor implements IWorldGenerator {
     }
 
     /** Frosted chests already handled in Iceika: filled at generation or placed by a player - they are never filled again. */
-    public static class Seen extends net.minecraft.world.WorldSavedData {
+    public static class Seen extends WorldSavedData {
 
         static final String NAME = "dre_iceika_chests";
         private final java.util.Set<Long> at = new java.util.HashSet<Long>();
@@ -263,13 +265,13 @@ public class IceikaDecor implements IWorldGenerator {
         }
 
         @Override
-        public void readFromNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        public void readFromNBT(NBTTagCompound tag) {
             int[] a = tag.getIntArray("at");
             for (int i = 0; i + 1 < a.length; i += 2) at.add((long) a[i] << 32 | a[i + 1] & 0xFFFFFFFFL);
         }
 
         @Override
-        public void writeToNBT(net.minecraft.nbt.NBTTagCompound tag) {
+        public void writeToNBT(NBTTagCompound tag) {
             int[] a = new int[at.size() * 2];
             int i = 0;
             for (long k : at) {
@@ -283,7 +285,7 @@ public class IceikaDecor implements IWorldGenerator {
     /** A frosted chest placed by a player is his own: generation does not fill it. */
     public static class Events {
 
-        public static void onPlace(net.minecraftforge.event.world.BlockEvent.PlaceEvent e) {
+        public static void onPlace(BlockEvent.PlaceEvent e) {
             if (e.world.isRemote || !Realm.ICEIKA.is(e.world)) return;
             if (e.placedBlock == IceikaBlocks.frostedChest || e.placedBlock == IceikaBlocks.decorativeFrostedChest) Seen.get(e.world).add(e.x, e.y, e.z);
         }

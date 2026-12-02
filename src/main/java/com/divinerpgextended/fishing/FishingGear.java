@@ -8,7 +8,8 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.trinket.TrinketEffects;
 
 /** Angler gear: fishing power as a whole (rod, bait, angler set), bait bag, relics. */
 public final class FishingGear {
@@ -28,7 +29,7 @@ public final class FishingGear {
     }
 
     public static boolean hasBaitBag(EntityPlayer p) {
-        return p != null && com.divinerpgextended.trinket.TrinketEffects.wears(p, com.divinerpgextended.trinket.Trinket.TACKLE_BOX);
+        return p != null && TrinketEffects.wears(p, Trinket.TACKLE_BOX);
     }
 
     public static int power(World w, EntityPlayer p, Rod rod, Bait bait, Zone zone) {

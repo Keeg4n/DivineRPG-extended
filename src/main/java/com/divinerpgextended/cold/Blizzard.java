@@ -14,6 +14,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 
+import com.divinerpgextended.entity.mini.MiniBosses;
+
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -139,7 +141,7 @@ public class Blizzard extends WorldSavedData {
             if (event.phase != TickEvent.Phase.END || w.isRemote || w.getTotalWorldTime() % 20 != 0
                 || !ColdHandler.isIceika(w)) return;
             Blizzard b = get(w);
-            if (b.phase == STORM) com.divinerpgextended.entity.mini.MiniBosses.spruceStep(w, b);
+            if (b.phase == STORM) MiniBosses.spruceStep(w, b);
             b.timer -= 20;
             if (b.timer > 0) {
                 if (b.timer % 200 == 0) b.markDirty();

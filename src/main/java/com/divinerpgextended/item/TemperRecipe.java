@@ -1,5 +1,6 @@
 package com.divinerpgextended.item;
 
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -19,8 +20,8 @@ import com.divinerpgextended.world.twilight.TwilightWorld;
  * <li>a dimension armor piece + 2 first materials of the dimension + 2 third ones + a world stone;</li>
  * <li>a dimension bow + 3 first materials (for Eden - sun feathers) + a world stone.</li>
  * </ul>
- * The item is the same, but with the dreTempered marker and a glow. The tempered set and bow - see {@link com.divinerpgextended.perk.HomeArmor}
- * and {@link com.divinerpgextended.perk.HomingArrows}.
+ * The item is the same, but with the dreTempered marker and a glow. The tempered set and bow - see {@link com.divinerpgextended.gear.HomeArmor}
+ * and {@link com.divinerpgextended.ranged.HomingArrows}.
  */
 public class TemperRecipe implements IRecipe {
 
@@ -41,11 +42,11 @@ public class TemperRecipe implements IRecipe {
 
     public static Item bow(TwilightWorld w) {
         switch (w) {
-            case EDEN: return net.divinerpg.utils.items.TwilightItemsWeapons.edenBow;
-            case WILDWOOD: return net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodBow;
-            case APALACHIA: return net.divinerpg.utils.items.TwilightItemsWeapons.apalachiaBow;
-            case SKYTHERN: return net.divinerpg.utils.items.TwilightItemsWeapons.skythernBow;
-            default: return net.divinerpg.utils.items.TwilightItemsWeapons.mortumBow;
+            case EDEN: return TwilightItemsWeapons.edenBow;
+            case WILDWOOD: return TwilightItemsWeapons.wildwoodBow;
+            case APALACHIA: return TwilightItemsWeapons.apalachiaBow;
+            case SKYTHERN: return TwilightItemsWeapons.skythernBow;
+            default: return TwilightItemsWeapons.mortumBow;
         }
     }
 

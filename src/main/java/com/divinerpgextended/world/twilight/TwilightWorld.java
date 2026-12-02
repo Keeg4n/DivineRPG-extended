@@ -1,12 +1,32 @@
 package com.divinerpgextended.world.twilight;
 
+import net.divinerpg.entities.twilight.EntityApalachiaCadillion;
+import net.divinerpg.entities.twilight.EntityApalachiaGolem;
+import net.divinerpg.entities.twilight.EntityApalachiaWarrior;
+import net.divinerpg.entities.twilight.EntityEdenCadillion;
+import net.divinerpg.entities.twilight.EntityEdenCori;
+import net.divinerpg.entities.twilight.EntityGreenfeet;
+import net.divinerpg.entities.twilight.EntityMortumCadillion;
+import net.divinerpg.entities.twilight.EntityMortumDemon;
+import net.divinerpg.entities.twilight.EntitySkythernArcher;
+import net.divinerpg.entities.twilight.EntitySkythernCori;
+import net.divinerpg.entities.twilight.EntitySkythernFiend;
+import net.divinerpg.entities.twilight.EntitySkythernGolem;
+import net.divinerpg.entities.twilight.EntitySoulSpider;
+import net.divinerpg.entities.twilight.EntityVerek;
+import net.divinerpg.entities.twilight.EntityWildwoodCadillion;
+import net.divinerpg.entities.twilight.EntityWildwoodGolem;
 import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.TwilightItemsOther;
+import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.item.Item;
 
+import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.ModBlocks;
 
 /**
  * Twilight dimensions for addon structures: world blocks, its souls and stones, mobs for guards and spawners. The order is the chain
@@ -170,7 +190,7 @@ public enum TwilightWorld {
 
     /** World lamp: for Eden - a Divine lamp (lamp1, meta {@link #lampMeta}), for the others - addon lamps. */
     public Block lamp() {
-        return this == EDEN ? net.divinerpg.utils.blocks.VanillaBlocks.lamp1 : com.divinerpgextended.registry.ModBlocks.worldLamp[ordinal()];
+        return this == EDEN ? VanillaBlocks.lamp1 : ModBlocks.worldLamp[ordinal()];
     }
 
     public int lampMeta() {
@@ -205,16 +225,16 @@ public enum TwilightWorld {
     /** Divine world arrows (Eden, Wildwood and Mortum have them) or null. */
     public Item arrow() {
         switch (this) {
-            case EDEN: return net.divinerpg.utils.items.TwilightItemsWeapons.edenArrow;
-            case WILDWOOD: return net.divinerpg.utils.items.TwilightItemsWeapons.wildwoodArrow;
-            case MORTUM: return net.divinerpg.utils.items.TwilightItemsWeapons.furyArrow;
+            case EDEN: return TwilightItemsWeapons.edenArrow;
+            case WILDWOOD: return TwilightItemsWeapons.wildwoodArrow;
+            case MORTUM: return TwilightItemsWeapons.furyArrow;
             default: return null;
         }
     }
 
     /** Mobs that burn in the sun: not suitable for guards under open sky and boss minions. */
     public static boolean burnsInSun(Class<?> c) {
-        return c == net.divinerpg.entities.twilight.EntityGreenfeet.class || c == net.divinerpg.entities.twilight.EntityApalachiaWarrior.class;
+        return c == EntityGreenfeet.class || c == EntityApalachiaWarrior.class;
     }
 
     /** World mobs that are not afraid of the sun. */
@@ -228,15 +248,15 @@ public enum TwilightWorld {
     /** The world's flying mob (Cori) or null. */
     public Class<? extends EntityLiving> flyer() {
         switch (this) {
-            case EDEN: return net.divinerpg.entities.twilight.EntityEdenCori.class;
-            case SKYTHERN: return net.divinerpg.entities.twilight.EntitySkythernCori.class;
+            case EDEN: return EntityEdenCori.class;
+            case SKYTHERN: return EntitySkythernCori.class;
             default: return null;
         }
     }
 
     /** The armor set of this world. */
-    public com.divinerpgextended.gear.DivineSet armorSet() {
-        return com.divinerpgextended.gear.DivineSet.valueOf(name());
+    public DivineSet armorSet() {
+        return DivineSet.valueOf(name());
     }
 
     /** The full armor set of this world: helmet, chestplate, leggings, boots. */
@@ -248,16 +268,16 @@ public enum TwilightWorld {
     @SuppressWarnings("unchecked")
     public Class<? extends EntityLiving>[] mobs() {
         switch (this) {
-            case EDEN: return new Class[] { net.divinerpg.entities.twilight.EntityEdenCori.class,
-                net.divinerpg.entities.twilight.EntityEdenCadillion.class, net.divinerpg.entities.twilight.EntityGreenfeet.class };
-            case WILDWOOD: return new Class[] { net.divinerpg.entities.twilight.EntityWildwoodGolem.class,
-                net.divinerpg.entities.twilight.EntityWildwoodCadillion.class, net.divinerpg.entities.twilight.EntityVerek.class };
-            case APALACHIA: return new Class[] { net.divinerpg.entities.twilight.EntityApalachiaGolem.class,
-                net.divinerpg.entities.twilight.EntityApalachiaCadillion.class, net.divinerpg.entities.twilight.EntityApalachiaWarrior.class };
-            case SKYTHERN: return new Class[] { net.divinerpg.entities.twilight.EntitySkythernFiend.class,
-                net.divinerpg.entities.twilight.EntitySkythernArcher.class, net.divinerpg.entities.twilight.EntitySkythernGolem.class };
-            default: return new Class[] { net.divinerpg.entities.twilight.EntityMortumCadillion.class,
-                net.divinerpg.entities.twilight.EntityMortumDemon.class, net.divinerpg.entities.twilight.EntitySoulSpider.class };
+            case EDEN: return new Class[] { EntityEdenCori.class,
+                EntityEdenCadillion.class, EntityGreenfeet.class };
+            case WILDWOOD: return new Class[] { EntityWildwoodGolem.class,
+                EntityWildwoodCadillion.class, EntityVerek.class };
+            case APALACHIA: return new Class[] { EntityApalachiaGolem.class,
+                EntityApalachiaCadillion.class, EntityApalachiaWarrior.class };
+            case SKYTHERN: return new Class[] { EntitySkythernFiend.class,
+                EntitySkythernArcher.class, EntitySkythernGolem.class };
+            default: return new Class[] { EntityMortumCadillion.class,
+                EntityMortumDemon.class, EntitySoulSpider.class };
         }
     }
 }

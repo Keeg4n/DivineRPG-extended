@@ -6,9 +6,9 @@ import net.minecraft.world.gen.structure.MapGenMineshaft;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 
-import cpw.mods.fml.common.eventhandler.Event;
-
 import com.divinerpgextended.realm.Realm;
+
+import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Overworld lairs do not intersect vanilla underground generation: lair sites are known in advance from the seed

@@ -9,7 +9,7 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
 /**
- * The add-on's window of DivineRPG's infusion altar, laid out like Divine's (the same texture, {@link com.divinerpgextended.client.GuiInfusion}):
+ * The add-on's window of DivineRPG's infusion altar, laid out like Divine's (the same texture, {@link com.divinerpgextended.client.gui.GuiInfusion}):
  * boulders and the template lie in the altar's own slots 0 and 1, the result slot shows what {@link Infusion} makes of them and is never
  * stored. Divine's altar keeps ticking and writes its own exact-count result into its slot 2, which this window does not show.
  */

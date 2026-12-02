@@ -6,6 +6,8 @@ import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 
+import com.divinerpgextended.registry.ModItems;
+
 /**
  * Effects of arcane potions (brewed on the Arcane Brewing Stand, {@link TileArcaneBrewer}). The number in the list is the potion metadata:
  * add new ones only at the end. Strong (glowstone dust) - second level, long (redstone) - twice as long, shared (gunpowder) -
@@ -86,7 +88,7 @@ public enum ArcaneEffect {
             case WAY_HOME: return Items.ender_pearl;
             case CALL_TO_ARMS: return TwilightItemsOther.apalachiaSoul;
             case STILLNESS: return TwilightItemsOther.edenSoul;
-            default: return com.divinerpgextended.registry.ModItems.fish;
+            default: return ModItems.fish;
         }
     }
 

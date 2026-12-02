@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import net.divinerpg.entities.arcana.EntityWarGeneral;
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.divinerpg.utils.items.ArcanaItems;
 import net.minecraft.block.Block;
@@ -21,11 +20,13 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.BossProgress;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.trinket.Trinket;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -215,7 +216,7 @@ public class WarGeneral {
         if (after > before) {
             ItemStack gift = rankGift(after);
             if (gift != null) DreUtil.give(p, gift);
-            if (after == 4) DreUtil.give(p, new ItemStack(com.divinerpgextended.registry.ModItems.trinket, 1, com.divinerpgextended.trinket.Trinket.VALOR_MEDAL.ordinal()));
+            if (after == 4) DreUtil.give(p, new ItemStack(ModItems.trinket, 1, Trinket.VALOR_MEDAL.ordinal()));
             DreUtil.say(p, EnumChatFormatting.GOLD, "dre.general.promoted", new ChatComponentTranslation("dre.rank." + after),
                 gift == null ? "" : gift.getDisplayName());
         }

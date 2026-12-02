@@ -4,22 +4,30 @@ import java.util.Iterator;
 import java.util.List;
 
 import net.divinerpg.blocks.base.portal.BlockModPortal;
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.blocks.TwilightBlocks;
-import net.divinerpg.utils.items.TwilightItemsArmor;
+import net.divinerpg.utils.items.TwilightItemsOther;
 import net.divinerpg.utils.items.TwilightItemsTools;
 import net.divinerpg.utils.items.TwilightItemsWeapons;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VanillaItemsTools;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
+import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 
@@ -60,11 +68,11 @@ public final class TwilightCrafts {
 
     public static Item chunk(TwilightWorld w) {
         switch (w) {
-            case EDEN: return net.divinerpg.utils.items.TwilightItemsOther.edenChunk;
-            case WILDWOOD: return net.divinerpg.utils.items.TwilightItemsOther.wildwoodChunk;
-            case APALACHIA: return net.divinerpg.utils.items.TwilightItemsOther.apalachiaChunk;
-            case SKYTHERN: return net.divinerpg.utils.items.TwilightItemsOther.skythernChunk;
-            default: return net.divinerpg.utils.items.TwilightItemsOther.mortumChunk;
+            case EDEN: return TwilightItemsOther.edenChunk;
+            case WILDWOOD: return TwilightItemsOther.wildwoodChunk;
+            case APALACHIA: return TwilightItemsOther.apalachiaChunk;
+            case SKYTHERN: return TwilightItemsOther.skythernChunk;
+            default: return TwilightItemsOther.mortumChunk;
         }
     }
 
@@ -97,10 +105,10 @@ public final class TwilightCrafts {
 
     /**
      * The previous world's set of the chain (before Eden - divine): no longer goes into the armor craft, at home it gives a half-step
-     * ({@link com.divinerpgextended.perk.HomeArmor}).
+     * ({@link com.divinerpgextended.gear.HomeArmor}).
      */
     public static Item[] prevArmor(TwilightWorld w) {
-        if (w == TwilightWorld.EDEN) return com.divinerpgextended.gear.DivineSet.DIVINE.pieces();
+        if (w == TwilightWorld.EDEN) return DivineSet.DIVINE.pieces();
         return TwilightWorld.values()[w.ordinal() - 1].armor();
     }
 
@@ -135,19 +143,19 @@ public final class TwilightCrafts {
 
         public static void hideDivine() {
             TwilightBlocks.apalachiaRails.setCreativeTab(null);
-            net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails.setCreativeTab(null);
+            ArcanaBlocks.arcaniteRails.setCreativeTab(null);
         }
 
         /** Addon rails instead of Divine rails (null - not them). */
         public static Item replacement(Item i) {
             if (i == null) return null;
             if (i == Item.getItemFromBlock(TwilightBlocks.apalachiaRails)) return ModItems.apalachiaRails;
-            if (i == Item.getItemFromBlock(net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails)) return ModItems.arcanaRails;
+            if (i == Item.getItemFromBlock(ArcanaBlocks.arcaniteRails)) return ModItems.arcanaRails;
             return null;
         }
 
         /** Divine rails in the inventory - in their place the same number of addon rails (the slot is not freed even for a moment). */
-        public static int convert(net.minecraft.entity.player.EntityPlayer p) {
+        public static int convert(EntityPlayer p) {
             int n = 0;
             ItemStack[] inv = p.inventory.mainInventory;
             for (int i = 0; i < inv.length; i++) {
@@ -164,9 +172,9 @@ public final class TwilightCrafts {
             if (e.phase == cpw.mods.fml.common.gameevent.TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 20 == 0) convert(e.player);
         }
 
-        public static void onDrops(net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent e) {
+        public static void onDrops(BlockEvent.HarvestDropsEvent e) {
             Item mine = e.block == TwilightBlocks.apalachiaRails ? ModItems.apalachiaRails
-                : e.block == net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails ? ModItems.arcanaRails : null;
+                : e.block == ArcanaBlocks.arcaniteRails ? ModItems.arcanaRails : null;
             if (mine == null) return;
             Item old = Item.getItemFromBlock(e.block);
             for (int i = 0; i < e.drops.size(); i++) {
@@ -184,11 +192,11 @@ public final class TwilightCrafts {
         // Apalachia rails: on the floor - real Divine rails, on a wall and ceiling - hanging ones; old Divine rails are converted into them
         GameRegistry.addShapelessRecipe(new ItemStack(ModItems.apalachiaRails), old);
         // Divine Arcana rails (from Datticon) - into addon Arcana rails: they accelerate the cart, and can also be placed on walls
-        GameRegistry.addShapelessRecipe(new ItemStack(ModItems.arcanaRails), net.divinerpg.utils.blocks.ArcanaBlocks.arcaniteRails);
-        GameRegistry.addRecipe(new ItemStack(ModItems.apalachiaRails, 16), "F F", "FSF", "F F", 'F', net.divinerpg.utils.items.TwilightItemsOther.apalachiaFragments, 'S',
+        GameRegistry.addShapelessRecipe(new ItemStack(ModItems.arcanaRails), ArcanaBlocks.arcaniteRails);
+        GameRegistry.addRecipe(new ItemStack(ModItems.apalachiaRails, 16), "F F", "FSF", "F F", 'F', TwilightItemsOther.apalachiaFragments, 'S',
             stick(WorldWood.APALACHIA));
-        GameRegistry.addShapelessRecipe(new ItemStack(ModItems.skyCart), Items.minecart, net.divinerpg.utils.items.TwilightItemsOther.apalachiaGem,
-            net.divinerpg.utils.items.TwilightItemsOther.apalachiaGem);
+        GameRegistry.addShapelessRecipe(new ItemStack(ModItems.skyCart), Items.minecart, TwilightItemsOther.apalachiaGem,
+            TwilightItemsOther.apalachiaGem);
     }
 
     private static void sticks() {
@@ -223,10 +231,10 @@ public final class TwilightCrafts {
             IRecipe r = it.next();
             ItemStack out = r.getRecipeOutput();
             if (out == null || out.getItem() != Items.stick) continue;
-            Object[] in = r instanceof net.minecraftforge.oredict.ShapedOreRecipe ? ((net.minecraftforge.oredict.ShapedOreRecipe) r).getInput()
-                : r instanceof net.minecraftforge.oredict.ShapelessOreRecipe ? ((net.minecraftforge.oredict.ShapelessOreRecipe) r).getInput().toArray()
-                : r instanceof net.minecraft.item.crafting.ShapedRecipes ? ((net.minecraft.item.crafting.ShapedRecipes) r).recipeItems
-                : r instanceof net.minecraft.item.crafting.ShapelessRecipes ? ((net.minecraft.item.crafting.ShapelessRecipes) r).recipeItems.toArray() : null;
+            Object[] in = r instanceof ShapedOreRecipe ? ((ShapedOreRecipe) r).getInput()
+                : r instanceof ShapelessOreRecipe ? ((ShapelessOreRecipe) r).getInput().toArray()
+                : r instanceof ShapedRecipes ? ((ShapedRecipes) r).recipeItems
+                : r instanceof ShapelessRecipes ? ((ShapelessRecipes) r).recipeItems.toArray() : null;
             if (in == null) continue;
             boolean worldOnly = false;
             for (int k = 0; k < in.length; k++) {
@@ -235,9 +243,9 @@ public final class TwilightCrafts {
                 List filtered = new java.util.ArrayList();
                 for (Object o : (List) in[k]) if (!(o instanceof ItemStack && world.contains(((ItemStack) o).getItem()))) filtered.add(o);
                 if (filtered.size() == ((List) in[k]).size()) continue;
-                if (r instanceof net.minecraftforge.oredict.ShapedOreRecipe) in[k] = filtered;
+                if (r instanceof ShapedOreRecipe) in[k] = filtered;
                 else { // for a shapeless recipe getInput is the recipe's own list
-                    List live = ((net.minecraftforge.oredict.ShapelessOreRecipe) r).getInput();
+                    List live = ((ShapelessOreRecipe) r).getInput();
                     live.set(live.indexOf(in[k]), filtered);
                 }
             }

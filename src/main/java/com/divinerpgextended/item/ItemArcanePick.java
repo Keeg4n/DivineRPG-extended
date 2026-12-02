@@ -1,8 +1,8 @@
 package com.divinerpgextended.item;
 
-import net.divinerpg.utils.blocks.ArcanaBlocks;
 import java.util.List;
 
+import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -19,8 +19,10 @@ import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.boss.ProgressSync;
+import com.divinerpgextended.mining.MiningGuard;
+import com.divinerpgextended.progress.ProgressSync;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -55,7 +57,7 @@ public class ItemArcanePick extends ItemPickaxe {
         this.charged = charged;
         setUnlocalizedName(charged ? "dre.arcanePickCharged" : "dre.arcanePick");
         setTextureName(charged ? "divinerpgextended:arcane_pick_charged" : "divinerpgextended:arcane_pick");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     public static boolean mortumDone(EntityPlayer p) {
@@ -93,14 +95,14 @@ public class ItemArcanePick extends ItemPickaxe {
 
     /**
      * Unbreakable Arcana blocks are breakable, but only with this pickaxe (BreakSpeed, BreakEvent). Their hardness stays infinite, as
-     * in Divine: other diggers and pistons do not take them; the player's breaking sees {@link #HARDNESS} ({@link com.divinerpgextended.perk.MiningGuard}).
+     * in Divine: other diggers and pistons do not take them; the player's breaking sees {@link #HARDNESS} ({@link com.divinerpgextended.mining.MiningGuard}).
      */
     public static void makeBreakable() {
         for (Block b : locked()) {
-            com.divinerpgextended.perk.MiningGuard.guard(b, HARDNESS);
+            MiningGuard.guard(b, HARDNESS);
             b.setHarvestLevel("pickaxe", 3);
         }
-        for (Block b : spawners()) com.divinerpgextended.perk.MiningGuard.allowMove(b);
+        for (Block b : spawners()) MiningGuard.allowMove(b);
     }
 
     static boolean holds(EntityPlayer p) {
@@ -125,7 +127,7 @@ public class ItemArcanePick extends ItemPickaxe {
         if (!charged || w.isRemote || breaking || p.isSneaking() || !(p instanceof EntityPlayerMP)) return false;
         MovingObjectPosition hit = getMovingObjectPositionFromPlayer(w, p, false);
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return false;
-        float center = com.divinerpgextended.perk.MiningGuard.real(w.getBlock(x, y, z), w, x, y, z);
+        float center = MiningGuard.real(w.getBlock(x, y, z), w, x, y, z);
         int side = hit.sideHit;
         breaking = true;
         try {
@@ -145,7 +147,7 @@ public class ItemArcanePick extends ItemPickaxe {
                     }
                     Block nb = w.getBlock(nx, ny, nz);
                     if (nb.getMaterial() == Material.air || nb.getMaterial().isLiquid()) continue;
-                    float h = com.divinerpgextended.perk.MiningGuard.real(nb, w, nx, ny, nz);
+                    float h = MiningGuard.real(nb, w, nx, ny, nz);
                     if (h < 0 || h > center * 4 + 2) continue; // does not take bedrock and the portal, does not tear obsidian off around the stone
                     ((EntityPlayerMP) p).theItemInWorldManager.tryHarvestBlock(nx, ny, nz);
                 }

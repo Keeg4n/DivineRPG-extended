@@ -7,14 +7,21 @@ import java.util.Random;
 import java.util.WeakHashMap;
 
 import net.divinerpg.utils.blocks.IceikaBlocks;
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.easter.BlockSofa;
+import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -119,7 +126,7 @@ public class LairDomes implements IWorldGenerator {
             has = JUNGLES.get(w);
         }
         if (has == null) {
-            has = !com.divinerpgextended.Config.scatterInModBiomes || ScatterGen.hasJungles(w);
+            has = !Config.scatterInModBiomes || ScatterGen.hasJungles(w);
             synchronized (JUNGLES) {
                 JUNGLES.put(w, has);
             }
@@ -194,8 +201,8 @@ public class LairDomes implements IWorldGenerator {
     /** Foreign hostile mobs do not appear in domes (the light there is for looks, not from spawning). */
     public static class NoSpawns {
 
-        public static void onCheckSpawn(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e) {
-            if (e.world.isRemote || e.y > J_FL + J_H + 2 || !(e.entityLiving instanceof net.minecraft.entity.monster.IMob)) return;
+        public static void onCheckSpawn(LivingSpawnEvent.CheckSpawn e) {
+            if (e.world.isRemote || e.y > J_FL + J_H + 2 || !(e.entityLiving instanceof IMob)) return;
             if (inside(e.world, e.x, e.y, e.z)) e.setResult(cpw.mods.fml.common.eventhandler.Event.Result.DENY);
         }
     }
@@ -230,7 +237,7 @@ public class LairDomes implements IWorldGenerator {
                 case ICE: return Blocks.ice;
                 case LAYER: return Blocks.snow_layer;
                 case LAMP: return IceikaBlocks.workshopLamp;
-                case LANTERN: return net.divinerpg.utils.blocks.VanillaBlocks.lightFenceBlueOn;
+                case LANTERN: return VanillaBlocks.lightFenceBlueOn;
                 case ALTAR: return ModBlocks.glaconAltar;
                 case SNOW_BRICK: return IceikaBlocks.snowBricks;
                 case ICY_BRICK: return IceikaBlocks.icyBricks;
@@ -699,8 +706,8 @@ public class LairDomes implements IWorldGenerator {
         protected void decorate(World w, int cx, int cz, int x0, int z0) {
             // a special house: a Divan RPG by the far wall, facing the door (north)
             int sx = HOME_IX * 16 + 7, sz = HOME_IZ * 16 + 12;
-            if (com.divinerpgextended.easter.Easter.server()) place(w, cx, cz, x0, z0, sx, J_FL + 1, sz, ModBlocks.sofa, 2);
-            if (com.divinerpgextended.easter.Easter.server()) place(w, cx, cz, x0, z0, sx + 1, J_FL + 1, sz, ModBlocks.sofa, 2 | com.divinerpgextended.easter.BlockSofa.SECOND);
+            if (Easter.server()) place(w, cx, cz, x0, z0, sx, J_FL + 1, sz, ModBlocks.sofa, 2);
+            if (Easter.server()) place(w, cx, cz, x0, z0, sx + 1, J_FL + 1, sz, ModBlocks.sofa, 2 | BlockSofa.SECOND);
             // chests in houses: in the corner of every third house
             for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
                 int dx = x - cx, dz = z - cz;

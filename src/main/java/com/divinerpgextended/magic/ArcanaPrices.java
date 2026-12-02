@@ -9,7 +9,6 @@ import net.divinerpg.entities.arcana.EntityVatticus;
 import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.utils.items.ArcanaItems;
-import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
@@ -18,10 +17,9 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.common.ChestGenHooks;
 
 import com.divinerpgextended.arcana.FurnaceRoles;
+import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
-
-import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Trade lists of Divine merchants ({@link #adjust}, from DivineMerchants before the window opens). Trades never run out. Prices of arcane
@@ -89,7 +87,7 @@ public class ArcanaPrices {
     /** Price in the trade list: fixes the purchase, at Lord Vatticus replaces potions with arcana accessories. */
     private static void prices(EntityDivineRPGVillager v, MerchantRecipeList list) {
         boolean ward = false, clarity = false, brewer = false;
-        Item brewerItem = Item.getItemFromBlock(com.divinerpgextended.registry.ModBlocks.arcaneBrewer);
+        Item brewerItem = Item.getItemFromBlock(ModBlocks.arcaneBrewer);
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
             MerchantRecipe r = (MerchantRecipe) it.next();
             ItemStack out = r.getItemToSell();

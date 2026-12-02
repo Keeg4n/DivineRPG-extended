@@ -2,17 +2,21 @@ package com.divinerpgextended.entity;
 
 import java.util.List;
 
+import net.divinerpg.entities.twilight.EntitySkythernFiend;
+import net.divinerpg.entities.twilight.EntitySkythernGolem;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
-import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.play.server.S29PacketSoundEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.TwilightWorld;
@@ -61,7 +65,7 @@ public class EntityWindLord extends EntityGroveGuardian {
 
     /** Arena center: the grove tether or the spawn point. */
     private void center() {
-        int[] home = com.divinerpgextended.boss.LairSummons.home(this);
+        int[] home = LairSummons.home(this);
         if (home != null) {
             cx = home[0];
             cy = home[1];
@@ -80,7 +84,7 @@ public class EntityWindLord extends EntityGroveGuardian {
 
     /** Air, leaves, grass, snow - what the arena may take; anything built stays (it could be someone's base on the island). */
     private boolean soft(int x, int y, int z) {
-        net.minecraft.block.Block b = worldObj.getBlock(x, y, z);
+        Block b = worldObj.getBlock(x, y, z);
         return worldObj.isAirBlock(x, y, z) || b.isLeaves(worldObj, x, y, z) || b.isReplaceable(worldObj, x, y, z) && worldObj.getTileEntity(x, y, z) == null;
     }
 
@@ -163,7 +167,7 @@ public class EntityWindLord extends EntityGroveGuardian {
 
     @Override
     public boolean attackEntityFrom(DamageSource src, float amount) {
-        if (!worldObj.isRemote && src.getEntity() instanceof net.minecraft.entity.player.EntityPlayer) fighters.add(src.getEntity().getUniqueID());
+        if (!worldObj.isRemote && src.getEntity() instanceof EntityPlayer) fighters.add(src.getEntity().getUniqueID());
         if (src == TOTEM || src == DamageSource.outOfWorld || grounded) return super.attackEntityFrom(src, amount);
         if (!worldObj.isRemote && src.getEntity() instanceof EntityPlayer) {
             // invulnerable: the hit is dispersed by the wind
@@ -219,7 +223,7 @@ public class EntityWindLord extends EntityGroveGuardian {
             fiendTimer = 300;
             for (int i = 0; i < 3 && addsAlive() < MAX_ADDS; i++) {
                 double a = rand.nextDouble() * Math.PI * 2, d = 4 + rand.nextDouble() * 8;
-                summonAt(i == 0 ? net.divinerpg.entities.twilight.EntitySkythernFiend.class : net.divinerpg.entities.twilight.EntitySkythernGolem.class,
+                summonAt(i == 0 ? EntitySkythernFiend.class : EntitySkythernGolem.class,
                     cx + 0.5 + Math.cos(a) * d, cy + 0.2, cz + 0.5 + Math.sin(a) * d);
             }
         }
@@ -294,11 +298,11 @@ public class EntityWindLord extends EntityGroveGuardian {
         super.onDeath(src);
         if (worldObj.isRemote) return;
         removeTotems();
-        if (src.getEntity() instanceof net.minecraft.entity.player.EntityPlayer) fighters.add(src.getEntity().getUniqueID());
+        if (src.getEntity() instanceof EntityPlayer) fighters.add(src.getEntity().getUniqueID());
         for (Object o : worldObj.playerEntities) {
-            net.minecraft.entity.player.EntityPlayerMP p = (net.minecraft.entity.player.EntityPlayerMP) o;
+            EntityPlayerMP p = (EntityPlayerMP) o;
             if (!fighters.contains(p.getUniqueID()) || p.playerNetServerHandler == null) continue;
-            p.playerNetServerHandler.sendPacket(new net.minecraft.network.play.server.S29PacketSoundEffect(VICTORY, p.posX, p.posY, p.posZ, 1.0F, 1.0F));
+            p.playerNetServerHandler.sendPacket(new S29PacketSoundEffect(VICTORY, p.posX, p.posY, p.posZ, 1.0F, 1.0F));
         }
     }
 

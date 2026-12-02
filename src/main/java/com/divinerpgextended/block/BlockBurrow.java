@@ -3,12 +3,18 @@ package com.divinerpgextended.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -64,7 +70,7 @@ public class BlockBurrow extends Block {
 
     /** Decor drops nothing (the walls drop themselves and turn into ordinary sandstone and sand in the inventory). */
     @Override
-    public net.minecraft.item.Item getItemDropped(int meta, java.util.Random rand, int fortune) {
+    public Item getItemDropped(int meta, java.util.Random rand, int fortune) {
         return meta >= DECOR ? null : super.getItemDropped(meta, rand, fortune);
     }
 
@@ -106,7 +112,7 @@ public class BlockBurrow extends Block {
     }
 
     @Override
-    public void onBlockPlacedBy(World w, int x, int y, int z, net.minecraft.entity.EntityLivingBase e, net.minecraft.item.ItemStack s) {
+    public void onBlockPlacedBy(World w, int x, int y, int z, EntityLivingBase e, ItemStack s) {
         Convert.placed(w, x, y, z, e, s);
     }
 
@@ -127,7 +133,7 @@ public class BlockBurrow extends Block {
                     int cx = x + dx, cy = y + dy, cz = z + dz;
                     Block b = world.getBlock(cx, cy, cz);
                     if (b.getMaterial() != Material.water && !b.isAir(world, cx, cy, cz) || !wall(world, cx, cy, cz)) continue;
-                    if (by != null && !com.divinerpgextended.perk.Protection.canBuildCached(by, cx, cy, cz)) continue;
+                    if (by != null && !Protection.canBuildCached(by, cx, cy, cz)) continue;
                     world.setBlock(cx, cy, cz, Blocks.sand);
                 }
             }
@@ -140,29 +146,29 @@ public class BlockBurrow extends Block {
         int[][] d = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
         for (int[] o : d) {
             Block b = w.getBlock(x + o[0], y + o[1], z + o[2]);
-            if (b == com.divinerpgextended.registry.ModBlocks.burrow || b == com.divinerpgextended.registry.ModBlocks.sharkNest
-                || b == com.divinerpgextended.registry.ModBlocks.carcinusHeart) return true;
+            if (b == ModBlocks.burrow || b == ModBlocks.sharkNest
+                || b == ModBlocks.carcinusHeart) return true;
         }
         return false;
     }
 
     /** Vanilla twin of a burrow block (null - not a burrow block). */
-    public static net.minecraft.item.ItemStack plain(net.minecraft.item.ItemStack s) {
+    public static ItemStack plain(ItemStack s) {
         if (s == null) return null;
         Block b = Block.getBlockFromItem(s.getItem());
-        if (b == com.divinerpgextended.registry.ModBlocks.burrow)
-            return s.getItemDamage() == 1 ? new net.minecraft.item.ItemStack(Blocks.sand, s.stackSize) : new net.minecraft.item.ItemStack(Blocks.sandstone, s.stackSize);
-        if (b == com.divinerpgextended.registry.ModBlocks.carcinusHeart) return new net.minecraft.item.ItemStack(Blocks.sandstone, s.stackSize, 1);
-        if (b == com.divinerpgextended.registry.ModBlocks.sharkNest) return new net.minecraft.item.ItemStack(Blocks.sand, s.stackSize);
+        if (b == ModBlocks.burrow)
+            return s.getItemDamage() == 1 ? new ItemStack(Blocks.sand, s.stackSize) : new ItemStack(Blocks.sandstone, s.stackSize);
+        if (b == ModBlocks.carcinusHeart) return new ItemStack(Blocks.sandstone, s.stackSize, 1);
+        if (b == ModBlocks.sharkNest) return new ItemStack(Blocks.sand, s.stackSize);
         return null;
     }
 
     /** Burrow blocks in a survival player's hands are ordinary; those placed by him too, without burrow properties. */
     public static class Convert {
 
-        static void placed(World w, int x, int y, int z, net.minecraft.entity.EntityLivingBase e, net.minecraft.item.ItemStack s) {
+        static void placed(World w, int x, int y, int z, EntityLivingBase e, ItemStack s) {
             if (w.isRemote || !(e instanceof EntityPlayer) || ((EntityPlayer) e).capabilities.isCreativeMode) return;
-            net.minecraft.item.ItemStack p = plain(new net.minecraft.item.ItemStack(s.getItem(), 1, s.getItemDamage()));
+            ItemStack p = plain(new ItemStack(s.getItem(), 1, s.getItemDamage()));
             if (p != null) w.setBlock(x, y, z, Block.getBlockFromItem(p.getItem()), p.getItemDamage(), 3);
         }
 
@@ -170,10 +176,10 @@ public class BlockBurrow extends Block {
             EntityPlayer p = e.player;
             if (e.phase != cpw.mods.fml.common.gameevent.TickEvent.Phase.END || p.worldObj.isRemote || p.capabilities.isCreativeMode
                 || p.ticksExisted % 10 != 0) return;
-            net.minecraft.item.ItemStack[] inv = p.inventory.mainInventory;
+            ItemStack[] inv = p.inventory.mainInventory;
             boolean changed = false;
             for (int i = 0; i < inv.length; i++) {
-                net.minecraft.item.ItemStack r = plain(inv[i]);
+                ItemStack r = plain(inv[i]);
                 if (r == null) continue;
                 inv[i] = r;
                 changed = true;

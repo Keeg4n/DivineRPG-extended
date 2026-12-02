@@ -6,13 +6,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import io.netty.buffer.ByteBuf;
+import net.divinerpg.entities.base.EntityDivineRPGVillager;
 import net.divinerpg.entities.base.InfiniteTrade;
 import net.divinerpg.entities.vanilla.EntityLivestockMerchant;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
@@ -23,20 +24,30 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.client.gui.GuiBestiary;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.ranged.RangedRoles;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.world.Biomes;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
+import io.netty.buffer.ByteBuf;
 
 /**
  * Bestiary: chapters by world, each with the Divine mobs of that world (from the real biome spawn lists; for Arcana - the mobs of
@@ -97,8 +108,8 @@ public final class Bestiary {
         if (c.contains(".vethea.")) return Chapter.VETHEA;
         if (c.contains(".arcana.")) return null; // its own hand-made chapter
         // by biome type: Biomes O' Plenty replaces the vanilla Nether class and adds its own Nether and Overworld biomes
-        if (com.divinerpgextended.world.Biomes.nether(b)) return Chapter.NETHER;
-        if (com.divinerpgextended.world.Biomes.end(b)) return Chapter.END;
+        if (Biomes.nether(b)) return Chapter.NETHER;
+        if (Biomes.end(b)) return Chapter.END;
         if (c.startsWith("net.divinerpg.") || c.startsWith("com.divinerpgextended.")) return null;
         return Chapter.OVERWORLD;
     }
@@ -112,10 +123,10 @@ public final class Bestiary {
             if (b == null) continue;
             Chapter ch = chapterOfBiome(b);
             if (ch == null) continue;
-            for (net.minecraft.entity.EnumCreatureType t : net.minecraft.entity.EnumCreatureType.values())
+            for (EnumCreatureType t : EnumCreatureType.values())
                 for (Object o : b.getSpawnableList(t)) {
                     BiomeGenBase.SpawnListEntry s = (BiomeGenBase.SpawnListEntry) o;
-                    if (!s.entityClass.getName().startsWith("net.divinerpg.") || com.divinerpgextended.boss.Boss.isBossClass(s.entityClass)) continue;
+                    if (!s.entityClass.getName().startsWith("net.divinerpg.") || Boss.isBossClass(s.entityClass)) continue;
                     String name = (String) EntityList.classToStringMapping.get(s.entityClass);
                     if (name == null) continue;
                     Chapter was = of.get(name);
@@ -203,9 +214,9 @@ public final class Bestiary {
     /** Boss minions and mobs raised by bosses do not count (otherwise the bestiary is farmed at the arena). */
     static boolean summoned(Entity e) {
         NBTTagCompound d = e.getEntityData();
-        return com.divinerpgextended.boss.BossMinions.isMinion(e) || com.divinerpgextended.perk.RangedRoles.bossAdd(e)
-            || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.ARCHER_ADD)
-            || d.hasKey(com.divinerpgextended.boss.MortumArenaBosses.SOUL) || d.getBoolean(com.divinerpgextended.boss.MortumArenaBosses.REVIVED);
+        return BossMinions.isMinion(e) || RangedRoles.bossAdd(e)
+            || d.hasKey(MortumArenaBosses.ARCHER_ADD)
+            || d.hasKey(MortumArenaBosses.SOUL) || d.getBoolean(MortumArenaBosses.REVIVED);
     }
 
     public static void onDeath(LivingDeathEvent e) {
@@ -255,7 +266,7 @@ public final class Bestiary {
      * From DivineMerchants before trading, on both sides (the Divine trading window builds the list on the client): the
      * Livestock Merchant sells the book; with the book in hand - marks for closed chapters instead of trading (false).
      */
-    public static boolean beforeTrade(net.divinerpg.entities.base.EntityDivineRPGVillager v, EntityPlayer p) {
+    public static boolean beforeTrade(EntityDivineRPGVillager v, EntityPlayer p) {
         if (!(v instanceof EntityLivestockMerchant)) return true;
         ItemStack held = p.getCurrentEquippedItem();
         if (held != null && held.getItem() == ModItems.bestiary) {
@@ -285,7 +296,7 @@ public final class Bestiary {
             ChatComponentTranslation m = new ChatComponentTranslation("dre.bestiary.reward", new ChatComponentTranslation("dre.bestiary.chapter." + c.key()));
             m.getChatStyle().setColor(EnumChatFormatting.GOLD);
             p.addChatMessage(m);
-            com.divinerpgextended.audit.Audit.log(p, "Bestiary", "hunter's mark: " + c.key());
+            Audit.log(p, "Bestiary", "hunter's mark: " + c.key());
             given++;
         }
         PlayerData.get(p).setInteger(CLAIMED, mask);
@@ -312,7 +323,7 @@ public final class Bestiary {
 
     /** Open the book for a player: fresh progress from the server. */
     public static void open(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP && !(p instanceof net.minecraftforge.common.util.FakePlayer))
+        if (p instanceof EntityPlayerMP && !(p instanceof FakePlayer))
             Net.CH.sendTo(new Open(kills(p), claimed(p)), (EntityPlayerMP) p);
     }
 
@@ -346,7 +357,7 @@ public final class Bestiary {
 
         @Override
         public IMessage onMessage(Open msg, MessageContext ctx) {
-            com.divinerpgextended.client.GuiBestiary.open(msg.kills == null ? new NBTTagCompound() : msg.kills, msg.claimed);
+            GuiBestiary.open(msg.kills == null ? new NBTTagCompound() : msg.kills, msg.claimed);
             return null;
         }
     }

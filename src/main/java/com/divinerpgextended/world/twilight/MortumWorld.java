@@ -2,21 +2,38 @@ package com.divinerpgextended.world.twilight;
 
 import java.util.Random;
 
+import net.divinerpg.utils.blocks.TwilightBlocks;
+import net.divinerpg.utils.events.ArcanaHelper;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityCreature;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.Potion;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.tileentity.TileEntitySkull;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
+import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.entity.EntityCharon;
+import com.divinerpgextended.entity.EntityGondola;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.WhiteStone;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -43,12 +60,12 @@ public class MortumWorld {
     public static final float BITE = 3, ARCANA_BITE = 25;
     public static final double PULL = 0.04;
     public static final int BOAT_ROT = 60;
-    public static final net.minecraft.util.DamageSource LETHE = new net.minecraft.util.DamageSource("dre.lethe").setDamageBypassesArmor().setMagicDamage();
+    public static final DamageSource LETHE = new DamageSource("dre.lethe").setDamageBypassesArmor().setMagicDamage();
     static final String LAST = "dreLethe", FORGOT = "dreForgot";
 
     /** A player in Lethe (called every tick while touching the river). In Charon's Barge Lethe does not touch them. */
     public static void inLethe(EntityPlayer p) {
-        if (p.ridingEntity instanceof com.divinerpgextended.entity.EntityGondola) return;
+        if (p.ridingEntity instanceof EntityGondola) return;
         NBTTagCompound d = p.getEntityData();
         long now = p.worldObj.getTotalWorldTime(), last = d.getLong(LAST);
         if (now == last) return; // already this tick (several river blocks)
@@ -64,7 +81,7 @@ public class MortumWorld {
         if (p.capabilities.isCreativeMode) return;
         // souls of the drowned: pull to the bottom, gnaw, experience drains
         p.motionY -= PULL;
-        p.addPotionEffect(new net.minecraft.potion.PotionEffect(net.minecraft.potion.Potion.moveSlowdown.id, 30, 1));
+        p.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 30, 1));
         if (now % 20 == 0) {
             drainXp(p, DRAIN);
             if (!eatArcana(p, ARCANA_BITE)) p.attackEntityFrom(LETHE, BITE);
@@ -74,7 +91,7 @@ public class MortumWorld {
 
     /** Lethe eats arcana and does not let it regenerate while the player is in the river. false - there is no arcana left (then it bites). */
     public static boolean eatArcana(EntityPlayer p, float amount) {
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
         if (h == null || h.getBarValue() <= 0) return false;
         h.setBarValue(Math.max(0, h.getBarValue() - amount));
         h.regenDelay = Math.max(h.regenDelay, 40);
@@ -85,13 +102,13 @@ public class MortumWorld {
      * A mob in Lethe (in any world - including poured from a bucket): once per second the same damage as to a player. Does not touch the undead and residents
      * of Mortum (those who spawn in the Mortum biome themselves, Mortum bosses, Charon).
      */
-    public static void mobInLethe(net.minecraft.entity.EntityLivingBase e, int x, int z) {
+    public static void mobInLethe(EntityLivingBase e, int x, int z) {
         long now = e.worldObj.getTotalWorldTime();
         if (now % 20 != 0 || e.isDead) return; // bites once per second - in other ticks we count nothing
         NBTTagCompound d = e.getEntityData();
         if (d.getLong(LAST) == now) return; // touching several Lethe blocks per tick - one bite
         d.setLong(LAST, now);
-        if (e.getCreatureAttribute() == net.minecraft.entity.EnumCreatureAttribute.UNDEAD || native_(e, x, z)) return;
+        if (e.getCreatureAttribute() == EnumCreatureAttribute.UNDEAD || native_(e, x, z)) return;
         e.attackEntityFrom(LETHE, BITE);
     }
 
@@ -99,22 +116,22 @@ public class MortumWorld {
      * A resident of Mortum: in the spawn lists of the Mortum biome, a Mortum boss or Charon. The lists are only of the Mortum biome: in the normal
      * world a zombie or pig is in the local biome's lists, but Lethe gnaws them.
      */
-    static boolean native_(net.minecraft.entity.EntityLivingBase e, int x, int z) {
-        if (e instanceof com.divinerpgextended.entity.EntityCharon) return true;
+    static boolean native_(EntityLivingBase e, int x, int z) {
+        if (e instanceof EntityCharon) return true;
         boolean mortum = Realm.MORTUM.is(e.worldObj);
         if (Boss.isBoss(e) && mortum) return true;
         for (Class<?> c : TwilightWorld.MORTUM.mobs()) if (c == e.getClass()) return true;
         if (!mortum) return false;
-        net.minecraft.world.biome.BiomeGenBase b = e.worldObj.getBiomeGenForCoords(x, z);
-        for (net.minecraft.entity.EnumCreatureType t : net.minecraft.entity.EnumCreatureType.values())
-            for (Object o : b.getSpawnableList(t)) if (((net.minecraft.world.biome.BiomeGenBase.SpawnListEntry) o).entityClass == e.getClass()) return true;
+        BiomeGenBase b = e.worldObj.getBiomeGenForCoords(x, z);
+        for (EnumCreatureType t : EnumCreatureType.values())
+            for (Object o : b.getSpawnableList(t)) if (((BiomeGenBase.SpawnListEntry) o).entityClass == e.getClass()) return true;
         for (Class<?> c : TwilightWorld.MORTUM.mobs()) if (c == e.getClass()) return true;
         return false;
     }
 
     /** A normal boat in Lethe corrodes in BOAT_ROT ticks (Charon's Barge does not). */
-    public static void boatInLethe(net.minecraft.entity.item.EntityBoat b) {
-        if (b instanceof com.divinerpgextended.entity.EntityGondola || b.isDead) return;
+    public static void boatInLethe(EntityBoat b) {
+        if (b instanceof EntityGondola || b.isDead) return;
         NBTTagCompound d = b.getEntityData();
         long now = b.worldObj.getTotalWorldTime();
         if (d.getLong(LAST) == now) return;
@@ -214,16 +231,16 @@ public class MortumWorld {
                 if (!w.getBlock(x, bed, z).isOpaqueCube()) w.setBlock(x, bed, z, tw.dirt(), 0, 2);
                 for (int y = bed + 1; y <= SEA; y++) w.setBlock(x, y, z, ModBlocks.lethe, 0, 2);
                 // tunnel vault: higher toward the middle of the riverbed, uneven (smooth noise), not a flat ceiling
-                int head = HEAD + (int) Math.round((1 - a / WIDTH) * 3 + MortumArenas.Spire.smooth(x, z, 4, 31) * 2.5 - 0.6);
+                int head = HEAD + (int) Math.round((1 - a / WIDTH) * 3 + MortumSpire.smooth(x, z, 4, 31) * 2.5 - 0.6);
                 for (int y = SEA + 1; y <= SEA + head; y++)
-                    if (!w.isAirBlock(x, y, z) && w.getBlock(x, y, z) != net.minecraft.init.Blocks.bedrock) w.setBlock(x, y, z, net.minecraft.init.Blocks.air, 0, 2);
-                if (soft(w, x, SEA + head + 1, z)) w.setBlock(x, SEA + head + 1, z, net.minecraft.init.Blocks.air, 0, 2); // a bush with no support
+                    if (!w.isAirBlock(x, y, z) && w.getBlock(x, y, z) != Blocks.bedrock) w.setBlock(x, y, z, Blocks.air, 0, 2);
+                if (soft(w, x, SEA + head + 1, z)) w.setBlock(x, SEA + head + 1, z, Blocks.air, 0, 2); // a bush with no support
                 n++;
                 if (fall == null && a > WIDTH * 0.6) fall = new int[] { x, z };
             }
             // lakes: voids and plants not above the surface are Lethe, plants on the surface itself are removed
             for (int y = 6; y <= SEA; y++) if (w.isAirBlock(x, y, z) || soft(w, x, y, z)) w.setBlock(x, y, z, ModBlocks.lethe, 0, 2);
-            if (w.getBlock(x, SEA, z) == ModBlocks.lethe && soft(w, x, SEA + 1, z)) w.setBlock(x, SEA + 1, z, net.minecraft.init.Blocks.air, 0, 2);
+            if (w.getBlock(x, SEA, z) == ModBlocks.lethe && soft(w, x, SEA + 1, z)) w.setBlock(x, SEA + 1, z, Blocks.air, 0, 2);
         }
         if (fall != null && new Random(seed ^ x0 * 31L ^ z0 * 17L).nextInt(3) == 0) waterfall(w, fall[0], fall[1]);
         return n;
@@ -255,9 +272,9 @@ public class MortumWorld {
     public static boolean soft(World w, int x, int y, int z) {
         Block b = w.getBlock(x, y, z);
         if (b.isAir(w, x, y, z) || b == ModBlocks.lethe || b.hasTileEntity(w.getBlockMetadata(x, y, z)) || b.getMaterial().isLiquid()) return false;
-        net.minecraft.block.material.Material m = b.getMaterial();
-        return m == net.minecraft.block.material.Material.plants || m == net.minecraft.block.material.Material.vine
-            || m == net.minecraft.block.material.Material.leaves || m.isReplaceable();
+        Material m = b.getMaterial();
+        return m == Material.plants || m == Material.vine
+            || m == Material.leaves || m.isReplaceable();
     }
 
     /**
@@ -328,7 +345,7 @@ public class MortumWorld {
                 w.setBlock(x, top + 2, z, tw.lamp(), tw.lampMeta(), 2);
             }
         }
-        com.divinerpgextended.entity.EntityCharon ch = new com.divinerpgextended.entity.EntityCharon(w);
+        EntityCharon ch = new EntityCharon(w);
         ch.setLocationAndAngles(ex + 0.5 + dx, SEA + 2, ez + 0.5 + dz, 0, 0);
         w.spawnEntityInWorld(ch);
         return true;
@@ -400,7 +417,7 @@ public class MortumWorld {
         int x = (int) Math.floor(b[0]), z = (int) Math.floor(b[1]);
         boolean ok = true;
         for (int y = SEA + BRIDGE_UP + 1; y <= SEA + BRIDGE_UP + OPEN_SKY && ok; y++) {
-            net.minecraft.block.Block bl = w.getBlock(x, y, z);
+            Block bl = w.getBlock(x, y, z);
             if (!bl.isAir(w, x, y, z) && !soft(w, x, y, z)) ok = false;
         }
         OPEN.put(key, ok);
@@ -410,7 +427,7 @@ public class MortumWorld {
     /** Ground in the column by the riverbed: the first solid block from the top down from SEA + 12 (not Lethe, not grass). */
     static int ground(World w, int x, int z) {
         for (int y = SEA + 12; y > SEA - DEEP; y--) {
-            net.minecraft.block.Block b = w.getBlock(x, y, z);
+            Block b = w.getBlock(x, y, z);
             if (!b.isAir(w, x, y, z) && b != ModBlocks.lethe && !soft(w, x, y, z)) return y;
         }
         return SEA - DEEP;
@@ -513,7 +530,7 @@ public class MortumWorld {
         int base = hi;
         for (int i = 0; i < 7; i++) for (int k = 0; k < 9; k++) {
             int s = WorldGenTwilightFeatures.surface(w, tw, x + i, z + k);
-            for (int y = s + 1; y < base; y++) w.setBlock(x + i, y, z + k, net.divinerpg.utils.blocks.TwilightBlocks.twilightStone, 0, 2);
+            for (int y = s + 1; y < base; y++) w.setBlock(x + i, y, z + k, TwilightBlocks.twilightStone, 0, 2);
             w.setBlock(x + i, base, z + k, Blocks.stonebrick, r.nextInt(4) == 0 ? 2 : 0, 2); // floor, cracked in places
             for (int y = base + 1; y <= base + 6; y++) w.setBlock(x + i, y, z + k, Blocks.air, 0, 2);
             boolean wall = i == 0 || i == 6 || k == 0 || k == 8;
@@ -534,11 +551,11 @@ public class MortumWorld {
         skull(w, r, x + 1, base + 1, z + 6);
         skull(w, r, x + 5, base + 1, z + 4);
         w.setBlock(x + 3, base + 3, z + 5, tw.lamp(), tw.lampMeta(), 2);
-        if (com.divinerpgextended.Config.dungeonSpawners) w.setBlock(x + 1, base + 1, z + 1, Blocks.mob_spawner, 0, 2);
-        if (w.getTileEntity(x + 1, base + 1, z + 1) instanceof net.minecraft.tileentity.TileEntityMobSpawner) {
+        if (Config.dungeonSpawners) w.setBlock(x + 1, base + 1, z + 1, Blocks.mob_spawner, 0, 2);
+        if (w.getTileEntity(x + 1, base + 1, z + 1) instanceof TileEntityMobSpawner) {
             Class<? extends EntityLiving>[] mobs = tw.mobs();
-            String name = (String) net.minecraft.entity.EntityList.classToStringMapping.get(mobs[r.nextInt(mobs.length)]);
-            if (name != null) ((net.minecraft.tileentity.TileEntityMobSpawner) w.getTileEntity(x + 1, base + 1, z + 1)).func_145881_a().setEntityName(name);
+            String name = (String) EntityList.classToStringMapping.get(mobs[r.nextInt(mobs.length)]);
+            if (name != null) ((TileEntityMobSpawner) w.getTileEntity(x + 1, base + 1, z + 1)).func_145881_a().setEntityName(name);
         }
         return true;
     }
@@ -568,7 +585,7 @@ public class MortumWorld {
             }
             w.setBlock(x + 1, y + 1, z + 1, Blocks.fence, 0, 2);
             w.setBlock(x + 1, y + 2, z + 1, tw.lamp(), tw.lampMeta(), 2);
-            com.divinerpgextended.entity.EntityCharon c = new com.divinerpgextended.entity.EntityCharon(w);
+            EntityCharon c = new EntityCharon(w);
             c.setLocationAndAngles(x + 0.5, y + 1, z + 0.5, r.nextFloat() * 360, 0);
             w.spawnEntityInWorld(c);
             return true;
@@ -580,7 +597,7 @@ public class MortumWorld {
 
     /** A bone block of the giant remains: milk stone (quartz before 1.1.5; carved seams and lying ribs no longer differ - meta is ignored). */
     private static void bone(World w, int x, int y, int z, int meta) {
-        if (y > 1 && y < 250) w.setBlock(x, y, z, com.divinerpgextended.world.WhiteStone.block(), 0, 2);
+        if (y > 1 && y < 250) w.setBlock(x, y, z, WhiteStone.block(), 0, 2);
     }
 
     /** Whether it is level under the remains: the surface spread in a square 2r+1 is at most 4. */

@@ -2,14 +2,24 @@ package com.divinerpgextended.dummy;
 
 import java.util.UUID;
 
+import net.divinerpg.utils.events.ArcanaHelper;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.network.NetHandlerPlayServer;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.FakePlayer;
 
+import com.divinerpgextended.DivineRPGExtended;
 import com.mojang.authlib.GameProfile;
 
 /**
@@ -33,17 +43,17 @@ public class DummyGhost extends FakePlayer {
     }
 
     /** The copy's connection: sends nothing. */
-    static class Deaf extends net.minecraft.network.NetHandlerPlayServer {
-        Deaf(net.minecraft.server.MinecraftServer s, DummyGhost g) {
-            super(s, new net.minecraft.network.NetworkManager(false), g);
+    static class Deaf extends NetHandlerPlayServer {
+        Deaf(MinecraftServer s, DummyGhost g) {
+            super(s, new NetworkManager(false), g);
         }
 
         @Override
-        public void sendPacket(net.minecraft.network.Packet p) {}
+        public void sendPacket(Packet p) {}
     }
 
     /** The copy's arcana (the copy has no connection, so nothing is sent). */
-    public static void setBar(net.divinerpg.utils.events.ArcanaHelper h, float v) {
+    public static void setBar(ArcanaHelper h, float v) {
         h.setBarValue(v);
     }
 
@@ -69,8 +79,8 @@ public class DummyGhost extends FakePlayer {
         NBTTagList fx = new NBTTagList();
         for (Object o : p.getActivePotionEffects()) fx.appendTag(((PotionEffect) o).writeCustomPotionEffectToNBT(new NBTTagCompound()));
         t.setTag("Potions", fx);
-        t.setDouble("MaxHealth", p.getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.maxHealth).getBaseValue());
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(p);
+        t.setDouble("MaxHealth", p.getEntityAttribute(SharedMonsterAttributes.maxHealth).getBaseValue());
+        ArcanaHelper h = ArcanaHelper.getProperties(p);
         t.setFloat("Arcana", h == null ? 0 : h.getBarValue());
         t.setString("Name", p.getCommandSenderName());
         t.setString("UUID", p.getUniqueID().toString());
@@ -87,7 +97,7 @@ public class DummyGhost extends FakePlayer {
         NBTTagList armor = snap.getTagList("Armor", 10);
         for (int i = 0; i < 4 && i < armor.tagCount(); i++) {
             NBTTagCompound c = armor.getCompoundTagAt(i);
-            g.inventory.armorInventory[i] = c.hasNoTags() ? null : net.minecraft.item.ItemStack.loadItemStackFromNBT(c);
+            g.inventory.armorInventory[i] = c.hasNoTags() ? null : ItemStack.loadItemStackFromNBT(c);
         }
         NBTTagList fx = snap.getTagList("Potions", 10);
         for (int i = 0; i < fx.tagCount(); i++) g.addPotionEffect(PotionEffect.readCustomPotionEffectFromNBT(fx.getCompoundTagAt(i)));
@@ -102,12 +112,12 @@ public class DummyGhost extends FakePlayer {
     int arcanaDelay;
 
     float measure(DamageSource s, float amount, float arcana, int delay) {
-        net.minecraft.entity.ai.attributes.IAttributeInstance hp = getEntityAttribute(net.minecraft.entity.SharedMonsterAttributes.maxHealth);
+        IAttributeInstance hp = getEntityAttribute(SharedMonsterAttributes.maxHealth);
         hp.setBaseValue(HEALTH);
         setHealth(HEALTH);
         setAbsorptionAmount(0);
         hurtResistantTime = 0;
-        net.divinerpg.utils.events.ArcanaHelper h = net.divinerpg.utils.events.ArcanaHelper.getProperties(this);
+        ArcanaHelper h = ArcanaHelper.getProperties(this);
         if (h != null) {
             setBar(h, arcana); // how much arcana the dummy has now: the ward spends it instead of taking it anew every time
             h.regenDelay = delay; // and the regeneration pause is the one the dummy has going
@@ -116,14 +126,14 @@ public class DummyGhost extends FakePlayer {
         arcanaDelay = delay;
         arcanaSpent = 0;
         try {
-            if (net.minecraftforge.common.ForgeHooks.onLivingAttack(this, s, amount)) return 0;
+            if (ForgeHooks.onLivingAttack(this, s, amount)) return 0;
             damageEntity(s, amount); // the player's own damage path (protected, inherited)
             if (h != null) {
                 arcanaSpent = Math.max(0, arcanaBefore - h.getBarValue());
                 arcanaDelay = h.regenDelay;
             }
         } catch (Throwable t) {
-            com.divinerpgextended.DivineRPGExtended.LOG.warn("Dummy: hit not counted as a player hit, shown as is: " + t);
+            DivineRPGExtended.LOG.warn("Dummy: hit not counted as a player hit, shown as is: " + t);
             return amount;
         }
         return HEALTH - getHealth();

@@ -2,12 +2,14 @@ package com.divinerpgextended.world;
 
 import java.util.List;
 
+import net.divinerpg.items.base.ItemDivineArmor;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.item.Item;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.realm.Realm;
 
 /** Tweaks to foreign items after all mods load: non-wearing Bedrock armor and Tinkers islands outside Divine worlds. */
 public final class ForeignTweaks {
@@ -39,10 +41,10 @@ public final class ForeignTweaks {
      */
     public static int bedrockUnbreakable() {
         int n = 0;
-        for (Item i : com.divinerpgextended.gear.DivineSet.BEDROCK.pieces()) {
+        for (Item i : DivineSet.BEDROCK.pieces()) {
             if (i == null) continue;
             i.setMaxDamage(0);
-            if (i instanceof net.divinerpg.items.base.ItemDivineArmor) ((net.divinerpg.items.base.ItemDivineArmor) i).unbreakable = true;
+            if (i instanceof ItemDivineArmor) ((ItemDivineArmor) i).unbreakable = true;
             n++;
         }
         return n;
@@ -67,8 +69,8 @@ public final class ForeignTweaks {
                 int pct = (Integer) set[0];
                 if (pct <= 0) continue;
                 for (int i = 1; i < set.length; i++) {
-                    if (!(set[i] instanceof net.divinerpg.items.base.ItemDivineArmor)) continue;
-                    net.divinerpg.items.base.ItemDivineArmor a = (net.divinerpg.items.base.ItemDivineArmor) set[i];
+                    if (!(set[i] instanceof ItemDivineArmor)) continue;
+                    ItemDivineArmor a = (ItemDivineArmor) set[i];
                     a.fullReduction = pct;
                     a.damageReduction = pct / 100.0 * SHARE[a.armorType] / 24.0;
                     n++;

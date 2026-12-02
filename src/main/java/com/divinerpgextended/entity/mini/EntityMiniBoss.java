@@ -1,5 +1,6 @@
 package com.divinerpgextended.entity.mini;
 
+import net.minecraft.entity.EntityFlying;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -18,6 +19,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
@@ -143,10 +145,10 @@ public abstract class EntityMiniBoss extends EntityMob {
     protected int call(Class<? extends EntityLiving> kind, int count) {
         int made = 0;
         for (int i = 0; i < count; i++) {
-            EntityLiving m = com.divinerpgextended.DreUtil.newEntity(kind, worldObj);
+            EntityLiving m = DreUtil.newEntity(kind, worldObj);
             if (m == null) continue; // the mob has no (World) constructor
             double a = rand.nextDouble() * Math.PI * 2;
-            boolean air = m instanceof net.minecraft.entity.EntityFlying;
+            boolean air = m instanceof EntityFlying;
             m.setLocationAndAngles(posX + Math.cos(a) * 4, posY + (air ? 4 : 0.5), posZ + Math.sin(a) * 4, rand.nextFloat() * 360, 0);
             if (!air && !worldObj.getCollidingBoundingBoxes(m, m.boundingBox).isEmpty()) continue;
             m.setAttackTarget(getAttackTarget());

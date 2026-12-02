@@ -1,13 +1,18 @@
 package com.divinerpgextended.item;
 
 import net.minecraft.init.Items;
-import net.minecraft.item.ItemBucket;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBucket;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.block.BlockDreamWater;
+import com.divinerpgextended.block.BlockLethe;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -23,7 +28,7 @@ public class ItemLetheBucket extends ItemBucket {
         setMaxStackSize(1);
         setUnlocalizedName("dre.letheBucket");
         setTextureName("divinerpgextended:lethe_bucket");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** An empty bucket on a Lethe source becomes a Lethe Bucket (before, the vanilla logic made water out of it). */
@@ -34,11 +39,11 @@ public class ItemLetheBucket extends ItemBucket {
                 || e.target.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return;
             int x = e.target.blockX, y = e.target.blockY, z = e.target.blockZ;
             // Lethe and dream water: both have the water material, a vanilla bucket would scoop plain water
-            Item full = com.divinerpgextended.block.BlockLethe.isSource(e.world, x, y, z) ? com.divinerpgextended.registry.ModItems.letheBucket
-                : com.divinerpgextended.block.BlockDreamWater.isSource(e.world, x, y, z) ? com.divinerpgextended.registry.ModItems.dreamWaterBucket : null;
+            Item full = BlockLethe.isSource(e.world, x, y, z) ? ModItems.letheBucket
+                : BlockDreamWater.isSource(e.world, x, y, z) ? ModItems.dreamWaterBucket : null;
             if (full == null) return;
             // our ALLOW skips the server's own bucket checks (spawn protection, the plugin bucket event) - so we ask ourselves
-            if (!e.entityPlayer.canPlayerEdit(x, y, z, e.target.sideHit, e.current) || !com.divinerpgextended.perk.Protection.canBreak(e.entityPlayer, x, y, z)) {
+            if (!e.entityPlayer.canPlayerEdit(x, y, z, e.target.sideHit, e.current) || !Protection.canBreak(e.entityPlayer, x, y, z)) {
                 e.setCanceled(true); // and not scooped as plain water either
                 return;
             }

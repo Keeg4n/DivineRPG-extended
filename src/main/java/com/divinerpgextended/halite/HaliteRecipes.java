@@ -4,9 +4,11 @@ import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.items.TwilightItemsArmor;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.divinerpg.utils.items.TwilightItemsWeapons;
+import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VetheaItems;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.RecipeSorter;
 
 import com.divinerpgextended.halite.Halite.Part;
@@ -45,7 +47,7 @@ public final class HaliteRecipes {
         GameRegistry.addRecipe(new ItemStack(ModItems.haliteAxe), "II", "IH", "T ", 'I', I, 'H', H, 'T', Halite.trophy(Trophy.VAMACHERON));
         GameRegistry.addRecipe(new ItemStack(ModItems.haliteShovel), "I", "H", "T", 'I', I, 'H', H, 'T', Halite.trophy(Trophy.VAMACHERON));
         // any wear: before 0.98 the tools broke, the old ones kept wear in their metadata
-        int any = net.minecraftforge.oredict.OreDictionary.WILDCARD_VALUE;
+        int any = OreDictionary.WILDCARD_VALUE;
         GameRegistry.addShapelessRecipe(new ItemStack(ModItems.haliteMultitool), new ItemStack(ModItems.halitePickaxe, 1, any), new ItemStack(ModItems.haliteAxe, 1, any),
             new ItemStack(ModItems.haliteShovel, 1, any), Halite.trophy(Trophy.KAROT));
         // spirits
@@ -55,7 +57,7 @@ public final class HaliteRecipes {
         GameRegistry.addShapelessRecipe(Halite.spirit(Spirit.WORLD), Halite.spark(Spark.ANCIENT_ENTITY), Halite.spark(Spark.JUNGLE));
         // Ancient Dramcryx totem: jungle gems (only with a halite pickaxe), shards and Divine's jungle stone
         GameRegistry.addRecipe(new ItemStack(ModItems.jungleTotem), "GSG", "SJS", "GSG", 'G', ModItems.jungleGem, 'S',
-            net.divinerpg.utils.items.VanillaItemsOther.jungleShards, 'J', net.divinerpg.utils.items.VanillaItemsOther.jungleStone);
+            VanillaItemsOther.jungleShards, 'J', VanillaItemsOther.jungleStone);
         GameRegistry.addShapelessRecipe(Halite.spirit(Spirit.NETHER), Halite.spark(Spark.SCORCHERS));
         GameRegistry.addShapelessRecipe(Halite.spirit(Spirit.END), Halite.spark(Spark.AYERACO));
         GameRegistry.addShapelessRecipe(Halite.spirit(Spirit.UNIVERSE), Halite.spirit(Spirit.TWILIGHT), Halite.spirit(Spirit.ARCANA), Halite.spirit(Spirit.WORLD),

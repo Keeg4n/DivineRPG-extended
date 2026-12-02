@@ -4,6 +4,7 @@ import java.util.Random;
 
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.structure.ComponentScatteredFeaturePieces;
 import net.minecraft.world.gen.structure.MapGenScatteredFeature;
 import net.minecraft.world.gen.structure.MapGenStructureIO;
@@ -11,6 +12,9 @@ import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
+
+import com.divinerpgextended.Config;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 
 /**
@@ -71,7 +75,7 @@ public class ScatterGen extends MapGenScatteredFeature {
      * jungle (otherwise jungle temples also stand in warm green lands). A jungle patch that no site fell into does not count.
      */
     public static boolean hasJungles(World w) {
-        net.minecraft.world.biome.WorldChunkManager wcm = w.getWorldChunkManager();
+        WorldChunkManager wcm = w.getWorldChunkManager();
         int n = 0;
         for (int rx = -5000 / (MAX * 16); rx <= 5000 / (MAX * 16); rx++) for (int rz = -5000 / (MAX * 16); rz <= 5000 / (MAX * 16); rz++) {
             int[] s = spot(w, rx, rz);
@@ -98,7 +102,7 @@ public class ScatterGen extends MapGenScatteredFeature {
     /** Whether the world has jungles (by setting and measurement at spawn, once per world). */
     public static boolean jungles(World w) {
         Boolean has = JUNGLES.get(w);
-        if (has == null) JUNGLES.put(w, has = !com.divinerpgextended.Config.scatterInModBiomes || hasJungles(w));
+        if (has == null) JUNGLES.put(w, has = !Config.scatterInModBiomes || hasJungles(w));
         return has;
     }
 
@@ -113,7 +117,7 @@ public class ScatterGen extends MapGenScatteredFeature {
      * {@link com.divinerpgextended.Config#lairGap} blocks with a higher region priority. Witch huts are not limited.
      */
     public static boolean allowed(World w, int rx, int rz) {
-        long key = (w.getSeed() * 31 + rx) * 0x9E3779B97F4A7C15L ^ rz * 0xC2B2AE3D27D4EB4FL ^ com.divinerpgextended.Config.lairGap;
+        long key = (w.getSeed() * 31 + rx) * 0x9E3779B97F4A7C15L ^ rz * 0xC2B2AE3D27D4EB4FL ^ Config.lairGap;
         synchronized (ALLOWED) {
             Boolean c = ALLOWED.get(key);
             if (c != null) return c;
@@ -129,7 +133,7 @@ public class ScatterGen extends MapGenScatteredFeature {
     private static final java.util.Map<Long, Boolean> ALLOWED = new java.util.HashMap<Long, Boolean>();
 
     private static boolean allowedNow(World w, int rx, int rz) {
-        int gap = com.divinerpgextended.Config.lairGap, k = kindAt(w, rx, rz);
+        int gap = Config.lairGap, k = kindAt(w, rx, rz);
         if (gap <= 0 || k != DESERT && k != JUNGLE) return true;
         int[] s = spot(w, rx, rz);
         long me = priority(w, rx, rz);
@@ -182,7 +186,7 @@ public class ScatterGen extends MapGenScatteredFeature {
     public static class Init {
 
         public static void onInit(InitMapGenEvent e) {
-            if (e.type == InitMapGenEvent.EventType.SCATTERED_FEATURE && com.divinerpgextended.Config.scatterInModBiomes) e.newGen = new ScatterGen();
+            if (e.type == InitMapGenEvent.EventType.SCATTERED_FEATURE && Config.scatterInModBiomes) e.newGen = new ScatterGen();
         }
     }
 }

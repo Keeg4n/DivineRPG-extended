@@ -19,19 +19,23 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
-import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.block.BlockBrazier;
-import com.divinerpgextended.gear.DivineSet;
-import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.perk.Perk;
+import com.divinerpgextended.gear.DivineSet;
+import com.divinerpgextended.gear.Gear;
+import com.divinerpgextended.magic.ArcaneEffects;
+import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.trinket.TrinketEffects;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.Perk;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -69,7 +73,7 @@ public class ColdHandler {
         return isIceika(e.worldObj);
     }
 
-    public static boolean isIceika(net.minecraft.world.World w) {
+    public static boolean isIceika(World w) {
         return Realm.ICEIKA.is(w);
     }
 
@@ -111,7 +115,7 @@ public class ColdHandler {
             heat = nearHeat ? heat + 1 : 0;
             if (heat >= HEAT_SECONDS) warm = WARM_SECONDS;
             if (Gear.wears(p, DivineSet.SANTA) || ArmorData.hasEquippedPerk(p, Perk.WARMTH)
-                || com.divinerpgextended.magic.ArcaneEffects.warm(p)) cold -= 3; // Santa, "Warmth" and the Inner Heat potion warm up
+                || ArcaneEffects.warm(p)) cold -= 3; // Santa, "Warmth" and the Inner Heat potion warm up
             else if (nearHeat) cold -= 4;
             else if (warm > 0) cold -= 1;
             else {
@@ -119,8 +123,8 @@ public class ColdHandler {
                 if (p.isInWater()) r *= 2;
                 if (blizzard) r *= 3;
                 if (Gear.wears(p, DivineSet.FROZEN)) r *= 0.5F;
-                if (com.divinerpgextended.trinket.TrinketEffects.wears(p, com.divinerpgextended.trinket.Trinket.WARM_SCARF)) r *= 0.5F;
-                if (com.divinerpgextended.trinket.TrinketEffects.wears(p, com.divinerpgextended.trinket.Trinket.ICE_BROOCH)) r *= 0.67F;
+                if (TrinketEffects.wears(p, Trinket.WARM_SCARF)) r *= 0.5F;
+                if (TrinketEffects.wears(p, Trinket.ICE_BROOCH)) r *= 0.67F;
                 cold += r;
             }
             if (warm > 0) warm--;

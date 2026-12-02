@@ -13,7 +13,7 @@ import com.divinerpgextended.cold.ColdHandler;
 
 /**
  * Blizzard Spruce, Iceika: comes with the blizzard, once per blizzard, and leaves with it, without loot. Throws snow clumps, each adds cold, and calls
- * snowmen. Like all cold mobs it fears infernal weapons ({@link com.divinerpgextended.perk.ColdMobs}).
+ * snowmen. Like all cold mobs it fears infernal weapons ({@link com.divinerpgextended.cold.ColdMobs}).
  */
 public class EntityBlizzardSpruce extends EntityMiniBoss {
 

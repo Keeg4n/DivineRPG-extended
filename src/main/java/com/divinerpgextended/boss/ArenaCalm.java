@@ -9,9 +9,15 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+
+import com.divinerpgextended.entity.EntityGreatCadillion;
+import com.divinerpgextended.entity.EntityGroveGuardian;
+import com.divinerpgextended.entity.EntityWindLord;
+import com.divinerpgextended.trinket.DoubleJump;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -31,7 +37,7 @@ public class ArenaCalm {
 
     /** A boss with a leash is alive and fighting: mark the arena (called from the leash once per second). */
     public static void mark(Entity boss, int[] home) {
-        long wind = boss instanceof com.divinerpgextended.entity.EntityWindLord ? 1 : 0;
+        long wind = boss instanceof EntityWindLord ? 1 : 0;
         ARENAS.put(boss.getEntityId(), new long[] { boss.dimension, home[0], home[1], home[2], home[3], wind, boss.worldObj.getTotalWorldTime() });
     }
 
@@ -53,7 +59,7 @@ public class ArenaCalm {
     /** Carpet is forbidden in a fight; in the Wind Lord arena - allowed in the Skythern set. */
     public static boolean carpetBlocked(EntityPlayer p) {
         long[] a = arenaAt(p.worldObj, p.posX, p.posY, p.posZ);
-        return a != null && !(a[5] == 1 && com.divinerpgextended.trinket.DoubleJump.skyMaster(p));
+        return a != null && !(a[5] == 1 && DoubleJump.skyMaster(p));
     }
 
     public static void onSpawn(LivingSpawnEvent.CheckSpawn e) {
@@ -67,10 +73,10 @@ public class ArenaCalm {
         int rr = r + MARGIN;
         @SuppressWarnings("unchecked")
         List<EntityLiving> list = w.getEntitiesWithinAABB(EntityLiving.class,
-            net.minecraft.util.AxisAlignedBB.getBoundingBox(cx - rr, cy - 20, cz - rr, cx + rr + 1, cy + 30, cz + rr + 1));
+            AxisAlignedBB.getBoundingBox(cx - rr, cy - 20, cz - rr, cx + rr + 1, cy + 30, cz + rr + 1));
         for (EntityLiving m : list) {
             if (!(m instanceof IMob) || Boss.isBoss(m)) continue;
-            if (m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey(com.divinerpgextended.entity.EntityGreatCadillion.ADD_TAG)
+            if (m.getEntityData().hasKey(EntityGroveGuardian.ADD_TAG) || m.getEntityData().hasKey(EntityGreatCadillion.ADD_TAG)
                 || m.getEntityData().hasKey(MortumBosses.DEMON_ADD) || m.getEntityData().hasKey(KEEP) || m.getEntityData().hasKey(AyeracoHorde.ADD)) continue;
             ((WorldServer) w).func_147487_a("largesmoke", m.posX, m.posY + m.height / 2, m.posZ, 10, 0.3, 0.5, 0.3, 0.02);
             m.setDead();

@@ -9,6 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import com.divinerpgextended.boss.WatcherHunt;
 
@@ -72,7 +73,7 @@ public class EntityWatcherEye extends EntityFlying implements IMob {
         if (worldObj.isRemote) return;
         if (owner == null || owner.isDead || owner.worldObj != worldObj || getDistanceSqToEntity(owner) > 64 * 64) {
             if (++orphan > 40) {
-                ((net.minecraft.world.WorldServer) worldObj).func_147487_a("smoke", posX, posY + 0.4, posZ, 8, 0.2, 0.2, 0.2, 0.02);
+                ((WorldServer) worldObj).func_147487_a("smoke", posX, posY + 0.4, posZ, 8, 0.2, 0.2, 0.2, 0.02);
                 setDead();
             }
             return;

@@ -1,5 +1,6 @@
 package com.divinerpgextended.boss;
 
+import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -9,6 +10,8 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.halite.Halite;
+import com.divinerpgextended.registry.ModItems;
 
 /**
  * Personal boss loot (except accessories - those are in {@link com.divinerpgextended.trinket.AccessorySources}): for every player who hit the boss,
@@ -30,10 +33,10 @@ public final class BossDrops {
     /** Rewards for a player for defeating a boss. */
     public static void reward(EntityPlayer p, Boss b, Entity at) {
         if (p.worldObj.isRemote) return;
-        if (b == Boss.CARCINUS) give(p, "crabAnchor", new ItemStack(net.divinerpg.utils.items.VanillaItemsWeapons.crabAnchor), true, CRAB_ANCHOR, at);
+        if (b == Boss.CARCINUS) give(p, "crabAnchor", new ItemStack(VanillaItemsWeapons.crabAnchor), true, CRAB_ANCHOR, at);
         if (b == Boss.LIOPLEURODON) {
-            give(p, "tsunami", new ItemStack(com.divinerpgextended.registry.ModItems.tsunami), true, TSUNAMI, at);
-            give(p, "lioAnchor", new ItemStack(net.divinerpg.utils.items.VanillaItemsWeapons.liopleurodonAnchor), false, LIO_ANCHOR, at);
+            give(p, "tsunami", new ItemStack(ModItems.tsunami), true, TSUNAMI, at);
+            give(p, "lioAnchor", new ItemStack(VanillaItemsWeapons.liopleurodonAnchor), false, LIO_ANCHOR, at);
         }
     }
 
@@ -50,7 +53,7 @@ public final class BossDrops {
         if (!firstTime && roll(p) >= chance) return null;
         got.setBoolean(key, true);
         ps.setTag(GOT, got);
-        ItemStack own = com.divinerpgextended.halite.Halite.own(s, p);
+        ItemStack own = Halite.own(s, p);
         Entity src = at != null && at.worldObj == p.worldObj ? at : p;
         EntityItem it = new EntityItem(p.worldObj, src.posX, src.posY + 1, src.posZ, own);
         it.delayBeforeCanPickup = 10;

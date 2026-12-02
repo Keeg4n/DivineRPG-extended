@@ -11,6 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -29,7 +30,7 @@ public class ItemTimeGear extends Item {
         setMaxDamage(0);
         setMaxStackSize(1); // one at a time: it is not consumed, and with two in a cell the extra one would fall out of the grid
         setUnlocalizedName("dre.timeGear");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override

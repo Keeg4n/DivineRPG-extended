@@ -14,6 +14,8 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.audit.Audit;
+
 /** Small player helpers the add-on's features share: chat lines, giving and taking items, removing crafting recipes. */
 public final class DreUtil {
 
@@ -24,7 +26,7 @@ public final class DreUtil {
 
     /** A colored chat line to the player; the audit log records it too if the key is one of its actions ({@link com.divinerpgextended.audit.Audit#say}). */
     public static void say(EntityPlayer p, EnumChatFormatting color, String key, Object... args) {
-        com.divinerpgextended.audit.Audit.say(p, key, args);
+        Audit.say(p, key, args);
         tell(p, color, key, args);
     }
 

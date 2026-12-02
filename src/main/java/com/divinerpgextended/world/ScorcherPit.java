@@ -1,8 +1,11 @@
 package com.divinerpgextended.world;
 
+import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
+
+import com.divinerpgextended.world.gen.core.GenMath;
 
 /**
  * The Fire Chamber of the King of Scorchers - a race track under the Nether lava lake (the king is a Scorcher). The shell, vault with an oculus,
@@ -24,7 +27,7 @@ public class ScorcherPit extends WatcherVault {
 
     @Override
     protected boolean lit(Block b) {
-        return super.lit(b) || b == net.divinerpg.utils.blocks.VanillaBlocks.lamp1;
+        return super.lit(b) || b == VanillaBlocks.lamp1;
     }
 
     @Override
@@ -83,7 +86,7 @@ public class ScorcherPit extends WatcherVault {
 
     /** The chamber is built the new way (a checker in the floor center), not the old sphere in the sky. */
     public static boolean isNew(World w, int cx, int cz) {
-        return w.getBlock(cx, FLOOR, cz) == net.divinerpg.utils.blocks.VanillaBlocks.checker;
+        return w.getBlock(cx, FLOOR, cz) == VanillaBlocks.checker;
     }
 
     /** The old chamber (the sphere in the sky before 0.99.51): its floor is at height 40 with a lamp in the center. */
@@ -91,6 +94,6 @@ public class ScorcherPit extends WatcherVault {
 
     public static boolean isOld(World w, int cx, int cz) {
         Block b = w.getBlock(cx, OLD_FLOOR, cz);
-        return !isNew(w, cx, cz) && (b == net.divinerpg.utils.blocks.VanillaBlocks.lamp1 || b == Blocks.nether_brick);
+        return !isNew(w, cx, cz) && (b == VanillaBlocks.lamp1 || b == Blocks.nether_brick);
     }
 }

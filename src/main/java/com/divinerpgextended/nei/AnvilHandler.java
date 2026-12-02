@@ -7,15 +7,18 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
+import com.divinerpgextended.ServerBalance;
+import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.station.AnvilLogic;
+import com.divinerpgextended.wanderer.ArmorCore;
+import com.divinerpgextended.wanderer.ArmorCrown;
+import com.divinerpgextended.wanderer.ArmorData;
+import com.divinerpgextended.wanderer.ArmorTier;
+import com.divinerpgextended.wanderer.ItemWandererArmor;
+
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.PositionedStack;
-
-import com.divinerpgextended.Config;
-import com.divinerpgextended.item.ArmorCore;
-import com.divinerpgextended.item.ArmorData;
-import com.divinerpgextended.item.ItemWandererArmor;
-import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.ArmorTier;
 
 /**
  * NEI: Wanderer Anvil, slots as in the anvil itself: armor on top, the donor set below, fuel at the bottom, on the right - the result.
@@ -64,24 +67,24 @@ public class AnvilHandler extends DreHandler {
             p.add(wanderer(i, t.tier - 1, ArmorCore.DIVINE), 3 + i * 18, ROW1, ARMOR_C, null, true);
             p.add(new ItemStack(donor[i]), 3 + i * 18, ROW2, DONOR_C, null, true);
         }
-        p.add(new ItemStack(t.fuel(), com.divinerpgextended.ServerBalance.upgradeTwilightFuelCount), 3, FUEL_Y, FUEL_C, null, true);
+        p.add(new ItemStack(t.fuel(), ServerBalance.upgradeTwilightFuelCount), 3, FUEL_Y, FUEL_C, null, true);
         outputs(p, t.tier, ArmorCore.DIVINE, want);
         p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.anvil.boss", StatCollector.translateToLocal(t.boss.langKey())));
         return p;
     }
 
-    private Page crown(com.divinerpgextended.item.ArmorCrown c, int want) {
+    private Page crown(ArmorCrown c, int want) {
         Page p = new Page(StatCollector.translateToLocalFormatted("dre.nei.anvil.crown", StatCollector.translateToLocal("dre.crown." + c.key() + ".name")));
         Item[] donor = c.perk.donorSet();
         for (int i = 0; i < 4; i++) {
             p.add(wanderer(i, 7, ArmorCore.DIVINE), 3 + i * 18, ROW1, ARMOR_C, null, true);
             p.add(new ItemStack(donor[i]), 3 + i * 18, ROW2, DONOR_C, null, true);
         }
-        ItemStack fuel = com.divinerpgextended.station.AnvilLogic.r8Fuel();
-        fuel.stackSize = Math.max(1, com.divinerpgextended.ServerBalance.upgradeR8Spirits);
+        ItemStack fuel = AnvilLogic.r8Fuel();
+        fuel.stackSize = Math.max(1, ServerBalance.upgradeR8Spirits);
         p.add(fuel, 3, FUEL_Y, FUEL_C, null, true);
         outputs(p, 8, ArmorCore.DIVINE, want, c);
-        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.anvil.boss", StatCollector.translateToLocal(com.divinerpgextended.boss.Boss.LADY_LUNA.langKey())));
+        p.notes.add(StatCollector.translateToLocalFormatted("dre.nei.anvil.boss", StatCollector.translateToLocal(Boss.LADY_LUNA.langKey())));
         return p;
     }
 
@@ -90,7 +93,7 @@ public class AnvilHandler extends DreHandler {
         outputs(p, tier, core, want, null);
     }
 
-    private void outputs(Page p, int tier, ArmorCore core, int want, com.divinerpgextended.item.ArmorCrown crown) {
+    private void outputs(Page p, int tier, ArmorCore core, int want, ArmorCrown crown) {
         for (int i = 0; i < 4; i++) {
             ItemStack out = crown == null ? wanderer(i, tier, core) : ItemWandererArmor.stack(ModItems.wanderer[i], crown);
             PositionedStack ps = p.add(out, OUT_X + i % 2 * 18, ROW1 + i / 2 * 20, OUT_C, null, false);
@@ -104,7 +107,7 @@ public class AnvilHandler extends DreHandler {
         List<Page> l = new ArrayList<Page>();
         for (ArmorCore c : ArmorCore.values()) l.add(forge(c, want));
         for (ArmorTier t : ArmorTier.values()) l.add(upgrade(t, want));
-        for (com.divinerpgextended.item.ArmorCrown c : com.divinerpgextended.item.ArmorCrown.values()) l.add(crown(c, want));
+        for (ArmorCrown c : ArmorCrown.values()) l.add(crown(c, want));
         return l;
     }
 
@@ -129,7 +132,7 @@ public class AnvilHandler extends DreHandler {
         if (s.getItem() instanceof ItemWandererArmor) { // Wanderer armor goes only into tempering the next tier
             ArmorTier next = ArmorTier.next(ArmorData.tier(s));
             if (next != null) arecipes.add(upgrade(next, ((ItemWandererArmor) s.getItem()).armorType));
-            if (ArmorData.tier(s) == 7) for (com.divinerpgextended.item.ArmorCrown c : com.divinerpgextended.item.ArmorCrown.values())
+            if (ArmorData.tier(s) == 7) for (ArmorCrown c : ArmorCrown.values())
                 arecipes.add(crown(c, ((ItemWandererArmor) s.getItem()).armorType));
             return;
         }

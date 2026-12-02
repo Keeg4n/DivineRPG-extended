@@ -3,6 +3,7 @@ package com.divinerpgextended.item;
 import java.util.List;
 
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -11,9 +12,12 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.Config;
+import com.divinerpgextended.DreTab;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossDamage;
-import com.divinerpgextended.entity.EntityGreatCadillion;
+import com.divinerpgextended.entity.EntityGroveGuardian;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;
@@ -30,7 +34,7 @@ public class ItemCadillionCall extends Item {
         setMaxStackSize(1);
         setUnlocalizedName("dre.cadillionCall");
         setTextureName("divinerpg:baseSpawnCrystal");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -56,19 +60,19 @@ public class ItemCadillionCall extends Item {
                 new ChatComponentTranslation("dre.world." + w.key())));
             return true;
         }
-        if (com.divinerpgextended.Config.summonOnlyInLairs && !player.capabilities.isCreativeMode) {
+        if (Config.summonOnlyInLairs && !player.capabilities.isCreativeMode) {
             // the nest altar accepts the Call itself (a click on it does not reach here); here - a click past the altar
             player.addChatMessage(new ChatComponentTranslation("dre.chat.call_at_nest"));
             return true;
         }
-        net.minecraft.entity.EntityLiving boss = com.divinerpgextended.entity.EntityGroveGuardian.create(world, w);
+        EntityLiving boss = EntityGroveGuardian.create(world, w);
         boss.setLocationAndAngles(x + 0.5, y + 1, z + 0.5, player.rotationYaw, 0);
-        if (!com.divinerpgextended.boss.BossArena.roomFor(boss)) {
+        if (!BossArena.roomFor(boss)) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.call_no_space"));
             return true;
         }
-        if (!com.divinerpgextended.boss.BossArena.clearField(world, x, y + 1, z)) { // outside the nest - a free glade is needed
-            player.addChatMessage(new ChatComponentTranslation("dre.chat.summon_space", com.divinerpgextended.Config.bossSummonClearRadius));
+        if (!BossArena.clearField(world, x, y + 1, z)) { // outside the nest - a free glade is needed
+            player.addChatMessage(new ChatComponentTranslation("dre.chat.summon_space", Config.bossSummonClearRadius));
             return true;
         }
         world.spawnEntityInWorld(boss);

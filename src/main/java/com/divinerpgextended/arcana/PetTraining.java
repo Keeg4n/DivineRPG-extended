@@ -15,23 +15,36 @@ import net.divinerpg.entities.vanilla.EntitySmelter;
 import net.divinerpg.entities.vanilla.EntitySnapper;
 import net.divinerpg.entities.vanilla.EntityStoneGolem;
 import net.divinerpg.utils.items.ArcanaItems;
+import net.divinerpg.utils.items.VanillaItemsOther;
+import net.minecraft.block.material.Material;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trace;
 
 
@@ -107,7 +120,7 @@ public class PetTraining {
         }
         int[] c = cost(lvl + 1);
         if (farmer) c = new int[] { 8 << lvl, 0 }; // 8, 16, 32 shadow coins
-        net.minecraft.item.Item money = zelus ? ArcanaItems.arcanium : net.divinerpg.utils.items.VanillaItemsOther.shadowCoins;
+        Item money = zelus ? ArcanaItems.arcanium : VanillaItemsOther.shadowCoins;
         if (!p.capabilities.isCreativeMode) {
             if (DreUtil.count(p, money, -1) < c[0] || DreUtil.count(p, ArcanaItems.dungeonTokens, -1) < c[1]) {
                 DreUtil.say(p, EnumChatFormatting.YELLOW, "dre." + who + ".price", name, String.valueOf(lvl + 1), String.valueOf(c[0]),
@@ -126,7 +139,7 @@ public class PetTraining {
             ((WorldServer) p.worldObj).func_147487_a("happyVillager", pet.posX, pet.posY + pet.height, pet.posZ, 20, 0.4, 0.4, 0.4, 0.1);
         }
         DreUtil.say(p, EnumChatFormatting.GREEN, "dre." + who + ".trained", name, String.valueOf(lvl + 1));
-        com.divinerpgextended.DreAchievements.give(p, com.divinerpgextended.DreAchievements.petTrainer);
+        DreAchievements.give(p, DreAchievements.petTrainer);
         DreUtil.say(p, EnumChatFormatting.AQUA, "dre.zelus.skill." + kind(pet) + "." + (lvl + 1));
     }
 
@@ -140,9 +153,9 @@ public class PetTraining {
     }
 
     /** Smelting for Smelter: ore - into ingots (3 - sometimes double); null - not an ore. */
-    static ItemStack smelt(net.minecraft.world.World w, ItemStack s, int lvl) {
+    static ItemStack smelt(World w, ItemStack s, int lvl) {
         if (s == null || !FurnaceRoles.ore(s)) return null;
-        ItemStack r = net.minecraft.item.crafting.FurnaceRecipes.smelting().getSmeltingResult(s);
+        ItemStack r = FurnaceRecipes.smelting().getSmeltingResult(s);
         if (r == null) return null;
         int n = s.stackSize * r.stackSize;
         if (lvl >= 3) for (int i = 0; i < s.stackSize; i++) if (w.rand.nextFloat() < 0.25F) n += r.stackSize;
@@ -155,9 +168,9 @@ public class PetTraining {
      * Smelter 2+: ore dropped from a block near the owner smelts at once on the ground - fire, smoke, hissing, the smelter
      * flares up. What the player dropped himself (he has a pickup delay of 40) we do not touch.
      */
-    public static void onItemJoin(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
-        if (e.world.isRemote || !(e.entity instanceof net.minecraft.entity.item.EntityItem)) return;
-        net.minecraft.entity.item.EntityItem it = (net.minecraft.entity.item.EntityItem) e.entity;
+    public static void onItemJoin(EntityJoinWorldEvent e) {
+        if (e.world.isRemote || !(e.entity instanceof EntityItem)) return;
+        EntityItem it = (EntityItem) e.entity;
         if (it.delayBeforeCanPickup >= 40 || !FurnaceRoles.ore(it.getEntityItem())) return;
         int lvl = 0;
         EntitySmelter pet = null;
@@ -183,7 +196,7 @@ public class PetTraining {
     }
 
     /** Smelter 2+: ore picked up nearby and not yet smelted on the ground (dropped far away) is smelted on pickup. */
-    public static void onPickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent e) {
+    public static void onPickup(EntityItemPickupEvent e) {
         EntityPlayer p = e.entityPlayer;
         if (p.worldObj.isRemote) return;
         int lvl = nearPet(p, EntitySmelter.class, 10);
@@ -203,12 +216,12 @@ public class PetTraining {
     }
 
     /** Snapper 3: you mine underwater without slowdown. */
-    public static void onBreakSpeed(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed e) {
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
         EntityPlayer p = e.entityPlayer;
-        if (!p.isInsideOfMaterial(net.minecraft.block.material.Material.water)) return;
+        if (!p.isInsideOfMaterial(Material.water)) return;
         if (nearPet(p, EntitySnapper.class, 10) < 3) return;
         float speed = e.newSpeed;
-        if (!net.minecraft.enchantment.EnchantmentHelper.getAquaAffinityModifier(p)) speed *= 5.0F;
+        if (!EnchantmentHelper.getAquaAffinityModifier(p)) speed *= 5.0F;
         if (!p.onGround) speed *= 5.0F;
         e.newSpeed = speed;
     }
@@ -220,23 +233,23 @@ public class PetTraining {
         if (pet instanceof EntityGrizzle) {
             // Leader: enemies targeting the owner switch to the grizzle
             @SuppressWarnings("unchecked")
-            List<Entity> mobs = pet.worldObj.getEntitiesWithinAABB(net.minecraft.entity.EntityLiving.class, pet.boundingBox.expand(8, 4, 8));
+            List<Entity> mobs = pet.worldObj.getEntitiesWithinAABB(EntityLiving.class, pet.boundingBox.expand(8, 4, 8));
             for (Entity m : mobs) {
-                net.minecraft.entity.EntityLiving ml = (net.minecraft.entity.EntityLiving) m;
-                if (ml instanceof net.minecraft.entity.monster.IMob && ml.getAttackTarget() == owner) ml.setAttackTarget(pet);
+                EntityLiving ml = (EntityLiving) m;
+                if (ml instanceof IMob && ml.getAttackTarget() == owner) ml.setAttackTarget(pet);
             }
             if (lvl >= 3) pet.addPotionEffect(new PotionEffect(Potion.resistance.id, 40, 1, true));
-        } else if (pet instanceof EntitySnapper && close && owner.isInsideOfMaterial(net.minecraft.block.material.Material.water)) {
+        } else if (pet instanceof EntitySnapper && close && owner.isInsideOfMaterial(Material.water)) {
             owner.setAir(300);
         } else if (pet instanceof EntityEhu && pet.ticksExisted % 40 == 0) {
             // Shepherd: young grow and animals are ready for new offspring faster
             double r = lvl >= 3 ? 12 : 8;
             int step = lvl >= 3 ? 400 : 200;
             @SuppressWarnings("unchecked")
-            List<Entity> animals = pet.worldObj.getEntitiesWithinAABB(net.minecraft.entity.passive.EntityAnimal.class,
+            List<Entity> animals = pet.worldObj.getEntitiesWithinAABB(EntityAnimal.class,
                 pet.boundingBox.expand(r, 4, r));
             for (Entity a : animals) {
-                net.minecraft.entity.passive.EntityAnimal an = (net.minecraft.entity.passive.EntityAnimal) a;
+                EntityAnimal an = (EntityAnimal) a;
                 int age = an.getGrowingAge();
                 if (age < 0) an.setGrowingAge(Math.min(0, age + step));
                 else if (age > 0) an.setGrowingAge(Math.max(0, age - step));
@@ -246,9 +259,9 @@ public class PetTraining {
             if (owner.isPotionActive(Potion.poison)) owner.removePotionEffect(Potion.poison.id);
             if (lvl >= 3) {
                 @SuppressWarnings("unchecked")
-                List<Entity> mobs = pet.worldObj.getEntitiesWithinAABB(net.minecraft.entity.EntityLiving.class, owner.boundingBox.expand(6, 3, 6));
+                List<Entity> mobs = pet.worldObj.getEntitiesWithinAABB(EntityLiving.class, owner.boundingBox.expand(6, 3, 6));
                 for (Entity m : mobs) {
-                    if (m instanceof net.minecraft.entity.monster.IMob) ((EntityLivingBase) m).addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
+                    if (m instanceof IMob) ((EntityLivingBase) m).addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
                 }
             }
         }
@@ -273,7 +286,7 @@ public class PetTraining {
     public static void onHurt(LivingHurtEvent e) {
         Entity src = e.source.getEntity();
         if (!(src instanceof EntityDivineRPGTameable) || src.worldObj.isRemote || e.entityLiving instanceof EntityPlayer
-            || com.divinerpgextended.perk.Protection.spare(src, e.entityLiving)) return;
+            || Protection.spare(src, e.entityLiving)) return;
         int lvl = level(src);
         if (lvl <= 0) return;
         e.ammount *= 1.0F + 0.2F * lvl;
@@ -322,7 +335,7 @@ public class PetTraining {
         boolean brought = false;
         for (EntityItem it : items) {
             if (it.isDead || it.delayBeforeCanPickup > 0 || it.getDistanceSqToEntity(owner) < 2.25) continue;
-            if (!com.divinerpgextended.perk.Protection.mayFetch(owner, it)) continue;
+            if (!Protection.mayFetch(owner, it)) continue;
             it.setPosition(owner.posX, owner.posY + 0.2, owner.posZ);
             it.motionX = it.motionY = it.motionZ = 0;
             brought = true;

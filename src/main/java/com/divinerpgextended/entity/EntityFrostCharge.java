@@ -12,7 +12,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.perk.PerkEffects;
+import com.divinerpgextended.wanderer.PerkEffects;
 
 /**
  * Snow Glacon's Frost Charge: a small explosion that does not destroy blocks, plus slowness. Near a player in

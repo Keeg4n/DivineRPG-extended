@@ -112,7 +112,7 @@ public class Config {
     public static int divineTorchRadius = 24;
     public static int mapWorldSize = 10000;
     public static boolean worldCrafts = true, gateStones = true, miningTiers = true, worldGates = true;
-    /** Ores for which tool auto-smelt does not multiply ingots with Fortune ({@link com.divinerpgextended.perk.SmeltNoFortune}). */
+    /** Ores for which tool auto-smelt does not multiply ingots with Fortune ({@link com.divinerpgextended.mining.SmeltNoFortune}). */
     public static String[] smeltNoFortune = { "divinerpg:rupeeOre", "divinerpg:arlemiteOre" };
     /** Structures of the twilight worlds: 1 per N chunks (0 - none). */
     public static int twilightRuinsRarity = 30, twilightDungeonRarity = 40, twilightBridgeRarity = 3, twilightCampRarity = 45;
@@ -164,7 +164,7 @@ public class Config {
         "EntityZoragon=bow", "EntityGalroid=hammer", "EntityVhraak=hammer", "EntityShadahier=staff", "EntityCymesoid=staff", "EntityKazrotic=cannon" };
     /** Audit log for admins (logs/dre-audit.log) and a record in HawkEye if it is on the server. */
     public static boolean auditLog = true, auditHawkEye = true;
-    /** Overworld melee weapon kinds: everything as a whole and combat between players; the kind numbers are in {@link com.divinerpgextended.perk.MeleeRoles.Kind}. */
+    /** Overworld melee weapon kinds: everything as a whole and combat between players; the kind numbers are in {@link com.divinerpgextended.weapon.MeleeRoles.Kind}. */
     public static boolean meleeRoles = true, meleeRolesPvp = false;
 
     /** The file Config was read from, open until the features have read their sections ({@link #file}). */

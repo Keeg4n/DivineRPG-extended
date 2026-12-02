@@ -6,6 +6,8 @@ import net.minecraft.block.BlockTorch;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.DreTab;
+import com.divinerpgextended.client.render.TorchFX;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -15,7 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Twilight world torch: a world stick with world dust, brighter than ordinary and sparking in the world's color. The Nether Torch is made from a blaze
  * rod, Iceika and Vethea torches from ice shards and gray pearl. It repels Divine monsters only in its own world
- * ({@link com.divinerpgextended.boss.TorchWards}).
+ * ({@link com.divinerpgextended.world.TorchWards}).
  */
 public class BlockWorldTorch extends BlockTorch {
 
@@ -50,7 +52,7 @@ public class BlockWorldTorch extends BlockTorch {
         setStepSound(soundTypeWood);
         setBlockName("dre.worldTorch." + key);
         setBlockTextureName("divinerpgextended:world_torch_" + key);
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     /** Dimension where the torch repels monsters. */
@@ -67,7 +69,7 @@ public class BlockWorldTorch extends BlockTorch {
         blockIcon = reg.registerIcon(getTextureName());
     }
 
-    /** World particles above the torch head (like the vanilla one, shifted toward the wall): {@link com.divinerpgextended.client.TorchFX}. */
+    /** World particles above the torch head (like the vanilla one, shifted toward the wall): {@link com.divinerpgextended.client.render.TorchFX}. */
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(World w, int x, int y, int z, Random rand) {
@@ -77,6 +79,6 @@ public class BlockWorldTorch extends BlockTorch {
         else if (meta == 2) { px += off; py += up; }
         else if (meta == 3) { pz -= off; py += up; }
         else if (meta == 4) { pz += off; py += up; }
-        com.divinerpgextended.client.TorchFX.spawn(w, world, key, px, py, pz, rand);
+        TorchFX.spawn(w, world, key, px, py, pz, rand);
     }
 }

@@ -13,11 +13,12 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.DamageSource;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.trinket.TrinketEffects;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -122,8 +123,8 @@ public class ArcaneEffects {
     }
 
     /** Steady Hand: chance that the arrow returns - only for a real shot that spent an arrow ({@link com.divinerpgextended.trinket.TrinketEffects#realShot}). */
-    public static void onArrow(net.minecraftforge.event.entity.EntityJoinWorldEvent e) {
-        EntityPlayer p = com.divinerpgextended.trinket.TrinketEffects.realShot(e);
+    public static void onArrow(EntityJoinWorldEvent e) {
+        EntityPlayer p = TrinketEffects.realShot(e);
         if (p == null) return;
         int l = level(p, ArcaneEffect.STEADY_HAND);
         if (l == 0) return;

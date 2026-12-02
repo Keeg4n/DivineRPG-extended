@@ -2,6 +2,7 @@ package com.divinerpgextended.item;
 
 import java.util.List;
 
+import net.divinerpg.entities.base.EntityDivineArrow;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -17,6 +18,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
+
+import com.divinerpgextended.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -38,7 +41,7 @@ public class ItemTsunamiBow extends ItemBow {
         setMaxDamage(0);
         setUnlocalizedName("dre.tsunami");
         setTextureName("divinerpgextended:tsunami");
-        setCreativeTab(com.divinerpgextended.DreTab.TAB);
+        setCreativeTab(DreTab.TAB);
     }
 
     @Override
@@ -77,7 +80,7 @@ public class ItemTsunamiBow extends ItemBow {
         boolean flame = EnchantmentHelper.getEnchantmentLevel(Enchantment.flame.effectId, s) > 0;
         for (int i = 0; i < ARROWS; i++) {
             float yaw = (i - (ARROWS - 1) / 2F) * SPREAD;
-            EntityArrow a = new net.divinerpg.entities.base.EntityDivineArrow(w, p, f * 2.0F, DMG_MIN, DMG_MAX, "wildwoodArrow");
+            EntityArrow a = new EntityDivineArrow(w, p, f * 2.0F, DMG_MIN, DMG_MAX, "wildwoodArrow");
             if (yaw != 0) turn(a, yaw);
             if (f == 1.0F) a.setIsCritical(true);
             if (power > 0) a.setDamage(a.getDamage() + power * 0.5D + 0.5D);
@@ -100,7 +103,7 @@ public class ItemTsunamiBow extends ItemBow {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
+    public void registerIcons(IIconRegister reg) {
         itemIcon = reg.registerIcon(getIconString() + "_standby");
         pull = new IIcon[3];
         for (int i = 0; i < 3; i++) pull[i] = reg.registerIcon(getIconString() + "_pulling_" + i);

@@ -15,6 +15,7 @@ import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+
 import io.netty.buffer.ByteBuf;
 
 /**
@@ -27,7 +28,7 @@ import io.netty.buffer.ByteBuf;
  * The vanilla play is cancelled (NoteBlockEvent.Play) and our sound is played at the same pitch: the note block's 25 steps are
  * 0.5..2.0 around the sample's own note (sounds/note/*.ogg: bass_low F#1, bass, guitar and guitar_mute F#2, hypersaw F#3, pluck F#4, bell and
  * music box F#5; the author's own recordings and CC0 samples from Freesound, see the README). A cancelled play sends no block event
- * to the clients, so the note particle comes in our own message and is spawned on the client tick (client/NoteParticles).
+ * to the clients, so the note particle comes in our own message and is spawned on the client tick (client/render/NoteParticles).
  */
 public final class NoteInstruments {
 
