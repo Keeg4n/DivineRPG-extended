@@ -15,6 +15,7 @@ import net.minecraft.world.gen.ChunkProviderServer;
 import net.minecraftforge.common.BiomeDictionary;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 /**
  * Overworld lair sites - from the world seed and biome map, in advance, before generation: the lair map knows them even if

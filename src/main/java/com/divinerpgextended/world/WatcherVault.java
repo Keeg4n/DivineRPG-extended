@@ -9,7 +9,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.WhiteStone;
 
 /**
  * The Watcher's lair: the Eye observatory under the Nether lava lake. A hall of radius {@link #R} right at the bottom, an obsidian shell,

@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.world.gen.core;
 
 import net.divinerpg.utils.blocks.VanillaBlocks;
 import net.minecraft.block.Block;

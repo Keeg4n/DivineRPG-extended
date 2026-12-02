@@ -13,8 +13,9 @@ import com.divinerpgextended.Config;
 import com.divinerpgextended.entity.EntityWindLord;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.GenMath;
-import com.divinerpgextended.world.WhiteStone;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.WhiteStone;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import cpw.mods.fml.common.eventhandler.Event;

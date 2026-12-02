@@ -20,6 +20,7 @@ import net.minecraft.world.gen.structure.StructureStart;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 

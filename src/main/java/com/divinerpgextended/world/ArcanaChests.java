@@ -22,6 +22,8 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.RegionTally;
 import com.divinerpgextended.world.twilight.Reliquaries;
 
 import cpw.mods.fml.common.IWorldGenerator;

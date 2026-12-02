@@ -20,7 +20,7 @@ import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.entity.EntityWanderer;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 

@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.DoubleUnaryOperator;
 
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+
 /**
  * A volume decoration of a column blueprint (towers, a crystal roof, a tree over the arena): built once from shapes in coordinates relative to
  * the structure center and laid column by column together with the blueprint. Codes are the structure's own (with its skin and meta);

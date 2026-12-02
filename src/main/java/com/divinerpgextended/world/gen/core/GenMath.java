@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.world.gen.core;
 
 /**
  * Small math the add-on's world generation shares: seeds of a region or chunk and the distance to the nearest pillar of a ring. The seed

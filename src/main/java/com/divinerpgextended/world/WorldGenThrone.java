@@ -18,7 +18,8 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.GenMath;
 import com.divinerpgextended.world.twilight.Voxels;
 
 import cpw.mods.fml.common.IWorldGenerator;

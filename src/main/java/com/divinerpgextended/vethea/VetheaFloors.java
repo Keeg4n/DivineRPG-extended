@@ -45,7 +45,7 @@ import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
-import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;

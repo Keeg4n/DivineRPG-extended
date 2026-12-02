@@ -5,6 +5,8 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.world.gen.core.GenMath;
+
 /**
  * The Fire Chamber of the King of Scorchers - a race track under the Nether lava lake (the king is a Scorcher). The shell, vault with an oculus,
  * lava windows and the entrance (tunnel, gate in a rocky hill, porch) are as in the Watcher's lair ({@link WatcherVault}); its own

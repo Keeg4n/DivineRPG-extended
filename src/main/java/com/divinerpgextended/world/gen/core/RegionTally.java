@@ -1,4 +1,4 @@
-package com.divinerpgextended.world;
+package com.divinerpgextended.world.gen.core;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -7,6 +7,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
+
+import com.divinerpgextended.world.ArcanaChests;
 
 /**
  * Tally of guarantees by world region (in its dimension's data): how many were placed in the region by kind and how many suitable

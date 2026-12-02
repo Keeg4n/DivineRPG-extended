@@ -7,6 +7,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.compat.DivineFeatures;
 import com.divinerpgextended.vethea.VetheaLakes;
+import com.divinerpgextended.world.gen.core.GenMath;
 import com.divinerpgextended.world.twilight.CloudIslands;
 import com.divinerpgextended.world.twilight.Reliquaries;
 import com.divinerpgextended.world.twilight.WorldGenNests;

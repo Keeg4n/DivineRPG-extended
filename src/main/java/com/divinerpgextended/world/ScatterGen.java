@@ -14,6 +14,7 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 
 import com.divinerpgextended.Config;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 
 /**

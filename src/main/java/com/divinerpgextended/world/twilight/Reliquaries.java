@@ -16,8 +16,8 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.world.ArcanaChests;
-import com.divinerpgextended.world.GenMath;
-import com.divinerpgextended.world.RegionTally;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.RegionTally;
 
 import cpw.mods.fml.common.IWorldGenerator;
 

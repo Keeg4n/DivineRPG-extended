@@ -11,7 +11,7 @@ import net.minecraft.world.chunk.IChunkProvider;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.GenMath;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 

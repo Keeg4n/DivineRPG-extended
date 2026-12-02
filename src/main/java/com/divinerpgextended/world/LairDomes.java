@@ -20,7 +20,8 @@ import com.divinerpgextended.easter.BlockSofa;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.IWorldGenerator;
 

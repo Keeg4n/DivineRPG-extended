@@ -15,7 +15,9 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import com.divinerpgextended.Config;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.world.twilight.ColumnStructure;
+import com.divinerpgextended.world.gen.core.ColumnStructure;
+import com.divinerpgextended.world.gen.core.GenMath;
+import com.divinerpgextended.world.gen.core.WhiteStone;
 import com.divinerpgextended.world.twilight.Voxels;
 
 import cpw.mods.fml.common.IWorldGenerator;

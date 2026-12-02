@@ -1,4 +1,4 @@
-package com.divinerpgextended.world.twilight;
+package com.divinerpgextended.world.gen.core;
 
 import java.util.ArrayList;
 import java.util.HashSet;
