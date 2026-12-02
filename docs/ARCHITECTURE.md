@@ -17,9 +17,9 @@ Everything below is about `src/main/java/com/divinerpgextended`. The short rules
 ```
 DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
 core                                                  EventHub, Steps, Net, PlayerData, ItemData, Trace
-combat, tick, world (rule classes), client (rule classes)   the rule pipelines: one listener per event type and priority
+rules, client (its four pipeline classes)             the rule pipelines: one listener per event type and priority
 feature packages                                      items, blocks, entities and the steps of their rules
-client                                                renderers, models, GUIs, HUDs, tooltips (client only)
+client/render, gui, hud, tooltip, input               renderers and models, screens, HUDs, tooltip lines, input (client only)
 compat, asm, debug, nei                               other mods and plugins, the coremod, /dredebug, NEI pages
 ```
 
@@ -83,29 +83,36 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `audit` | the admin audit log (logs/dre-audit.log, HawkEye when present) |
 | `bestiary` | the bestiary book and its chapters |
 | `block` | own blocks and tile entities (rails, Dream Water, Lethe, lair spawner, locked chests, altars, torches) |
-| `boss` | the `Boss` enum, boss progress and ranks, arenas, lairs and summons, boss rules over Divine bosses (Watcher, Ayeraco horde, Mortum, King of Scorchers) |
-| `cold` | Iceika cold and blizzard |
+| `boss` | the `Boss` enum, arenas, lairs and summons, boss loot and minions, boss rules over Divine bosses (Watcher, Ayeraco horde, Mortum, King of Scorchers) |
+| `claims` | protected regions (`Protection`) and fast teleports into them (`TeleportGuard`) |
+| `cold` | Iceika cold and blizzard, cold mobs |
 | `dummy` | the training dummy |
 | `easter` | easter eggs (renamed items, the sofa, Half-Life sounds) |
 | `entity`, `entity/mini` | own entities: bosses, projectiles, the Wanderer, mini-bosses |
 | `fishing` | rods, baits, zones, fish, crates, Leorna's quests |
-| `gear` | `DivineSet` (Divine armor sets) and `Gear` (what a player wears) |
+| `gear` | `DivineSet` (Divine armor sets), `Gear` (what a player wears) and the rules over Divine armor: set bonuses, home armor, colors and corruption, End armor |
 | `halite` | halite and the dimension spirits |
-| `item` | own items: Wanderer armor and its NBT (`ArmorData`), lair maps, reliquary weapons, recipes |
+| `item` | own items: lair maps, clocks and time gears, reliquary weapons, tempering, recipes |
 | `magic` | arcana combat and costs, arcane potions and brewer, summons |
-| `perk` | rules over weapons and armor: Divine sets, ranged and melee roles, ammo, enchantments, mining tiers, `Protection` |
-| `portal` | portal frames, the twilight teleporter, `TeleportGuard` |
+| `mining` | mining rules: unbreakable blocks for the wrong tool (`MiningGuard`), pickaxe tiers, smelting |
+| `portal` | portal frames, the twilight teleporter |
+| `progress` | the player's progress: killed bosses (`BossProgress`, synced to the client), the progression chain (`Milestone`), Divine mobs by rank, passes to the worlds, /dreboss, /drerank |
+| `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
 | `registry` | `ModItems`, `ModBlocks`, textures derived from Divine's |
 | `station` | the Wanderer Anvil and the corruption altar (logic, containers, GUIs) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
 | `vethea` | the Vethea nightmare, floors, infusion, Vethea combat |
-| `world`, `world/twilight` | world generation (lairs, Frozen Throne, tomb, Arcana rooms), `Lair`, saved world data; the twilight worlds (`TwilightWorld`, weather, Mortum, groves, reliquaries) |
+| `wanderer` | Wanderer armor: the item, its NBT (`ArmorData`), tiers, perks and their effects, the core, the crown, dyeing, /dreflyspeed |
+| `weapon` | melee weapons: roles, the add-on's enchantments, Overworld weapons, Aquatooth, ender and ice weapons, the scythe, relic effects |
+| `world`, `world/twilight` | world generation (lairs, Frozen Throne, tomb, Arcana rooms), `Lair`, saved world data, spawns and torches; the twilight worlds (`TwilightWorld`, weather, Mortum, groves, reliquaries) |
+| `world/gen/core` | what the generators share: `ColumnStructure` (a structure laid column by column), `GenMath`, `RegionTally`, `WhiteStone` |
 
 ### client, compat, asm, debug, nei
 
-- `client` - everything that exists only on the client: renderers, models, GUIs, HUDs, tooltip lines and the four client pipelines.
-  Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
+- `client` - everything that exists only on the client. The package itself holds the four client pipelines and the sounds;
+  `client/render` renderers, models, textures and particles, `client/gui` screens and inventory widgets, `client/hud` overlays,
+  `client/tooltip` tooltip lines, `client/input` keys and movement. Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
   client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
   client hooks, tooltip, model and particle helpers).
 - `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
