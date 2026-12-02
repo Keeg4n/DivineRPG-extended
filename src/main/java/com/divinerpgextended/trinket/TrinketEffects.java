@@ -1,5 +1,6 @@
 package com.divinerpgextended.trinket;
 
+import com.divinerpgextended.boss.Boss;
 import java.util.List;
 import java.util.UUID;
 
@@ -99,7 +100,7 @@ public class TrinketEffects {
                 e.ammount *= 1.1F;
                 Trace.note(p, "Master Scabbard: Divine sword x1.1");
             }
-            if (e.entityLiving instanceof IBossDisplayData && wears(p, Trinket.VALOR_MEDAL)) {
+            if (Boss.isBoss(e.entityLiving) && wears(p, Trinket.VALOR_MEDAL)) {
                 e.ammount *= 1.1F;
                 Trace.note(p, "Medal of Valor: against boss x1.1");
             }

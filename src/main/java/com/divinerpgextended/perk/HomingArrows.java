@@ -59,7 +59,7 @@ public class HomingArrows {
 
 
     private static boolean inGround(EntityDivineArrow a) {
-        return a.isInGround();
+        return a.inGround;
     }
 
     public static boolean steer(EntityDivineArrow a) {

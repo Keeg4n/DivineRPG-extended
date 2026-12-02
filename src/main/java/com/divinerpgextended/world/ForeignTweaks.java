@@ -42,7 +42,7 @@ public final class ForeignTweaks {
         for (Item i : com.divinerpgextended.gear.DivineSet.BEDROCK.pieces()) {
             if (i == null) continue;
             i.setMaxDamage(0);
-            if (i instanceof net.divinerpg.items.base.ItemDivineArmor) ((net.divinerpg.items.base.ItemDivineArmor) i).setUnbreakable(true);
+            if (i instanceof net.divinerpg.items.base.ItemDivineArmor) ((net.divinerpg.items.base.ItemDivineArmor) i).unbreakable = true;
             n++;
         }
         return n;
@@ -69,7 +69,8 @@ public final class ForeignTweaks {
                 for (int i = 1; i < set.length; i++) {
                     if (!(set[i] instanceof net.divinerpg.items.base.ItemDivineArmor)) continue;
                     net.divinerpg.items.base.ItemDivineArmor a = (net.divinerpg.items.base.ItemDivineArmor) set[i];
-                    a.setReduction(pct, pct / 100.0 * SHARE[a.armorType] / 24.0);
+                    a.fullReduction = pct;
+                    a.damageReduction = pct / 100.0 * SHARE[a.armorType] / 24.0;
                     n++;
                 }
             }

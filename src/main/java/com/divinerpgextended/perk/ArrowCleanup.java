@@ -64,7 +64,7 @@ public class ArrowCleanup {
 
     /** How many ticks the arrow has been stuck in a block. */
     public static int groundTicks(Entity a) {
-        if (a instanceof EntityDivineArrow) return ((EntityDivineArrow) a).getTicksInGround();
+        if (a instanceof EntityDivineArrow) return ((EntityDivineArrow) a).ticksInGround;
         return a instanceof EntityArrow ? ((EntityArrow) a).ticksInGround : 0;
     }
 

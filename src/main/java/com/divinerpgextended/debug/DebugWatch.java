@@ -1,5 +1,6 @@
 package com.divinerpgextended.debug;
 
+import com.divinerpgextended.boss.Boss;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelOutboundHandlerAdapter;
 import io.netty.channel.ChannelPipeline;
@@ -215,7 +216,7 @@ public class DebugWatch {
     public void onJoin(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !Debug.any()) return;
         Entity en = e.entity;
-        boolean boss = en instanceof IBossDisplayData, merchant = en instanceof IMerchant;
+        boolean boss = Boss.isBoss(en), merchant = en instanceof IMerchant;
         boolean ours = en.getClass().getName().startsWith("com.divinerpgextended");
         if (!boss && !merchant && !ours || !SEEN.add(en.getUniqueID())) return;
         for (EntityPlayerMP p : DebugEvents.debugPlayers()) {

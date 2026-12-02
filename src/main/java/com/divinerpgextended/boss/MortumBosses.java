@@ -1,6 +1,9 @@
 package com.divinerpgextended.boss;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import net.divinerpg.entities.twilight.EntityKarot;
 import net.divinerpg.entities.twilight.EntityTwilightDemon;
@@ -76,6 +79,15 @@ public class MortumBosses {
         return e.getEntityData().getInteger(PHASE);
     }
 
+    /** Armed runes of each Demon's spell: {x, y, z, explosion tick} (weak keys: a Demon gone from the world takes his runes along). */
+    private static final Map<EntityTwilightDemon, List<double[]>> ARMED_RUNES = new WeakHashMap<EntityTwilightDemon, List<double[]>>();
+
+    static List<double[]> armedRunes(EntityTwilightDemon d) {
+        List<double[]> l = ARMED_RUNES.get(d);
+        if (l == null) ARMED_RUNES.put(d, l = new ArrayList<double[]>());
+        return l;
+    }
+
     /** The Demon's server turn (from his onLivingUpdate): runes, the offer, tower floors, spells and summons. */
     public static void demonTurn(EntityTwilightDemon d) {
         NBTTagCompound tag = d.getEntityData();
@@ -126,7 +138,7 @@ public class MortumBosses {
         int n = 0;
         for (int i = 0; i < RUNES; i++) {
             double x = i == 0 ? t.posX : t.posX + (d.getRNG().nextDouble() - 0.5) * 7, z = i == 0 ? t.posZ : t.posZ + (d.getRNG().nextDouble() - 0.5) * 7;
-            d.runes.add(new double[] { x, t.posY, z, d.worldObj.getTotalWorldTime() + RUNE_FUSE });
+            armedRunes(d).add(new double[] { x, t.posY, z, d.worldObj.getTotalWorldTime() + RUNE_FUSE });
             n++;
         }
         d.worldObj.playSoundAtEntity(t, "mob.wither.idle", 0.7F, 1.6F);
@@ -304,9 +316,9 @@ public class MortumBosses {
 
     /** Runes: sparks while armed, explosion on schedule. */
     private static void burnRunes(EntityTwilightDemon d, WorldServer ws) {
-        if (d.runes.isEmpty()) return;
+        if (armedRunes(d).isEmpty()) return;
         long now = ws.getTotalWorldTime();
-        for (java.util.Iterator<double[]> it = d.runes.iterator(); it.hasNext();) {
+        for (java.util.Iterator<double[]> it = armedRunes(d).iterator(); it.hasNext();) {
             double[] r = it.next();
             double x = r[0], y = r[1], z = r[2];
             if (now < r[3]) {

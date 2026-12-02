@@ -14,7 +14,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 public class BossLoot {
 
     public static void onDrops(LivingDropsEvent event) {
-        if (!(event.entityLiving instanceof IBossDisplayData)) return;
+        if (!Boss.isBoss(event.entityLiving)) return;
         for (EntityItem item : event.drops) {
             NBTTagCompound tag = new NBTTagCompound();
             item.writeToNBT(tag);

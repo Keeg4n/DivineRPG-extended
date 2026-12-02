@@ -76,9 +76,9 @@ public class BossOrderTest {
         }
     }
 
-    /** Boss.isBoss replaced "IBossDisplayData or EntityDivineRPGBoss": the same only while the Divine base class implements it. */
+    /** DivineRPG 1.4.1.5 bosses are not IBossDisplayData: Boss.isBoss must still count them. */
     @Test
-    public void divineBossesShowTheBar() {
-        assertTrue(IBossDisplayData.class.isAssignableFrom(net.divinerpg.entities.base.EntityDivineRPGBoss.class));
+    public void divineBossesCountAsBosses() {
+        assertTrue(Boss.isBossClass(net.divinerpg.entities.base.EntityDivineRPGBoss.class));
     }
 }

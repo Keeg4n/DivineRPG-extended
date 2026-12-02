@@ -91,8 +91,13 @@ public class WatcherHunt {
         TIDY.remove(e.world.provider.dimensionId);
     }
 
+    /** Each Watcher's fight state (weak keys: a Watcher gone from the world takes it along). */
+    private static final java.util.Map<EntityTheWatcher, State> HUNT = new java.util.WeakHashMap<EntityTheWatcher, State>();
+
     static State state(EntityTheWatcher w) {
-        return w.hunt;
+        State s = HUNT.get(w);
+        if (s == null) HUNT.put(w, s = new State());
+        return s;
     }
 
     static long key(int[] c) {
@@ -409,7 +414,7 @@ public class WatcherHunt {
 
     /** The transition roar: invulnerable (from EntityTheWatcher.attackEntityFrom). */
     public static boolean roaring(EntityTheWatcher w) {
-        return w.hunt.roar > 0;
+        return state(w).roar > 0;
     }
 
     /** Nether weapons against the Watcher (only in the lair), the open eye, overheating; explosion damage to fighters is capped. */

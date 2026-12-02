@@ -39,7 +39,7 @@ public class RelicEffects {
 
     /** Whether the arrow is stuck: a Divine arrow (the Storm Bow shoots them) keeps its own inGround field, the vanilla one stays false. */
     public static boolean stuck(EntityArrow a) {
-        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).isInGround() : a.inGround;
+        return a instanceof EntityDivineArrow ? ((EntityDivineArrow) a).inGround : a.inGround;
     }
 
     public static void bolt(World w, double x, double y, double z) {

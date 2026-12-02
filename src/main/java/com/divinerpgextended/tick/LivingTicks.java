@@ -1,5 +1,6 @@
 package com.divinerpgextended.tick;
 
+import com.divinerpgextended.boss.Boss;
 import net.divinerpg.entities.base.EntityDivineRPGBoss;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -53,7 +54,7 @@ public class LivingTicks {
         if (Steps.live(e) && player) HomeArmor.onUpdate(e);
         if (Steps.live(e) && player) SetPerks.onUpdate(e);
         if (Steps.live(e) && m instanceof EntityMob) SkythernWinds.onUpdate(e);
-        if (Steps.live(e) && (m instanceof IBossDisplayData || m instanceof EntityDivineRPGBoss)) BossArena.onUpdate(e);
+        if (Steps.live(e) && Boss.isBoss(m)) BossArena.onUpdate(e);
         if (Steps.live(e) && player) ColorGear.onUpdate(e);
         if (Steps.live(e)) BossMinions.onUpdate(e);
         if (Steps.live(e)) BlockDreamWater.Swim.onUpdate(e); // also on the client

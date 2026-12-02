@@ -118,17 +118,17 @@ public class RangedRoles {
         DUST.clear();
         for (TwilightWorld w : TwilightWorld.values()) {
             Item[] wp = TwilightCrafts.weapons(w);
-            Item d = shooter(wp[3]).getAmmo();
+            Item d = shooter(wp[3]).ammo;
             if (d == null) continue;
             DUST.put(wp[3], d);
             DUST.put(wp[2], d);
         }
-        Item hd = shooter(TwilightItemsWeapons.haliteBlitz).getAmmo();
+        Item hd = shooter(TwilightItemsWeapons.haliteBlitz).ammo;
         if (hd != null) {
             DUST.put(TwilightItemsWeapons.haliteBlitz, hd);
             DUST.put(TwilightItemsWeapons.halitePhaser, hd);
         }
-        for (java.util.Map.Entry<Item, Item> en : DUST.entrySet()) shooter(en.getKey()).setAmmo(en.getValue());
+        for (java.util.Map.Entry<Item, Item> en : DUST.entrySet()) shooter(en.getKey()).ammo = en.getValue();
         tune();
         return DUST.size();
     }
@@ -141,9 +141,12 @@ public class RangedRoles {
     private static void tune() {
         for (Item i : DUST.keySet()) {
             boolean blitz = kind(new ItemStack(i)) == BLITZ;
-            shooter(i).setUses(-1);
+            shooter(i).uses = -1;
             i.setMaxDamage(0);
-            if (blitz) shooter(i).setDelay(BLITZ_DELAY).setSoundName(null); // the blitz sound is our own (onJoin)
+            if (blitz) {
+                shooter(i).delay = BLITZ_DELAY;
+                shooter(i).soundName = null; // the blitz sound is our own (onJoin)
+            }
         }
     }
 
@@ -179,7 +182,7 @@ public class RangedRoles {
         fixCooldown(held);
         boolean inf = infiniteDust(p, held);
         // DivineRPG's shooters take dust from the weapon's loaded ammo themselves (Ammo.canShoot / spendShot)
-        shooter(held.getItem()).setAmmo(inf ? null : d);
+        shooter(held.getItem()).ammo = inf ? null : d;
         ARMED.add(held.getItem());
     }
 
@@ -191,7 +194,7 @@ public class RangedRoles {
     /** Return dust to phasers and blitzes whose cartridge was set for a player. */
     public static void disarm() {
         if (ARMED.isEmpty()) return;
-        for (Item i : ARMED) shooter(i).setAmmo(DUST.get(i));
+        for (Item i : ARMED) shooter(i).ammo = DUST.get(i);
         ARMED.clear();
     }
 

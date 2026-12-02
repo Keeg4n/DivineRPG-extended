@@ -1,5 +1,6 @@
 package com.divinerpgextended.world.twilight;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.boss.IBossDisplayData;
@@ -106,7 +107,7 @@ public class WorldWeather extends WorldSavedData {
     /** One second of downpour for mobs: those it soaks are healed. */
     public static void rainMobs(World w) {
         for (Object o : w.loadedEntityList) {
-            if (!(o instanceof EntityLiving) || !(o instanceof IMob) || o instanceof IBossDisplayData) continue;
+            if (!(o instanceof EntityLiving) || !(o instanceof IMob) || Boss.isBoss((Entity) o)) continue;
             EntityLiving m = (EntityLiving) o;
             if (m.isEntityAlive() && m.getHealth() < m.getMaxHealth() && Boss.of(m) == null && !BossMinions.isMinion(m) && open(m)) m.heal(MOB_RAIN_HEAL);
         }

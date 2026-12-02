@@ -3,6 +3,8 @@ package com.divinerpgextended.boss;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import net.divinerpg.entities.twilight.EntityDensos;
 import net.divinerpg.entities.twilight.EntityEternalArcher;
@@ -260,6 +262,22 @@ public class MortumArenaBosses {
 
     // ---------------- Eternal Archer
 
+    /** Each Eternal Archer's armed arrow rains {x, y, z, fall tick} and the volley arrows piercing his gallery (weak keys). */
+    private static final Map<EntityEternalArcher, List<double[]>> RAINS = new WeakHashMap<EntityEternalArcher, List<double[]>>();
+    private static final Map<EntityEternalArcher, List<EntityArrow>> PIERCING = new WeakHashMap<EntityEternalArcher, List<EntityArrow>>();
+
+    static List<double[]> rains(EntityEternalArcher a) {
+        List<double[]> l = RAINS.get(a);
+        if (l == null) RAINS.put(a, l = new ArrayList<double[]>());
+        return l;
+    }
+
+    static List<EntityArrow> piercing(EntityEternalArcher a) {
+        List<EntityArrow> l = PIERCING.get(a);
+        if (l == null) PIERCING.put(a, l = new ArrayList<EntityArrow>());
+        return l;
+    }
+
     /** The Eternal Archer's turn: his armed rains and piercing arrows, a volley, runners, arrow rain. */
     public static void archerTurn(EntityEternalArcher a) {
         if (!arena(a)) return;
@@ -307,15 +325,15 @@ public class MortumArenaBosses {
 
     /** Arrow rain: a circle of sparks for RAIN_WARN ticks under the target's feet, then RAIN_ARROWS arrows fall from above. */
     public static void rain(EntityEternalArcher a, EntityLivingBase p) {
-        a.rains.add(new double[] { p.posX, p.posY, p.posZ, a.worldObj.getTotalWorldTime() + RAIN_WARN });
+        rains(a).add(new double[] { p.posX, p.posY, p.posZ, a.worldObj.getTotalWorldTime() + RAIN_WARN });
         a.worldObj.playSoundAtEntity(p, "random.bow", 1.0F, 0.3F);
     }
 
     private static void rainTick(EntityEternalArcher a) {
-        if (a.rains.isEmpty()) return;
+        if (rains(a).isEmpty()) return;
         World w = a.worldObj;
         long now = w.getTotalWorldTime();
-        for (Iterator<double[]> it = a.rains.iterator(); it.hasNext();) {
+        for (Iterator<double[]> it = rains(a).iterator(); it.hasNext();) {
             double[] r = it.next();
             double x = r[0], y = r[1], z = r[2];
             if (now < r[3]) {
@@ -365,7 +383,7 @@ public class MortumArenaBosses {
             if (a.worldObj.spawnEntityInWorld(ar)) {
                 n++;
                 int[] h = LairSummons.home(a);
-                if (h != null) a.piercing.add(ar);
+                if (h != null) piercing(a).add(ar);
             }
         }
         a.worldObj.playSoundAtEntity(a, "random.bow", 2.0F, 0.8F);
@@ -384,11 +402,11 @@ public class MortumArenaBosses {
 
     /** Volley arrows fly through blocks: the block on the arrow's next step is broken (up to PIERCE_BLOCKS per arrow). */
     public static int pierceTick(EntityEternalArcher a) {
-        if (a.piercing.isEmpty()) return 0;
+        if (piercing(a).isEmpty()) return 0;
         World w = a.worldObj;
         int[] h = LairSummons.home(a);
         int broken = 0;
-        for (Iterator<EntityArrow> it = a.piercing.iterator(); it.hasNext();) {
+        for (Iterator<EntityArrow> it = piercing(a).iterator(); it.hasNext();) {
             EntityArrow ar = it.next();
             double sp = ar.motionX * ar.motionX + ar.motionY * ar.motionY + ar.motionZ * ar.motionZ;
             int done = ar.getEntityData().getInteger(PIERCED_BLOCKS);

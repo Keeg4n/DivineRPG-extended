@@ -89,7 +89,7 @@ public class ArcaneHoming {
 
     static void setDivineTarget(EntityThrowable t, Entity target) {
         if (target == null || !(t instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return;
-        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) t).setTarget(target);
+        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) t).target = target;
     }
 
     private static boolean alive(Entity e) {

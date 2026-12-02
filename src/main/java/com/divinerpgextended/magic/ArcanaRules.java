@@ -71,7 +71,7 @@ public final class ArcanaRules {
     private ArcanaRules() {}
 
     public static EntityPlayer player(ArcanaHelper h) {
-        return h.getPlayer();
+        return h.player;
     }
 
     static String simple(String owner) {

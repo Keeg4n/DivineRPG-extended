@@ -1,5 +1,6 @@
 package com.divinerpgextended.block;
 
+import com.divinerpgextended.boss.Boss;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -126,7 +127,7 @@ public class BlockBossAltar extends Block {
         }
         if (w == null) return true;
         net.minecraft.util.AxisAlignedBB area = net.minecraft.util.AxisAlignedBB.getBoundingBox(x - 48, y - 24, z - 48, x + 48, y + 24, z + 48);
-        if (!world.getEntitiesWithinAABB(net.minecraft.entity.boss.IBossDisplayData.class, area).isEmpty()) {
+        if (!Boss.within(world, area).isEmpty()) {
             player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_busy"));
             return true;
         }

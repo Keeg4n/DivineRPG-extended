@@ -96,8 +96,9 @@ public class NetherArsenal {
         double sp = Math.sqrt(b.motionX * b.motionX + b.motionY * b.motionY + b.motionZ * b.motionZ);
         if (sp < 0.05) return;
         double k = (hit.width + 0.8) / sp;
-        EntityShooterBullet nb = b.getTextureName() != null ? new EntityShooterBullet(b.worldObj, b.getThrower(), b.getDamage(), b.getTextureName())
-            : new EntityShooterBullet(b.worldObj, b.getThrower(), b.getDamage(), VanillaItemsWeapons.maelstrom);
+        String tex = b.getDataWatcher().getWatchableObjectString(17); // the bullet's texture, as Divine keeps it
+        EntityShooterBullet nb = tex != null ? new EntityShooterBullet(b.worldObj, b.getThrower(), b.damage, tex)
+            : new EntityShooterBullet(b.worldObj, b.getThrower(), b.damage, VanillaItemsWeapons.maelstrom);
         nb.setPosition(b.posX + b.motionX * k, b.posY + b.motionY * k, b.posZ + b.motionZ * k);
         nb.motionX = b.motionX;
         nb.motionY = b.motionY;

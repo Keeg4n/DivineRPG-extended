@@ -138,16 +138,21 @@ public enum Boss {
     }
 
     /**
-     * Any boss: the add-on bosses, the Divine ones ({@link net.divinerpg.entities.base.EntityDivineRPGBoss} implements
-     * IBossDisplayData) and bosses of other mods. Not every recorded victory: the Jungle Dramcryx is an ordinary Divine mob.
+     * Any boss: the add-on bosses, the Divine ones ({@link net.divinerpg.entities.base.EntityDivineRPGBoss}; in DivineRPG 1.4.1.5 they do not
+     * implement IBossDisplayData) and bosses of other mods. Not every recorded victory: the Jungle Dramcryx is an ordinary Divine mob.
      */
     public static boolean isBoss(Entity e) {
-        return e instanceof IBossDisplayData;
+        return e instanceof IBossDisplayData || e instanceof net.divinerpg.entities.base.EntityDivineRPGBoss;
+    }
+
+    /** Bosses in the area ({@link #isBoss}): a Divine boss is not an IBossDisplayData, a search by that class misses it. */
+    public static java.util.List<?> within(net.minecraft.world.World w, net.minecraft.util.AxisAlignedBB area) {
+        return w.selectEntitiesWithinAABB(net.minecraft.entity.EntityLivingBase.class, area, Boss::isBoss);
     }
 
     /** {@link #isBoss} for a class. */
     public static boolean isBossClass(Class<?> c) {
-        return IBossDisplayData.class.isAssignableFrom(c);
+        return IBossDisplayData.class.isAssignableFrom(c) || net.divinerpg.entities.base.EntityDivineRPGBoss.class.isAssignableFrom(c);
     }
 
     /** A Divine or add-on boss (bosses of other mods are not ours to change). */

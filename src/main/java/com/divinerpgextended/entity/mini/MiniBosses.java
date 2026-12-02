@@ -1,5 +1,6 @@
 package com.divinerpgextended.entity.mini;
 
+import com.divinerpgextended.boss.Boss;
 import net.minecraft.block.Block;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.IMob;
@@ -66,7 +67,7 @@ public class MiniBosses {
         if (m == null) return null;
         World w = p.worldObj;
         AxisAlignedBB around = p.boundingBox.expand(64, 32, 64);
-        if (!w.getEntitiesWithinAABB(EntityMiniBoss.class, around).isEmpty() || !w.getEntitiesWithinAABB(IBossDisplayData.class, around).isEmpty()) return null;
+        if (!w.getEntitiesWithinAABB(EntityMiniBoss.class, around).isEmpty() || !Boss.within(w, around).isEmpty()) return null;
         for (int tries = 0; tries < 16; tries++) {
             double a = w.rand.nextDouble() * Math.PI * 2, r = 20 + w.rand.nextDouble() * 12;
             int x = MathHelper.floor_double(p.posX + Math.cos(a) * r), z = MathHelper.floor_double(p.posZ + Math.sin(a) * r);

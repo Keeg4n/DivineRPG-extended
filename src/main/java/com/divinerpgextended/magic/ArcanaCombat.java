@@ -256,7 +256,7 @@ public class ArcanaCombat {
             }
         }
         if (best == null || !(missile instanceof net.divinerpg.entities.base.EntityHeatSeekingProjectile)) return null;
-        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) missile).setTarget(best);
+        ((net.divinerpg.entities.base.EntityHeatSeekingProjectile) missile).target = best;
         return best;
     }
 

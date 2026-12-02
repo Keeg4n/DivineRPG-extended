@@ -1,5 +1,6 @@
 package com.divinerpgextended.block;
 
+import com.divinerpgextended.boss.Boss;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -73,7 +74,7 @@ public class BlockArenaAltar extends Block {
     /** Summon without a crystal (creative mode): the arena crystal is applied by itself - to the same place where a player would put it. true - summoned. */
     public static boolean summon(World world, int x, int y, int z, EntityPlayer player, MortumArenas.Type t, int[] c) {
         net.minecraft.util.AxisAlignedBB area = net.minecraft.util.AxisAlignedBB.getBoundingBox(c[0] - 48, y - 24, c[2] - 48, c[0] + 48, y + 32, c[2] + 48);
-        for (Object o : world.getEntitiesWithinAABB(net.minecraft.entity.boss.IBossDisplayData.class, area))
+        for (Object o : Boss.within(world, area))
             if (((net.minecraft.entity.Entity) o).isEntityAlive()) {
                 player.addChatMessage(new ChatComponentTranslation("dre.chat.altar_busy"));
                 return false;

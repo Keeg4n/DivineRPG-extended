@@ -56,6 +56,15 @@ public class KingRace {
     private final Map<Entity, Long> rammed = new WeakHashMap<Entity, Long>();
     private final List<Entity> minions = new ArrayList<Entity>();
 
+    /** Each King's race (weak keys: a King gone from the world takes it along). */
+    private static final Map<EntityKingOfScorchers, KingRace> RACES = new WeakHashMap<EntityKingOfScorchers, KingRace>();
+
+    public static KingRace of(EntityKingOfScorchers k) {
+        KingRace r = RACES.get(k);
+        if (r == null) RACES.put(k, r = new KingRace(k));
+        return r;
+    }
+
     public KingRace(EntityKingOfScorchers king) {
         this.king = king;
     }
@@ -282,7 +291,7 @@ public class KingRace {
         }
         if (!(e.entityLiving instanceof EntityKingOfScorchers)) return;
         Item melee = com.divinerpgextended.entity.ThroneCombat.melee(e.source);
-        boolean stop = ((EntityKingOfScorchers) e.entityLiving).race.pitStop();
+        boolean stop = of((EntityKingOfScorchers) e.entityLiving).pitStop();
         if (melee != null) e.ammount *= aquatic(melee) ? (stop ? PIT_AQUA : AQUA) : (stop ? 1F : SHIELD);
         else if (NetherArsenal.maelstrom(e.source) || e.source.getSourceOfDamage() instanceof net.divinerpg.entities.iceika.projectile.EntityMusic) e.ammount *= RANGED;
     }

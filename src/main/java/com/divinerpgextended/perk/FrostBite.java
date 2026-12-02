@@ -1,5 +1,6 @@
 package com.divinerpgextended.perk;
 
+import com.divinerpgextended.boss.Boss;
 import io.netty.buffer.ByteBuf;
 
 import java.util.Arrays;
@@ -97,7 +98,7 @@ public class FrostBite {
         if (had && now >= last && now - last < GAP) return d.getInteger(STACKS);
         int stacks = had && now >= last && now - last <= WINDOW ? d.getInteger(STACKS) + 1 : 1;
         d.setLong(LAST, now);
-        if (stacks >= 3 && !(t instanceof IBossDisplayData) && now >= d.getLong(IMMUNE_UNTIL)) {
+        if (stacks >= 3 && !Boss.isBoss(t) && now >= d.getLong(IMMUNE_UNTIL)) {
             freeze(t, now);
             d.setInteger(STACKS, 0);
             return 3;
@@ -113,7 +114,7 @@ public class FrostBite {
     public static void freezeNow(EntityLivingBase t, long now) {
         NBTTagCompound d = t.getEntityData();
         if (now < d.getLong(UNTIL)) return;
-        if (t instanceof IBossDisplayData || now < d.getLong(IMMUNE_UNTIL)) {
+        if (Boss.isBoss(t) || now < d.getLong(IMMUNE_UNTIL)) {
             t.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, SLOW_TICKS, 2));
             puff(t, 8);
             return;
