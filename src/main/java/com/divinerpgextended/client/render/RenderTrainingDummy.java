@@ -1,5 +1,6 @@
 package com.divinerpgextended.client.render;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -102,7 +103,7 @@ public class RenderTrainingDummy extends RenderBiped {
         try {
             if (!d.skinId().isEmpty()) return UUID.fromString(d.skinId());
         } catch (IllegalArgumentException ignored) {}
-        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes());
+        return UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
     }
 
     /**

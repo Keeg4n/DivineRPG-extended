@@ -215,9 +215,9 @@ public class PerkEffects {
     /** Ore: by Forge ore dictionary or by name, like Divine ores. Slag, logs and sand also smelt, but they are not ore. */
     static boolean isOre(ItemStack s) {
         for (int id : OreDictionary.getOreIDs(s)) if (OreDictionary.getOreName(id).startsWith("ore")) return true;
-        Object name = Item.itemRegistry.getNameForObject(s.getItem());
-        if (!(name instanceof String)) return false;
-        String n = ((String) name).substring(((String) name).indexOf(':') + 1);
+        String name = Item.itemRegistry.getNameForObject(s.getItem());
+        if (name == null) return false;
+        String n = name.substring(name.indexOf(':') + 1);
         return n.endsWith("Ore") || n.startsWith("ore") || n.endsWith("_ore");
     }
 

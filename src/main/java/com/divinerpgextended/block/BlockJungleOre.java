@@ -20,6 +20,9 @@ import com.divinerpgextended.registry.ModItems;
  */
 public class BlockJungleOre extends Block {
 
+    /** Experience of a broken ore (IBlockAccess has no random of its own). */
+    private static final Random XP = new Random();
+
     public BlockJungleOre() {
         super(Material.rock);
         setHardness(6.0F);
@@ -42,7 +45,7 @@ public class BlockJungleOre extends Block {
 
     @Override
     public int getExpDrop(IBlockAccess w, int meta, int fortune) {
-        return 4 + new Random().nextInt(5);
+        return 4 + XP.nextInt(5);
     }
 
     /** Only the Halite Pickaxe and Multitool dig it; other tools do not even scratch it. */

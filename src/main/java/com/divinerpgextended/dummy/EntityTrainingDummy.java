@@ -1,5 +1,6 @@
 package com.divinerpgextended.dummy;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.UUID;
 
@@ -142,7 +143,7 @@ public class EntityTrainingDummy extends EntityLiving {
 
     private DummyGhost ghost() {
         if (ghost == null && worldObj instanceof WorldServer) {
-            ghost = DummyGhost.build((WorldServer) worldObj, UUID.nameUUIDFromBytes(("dre_dummy" + getUniqueID()).getBytes()), snap, dimension, posX, posY, posZ);
+            ghost = DummyGhost.build((WorldServer) worldObj, UUID.nameUUIDFromBytes(("dre_dummy" + getUniqueID()).getBytes(StandardCharsets.UTF_8)), snap, dimension, posX, posY, posZ);
             if (ghost != null) ghost.owner = this;
         }
         if (ghost != null) {
