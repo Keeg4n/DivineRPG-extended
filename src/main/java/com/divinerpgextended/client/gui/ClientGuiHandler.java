@@ -7,9 +7,7 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.magic.TileArcaneBrewer;
 import com.divinerpgextended.station.AltarLogic;
-import com.divinerpgextended.station.GuiCorruptAltar;
 import com.divinerpgextended.station.GuiHandler;
-import com.divinerpgextended.station.GuiWandererAnvil;
 import com.divinerpgextended.station.TileWandererAnvil;
 
 /** The client's GUI handler: the containers of {@link GuiHandler} and the screens that show them. */

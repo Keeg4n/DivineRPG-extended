@@ -108,7 +108,7 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
 | `registry` | `ModItems`, `ModBlocks`, `DreTab` (creative tabs), textures derived from Divine's |
-| `station` | the Wanderer Anvil and the corruption altar (logic, containers, GUIs) |
+| `station` | the Wanderer Anvil and the corruption altar (logic, containers; their screens are in client/gui) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
 | `util` | `DreUtil`: small shared helpers (chat lines, giving and taking items, removing recipes) |
 | `vethea` | the Vethea nightmare, floors, infusion, Vethea combat |

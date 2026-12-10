@@ -1,4 +1,4 @@
-package com.divinerpgextended.station;
+package com.divinerpgextended.client.gui;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +24,9 @@ import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.util.glu.Project;
+
+import com.divinerpgextended.station.AltarLogic;
+import com.divinerpgextended.station.ContainerCorruptAltar;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

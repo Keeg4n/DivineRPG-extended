@@ -1,4 +1,4 @@
-package com.divinerpgextended.station;
+package com.divinerpgextended.client.gui;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +23,9 @@ import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.station.AnvilLogic;
+import com.divinerpgextended.station.ContainerWandererAnvil;
+import com.divinerpgextended.station.TileWandererAnvil;
 import com.divinerpgextended.trinket.ItemTrinket;
 import com.divinerpgextended.wanderer.ArmorCore;
 import com.divinerpgextended.wanderer.ArmorCrown;
