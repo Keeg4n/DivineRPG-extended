@@ -5,7 +5,8 @@ transformers: 8 on Minecraft and Forge, 6 on other mods of the modpack, 2 on Div
 DivineRPG bugs that switch themselves off where DivineRPG has the fix, see below). DivineRPG itself is a separate jar the add-on never
 changes on disk: the server admin's DivineRPG 1.4.1.5, plain or built with any of the fixes of the `redserver-fixes` branch (see
 below). Transformers live in `com.divinerpgextended.asm`, the static methods the patched code calls live in
-`com.divinerpgextended.asm.hooks`.
+`com.divinerpgextended.asm.hooks`, those called from client-only classes (camera, armor models) in
+`com.divinerpgextended.client.hooks`.
 
 Every transformer finds its target by class name and its methods by name and descriptor (SRG names where Minecraft is
 obfuscated). If the target is not found or does not look as expected, the class is left untouched and the transformer logs a

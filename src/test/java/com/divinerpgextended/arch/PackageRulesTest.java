@@ -58,8 +58,6 @@ public class PackageRulesTest {
         "debug/DebugWatch.java -> boss.Boss",
         // client/ from common code: GUIs opened by the GUI handler or a message, client hooks of the coremod, tooltips and models
         "arcana/MerchantMessages.java -> client.gui.GuiMemoryCrystal",
-        "asm/hooks/CameraHooks.java -> client.render.CameraTilt",
-        "asm/hooks/EasterHooks.java -> client.render.EasterClient",
         "bestiary/Bestiary.java -> client.gui.GuiBestiary",
         "block/BlockLureTorch.java -> client.render.TorchFX",
         "block/BlockWorldTorch.java -> client.render.TorchFX",

@@ -117,10 +117,10 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   client hooks, tooltip, model and particle helpers).
 - `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
   hybrid server, see "Bukkit" below), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `BukkitEventsLib` -
-  the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below). Uses only core
-  (and the mod's logger, a listed exception).
+  the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below). Uses only core.
 - `asm` - the coremod: `DreCorePlugin` lists 22 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG, 6 temporary
-  bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls, `Dump` writes the changed classes with
+  bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls (those called from client-only classes, the camera and the
+  armor models, are client code and live in `client/hooks`), `Dump` writes the changed classes with
   `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is that of a known DivineRPG
   1.4.1.5: the upstream release or the admin's build),
   their log lines and what each one did; `BridgeTransformer` their common transformer. `docs/asm-patches.md` describes each patch;
