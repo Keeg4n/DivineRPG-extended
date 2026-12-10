@@ -25,25 +25,6 @@ public class PackageRulesTest {
 
     /** "file -> used class" (below com.divinerpgextended) that break a rule today. Never add a line. */
     static final List<String> ALLOWED = Arrays.asList(
-        // core: the one list of network messages names every feature's message classes
-        "core/Net.java -> accessory.AccessoryMessages",
-        "core/Net.java -> arcana.MerchantMessages",
-        "core/Net.java -> bestiary.Bestiary",
-        "core/Net.java -> block.DreamWaterWorlds",
-        "core/Net.java -> gear.EnderGear",
-        "core/Net.java -> progress.ProgressSync",
-        "core/Net.java -> cold.ColdMessage",
-        "core/Net.java -> debug.Debug",
-        "core/Net.java -> easter.Easter",
-        "core/Net.java -> ranged.AmmoLoad",
-        "core/Net.java -> weapon.DreEnchants",
-        "core/Net.java -> weapon.FrostBite",
-        "core/Net.java -> weapon.MeleeRoles",
-        "core/Net.java -> wanderer.PerkEffects",
-        "core/Net.java -> ranged.RangedRoles",
-        "core/Net.java -> trinket.DoubleJump",
-        "core/Net.java -> world.NoteInstruments",
-        "core/Net.java -> world.twilight.WorldStateMessage",
         // debug: the state snapshots read feature state
         "debug/DebugEvents.java -> accessory.Accessories",
         "debug/DebugEvents.java -> accessory.Sockets",

@@ -41,13 +41,13 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - One concept = one enum with fields (Boss, Realm, DivineSet, TwilightWorld, Lair): put the behaviour on the enum, do not switch on
   it outside the enum.
 - Saved enums never change order and only grow at the end (SavedEnumsTest, SavedWorldNumbersTest, BossOrderTest pin them). The
-  same holds for network discriminators in core/Net, item metadata and registry names.
+  same holds for network discriminators in setup/Messages, item metadata and registry names.
 
 ## Code
 
 - Imports, never fully qualified class names in code.
 - catch only around foreign or reflective code, log once (core/Dre.LOG); never an empty catch.
-- Network messages are registered only in core/Net; a new one takes a free number.
+- Network messages are registered only in setup/Messages; a new one takes a free number.
 - Client-only code lives in client/ (and @SideOnly); common code reaches it only through core/ClientSide (Dre.client), which
   ClientProxy implements.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).

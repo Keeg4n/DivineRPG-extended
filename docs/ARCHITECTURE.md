@@ -16,7 +16,8 @@ Everything below is about `src/main/java/com/divinerpgextended`. The short rules
 
 ```
 DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
-core                                                  EventHub, Steps, Net, PlayerData, ItemData, Trace
+setup                                                 the one list of network messages
+core                                                  Dre, ClientSide, Config, EventHub, Steps, Net, PlayerData, ItemData, Trace
 rules, client (its four pipeline classes)             the rule pipelines: one listener per event type and priority
 feature packages                                      items, blocks, entities and the steps of their rules
 client/render, gui, hud, tooltip, input               renderers and models, screens, HUDs, tooltip lines, input (client only)
@@ -28,8 +29,9 @@ compat, asm, debug, nei                               other mods and plugins, th
 - `DivineRPGExtended` - the `@Mod`: hands preInit, init and postInit to the proxy, registers the commands in serverStarting and the
   add-on's enchantments in loadComplete (after every mod has taken its IDs).
 - `CommonProxy` / `ClientProxy` - registration: `Config`, items and blocks (`registry/ModItems`, `registry/ModBlocks`), the network
-  (`core/Net.register`), recipes, world generators (`world/Generators.register`), the rule pipelines; the client proxy adds the client
+  (`setup/Messages.register`), recipes, world generators (`world/Generators.register`), the rule pipelines; the client proxy adds the client
   pipelines, renderers and models and the GUI handler that makes the screens (`client/gui/ClientGuiHandler`).
+- `setup/Messages` - the one list of network messages with their fixed discriminators; the channel is `core/Net.CH`.
 - `core/ClientSide` - what common code asks of the client, called as `Dre.client`: on a dedicated server its defaults (nothing
   happens), on a client `ClientProxy`, which passes each call to its class in client/. The client steps of common pipelines
   (`playerTick` from `Ticks.playerTick` to `ClientTicks.playerTick`, `interact` from `PlayerActions.interact`, `worldUnload` from
@@ -39,8 +41,7 @@ compat, asm, debug, nei                               other mods and plugins, th
 
 ### core
 
-The base every other package may use; it uses no other add-on package (`PackageRulesTest`; `Net`, which names every message class,
-is the listed exception).
+The base every other package may use; it uses no other add-on package (`PackageRulesTest`, without exceptions).
 
 | Class | What |
 |---|---|
@@ -51,7 +52,7 @@ is the listed exception).
 | `Tags` | the version, substituted by the build |
 | `EventHub` | the only way handlers go on the buses: `forge(h)`, `fml(h)`, `off(h)` |
 | `Steps` | `Steps.run(e, steps...)` - runs a pipeline's steps in order and stops after the one that cancels the event; `Steps.live(e)` for LivingTicks |
-| `Net` | the network channel (`"dre_cold"`, historical) and the one list of messages with their fixed discriminators |
+| `Net` | the network channel `CH` (`"dre_cold"`, historical); the messages are listed in `setup/Messages` |
 | `PlayerData` | the player's persisted compound (`EntityPlayer.PERSISTED_NBT_TAG`, survives death); `peek` for reads that must not create it |
 | `ItemData` | an item stack's NBT: getters never create a tag, `strip` drops an emptied one |
 | `Trace` | notes for /dredebug; costs one field read while nobody traces |
@@ -265,7 +266,7 @@ Whatever reaches a save or the network is a number or a name that must not chang
 | entity | own entities: their `writeEntityToNBT`; marks on other entities: `getEntityData()` with the feature's constant keys | constants as above |
 | world | `WorldSavedData`, e.g. `LairData`, `RegionTally`, `Blizzard`, `WorldWeather`, `PortalFrames`, `DummyLimit`, `FurnaceRoles.Modules`, `VetheaFloors.Rifts`, the pending lists of `WorldGenLairs` and `WorldGenTomb` | the data name is a constant |
 | enum ordinals | bit masks in player data and item metadata | `Boss` (`BossOrderTest`); `Trinket`, `Bestiary.Chapter`, `ArcanaMerchant`, `VetheaFloors.Gift`, boss eggs, halite parts, `TwilightMaterial` (`SavedEnumsTest`); `TwilightWorld`, `WorldWood`, locked chests, `Lair` (`SavedWorldNumbersTest`) |
-| network | `core/Net` discriminators | fixed per message; a removed number is not reused |
+| network | `setup/Messages` discriminators | fixed per message; a removed number is not reused |
 
 Rules:
 
@@ -320,8 +321,8 @@ for bosses).
 BukkitEventsLib or by reflection); when that fails it logs once (`warnedBuild`) and refuses. An empty catch is counted by `MetricsRatchetTest`
 (`empty_catch`).
 
-**Network messages only in core/Net.** The message class stays with its feature (`cold/ColdMessage`); `Net.register` adds the line
-`CH.registerMessage(Handler.class, Message.class, NUMBER, Side.CLIENT)` with a free number.
+**Network messages only in setup/Messages.** The message class stays with its feature (`cold/ColdMessage`); `Messages.register` adds
+the line `Net.CH.registerMessage(Handler.class, Message.class, NUMBER, Side.CLIENT)` with a free number.
 
 **Client code in client/.** `ClientProxy` registers the client pipelines and renderers; common code reaches the client only
 through `core/ClientSide` (`Ticks.playerTick` -> `Dre.client.playerTick` -> `ClientProxy` -> `ClientTicks.playerTick`).

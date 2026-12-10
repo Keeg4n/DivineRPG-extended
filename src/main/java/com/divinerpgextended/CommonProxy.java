@@ -23,7 +23,6 @@ import com.divinerpgextended.compat.HatsCompat;
 import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.EventHub;
-import com.divinerpgextended.core.Net;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.gear.ArmorSets;
@@ -49,6 +48,7 @@ import com.divinerpgextended.rules.PlayerActions;
 import com.divinerpgextended.rules.PlayerSessions;
 import com.divinerpgextended.rules.Ticks;
 import com.divinerpgextended.rules.WorldRules;
+import com.divinerpgextended.setup.Messages;
 import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.vethea.DreamPie;
@@ -87,7 +87,7 @@ public class CommonProxy {
         ModItems.register();
         ModBlocks.register();
         ColdHandler.init();
-        Net.register(); // all network messages
+        Messages.register(); // all network messages
     }
 
     public void init(FMLInitializationEvent event) {
