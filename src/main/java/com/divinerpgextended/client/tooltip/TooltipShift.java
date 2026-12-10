@@ -32,7 +32,7 @@ public class TooltipShift {
     /** The vanilla part of the tooltip - before all the other steps and other mods (HIGHEST). */
     public static void first(ItemTooltipEvent e) {
         seen = e;
-        base = new ArrayList<String>(e.toolTip);
+        base = new ArrayList<>(e.toolTip);
     }
 
     /** The item's own lines asked for one tooltip event (failed - addInformation threw; lines holds what it wrote before that). */
@@ -83,12 +83,12 @@ public class TooltipShift {
         if (e.itemStack == null || e.toolTip.size() < 2 || GuiScreen.isShiftKeyDown()) return;
         Item item = e.itemStack.getItem();
         boolean own = divine(item);
-        Map<String, Integer> hide = new HashMap<String, Integer>();
+        Map<String, Integer> hide = new HashMap<>();
         if (own) { // lines of the item itself
             for (Object o : info(e).lines) bump(hide, String.valueOf(o), 1);
         }
         if (seen == e) { // appended by events (without vanilla lines)
-            Map<String, Integer> was = new HashMap<String, Integer>();
+            Map<String, Integer> was = new HashMap<>();
             for (String l : base) bump(was, l, 1);
             for (String l : e.toolTip) {
                 Integer n = was.get(l);
@@ -97,7 +97,7 @@ public class TooltipShift {
             }
         }
         boolean hidden = false;
-        List<String> out = new ArrayList<String>(), origin = new ArrayList<String>();
+        List<String> out = new ArrayList<>(), origin = new ArrayList<>();
         String vethean = StatCollector.translateToLocal("tooltip.vethean");
         for (int i = 0; i < e.toolTip.size(); i++) {
             String l = e.toolTip.get(i);

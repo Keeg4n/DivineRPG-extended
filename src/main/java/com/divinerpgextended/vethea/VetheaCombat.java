@@ -55,7 +55,7 @@ public class VetheaCombat {
     public static synchronized EnumSet<WeaponKind> weakness(Entity e) {
         if (e instanceof EntitySleepwalker) return ((EntitySleepwalker) e).weak();
         if (weak == null) {
-            weak = new HashMap<String, EnumSet<WeaponKind>>();
+            weak = new HashMap<>();
             for (String line : Config.vetheaWeakness) {
                 String[] kv = line.split("=");
                 if (kv.length != 2) continue;
@@ -80,7 +80,7 @@ public class VetheaCombat {
         long tick;
     }
 
-    private static final Map<UUID, Rhythm> RHYTHM = new HashMap<UUID, Rhythm>();
+    private static final Map<UUID, Rhythm> RHYTHM = new HashMap<>();
 
     /** Rhythm multiplier for a hit of kind (and remembers the hit). */
     static float rhythm(EntityPlayer p, WeaponKind kind) {

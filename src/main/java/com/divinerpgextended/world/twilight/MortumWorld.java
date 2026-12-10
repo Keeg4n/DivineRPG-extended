@@ -353,7 +353,7 @@ public class MortumWorld {
 
     /** Bridges: a BRIDGE_CELL square, at most one in each. Deck height above the surface - BRIDGE_UP. */
     public static final int BRIDGE_CELL = 112, BRIDGE_UP = 5;
-    private static final java.util.Map<Long, double[]> BRIDGES = new java.util.concurrent.ConcurrentHashMap<Long, double[]>();
+    private static final java.util.Map<Long, double[]> BRIDGES = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * The bridge of square (bx, bz): {x, z, across ux, uz, half-width of water} or empty - no bridge. The place is the very middle of the riverbed
@@ -403,7 +403,7 @@ public class MortumWorld {
         return b;
     }
 
-    private static final java.util.Map<Long, Boolean> OPEN = new java.util.concurrent.ConcurrentHashMap<Long, Boolean>();
+    private static final java.util.Map<Long, Boolean> OPEN = new java.util.concurrent.ConcurrentHashMap<>();
     public static final int OPEN_SKY = 35;
 
     /**

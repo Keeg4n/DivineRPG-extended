@@ -92,7 +92,7 @@ public final class Reliquaries {
 
     /** Reliquary loot: a world item, stones, souls and world dust. */
     public static List<ItemStack> loot(Kind k, Random r) {
-        List<ItemStack> out = new ArrayList<ItemStack>();
+        List<ItemStack> out = new ArrayList<>();
         if (k.arcana()) return out;
         TwilightWorld w = TwilightWorld.byMeta(k.world());
         out.add(relic(w));

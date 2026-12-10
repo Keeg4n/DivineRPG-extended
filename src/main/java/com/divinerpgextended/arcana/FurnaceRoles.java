@@ -167,7 +167,7 @@ public class FurnaceRoles {
         /** [doubling, speed] for reading only: the same as {@link #at}, without building a key string. */
         int[] peek(int x, int y, int z) {
             if (byPos == null) {
-                byPos = new HashMap<Long, int[]>();
+                byPos = new HashMap<>();
                 for (Object k : data.func_150296_c()) {
                     int[] a = data.getIntArray((String) k);
                     if (a.length != 2) continue;
@@ -242,7 +242,7 @@ public class FurnaceRoles {
     // ---------------- Doubling and speed ----------------
 
     /** Snapshot of the furnace from the previous tick: what the input and the output were and how much (the output - after our bonus). */
-    private static final Map<TileEntity, ItemStack> LAST_IN = new WeakHashMap<TileEntity, ItemStack>(), LAST_OUT = new WeakHashMap<TileEntity, ItemStack>();
+    private static final Map<TileEntity, ItemStack> LAST_IN = new WeakHashMap<>(), LAST_OUT = new WeakHashMap<>();
 
     /**
      * The Divine furnaces (TileEntityModFurnace with the Extractor, TileEntityInfiniteFurnace) loaded in each server world: found in a chunk
@@ -251,12 +251,12 @@ public class FurnaceRoles {
      * (broken). Loaded furnaces tick every world tick, so this is the set DivineRPG's furnaces ticked in, without walking the world's
      * whole tile entity list every tick.
      */
-    private static final Map<World, Set<TileEntity>> KNOWN = new WeakHashMap<World, Set<TileEntity>>();
+    private static final Map<World, Set<TileEntity>> KNOWN = new WeakHashMap<>();
     static final int RESCAN = 200;
 
     private static Set<TileEntity> known(World w) {
         Set<TileEntity> s = KNOWN.get(w);
-        if (s == null) KNOWN.put(w, s = new LinkedHashSet<TileEntity>());
+        if (s == null) KNOWN.put(w, s = new LinkedHashSet<>());
         return s;
     }
 
@@ -284,7 +284,7 @@ public class FurnaceRoles {
 
     /** The known set becomes exactly the Divine furnaces among the world's loaded tile entities. */
     private static void rescan(World w) {
-        Set<TileEntity> s = new LinkedHashSet<TileEntity>();
+        Set<TileEntity> s = new LinkedHashSet<>();
         for (Object o : w.loadedTileEntityList) if (isFurnace((TileEntity) o) && !((TileEntity) o).isInvalid()) s.add((TileEntity) o);
         if (s.isEmpty()) KNOWN.remove(w);
         else KNOWN.put(w, s);

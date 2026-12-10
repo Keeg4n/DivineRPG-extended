@@ -29,7 +29,7 @@ import cpw.mods.fml.common.eventhandler.Event;
 public class ArenaCalm {
 
     /** Active arenas: boss -> {dimension, x, y, z, radius, wind (1 - Wind Lord arena)} and when it was marked. */
-    private static final Map<Integer, long[]> ARENAS = new ConcurrentHashMap<Integer, long[]>();
+    private static final Map<Integer, long[]> ARENAS = new ConcurrentHashMap<>();
     /** Margin around the arena where it is quiet too. */
     public static final int MARGIN = 8;
     /** A boss's helper without a minion tag of its own (the archer's runners, the Dramcryx's adds): the calm does not carry it away (boolean). */

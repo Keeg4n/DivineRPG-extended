@@ -148,7 +148,7 @@ public class AnchorSummons {
     /** Ticks between two hits of a summon (the ghost's too). */
     public static final int HIT_EVERY = 15;
     /** The owners' anchor summons and their targets. */
-    static final SummonRoster<EntityLiving> ROSTER = new SummonRoster<EntityLiving>(MEMORY);
+    static final SummonRoster<EntityLiving> ROSTER = new SummonRoster<>(MEMORY);
 
     public static Kind kind(Item i) {
         if (i == null) return null;
@@ -203,7 +203,7 @@ public class AnchorSummons {
     public static EntityLiving summon(EntityPlayer p, Kind k) {
         List<EntityLiving> l = of(p);
         // one owner's summons are of one kind: other kinds and ghosts leave
-        for (EntityLiving o : new ArrayList<EntityLiving>(l)) if (kind(o) != k) {
+        for (EntityLiving o : new ArrayList<>(l)) if (kind(o) != k) {
             dismiss(o);
             l.remove(o);
         }

@@ -39,7 +39,7 @@ public class EntityTrainingDummy extends EntityLiving {
 
     private static final int DW_NAME = 20, DW_LAST = 21, DW_DPS = 22, DW_UUID = 23, DW_ARC = 24, DW_ARC_SPENT = 25;
     /** Damage from the environment and effects: the dummy does not show it. */
-    private static final java.util.Set<String> ENVIRONMENT = new java.util.HashSet<String>(java.util.Arrays.asList("inFire", "onFire", "lava", "cactus",
+    private static final java.util.Set<String> ENVIRONMENT = new java.util.HashSet<>(java.util.Arrays.asList("inFire", "onFire", "lava", "cactus",
         "fall", "drown", "inWall", "starve", "wither", "magic", "anvil", "fallingBlock"));
     /** Window for damage per second. */
     static final int WINDOW = 100;
@@ -51,10 +51,10 @@ public class EntityTrainingDummy extends EntityLiving {
     int arcanaDelay;
     public static final float ARCANA_MAX = 200F, ARCANA_REGEN = 1F;
     private DummyGhost ghost;
-    private final ArrayDeque<long[]> hits = new ArrayDeque<long[]>();
+    private final ArrayDeque<long[]> hits = new ArrayDeque<>();
     private boolean removed, listed;
     /** Pets sent at the dummy, and when their owner last hit. */
-    private final java.util.Set<Integer> pets = new java.util.HashSet<Integer>();
+    private final java.util.Set<Integer> pets = new java.util.HashSet<>();
     private long ownerHit;
 
     public EntityTrainingDummy(World w) {

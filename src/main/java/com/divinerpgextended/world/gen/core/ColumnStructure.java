@@ -84,10 +84,10 @@ public abstract class ColumnStructure {
 
     /** Finish a piece of the structure with center (cx, cz) in the population area [x0, x0 + 16) x [z0, z0 + 16). */
     public void buildSlice(World w, int cx, int cz, int x0, int z0) {
-        Set<Chunk> touched = new HashSet<Chunk>();
-        List<int[]> lights = new ArrayList<int[]>();
+        Set<Chunk> touched = new HashSet<>();
+        List<int[]> lights = new ArrayList<>();
         // what was changed directly in the chunk storage - the client won't find out on its own (the chunk may have already gone to the player): mark for sending
-        List<int[]> changed = new ArrayList<int[]>();
+        List<int[]> changed = new ArrayList<>();
         int[] col = new int[256 * 2];
         for (int x = x0; x < x0 + 16; x++) {
             for (int z = z0; z < z0 + 16; z++) {

@@ -35,10 +35,10 @@ import cpw.mods.fml.common.gameevent.PlayerEvent;
  */
 public class NightmareHands {
 
-    private static final Map<Class<?>, Boolean> USE_FIRST = new HashMap<Class<?>, Boolean>(), ON_ENTITY = new HashMap<Class<?>, Boolean>(),
-        ON_HIT = new HashMap<Class<?>, Boolean>();
+    private static final Map<Class<?>, Boolean> USE_FIRST = new HashMap<>(), ON_ENTITY = new HashMap<>(),
+        ON_HIT = new HashMap<>();
     /** The block the player started breaking (click on a block): a foreign tool can break it, nothing else. */
-    private static final Map<UUID, int[]> DIGGING = new HashMap<UUID, int[]>();
+    private static final Map<UUID, int[]> DIGGING = new HashMap<>();
 
     /** Whether the item (or its ancestors up to Item) overrides a method with one of the names. */
     private static boolean overrides(Item i, Map<Class<?>, Boolean> cache, String... names) {

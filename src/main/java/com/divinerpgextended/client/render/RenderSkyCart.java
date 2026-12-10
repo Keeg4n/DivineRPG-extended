@@ -108,7 +108,7 @@ public class RenderSkyCart extends Render {
      */
     public static class Rider {
 
-        private static final Set<EntityPlayer> pushed = new HashSet<EntityPlayer>();
+        private static final Set<EntityPlayer> pushed = new HashSet<>();
 
         public static void onPre(RenderPlayerEvent.Pre e) {
             EntityPlayer p = e.entityPlayer;
@@ -137,7 +137,7 @@ public class RenderSkyCart extends Render {
             if (pushed.remove(e.entityPlayer)) GL11.glPopMatrix();
         }
 
-        private static final Set<EntityLivingBase> mobs = new HashSet<EntityLivingBase>();
+        private static final Set<EntityLivingBase> mobs = new HashSet<>();
 
         /** Fraction of the frame tick (the mob event does not have it, so it is read from the game timer). */
         private static float partialTicks() {

@@ -75,7 +75,7 @@ public class TwilightTeleporter extends DivineTeleporter {
         int cx0 = (x0 - ISLAND_SEARCH - 2) >> 4, cz0 = (z0 - ISLAND_SEARCH - 2) >> 4;
         boolean[][] ok = readable(x0, z0, cx0, cz0);
         for (int r = 0; r <= ISLAND_SEARCH; r += 4) {
-            java.util.List<int[]> flats = new java.util.ArrayList<int[]>();
+            java.util.List<int[]> flats = new java.util.ArrayList<>();
             for (int dx = -r; dx <= r; dx += 4) for (int dz = -r; dz <= r; dz += 4) {
                 if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue; // only the ring of radius r
                 int x = x0 + dx, z = z0 + dz;

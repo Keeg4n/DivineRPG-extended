@@ -23,11 +23,11 @@ import org.objectweb.asm.tree.MethodNode;
  */
 public class AmmoTransformer implements IClassTransformer, Opcodes {
 
-    private static final Set<String> TARGETS = new HashSet<String>(Arrays.asList("net.minecraft.item.ItemBow"));
-    private static final Set<String> OWNERS = new HashSet<String>(Arrays.asList("yx", "net/minecraft/entity/player/InventoryPlayer"));
-    private static final Set<String> DESCS = new HashSet<String>(Arrays.asList("(Ladb;)Z", "(Lnet/minecraft/item/Item;)Z"));
-    private static final Set<String> HAS = new HashSet<String>(Arrays.asList("b", "func_146028_b", "hasItem"));
-    private static final Set<String> CONSUME = new HashSet<String>(Arrays.asList("a", "func_146026_a", "consumeInventoryItem"));
+    private static final Set<String> TARGETS = new HashSet<>(Arrays.asList("net.minecraft.item.ItemBow"));
+    private static final Set<String> OWNERS = new HashSet<>(Arrays.asList("yx", "net/minecraft/entity/player/InventoryPlayer"));
+    private static final Set<String> DESCS = new HashSet<>(Arrays.asList("(Ladb;)Z", "(Lnet/minecraft/item/Item;)Z"));
+    private static final Set<String> HAS = new HashSet<>(Arrays.asList("b", "func_146028_b", "hasItem"));
+    private static final Set<String> CONSUME = new HashSet<>(Arrays.asList("a", "func_146026_a", "consumeInventoryItem"));
     private static final String HOOKS = "com/divinerpgextended/asm/hooks/AmmoHooks",
         DESC = "(Lnet/minecraft/entity/player/InventoryPlayer;Lnet/minecraft/item/Item;)Z";
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");

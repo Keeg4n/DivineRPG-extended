@@ -64,8 +64,8 @@ public final class HevSounds {
 
     static final Logger LOG = LogManager.getLogger("divinerpgextended");
     static final String DOMAIN = "divinerpgextended", PREFIX = "sounds/hev/";
-    static final Map<String, String> PLAYER = new HashMap<String, String>();
-    static final Map<String, String> VOICE = new HashMap<String, String>();
+    static final Map<String, String> PLAYER = new HashMap<>();
+    static final Map<String, String> VOICE = new HashMap<>();
     static {
         PLAYER.put("game.player.hurt", "hev.pain");
         PLAYER.put("game.player.hurt.fall.big", "hev.fallpain");
@@ -249,7 +249,7 @@ public final class HevSounds {
         boolean sprinting, swinging;
         int lastSwing;
         /** Other players nearby: {ran, swung, previous swing step}. */
-        final Map<Integer, int[]> others = new HashMap<Integer, int[]>();
+        final Map<Integer, int[]> others = new HashMap<>();
 
         @SubscribeEvent
         public void onSound(PlaySoundEvent17 e) {
@@ -283,7 +283,7 @@ public final class HevSounds {
                 others.clear();
                 return;
             }
-            java.util.Set<Integer> seen = new HashSet<Integer>();
+            java.util.Set<Integer> seen = new HashSet<>();
             for (Object o : mc.theWorld.playerEntities) {
                 EntityPlayer q = (EntityPlayer) o;
                 if (q == self || q.getDistanceSqToEntity(self) > 32 * 32) continue;

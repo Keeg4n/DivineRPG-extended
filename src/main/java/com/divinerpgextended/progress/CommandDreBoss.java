@@ -50,7 +50,7 @@ public class CommandDreBoss extends CommandBase {
         }
         if (!op.equals("grant") && !op.equals("revoke") || args.length < 2) throw new WrongUsageException(getCommandUsage(sender));
         EntityPlayerMP p = args.length >= 3 ? getPlayer(sender, args[2]) : getCommandSenderAsPlayer(sender);
-        List<Boss> bosses = new ArrayList<Boss>();
+        List<Boss> bosses = new ArrayList<>();
         if (args[1].equalsIgnoreCase("all")) {
             for (Boss b : Boss.values()) bosses.add(b);
         } else {

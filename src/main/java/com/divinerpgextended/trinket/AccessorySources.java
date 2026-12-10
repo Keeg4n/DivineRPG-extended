@@ -48,7 +48,7 @@ public class AccessorySources {
 
     private static final String GOT = "dre_acc_got";
     private static final int COMBINE_SNOWFLAKES = 16;
-    private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>();
+    private static final Map<UUID, long[]> PENDING = new HashMap<>();
 
     private static ItemStack stack(Trinket t) {
         return new ItemStack(ModItems.trinket, 1, t.ordinal());

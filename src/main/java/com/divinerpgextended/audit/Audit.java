@@ -36,7 +36,7 @@ public final class Audit {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended");
     /** Message key (or its beginning, if it ends with a dot) -> action. */
-    private static final Map<String, String> KEYS = new LinkedHashMap<String, String>();
+    private static final Map<String, String> KEYS = new LinkedHashMap<>();
 
     static {
         KEYS.put("dre.jack.done", "Jack order");

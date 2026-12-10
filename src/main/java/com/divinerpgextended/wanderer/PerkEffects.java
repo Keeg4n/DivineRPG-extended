@@ -71,7 +71,7 @@ public class PerkEffects {
     private static final double STANCE_MOVE = 0.25;
     private static final java.util.UUID STANCE_ID = java.util.UUID.fromString("c3a71f52-8d04-4e6b-9a17-2b6f4e90d1a8");
     /** Where the player stopped and for how many ticks they have stood: {x, y, z, ticks}. */
-    private static final java.util.Map<EntityPlayer, double[]> STANCE = new java.util.WeakHashMap<EntityPlayer, double[]>();
+    private static final java.util.Map<EntityPlayer, double[]> STANCE = new java.util.WeakHashMap<>();
 
     /**
      * Melee in divine armor: the set and core hit only what is itself hostile. Undead take more, enemy mobs, bosses and players

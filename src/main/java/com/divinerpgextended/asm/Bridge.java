@@ -59,7 +59,7 @@ public enum Bridge {
     /** Short name for the startup line; what it does, for its log line; the commit of redserver-fixes with the same fix. */
     public final String label, what, fix;
     /** Target classes as each bridge found them (several jars in a test, one game otherwise). */
-    private final Set<String> applied = new TreeSet<String>(), skipped = new TreeSet<String>(), failed = new TreeSet<String>();
+    private final Set<String> applied = new TreeSet<>(), skipped = new TreeSet<>(), failed = new TreeSet<>();
     /** The bridge's transformer: it registers itself when the coremod makes it ({@link BridgeTransformer}). */
     BridgeTransformer transformer;
 
@@ -149,7 +149,7 @@ public enum Bridge {
      * instructions.
      */
     public static String normalize(MethodNode m) {
-        Map<LabelNode, Integer> at = new IdentityHashMap<LabelNode, Integer>();
+        Map<LabelNode, Integer> at = new IdentityHashMap<>();
         int n = 0;
         for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
             if (i.getType() == AbstractInsnNode.LABEL) at.put((LabelNode) i, n);

@@ -93,7 +93,7 @@ public class GuiCorruptAltar extends GuiContainer {
 
     /** Revealed slot enchantments: "Protection IV". */
     private List<String> names(int i) {
-        List<String> out = new ArrayList<String>();
+        List<String> out = new ArrayList<>();
         for (int k = 0; k < container.knownCount[i] && k < ContainerCorruptAltar.SHOWN; k++) {
             int v = container.known[i][k];
             Enchantment e = v < 0 || (v >> 5) >= Enchantment.enchantmentsList.length ? null : Enchantment.enchantmentsList[v >> 5];
@@ -276,7 +276,7 @@ public class GuiCorruptAltar extends GuiContainer {
     @SuppressWarnings("unchecked")
     public void drawScreen(int mx, int my, float partial) {
         super.drawScreen(mx, my, partial);
-        List<String> tip = new ArrayList<String>();
+        List<String> tip = new ArrayList<>();
         boolean book = item() != null && item().getItem() == Items.book;
         for (int i = 0; i < AltarLogic.SLOTS; i++) {
             int lvl = container.levels[i];
@@ -315,7 +315,7 @@ public class GuiCorruptAltar extends GuiContainer {
         if (tip.isEmpty()) return;
         // drawHoveringText does not wrap lines: a long tooltip went off screen
         int room = Math.min(200, Math.max(width - mx, mx) - 24);
-        List<String> lines = new ArrayList<String>();
+        List<String> lines = new ArrayList<>();
         for (String s : tip) lines.addAll(fontRendererObj.listFormattedStringToWidth(s, room));
         drawHoveringText(lines, mx, my, fontRendererObj);
     }

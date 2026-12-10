@@ -67,12 +67,12 @@ public class KingRace {
     private boolean racing;
     /** The race's own shot is being fired (Divine's shot of a racing King is dropped, this one is not). */
     private static boolean ownShot;
-    private final List<double[]> trail = new ArrayList<double[]>(); // x, z, fade tick
-    private final Map<Entity, Long> rammed = new WeakHashMap<Entity, Long>();
-    private final List<Entity> minions = new ArrayList<Entity>();
+    private final List<double[]> trail = new ArrayList<>(); // x, z, fade tick
+    private final Map<Entity, Long> rammed = new WeakHashMap<>();
+    private final List<Entity> minions = new ArrayList<>();
 
     /** Each King's race (weak keys: a King gone from the world takes it along). */
-    private static final Map<EntityKingOfScorchers, KingRace> RACES = new WeakHashMap<EntityKingOfScorchers, KingRace>();
+    private static final Map<EntityKingOfScorchers, KingRace> RACES = new WeakHashMap<>();
 
     public static KingRace of(EntityKingOfScorchers k) {
         KingRace r = RACES.get(k);

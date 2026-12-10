@@ -31,7 +31,7 @@ public class Blizzard extends WorldSavedData {
     private static final int CHECK_EVERY = 10;
     private static final int[][] SIDES = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
     // the server and client of one game are different threads, each has its own memory
-    private static final Map<EntityPlayer, long[]> SERVER_SEEN = new WeakHashMap<EntityPlayer, long[]>(), CLIENT_SEEN = new WeakHashMap<EntityPlayer, long[]>();
+    private static final Map<EntityPlayer, long[]> SERVER_SEEN = new WeakHashMap<>(), CLIENT_SEEN = new WeakHashMap<>();
     private static final String NAME = "divinerpgextended_blizzard";
 
     public int phase = CALM, timer = 12000;
@@ -78,7 +78,7 @@ public class Blizzard extends WorldSavedData {
         int size = WIND_REACH * 2 + 1;
         boolean[] visited = new boolean[size * size * size];
         visited[(WIND_REACH * size + WIND_REACH) * size + WIND_REACH] = true;
-        ArrayDeque<int[]> queue = new ArrayDeque<int[]>();
+        ArrayDeque<int[]> queue = new ArrayDeque<>();
         queue.add(new int[] { x, y, z, 0 });
         while (!queue.isEmpty()) {
             int[] c = queue.poll();

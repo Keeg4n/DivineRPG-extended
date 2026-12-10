@@ -85,7 +85,7 @@ public class Nightmare {
 
     private static Set<Item> vethean;
     /** Which hints the player has already seen during this session. */
-    private static final Map<UUID, Set<String>> HINTS = new HashMap<UUID, Set<String>>();
+    private static final Map<UUID, Set<String>> HINTS = new HashMap<>();
 
     public static boolean inVethea(Entity e) {
         return e != null && Realm.VETHEA.is(e.dimension);
@@ -107,7 +107,7 @@ public class Nightmare {
 
     private static synchronized Set<Item> vethean() {
         if (vethean != null) return vethean;
-        Set<Item> s = new HashSet<Item>();
+        Set<Item> s = new HashSet<>();
         for (Class<?> c : new Class<?>[] { VetheaItems.class, VetheaBlocks.class }) {
             for (Field f : c.getFields()) {
                 if (!Modifier.isStatic(f.getModifiers())) continue;
@@ -162,7 +162,7 @@ public class Nightmare {
     }
 
     /** Tinkers' Construct, Tainted Magic (katana, disassembler), Blood Magic (bound multi-tool). */
-    private static final Set<String> FOREIGN_WEAPONS = new HashSet<String>(java.util.Arrays.asList(
+    private static final Set<String> FOREIGN_WEAPONS = new HashSet<>(java.util.Arrays.asList(
         "tconstruct.library.tools.ToolCore",
         "taintedmagic.common.items.tools.ItemKatana",
         "taintedmagic.common.items.tools.ItemThaumicDisassembler",
@@ -171,7 +171,7 @@ public class Nightmare {
 
     private static Set<Item> foreignWeapons() {
         if (foreignWeapons != null) return foreignWeapons;
-        Set<Item> s = new HashSet<Item>();
+        Set<Item> s = new HashSet<>();
         for (String name : Config.vetheaWeapons) {
             Object o = GameData.getItemRegistry().getObject(name.trim());
             if (o instanceof Item) s.add((Item) o);
@@ -193,7 +193,7 @@ public class Nightmare {
 
     public static void hint(EntityPlayer p, String key) {
         Set<String> seen = HINTS.get(p.getUniqueID());
-        if (seen == null) HINTS.put(p.getUniqueID(), seen = new HashSet<String>());
+        if (seen == null) HINTS.put(p.getUniqueID(), seen = new HashSet<>());
         if (!seen.add(key)) return;
         ChatComponentTranslation c = new ChatComponentTranslation("dre.nightmare." + key);
         c.setChatStyle(new ChatStyle().setColor(EnumChatFormatting.DARK_PURPLE).setItalic(true));

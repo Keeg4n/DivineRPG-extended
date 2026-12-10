@@ -29,7 +29,7 @@ public final class WearData {
 
     /** Faces of one bone: 4 vertices each (x, y, z), a normal and a color (r, g, b 0..1) per face. */
     public static final class Mesh {
-        public final List<float[]> quads = new ArrayList<float[]>();
+        public final List<float[]> quads = new ArrayList<>();
 
         /** [x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 nx ny nz r g b] */
         void add(double[][] v, double[] n, float[] col) {
@@ -66,11 +66,11 @@ public final class WearData {
     }
 
     private static Map<String, Map<String, Map<String, Mesh>>> load() {
-        Map<String, Map<String, Map<String, Mesh>>> out = new LinkedHashMap<String, Map<String, Map<String, Mesh>>>();
+        Map<String, Map<String, Map<String, Mesh>>> out = new LinkedHashMap<>();
         InputStream in = WearData.class.getResourceAsStream(FILE);
         if (in == null) return out;
-        Map<String, int[]> sprites = new HashMap<String, int[]>();
-        List<String[]> rows = new ArrayList<String[]>();
+        Map<String, int[]> sprites = new HashMap<>();
+        List<String[]> rows = new ArrayList<>();
         try {
             BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
             for (String line; (line = r.readLine()) != null;) {
@@ -90,10 +90,10 @@ public final class WearData {
         Map<String, Mesh> prof = null;
         for (String[] f : rows) {
             if ("a".equals(f[0])) {
-                acc = new LinkedHashMap<String, Map<String, Mesh>>();
+                acc = new LinkedHashMap<>();
                 out.put(f[1], acc);
             } else if ("p".equals(f[0])) {
-                prof = new HashMap<String, Mesh>();
+                prof = new HashMap<>();
                 acc.put(f[1], prof);
             } else {
                 Mesh m = prof.get(f[1]);

@@ -17,7 +17,7 @@ public class RecipeTwilightSpirit implements IRecipe {
 
     @Override
     public boolean matches(InventoryCrafting inv, World w) {
-        Set<Integer> kinds = new HashSet<Integer>();
+        Set<Integer> kinds = new HashSet<>();
         int n = 0;
         for (int i = 0; i < inv.getSizeInventory(); i++) {
             ItemStack s = inv.getStackInSlot(i);

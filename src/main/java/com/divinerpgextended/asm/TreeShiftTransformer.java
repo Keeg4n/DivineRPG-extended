@@ -61,7 +61,7 @@ public class TreeShiftTransformer extends BridgeTransformer {
      * the store. Empty in a DivineRPG with the fix. Also the test's check that the fix is there.
      */
     static List<VarInsnNode> unshifted(MethodNode m) {
-        List<VarInsnNode> out = new ArrayList<VarInsnNode>();
+        List<VarInsnNode> out = new ArrayList<>();
         for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
             if (i.getOpcode() != INVOKEVIRTUAL) continue;
             MethodInsnNode c = (MethodInsnNode) i;

@@ -261,7 +261,7 @@ public final class DreEnchants {
         double r = sweepRadius, yaw = Math.toRadians(p.rotationYaw), lx = -Math.sin(yaw), lz = Math.cos(yaw), cosHalf = Math.cos(Math.toRadians(Math.min(360F, sweepArc) / 2));
         @SuppressWarnings("unchecked")
         List<EntityLivingBase> near = c.worldObj.getEntitiesWithinAABB(EntityLivingBase.class, c.boundingBox.expand(r, 1.5, r));
-        List<EntityLivingBase> picked = new ArrayList<EntityLivingBase>();
+        List<EntityLivingBase> picked = new ArrayList<>();
         for (EntityLivingBase o : near) {
             if (o == c || o == p || o instanceof EntityPlayer || o instanceof EntityTrainingDummy || !o.isEntityAlive() || o.getDistanceToEntity(c) > r) continue;
             double dx = o.posX - p.posX, dz = o.posZ - p.posZ, d = Math.sqrt(dx * dx + dz * dz);
@@ -288,7 +288,7 @@ public final class DreEnchants {
 
     // ---------------- when the player was hurt (Crown, Spite) ----------------
 
-    private static final Map<UUID, Long> HURT = new HashMap<UUID, Long>();
+    private static final Map<UUID, Long> HURT = new HashMap<>();
 
     /** Ticks since the player last took damage (very many - never in this session). */
     public static long sinceHurt(EntityPlayer p) {

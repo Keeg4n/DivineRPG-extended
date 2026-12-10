@@ -72,7 +72,7 @@ public class DebugEvents {
         final DamageSource src;
         final String weapon;
         final List<EntityPlayerMP> watchers;
-        final List<String> notes = new ArrayList<String>();
+        final List<String> notes = new ArrayList<>();
         float raw, after = -1, before, hurtStart = -1;
 
         Hit(EntityLivingBase victim, DamageSource src, float raw, List<EntityPlayerMP> watchers) {
@@ -87,17 +87,17 @@ public class DebugEvents {
     }
 
     private static final String IFRAMES = "invulnerability after the previous hit";
-    private static final ArrayDeque<Hit> STACK = new ArrayDeque<Hit>();
-    private static final List<Hit> PENDING = new ArrayList<Hit>();
-    private static final Map<UUID, Map<Integer, int[]>> EFFECTS = new HashMap<UUID, Map<Integer, int[]>>();
-    private static final Map<UUID, float[]> HEALS = new HashMap<UUID, float[]>();
-    private static final Map<UUID, String> CONTAINER = new HashMap<UUID, String>();
+    private static final ArrayDeque<Hit> STACK = new ArrayDeque<>();
+    private static final List<Hit> PENDING = new ArrayList<>();
+    private static final Map<UUID, Map<Integer, int[]>> EFFECTS = new HashMap<>();
+    private static final Map<UUID, float[]> HEALS = new HashMap<>();
+    private static final Map<UUID, String> CONTAINER = new HashMap<>();
 
     // ---------------- Who is watching ----------------
 
     @SuppressWarnings("unchecked")
     static List<EntityPlayerMP> debugPlayers() {
-        List<EntityPlayerMP> out = new ArrayList<EntityPlayerMP>();
+        List<EntityPlayerMP> out = new ArrayList<>();
         MinecraftServer s = MinecraftServer.getServer();
         if (s == null) return out;
         for (EntityPlayerMP p : (List<EntityPlayerMP>) s.getConfigurationManager().playerEntityList) {
@@ -111,7 +111,7 @@ public class DebugEvents {
     }
 
     private static List<EntityPlayerMP> watchers(EntityLivingBase victim, Entity attacker) {
-        List<EntityPlayerMP> out = new ArrayList<EntityPlayerMP>();
+        List<EntityPlayerMP> out = new ArrayList<>();
         for (EntityPlayerMP p : debugPlayers()) {
             Debug.Flags f = Debug.ON.get(p.getUniqueID());
             boolean mine = victim == p || attacker == p || owner(attacker) == p || owner(victim) == p;
@@ -331,7 +331,7 @@ public class DebugEvents {
     @SuppressWarnings("unchecked")
     private static void effects(EntityPlayerMP p, Debug.Flags fl) {
         Map<Integer, int[]> was = EFFECTS.get(p.getUniqueID());
-        Map<Integer, int[]> now = new HashMap<Integer, int[]>();
+        Map<Integer, int[]> now = new HashMap<>();
         for (PotionEffect pe : (Collection<PotionEffect>) p.getActivePotionEffects()) {
             now.put(pe.getPotionID(), new int[] { pe.getAmplifier(), pe.getDuration() });
         }

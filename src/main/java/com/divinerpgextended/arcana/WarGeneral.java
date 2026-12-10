@@ -228,7 +228,7 @@ public class WarGeneral {
 
     /** New order: from the open ones, more often the latest by progress (so that it calls further on, not back). */
     private static Order pick(EntityPlayer p) {
-        List<Order> open = new ArrayList<Order>();
+        List<Order> open = new ArrayList<>();
         for (Order o : Order.values()) if (o.open(p)) open.add(o);
         if (open.isEmpty()) return null;
         int total = 0;

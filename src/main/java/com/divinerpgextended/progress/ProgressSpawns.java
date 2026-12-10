@@ -95,7 +95,7 @@ import cpw.mods.fml.common.eventhandler.Event;
  */
 public class ProgressSpawns {
 
-    private static final Map<Class<?>, Integer> TIER = new HashMap<Class<?>, Integer>();
+    private static final Map<Class<?>, Integer> TIER = new HashMap<>();
 
     static {
         // rank 1: Carcinus defeated
@@ -181,7 +181,7 @@ public class ProgressSpawns {
         if (top == 0) return list;
         int allowed = allowedRank(w, x >> 4, z >> 4);
         if (top <= allowed) return list;
-        List<BiomeGenBase.SpawnListEntry> out = new ArrayList<BiomeGenBase.SpawnListEntry>(list.size());
+        List<BiomeGenBase.SpawnListEntry> out = new ArrayList<>(list.size());
         for (BiomeGenBase.SpawnListEntry e : list) if (tierOf(e.entityClass) <= allowed) out.add(e);
         return out;
     }

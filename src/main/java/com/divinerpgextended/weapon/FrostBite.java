@@ -59,9 +59,9 @@ public class FrostBite {
 
     private static synchronized void lists() {
         if (melee != null) return;
-        melee = new HashSet<Item>(Arrays.asList(IceikaItems.icicleBane, IceikaItems.icineSword, IceikaItems.enderice, IceikaItems.snowSlash,
+        melee = new HashSet<>(Arrays.asList(IceikaItems.icicleBane, IceikaItems.icineSword, IceikaItems.enderice, IceikaItems.snowSlash,
             IceikaItems.glacierSword, IceikaItems.frostkingSword, IceikaItems.frozenMaul, IceikaItems.frossivence, VanillaItemsWeapons.frostSword));
-        ranged = new HashSet<Item>(Arrays.asList(IceikaItems.icicleBow, IceikaItems.snowstormBow, IceikaItems.frostclawCannon, IceikaItems.fractiteCannon,
+        ranged = new HashSet<>(Arrays.asList(IceikaItems.icicleBow, IceikaItems.snowstormBow, IceikaItems.frostclawCannon, IceikaItems.fractiteCannon,
             IceikaItems.snowflakeShuriken, VanillaItemsWeapons.frostCannon));
     }
 
@@ -186,7 +186,7 @@ public class FrostBite {
     // ---------------- client: ice boulder ----------------
 
     /** Frozen on the client: entity id -> when it thaws (ms). Drawn by client.render.FrostRender. */
-    public static final Map<Integer, Long> CLIENT = new ConcurrentHashMap<Integer, Long>();
+    public static final Map<Integer, Long> CLIENT = new ConcurrentHashMap<>();
 
     public static class Fx implements IMessage {
 

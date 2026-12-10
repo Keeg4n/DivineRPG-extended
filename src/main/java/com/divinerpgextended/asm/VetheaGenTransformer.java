@@ -79,7 +79,7 @@ public class VetheaGenTransformer extends BridgeTransformer {
 
     /** The World block calls of a method the bridge sends to the hooks: none left in a DivineRPG with the fix (the test checks that). */
     static List<MethodInsnNode> worldCalls(MethodNode m) {
-        List<MethodInsnNode> out = new ArrayList<MethodInsnNode>();
+        List<MethodInsnNode> out = new ArrayList<>();
         for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
             if (i.getOpcode() != INVOKEVIRTUAL) continue;
             MethodInsnNode c = (MethodInsnNode) i;

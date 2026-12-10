@@ -32,7 +32,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemNightmareDrill extends ItemPickaxe {
 
     public static final ToolMaterial MATERIAL = EnumHelper.addToolMaterial("DRE_NIGHTMARE", 10, 0, 24.0F, 8.0F, 22);
-    private static final Set<String> CLASSES = new HashSet<String>();
+    private static final Set<String> CLASSES = new HashSet<>();
     static {
         CLASSES.add("pickaxe");
         CLASSES.add("shovel");

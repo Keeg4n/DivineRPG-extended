@@ -71,7 +71,7 @@ public class ItemArcanePick extends ItemPickaxe {
     }
 
     public static synchronized java.util.Set<Block> spawners() {
-        if (spawners == null) spawners = new java.util.HashSet<Block>(java.util.Arrays.asList(ArcanaBlocks.dungenSpawnerPrisoner, ArcanaBlocks.razorbackSpawner,
+        if (spawners == null) spawners = new java.util.HashSet<>(java.util.Arrays.asList(ArcanaBlocks.dungenSpawnerPrisoner, ArcanaBlocks.razorbackSpawner,
             ArcanaBlocks.deathHoundSpawner, ArcanaBlocks.deathcryxSpawner, ArcanaBlocks.livingStatueSpawner, ArcanaBlocks.roamerSpawner));
         return spawners;
     }
@@ -84,7 +84,7 @@ public class ItemArcanePick extends ItemPickaxe {
      */
     public static synchronized java.util.Set<Block> locked() {
         if (locked != null) return locked;
-        java.util.Set<Block> s = new java.util.HashSet<Block>(spawners());
+        java.util.Set<Block> s = new java.util.HashSet<>(spawners());
         s.addAll(java.util.Arrays.asList(ArcanaBlocks.arcaniumMetal, ArcanaBlocks.arcaniumPower, ArcanaBlocks.dungenLamp, ArcanaBlocks.heatTrap,
             ArcanaBlocks.heatTrapOn, ArcanaBlocks.soulStone, ArcanaBlocks.soulSludge, ArcanaBlocks.degradedBrick, ArcanaBlocks.darkDegradedBrick,
             ArcanaBlocks.ancientBrick, ArcanaBlocks.ancientStone, ArcanaBlocks.lightDegradedBrick, ArcanaBlocks.ancientTile, ArcanaBlocks.starBridge,

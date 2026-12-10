@@ -23,7 +23,7 @@ public final class Voxels {
     /** How far around a decoration column the air envelope reaches, and how high above its top. */
     public static final int ENV_R = 6, ENV_H = 3;
 
-    private final Map<Long, TreeMap<Integer, Integer>> cols = new HashMap<Long, TreeMap<Integer, Integer>>();
+    private final Map<Long, TreeMap<Integer, Integer>> cols = new HashMap<>();
     private Map<Long, Integer> env;
     private int radius;
     /** Meta of a code when it is laid into the column (each structure has its own codes). */
@@ -46,7 +46,7 @@ public final class Voxels {
     public void put(int x, int y, int z, int code) {
         Long k = key(x, z);
         TreeMap<Integer, Integer> m = cols.get(k);
-        if (m == null) cols.put(k, m = new TreeMap<Integer, Integer>());
+        if (m == null) cols.put(k, m = new TreeMap<>());
         m.put(y, code);
         radius = Math.max(radius, Math.max(Math.abs(x), Math.abs(z)));
         env = null;
@@ -79,7 +79,7 @@ public final class Voxels {
     public int envelope(int dx, int dz) {
         Map<Long, Integer> e = env;
         if (e == null) {
-            e = new HashMap<Long, Integer>();
+            e = new HashMap<>();
             for (Map.Entry<Long, TreeMap<Integer, Integer>> c : cols.entrySet()) {
                 int x = (int) (c.getKey() >> 32), z = (int) (long) c.getKey();
                 int t = Integer.MIN_VALUE;

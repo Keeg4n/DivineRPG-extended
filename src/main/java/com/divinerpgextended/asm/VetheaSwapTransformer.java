@@ -58,7 +58,7 @@ public class VetheaSwapTransformer extends BridgeTransformer {
 
     /** The inventory calls of the swap in a method: writeToNBT, clearInventory, readFromNBT. */
     static List<MethodInsnNode> swapCalls(MethodNode m) {
-        List<MethodInsnNode> out = new ArrayList<MethodInsnNode>();
+        List<MethodInsnNode> out = new ArrayList<>();
         for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
             if (i.getOpcode() != INVOKEVIRTUAL) continue;
             MethodInsnNode c = (MethodInsnNode) i;

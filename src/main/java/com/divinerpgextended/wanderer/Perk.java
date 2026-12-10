@@ -109,7 +109,7 @@ public enum Perk {
         return null;
     }
 
-    private static final java.util.Map<String, Perk> BY_NAME = new java.util.HashMap<String, Perk>();
+    private static final java.util.Map<String, Perk> BY_NAME = new java.util.HashMap<>();
 
     static {
         for (Perk p : values()) BY_NAME.put(p.name(), p);

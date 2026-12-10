@@ -48,9 +48,9 @@ import io.netty.channel.ChannelPromise;
 public class DebugWatch {
 
     /** The player's live entity (a new one after death) - for writing from the network thread. */
-    private static final Map<UUID, EntityPlayerMP> LIVE = new ConcurrentHashMap<UUID, EntityPlayerMP>();
-    private static final Map<UUID, Map<String, Integer>> INV = new HashMap<UUID, Map<String, Integer>>();
-    private static final Map<UUID, List<String>> ACC = new HashMap<UUID, List<String>>();
+    private static final Map<UUID, EntityPlayerMP> LIVE = new ConcurrentHashMap<>();
+    private static final Map<UUID, Map<String, Integer>> INV = new HashMap<>();
+    private static final Map<UUID, List<String>> ACC = new HashMap<>();
     private static final Set<UUID> SEEN = Collections.newSetFromMap(new ConcurrentHashMap<UUID, Boolean>());
 
     // ---------------- Outgoing chat ----------------
@@ -127,8 +127,8 @@ public class DebugWatch {
     }
 
     private static Map<String, Integer> count(EntityPlayerMP p) {
-        Map<String, Integer> m = new HashMap<String, Integer>();
-        List<ItemStack> all = new ArrayList<ItemStack>();
+        Map<String, Integer> m = new HashMap<>();
+        List<ItemStack> all = new ArrayList<>();
         Collections.addAll(all, p.inventory.mainInventory);
         Collections.addAll(all, p.inventory.armorInventory);
         all.add(p.inventory.getItemStack()); // on the cursor - otherwise moving items looks like a loss
@@ -146,7 +146,7 @@ public class DebugWatch {
     }
 
     private static List<String> accessories(EntityPlayerMP p) {
-        List<String> l = new ArrayList<String>();
+        List<String> l = new ArrayList<>();
         for (ItemStack armor : p.inventory.armorInventory) {
             for (ItemStack s : Sockets.contents(armor)) l.add(s.getDisplayName() + " (" + armor.getDisplayName() + ")");
         }
@@ -172,7 +172,7 @@ public class DebugWatch {
     private static void inventory(EntityPlayerMP p) {
         Map<String, Integer> now = count(p), was = INV.put(p.getUniqueID(), now);
         if (was == null) return;
-        Map<String, Integer> diff = new LinkedHashMap<String, Integer>();
+        Map<String, Integer> diff = new LinkedHashMap<>();
         for (Map.Entry<String, Integer> en : now.entrySet()) {
             Integer o = was.get(en.getKey());
             int d = en.getValue() - (o == null ? 0 : o);
@@ -190,7 +190,7 @@ public class DebugWatch {
     private static void accessories(EntityPlayerMP p, Debug.Flags f) {
         List<String> now = accessories(p), was = ACC.put(p.getUniqueID(), now);
         if (was == null || was.equals(now)) return;
-        List<String> on = new ArrayList<String>(now), off = new ArrayList<String>(was);
+        List<String> on = new ArrayList<>(now), off = new ArrayList<>(was);
         on.removeAll(was);
         off.removeAll(now);
         String t = "[accessories] " + (on.isEmpty() ? "" : "worn: " + on + " ") + (off.isEmpty() ? "" : "removed: " + off) + " | Wanderer second sockets "

@@ -46,7 +46,7 @@ public class LheivaTransformer extends BridgeTransformer {
 
     /** The "inventory.hasItem(item)" calls of the method: her belt check. */
     static List<MethodInsnNode> beltChecks(MethodNode m) {
-        List<MethodInsnNode> out = new ArrayList<MethodInsnNode>();
+        List<MethodInsnNode> out = new ArrayList<>();
         for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
             if (i.getOpcode() != INVOKEVIRTUAL) continue;
             MethodInsnNode c = (MethodInsnNode) i;

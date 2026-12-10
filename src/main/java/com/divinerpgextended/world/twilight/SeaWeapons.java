@@ -53,11 +53,11 @@ public class SeaWeapons {
     private static final double SWARM = 4, WATER_RANGE = 1.5;
     private static Set<Item> sea;
     /** The dash waits for the end of the tick: right after damage the game itself knocks the target away. */
-    private static final List<Object[]> PULLS = new ArrayList<Object[]>();
+    private static final List<Object[]> PULLS = new ArrayList<>();
 
     private static Set<Item> sea() {
         if (sea == null) {
-            Set<Item> s = new HashSet<Item>();
+            Set<Item> s = new HashSet<>();
             java.util.Collections.addAll(s, VanillaItemsWeapons.oceanKnife, VanillaItemsWeapons.aquaticMaul, VanillaItemsWeapons.aquaticTrident, VanillaItemsWeapons.aquaticDagger, VanillaItemsWeapons.aquaton,
                 VanillaItemsWeapons.sharkSword, VanillaItemsWeapons.crabclawMaul, VanillaItemsWeapons.dualClaw, VanillaItemsWeapons.aquatoothSword, VanillaItemsWeapons.aquatoothMaul,
                 VanillaItemsWeapons.crabclawCannon, VanillaItemsWeapons.bowheadCannon, VanillaItemsWeapons.crabAnchor, VanillaItemsWeapons.sharkAnchor, VanillaItemsWeapons.bowheadAnchor,

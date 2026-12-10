@@ -29,7 +29,7 @@ public final class DivineSoundCategories implements IResourceManagerReloadListen
     static final Logger LOG = LogManager.getLogger("divinerpgextended");
     static final String DOMAIN = "divinerpg";
     /** Voices of friendly creatures: the bunny, Jack-o-Man and the Livestock Merchant, the Grizzle, Wraith and Golem of Rejuvenation pets. */
-    static final Set<String> FRIENDLY = new HashSet<String>(Arrays.asList("bunny", "bunnyHurt", "jackOMan", "livestockMerchant",
+    static final Set<String> FRIENDLY = new HashSet<>(Arrays.asList("bunny", "bunnyHurt", "jackOMan", "livestockMerchant",
         "livestockMerchantHurt", "grizzle", "grizzleHurt", "wraith", "wraithHurt", "golem"));
 
     public static void register() {

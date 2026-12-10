@@ -111,7 +111,7 @@ public class DebugClient {
      */
     private static final int SAMPLE_MS = 10, LAG_MS = 150;
     private static volatile Thread main;
-    private static final java.util.ArrayDeque<Object[]> SAMPLES = new java.util.ArrayDeque<Object[]>();
+    private static final java.util.ArrayDeque<Object[]> SAMPLES = new java.util.ArrayDeque<>();
 
     static {
         Thread t = new Thread("dre-lag-sampler") {
@@ -138,7 +138,7 @@ public class DebugClient {
 
     /** The most frequent places in the stack over a period: a game/mod method (without java, lwjgl) and the path to it of 4 calls. */
     private static String hotspots(long from, long to) {
-        java.util.Map<String, Integer> top = new java.util.HashMap<String, Integer>();
+        java.util.Map<String, Integer> top = new java.util.HashMap<>();
         int n = 0;
         StackTraceElement[] deep = null;
         long mid = (from + to) / 2;
@@ -162,7 +162,7 @@ public class DebugClient {
                 top.put(k, top.containsKey(k) ? top.get(k) + 1 : 1);
             }
         }
-        java.util.List<java.util.Map.Entry<String, Integer>> l = new java.util.ArrayList<java.util.Map.Entry<String, Integer>>(top.entrySet());
+        java.util.List<java.util.Map.Entry<String, Integer>> l = new java.util.ArrayList<>(top.entrySet());
         java.util.Collections.sort(l, new java.util.Comparator<java.util.Map.Entry<String, Integer>>() {
 
             @Override

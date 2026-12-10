@@ -83,7 +83,7 @@ public class LairDomes implements IWorldGenerator {
 
     /** Glacon dome sites in regions around the point. */
     static List<int[]> glaconCenters(World w, int x, int z) {
-        List<int[]> out = new ArrayList<int[]>();
+        List<int[]> out = new ArrayList<>();
         int g = LairSites.spacing(LairSites.SNOW);
         if (g <= 0) return out;
         int rx = Math.floorDiv(x, g), rz = Math.floorDiv(z, g);
@@ -94,17 +94,17 @@ public class LairDomes implements IWorldGenerator {
         return out;
     }
 
-    private static final Map<World, Boolean> JUNGLES = new WeakHashMap<World, Boolean>();
+    private static final Map<World, Boolean> JUNGLES = new WeakHashMap<>();
     /**
      * Per world: temple grid region -> the city center under its jungle temple, or {@link #NO_CITY}. Pure in the world (seed, biomes, the
      * jungle measure), and asked by every cave spawn check of a monster: the spot, the biome and the gap check are done once per region.
      */
-    private static final Map<World, Map<Long, int[]>> CITIES = new WeakHashMap<World, Map<Long, int[]>>();
+    private static final Map<World, Map<Long, int[]>> CITIES = new WeakHashMap<>();
     private static final int[] NO_CITY = new int[0];
 
     /** City centers under jungle temples in regions of the vanilla grid around the point (shared arrays: not to be changed). */
     static List<int[]> jungleCenters(World w, int x, int z) {
-        List<int[]> out = new ArrayList<int[]>();
+        List<int[]> out = new ArrayList<>();
         int span = ScatterGen.MAX * 16;
         int rx = Math.floorDiv(x, span), rz = Math.floorDiv(z, span);
         for (int i = -1; i <= 1; i++) for (int k = -1; k <= 1; k++) {
@@ -136,7 +136,7 @@ public class LairDomes implements IWorldGenerator {
             && ScatterGen.allowed(w, rx, rz) ? jungleCenter(s[0], s[1]) : NO_CITY;
         synchronized (CITIES) {
             Map<Long, int[]> m = CITIES.get(w);
-            if (m == null) CITIES.put(w, m = new java.util.HashMap<Long, int[]>());
+            if (m == null) CITIES.put(w, m = new java.util.HashMap<>());
             if (m.size() > 20000) m.clear();
             m.put(key, c);
         }

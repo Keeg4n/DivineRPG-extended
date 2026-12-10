@@ -27,15 +27,15 @@ public final class EnderColors {
 
     private static synchronized void init() {
         if (HUES != null) return;
-        HUES = new HashMap<Item, Hue>();
+        HUES = new HashMap<>();
         put(Hue.PURPLE, VanillaItemsArmor.enderHelmet, VanillaItemsArmor.enderBody, VanillaItemsArmor.enderLegs, VanillaItemsArmor.enderBoots);
         put(Hue.YELLOW, VanillaItemsArmor.yellowEnderHelmet, VanillaItemsArmor.yellowEnderBody, VanillaItemsArmor.yellowEnderLegs, VanillaItemsArmor.yellowEnderBoots);
         put(Hue.RED, VanillaItemsArmor.redEnderHelmet, VanillaItemsArmor.redEnderBody, VanillaItemsArmor.redEnderLegs, VanillaItemsArmor.redEnderBoots);
         put(Hue.GREEN, VanillaItemsArmor.greenEnderHelmet, VanillaItemsArmor.greenEnderBody, VanillaItemsArmor.greenEnderLegs, VanillaItemsArmor.greenEnderBoots);
         put(Hue.BLUE, VanillaItemsArmor.blueEnderHelmet, VanillaItemsArmor.blueEnderBody, VanillaItemsArmor.blueEnderLegs, VanillaItemsArmor.blueEnderBoots);
-        GRAY = new java.util.HashSet<Item>(java.util.Arrays.asList(VanillaItemsArmor.grayEnderHelmet, VanillaItemsArmor.grayEnderBody,
+        GRAY = new java.util.HashSet<>(java.util.Arrays.asList(VanillaItemsArmor.grayEnderHelmet, VanillaItemsArmor.grayEnderBody,
             VanillaItemsArmor.grayEnderLegs, VanillaItemsArmor.grayEnderBoots));
-        SWORDS = new java.util.HashSet<Item>(java.util.Arrays.asList(VanillaItemsWeapons.enderSword, VanillaItemsWeapons.blueEnderSword,
+        SWORDS = new java.util.HashSet<>(java.util.Arrays.asList(VanillaItemsWeapons.enderSword, VanillaItemsWeapons.blueEnderSword,
             VanillaItemsWeapons.grayEnderSword, VanillaItemsWeapons.greenEnderSword, VanillaItemsWeapons.redEnderSword, VanillaItemsWeapons.yellowEnderSword,
             VanillaItemsWeapons.enderBow, IceikaItems.enderice)); // both the End bow and the End ice sword
     }

@@ -97,7 +97,7 @@ public class ScatterGen extends MapGenScatteredFeature {
         return new int[] { rx * MAX + r.nextInt(MAX - MIN), rz * MAX + r.nextInt(MAX - MIN) };
     }
 
-    private static final java.util.Map<World, Boolean> JUNGLES = new java.util.WeakHashMap<World, Boolean>();
+    private static final java.util.Map<World, Boolean> JUNGLES = new java.util.WeakHashMap<>();
 
     /** Whether the world has jungles (by setting and measurement at spawn, once per world). */
     public static boolean jungles(World w) {
@@ -130,7 +130,7 @@ public class ScatterGen extends MapGenScatteredFeature {
         return ok;
     }
 
-    private static final java.util.Map<Long, Boolean> ALLOWED = new java.util.HashMap<Long, Boolean>();
+    private static final java.util.Map<Long, Boolean> ALLOWED = new java.util.HashMap<>();
 
     private static boolean allowedNow(World w, int rx, int rz) {
         int gap = Config.lairGap, k = kindAt(w, rx, rz);

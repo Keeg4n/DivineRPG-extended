@@ -150,7 +150,7 @@ public class LunaFight {
     private static void lunarExplosions(EntityLadyLuna l) {
         NBTTagCompound t = l.getEntityData();
         WorldServer ws = (WorldServer) l.worldObj;
-        List<double[]> marks = new ArrayList<double[]>();
+        List<double[]> marks = new ArrayList<>();
         int[] raw = t.getIntArray(MARKS); // x*8, y*8, z*8, explosion tick
         for (int i = 0; i + 3 < raw.length; i += 4) marks.add(new double[] { raw[i] / 8.0, raw[i + 1] / 8.0, raw[i + 2] / 8.0, raw[i + 3] });
         for (Iterator<double[]> it = marks.iterator(); it.hasNext();) {

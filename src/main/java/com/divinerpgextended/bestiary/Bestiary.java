@@ -118,8 +118,8 @@ public final class Bestiary {
     /** Build chapters from spawn lists (once; the same on the server and the client). */
     public static synchronized void build() {
         if (chapters != null) return;
-        Map<String, Chapter> of = new HashMap<String, Chapter>();
-        Map<String, Integer> weight = new HashMap<String, Integer>();
+        Map<String, Chapter> of = new HashMap<>();
+        Map<String, Integer> weight = new HashMap<>();
         for (BiomeGenBase b : BiomeGenBase.getBiomeGenArray()) {
             if (b == null) continue;
             Chapter ch = chapterOfBiome(b);
@@ -141,10 +141,10 @@ public final class Bestiary {
             of.put(n, Chapter.ARCANA);
             weight.put(n, 1);
         }
-        Map<Chapter, List<String>> chs = new EnumMap<Chapter, List<String>>(Chapter.class);
-        for (Chapter c : Chapter.values()) chs.put(c, new ArrayList<String>());
+        Map<Chapter, List<String>> chs = new EnumMap<>(Chapter.class);
+        for (Chapter c : Chapter.values()) chs.put(c, new ArrayList<>());
         for (Map.Entry<String, Chapter> e : of.entrySet()) chs.get(e.getValue()).add(e.getKey());
-        Map<String, Integer> nd = new HashMap<String, Integer>();
+        Map<String, Integer> nd = new HashMap<>();
         for (Chapter c : Chapter.values()) {
             List<String> l = chs.get(c);
             java.util.Collections.sort(l);

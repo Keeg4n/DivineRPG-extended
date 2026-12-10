@@ -32,11 +32,11 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public class RelicEffects {
 
-    private static final List<WeakReference<EntityArrow>> ARROWS = new ArrayList<WeakReference<EntityArrow>>();
+    private static final List<WeakReference<EntityArrow>> ARROWS = new ArrayList<>();
 
     /** Track a storm arrow: stuck in the ground - lightning goes there. */
     public static void track(EntityArrow a) {
-        ARROWS.add(new WeakReference<EntityArrow>(a));
+        ARROWS.add(new WeakReference<>(a));
     }
 
     /** Whether the arrow is stuck: a Divine arrow (the Storm Bow shoots them) keeps its own inGround field, the vanilla one stays false. */

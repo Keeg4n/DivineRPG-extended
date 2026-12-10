@@ -76,7 +76,7 @@ public final class ArmorData {
 
     /** Small perks. Crown properties ({@link Perk#crown}) set before 0.99.114 do not count: their slot is free. */
     public static List<Perk> perks(ItemStack stack) {
-        List<Perk> out = new ArrayList<Perk>();
+        List<Perk> out = new ArrayList<>();
         NBTTagCompound r = root(stack, false);
         if (r == null) return out;
         NBTTagList list = r.getTagList("perks", 8);

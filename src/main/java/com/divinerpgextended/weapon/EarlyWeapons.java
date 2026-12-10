@@ -119,8 +119,8 @@ public class EarlyWeapons {
     /** Target data: until which tick it cannot heal (Poison Saber), when it was healed by a sword. */
     public static final String NO_HEAL = "dreNoHeal", SWORD_HEAL = "dreSwordHeal";
 
-    private static final List<EntityThrowable> STORMS = new ArrayList<EntityThrowable>();
-    private static final List<Cloud> CLOUDS = new ArrayList<Cloud>();
+    private static final List<EntityThrowable> STORMS = new ArrayList<>();
+    private static final List<Cloud> CLOUDS = new ArrayList<>();
 
     static final class Cloud {
 

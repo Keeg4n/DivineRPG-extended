@@ -37,7 +37,7 @@ public class AreaBreakTransformer implements IClassTransformer, Opcodes {
 
     private static final Logger LOG = LogManager.getLogger("divinerpgextended-core");
     private static final String HOOKS = "com/divinerpgextended/asm/hooks/AreaBreakHooks";
-    private static final Set<String> BOUND = new HashSet<String>(Arrays.asList("WayofTime.alchemicalWizardry.common.items.BoundPickaxe",
+    private static final Set<String> BOUND = new HashSet<>(Arrays.asList("WayofTime.alchemicalWizardry.common.items.BoundPickaxe",
         "WayofTime.alchemicalWizardry.common.items.BoundAxe", "WayofTime.alchemicalWizardry.common.items.BoundShovel"));
     private static final String BOTANIA = "vazkii.botania.common.item.equipment.tool.ToolCommons", THAUM = "thaumcraft.common.lib.utils.BlockUtils",
         TREECAP = "bspkrs.treecapitator.Treecapitator";
@@ -132,7 +132,7 @@ public class AreaBreakTransformer implements IClassTransformer, Opcodes {
      */
     private static boolean guardBreak(MethodNode m, MethodInsnNode c) {
         // canMineBlock arguments: world, player, x, y, z - we go backwards until we collect 5 values
-        java.util.LinkedList<AbstractInsnNode> args = new java.util.LinkedList<AbstractInsnNode>();
+        java.util.LinkedList<AbstractInsnNode> args = new java.util.LinkedList<>();
         int need = 5;
         for (AbstractInsnNode p = c.getPrevious(); p != null && need > 0; p = p.getPrevious()) {
             if (p.getOpcode() < 0) continue; // labels, lines, frames

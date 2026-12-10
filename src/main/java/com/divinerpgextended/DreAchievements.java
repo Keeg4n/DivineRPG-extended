@@ -53,7 +53,7 @@ public final class DreAchievements {
         petCarrier, furnaceModule;
     public static Achievement jackTrade, headHunter, allSlots;
 
-    private static final List<Achievement> ALL = new ArrayList<Achievement>();
+    private static final List<Achievement> ALL = new ArrayList<>();
 
     private DreAchievements() {}
 

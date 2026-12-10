@@ -64,7 +64,7 @@ public class WorldGenJungleLair implements IWorldGenerator {
     /** Bounding boxes of jungle temples that the vanilla generator has already planned (another world generator - none, we do not know its temples). */
     @SuppressWarnings("unchecked")
     public static List<StructureBoundingBox> temples(IChunkProvider gen) {
-        List<StructureBoundingBox> out = new ArrayList<StructureBoundingBox>();
+        List<StructureBoundingBox> out = new ArrayList<>();
         MapGenScatteredFeature g = gen instanceof ChunkProviderGenerate ? ((ChunkProviderGenerate) gen).scatteredFeatureGenerator : null;
         if (g == null) return out;
         for (Object o : ((Map<Object, Object>) g.structureMap).values()) {

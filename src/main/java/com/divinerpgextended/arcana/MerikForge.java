@@ -34,7 +34,7 @@ import com.divinerpgextended.realm.Realm;
 public class MerikForge {
 
     private static final int CONFIRM_TICKS = 100;
-    private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>(); // time, slot
+    private static final Map<UUID, long[]> PENDING = new HashMap<>(); // time, slot
 
     /** Sneak + right click on Captain Merik (from DivineMerchants, both sides): false - no sword in hand, ordinary trading. */
     public static boolean talk(EntityPlayer p) {

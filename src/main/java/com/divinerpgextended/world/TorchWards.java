@@ -42,7 +42,7 @@ import cpw.mods.fml.common.eventhandler.Event;
 public class TorchWards {
 
     /** Dimension -> chunk -> torches in it. */
-    private static final Map<Integer, Map<Long, Set<Long>>> TORCHES = new HashMap<Integer, Map<Long, Set<Long>>>();
+    private static final Map<Integer, Map<Long, Set<Long>>> TORCHES = new HashMap<>();
 
     public static boolean isTorch(Block b) {
         return b instanceof BlockModTorch || b instanceof BlockWorldTorch;
@@ -66,7 +66,7 @@ public class TorchWards {
 
     private static Map<Long, Set<Long>> dim(World w) {
         Map<Long, Set<Long>> m = TORCHES.get(w.provider.dimensionId);
-        if (m == null) TORCHES.put(w.provider.dimensionId, m = new HashMap<Long, Set<Long>>());
+        if (m == null) TORCHES.put(w.provider.dimensionId, m = new HashMap<>());
         return m;
     }
 
@@ -82,7 +82,7 @@ public class TorchWards {
         Map<Long, Set<Long>> m = dim(w);
         long k = chunk(x >> 4, z >> 4);
         Set<Long> s = m.get(k);
-        if (s == null) m.put(k, s = new HashSet<Long>());
+        if (s == null) m.put(k, s = new HashSet<>());
         s.add(pos(x, y, z));
     }
 
@@ -126,7 +126,7 @@ public class TorchWards {
     public static boolean works(World w) {
         Set<Integer> h = homes;
         if (h == null) {
-            h = new HashSet<Integer>();
+            h = new HashSet<>();
             for (Object o : Block.blockRegistry) if (o instanceof Block && isTorch((Block) o)) h.add(home((Block) o));
             homes = h;
         }

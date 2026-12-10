@@ -91,7 +91,7 @@ public final class Protection {
         }
     }
 
-    private static final java.util.Map<String, long[]> BUILD = new java.util.HashMap<String, long[]>();
+    private static final java.util.Map<String, long[]> BUILD = new java.util.HashMap<>();
 
     /** {@link #canBuild} remembered for 2 seconds: for checks every tick (a magnet, a pet collecting items). */
     public static boolean canBuildCached(EntityPlayer p, int x, int y, int z) {
@@ -162,7 +162,7 @@ public final class Protection {
     }
 
     /** Trial hits for one attacker - victim pair are remembered for half a second: one hit asks several times, summons ask every tick. */
-    private static final java.util.Map<Long, long[]> HITS = new java.util.HashMap<Long, long[]>();
+    private static final java.util.Map<Long, long[]> HITS = new java.util.HashMap<>();
 
     /**
      * true - the effect from attacker on victim is forbidden by the region (attacker - a player, his pet, summon or projectile, an armor wearer or null).

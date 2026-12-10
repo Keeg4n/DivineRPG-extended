@@ -76,7 +76,7 @@ public class VetheaFloors {
         int over, lastMsg = -1000, lastRift = -1000;
     }
 
-    private static final Map<UUID, State> STATE = new HashMap<UUID, State>();
+    private static final Map<UUID, State> STATE = new HashMap<>();
 
     // ---------------- Geometry ----------------
 
@@ -141,7 +141,7 @@ public class VetheaFloors {
     public static class Rifts extends WorldSavedData {
 
         static final String NAME = "dre_rifts";
-        final Set<String> carved = new HashSet<String>();
+        final Set<String> carved = new HashSet<>();
 
         public Rifts(String name) {
             super(name);

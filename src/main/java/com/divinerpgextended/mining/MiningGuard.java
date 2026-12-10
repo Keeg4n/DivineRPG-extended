@@ -23,7 +23,7 @@ import com.divinerpgextended.world.twilight.TwilightWorld;
  */
 public final class MiningGuard {
 
-    private static final Map<Block, Float> REAL = new IdentityHashMap<Block, Float>();
+    private static final Map<Block, Float> REAL = new IdentityHashMap<>();
     private static final Set<Block> MOVABLE = Collections.newSetFromMap(new IdentityHashMap<Block, Boolean>());
     private static boolean moving;
 

@@ -38,8 +38,8 @@ public enum WeaponOrigin {
 
     private static synchronized void init() {
         if (origins != null) return;
-        origins = new HashMap<Item, WeaponOrigin>();
-        dims = new HashMap<Item, Integer>();
+        origins = new HashMap<>();
+        dims = new HashMap<>();
         scan(VanillaItemsWeapons.class, null);
         scan(IceikaItems.class, ICEIKA);
         scan(ArcanaItems.class, ARCANA);

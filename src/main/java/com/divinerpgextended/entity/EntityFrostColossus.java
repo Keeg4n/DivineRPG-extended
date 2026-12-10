@@ -59,12 +59,12 @@ public class EntityFrostColossus extends EntityDreBoss {
     private int stunLeft, stunImmune, confusedLeft, castType, castLeft;
     private int rageLeft, rageCooldown;
     private EntityLivingBase rageTarget;
-    private final List<Long> infernoHits = new ArrayList<Long>();
+    private final List<Long> infernoHits = new ArrayList<>();
     private boolean winterAnnounced;
 
     /** Ring waves: {x, y, z, radius}. Trails: {x, y, z, dx, dz, traveled}. Icicles: {x, z, ticks, y}. */
-    private final List<double[]> waves = new ArrayList<double[]>(), lines = new ArrayList<double[]>(),
-        icicles = new ArrayList<double[]>();
+    private final List<double[]> waves = new ArrayList<>(), lines = new ArrayList<>(),
+        icicles = new ArrayList<>();
 
     public EntityFrostColossus(World world) {
         super(world);

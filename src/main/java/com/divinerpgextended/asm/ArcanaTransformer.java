@@ -78,7 +78,7 @@ public class ArcanaTransformer implements IClassTransformer, Opcodes {
                     continue;
                 }
                 if (!method.equals(m.name)) continue;
-                List<AbstractInsnNode> found = new ArrayList<AbstractInsnNode>();
+                List<AbstractInsnNode> found = new ArrayList<>();
                 for (AbstractInsnNode in = m.instructions.getFirst(); in != null; in = in.getNext())
                     if (in instanceof LdcInsnNode && Float.valueOf(target).equals(((LdcInsnNode) in).cst)) found.add(in);
                 for (AbstractInsnNode in : found) {

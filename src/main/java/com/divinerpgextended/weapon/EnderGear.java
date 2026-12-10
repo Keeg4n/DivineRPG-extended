@@ -42,7 +42,7 @@ public class EnderGear {
 
     public static final String ARROW = "dreEnderArrow", PIN = "dreNoTeleport";
     public static final int PIN_TICKS = 60;
-    private static final List<EntityArrow> ARROWS = new ArrayList<EntityArrow>();
+    private static final List<EntityArrow> ARROWS = new ArrayList<>();
 
     public static boolean enderSword(ItemStack s) {
         if (s == null) return false;

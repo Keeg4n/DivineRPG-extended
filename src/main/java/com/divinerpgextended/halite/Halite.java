@@ -112,7 +112,7 @@ public final class Halite {
 
     /** One player's share from a boss: shards (if Mortum), trophy, spark - marked with their name. */
     public static java.util.List<ItemStack> share(EntityPlayer p, Boss b, java.util.Random r) {
-        java.util.List<ItemStack> l = new java.util.ArrayList<ItemStack>();
+        java.util.List<ItemStack> l = new java.util.ArrayList<>();
         Trophy t = b.trophy;
         if (t != null) {
             l.add(own(part(Part.SHARD, SHARDS_MIN + r.nextInt(SHARDS_MAX - SHARDS_MIN + 1)), p));

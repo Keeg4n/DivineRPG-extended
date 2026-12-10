@@ -31,7 +31,7 @@ import com.mojang.authlib.GameProfile;
 public class RenderTrainingDummy extends RenderBiped {
 
     /** An invisible player double for each dummy: not in the world, only for rendering. */
-    private final Map<EntityTrainingDummy, EntityOtherPlayerMP> twins = new WeakHashMap<EntityTrainingDummy, EntityOtherPlayerMP>();
+    private final Map<EntityTrainingDummy, EntityOtherPlayerMP> twins = new WeakHashMap<>();
     private boolean broken;
 
     public RenderTrainingDummy() {

@@ -144,12 +144,12 @@ public class AyeracoHorde {
         long nextDive, nextPurple, nextAdd;
         boolean seen;
         final Set<Hue> fallen = EnumSet.noneOf(Hue.class);
-        final List<EntityLiving> alive = new ArrayList<EntityLiving>();
+        final List<EntityLiving> alive = new ArrayList<>();
         long aliveAt = -1;
-        final List<Mortar> mortars = new ArrayList<Mortar>();
+        final List<Mortar> mortars = new ArrayList<>();
         /** Burning ground: {x, y, z, until which tick}; who set it on fire - in fireOwners. */
-        final List<double[]> fires = new ArrayList<double[]>();
-        final List<EntityLiving> fireOwners = new ArrayList<EntityLiving>();
+        final List<double[]> fires = new ArrayList<>();
+        final List<EntityLiving> fireOwners = new ArrayList<>();
 
         Pack(int x, int y, int z) {
             this.x = x;
@@ -158,7 +158,7 @@ public class AyeracoHorde {
         }
     }
 
-    static final Map<Long, Pack> PACKS = new HashMap<Long, Pack>();
+    static final Map<Long, Pack> PACKS = new HashMap<>();
 
     static long key(int x, int z) {
         return (long) x << 32 | z & 0xFFFFFFFFL;
@@ -495,7 +495,7 @@ public class AyeracoHorde {
 
     /** Players in the cone: from apex m along direction dir for range, half-angle cone (rad). */
     public static List<EntityPlayer> inCone(World w, Vec3 m, Vec3 dir, double range, double cone) {
-        List<EntityPlayer> out = new ArrayList<EntityPlayer>();
+        List<EntityPlayer> out = new ArrayList<>();
         for (Object o : w.playerEntities) {
             EntityPlayer pl = (EntityPlayer) o;
             if (pl.capabilities.isCreativeMode || !pl.isEntityAlive()) continue;
@@ -664,7 +664,7 @@ public class AyeracoHorde {
             || e.world.provider.dimensionId != WorldGenOuterLairs.dim(WorldGenOuterLairs.AYERACO)) return;
         long now = e.world.getTotalWorldTime();
         if (now % 2 == 0) tickBurn(e.world);
-        for (Pack p : new ArrayList<Pack>(PACKS.values())) {
+        for (Pack p : new ArrayList<>(PACKS.values())) {
             tickFire(e.world, p);
             if (now % 20 != 0) continue;
             List<EntityLiving> all = alive(p, e.world);
@@ -824,7 +824,7 @@ public class AyeracoHorde {
 
     /** Horde reinforcements near this center. */
     static List<EntityLiving> adds(World w, Pack p) {
-        List<EntityLiving> out = new ArrayList<EntityLiving>();
+        List<EntityLiving> out = new ArrayList<>();
         int r = WorldGenOuterLairs.RADIUS[WorldGenOuterLairs.AYERACO] + 24;
         for (Object o : w.getEntitiesWithinAABB(EntityLiving.class,
             AxisAlignedBB.getBoundingBox(p.x - r, p.y - 40, p.z - r, p.x + r, p.y + 60, p.z + r))) {

@@ -18,7 +18,7 @@ import net.minecraftforge.event.world.BlockEvent;
 public class PortalFrames extends WorldSavedData {
 
     public static final String NAME = "divinerpgextended_portal_frames";
-    private final Set<Long> frames = new HashSet<Long>();
+    private final Set<Long> frames = new HashSet<>();
 
     public PortalFrames(String name) {
         super(name);
@@ -53,7 +53,7 @@ public class PortalFrames extends WorldSavedData {
 
     /** Snapshot of frame blocks around before the portal is built. */
     static Set<Long> snapshot(World w, Block frame, int cx, int cz, int r) {
-        Set<Long> s = new HashSet<Long>();
+        Set<Long> s = new HashSet<>();
         for (int x = cx - r; x <= cx + r; x++) for (int z = cz - r; z <= cz + r; z++) for (int y = 1; y < w.getHeight(); y++)
             if (w.getBlock(x, y, z) == frame) s.add(key(x, y, z));
         return s;

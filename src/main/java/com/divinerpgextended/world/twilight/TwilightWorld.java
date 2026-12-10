@@ -240,7 +240,7 @@ public enum TwilightWorld {
     /** World mobs that are not afraid of the sun. */
     @SuppressWarnings("unchecked")
     public Class<? extends EntityLiving>[] surfaceMobs() {
-        java.util.List<Class<? extends EntityLiving>> l = new java.util.ArrayList<Class<? extends EntityLiving>>();
+        java.util.List<Class<? extends EntityLiving>> l = new java.util.ArrayList<>();
         for (Class<? extends EntityLiving> c : mobs()) if (!burnsInSun(c)) l.add(c);
         return l.toArray(new Class[l.size()]);
     }

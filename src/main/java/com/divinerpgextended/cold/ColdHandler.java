@@ -55,7 +55,7 @@ public class ColdHandler {
     private static final int WARM_SECONDS = 60, HEAT_SECONDS = 5;
     public static final DamageSource FROSTBITE = new DamageSource("dre.frostbite").setDamageBypassesArmor();
 
-    private static final Map<Item, Integer> FOOD = new HashMap<Item, Integer>();
+    private static final Map<Item, Integer> FOOD = new HashMap<>();
 
     public static void init() {
         FOOD.put(ItemsFood.tomato, 25);

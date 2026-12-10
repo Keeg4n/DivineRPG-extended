@@ -18,7 +18,7 @@ import com.divinerpgextended.world.ArcanaChests;
  */
 public class RegionTally extends WorldSavedData {
 
-    private final Map<Long, int[]> regions = new HashMap<Long, int[]>();
+    private final Map<Long, int[]> regions = new HashMap<>();
 
     public RegionTally(String name) {
         super(name);

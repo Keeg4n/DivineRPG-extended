@@ -36,7 +36,7 @@ public final class NoteInstruments {
 
     private static Map<Block, String> sounds() {
         if (sounds == null) {
-            Map<Block, String> m = new HashMap<Block, String>();
+            Map<Block, String> m = new HashMap<>();
             put(m, "hypersaw", TwilightBlocks.edenBlock);
             put(m, "guitar", TwilightBlocks.wildwoodBlock);
             put(m, "guitar_mute", TwilightBlocks.wildwoodPlanks);
@@ -76,7 +76,7 @@ public final class NoteInstruments {
     }
 
     /** Note particles to spawn on the client: {x, y, z, note}. Filled on the network thread, emptied on the client tick. */
-    public static final ConcurrentLinkedQueue<int[]> PENDING = new ConcurrentLinkedQueue<int[]>();
+    public static final ConcurrentLinkedQueue<int[]> PENDING = new ConcurrentLinkedQueue<>();
 
     public static class Fx implements IMessage {
 

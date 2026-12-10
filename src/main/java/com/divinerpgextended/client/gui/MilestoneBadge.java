@@ -90,7 +90,7 @@ public class MilestoneBadge extends GuiButton {
      * Glacon's eyes are on the sides of its head, the Watcher's eye is on the side of its box, the Wind Lord and the Twilight Demon
      * show the heads in front of their own.
      */
-    private static final Map<Milestone, Face> FACES = new EnumMap<Milestone, Face>(Milestone.class);
+    private static final Map<Milestone, Face> FACES = new EnumMap<>(Milestone.class);
 
     static {
         FACES.put(Milestone.CARCINUS, new Face(EntityResourceLocation.crab, 64, 32, 8, 1F, 0.85F, 0.8F, p(14, 24, 8, 8, 0, 0)));
@@ -189,7 +189,7 @@ public class MilestoneBadge extends GuiButton {
 
     private static List<String> lines(int mask) {
         Milestone last = Milestone.last(mask), next = Milestone.next(mask);
-        List<String> l = new ArrayList<String>();
+        List<String> l = new ArrayList<>();
         l.add(EnumChatFormatting.YELLOW
             + StatCollector.translateToLocalFormatted("dre.milestone.title", last == null ? 0 : last.ordinal() + 1, Milestone.values().length));
         if (last == null) {

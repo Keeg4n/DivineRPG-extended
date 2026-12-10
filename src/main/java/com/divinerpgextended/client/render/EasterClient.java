@@ -239,7 +239,7 @@ public final class EasterClient {
     static class RocketRenderer extends Render {
 
         final Render prev;
-        final Map<Entity, Boolean> rocket = new WeakHashMap<Entity, Boolean>();
+        final Map<Entity, Boolean> rocket = new WeakHashMap<>();
 
         RocketRenderer(Render prev) {
             this.prev = prev;

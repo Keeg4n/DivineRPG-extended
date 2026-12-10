@@ -182,7 +182,7 @@ public final class AnvilLogic {
     static Plan plan(IInventory inv, EntityPlayer player) {
         Plan pl = new Plan();
         List<ItemStack>[] planned = new List[4];
-        for (int a = 0; a < 4; a++) planned[a] = new java.util.ArrayList<ItemStack>();
+        for (int a = 0; a < 4; a++) planned[a] = new java.util.ArrayList<>();
         for (int d = 0; d < 4; d++) {
             ItemStack acc = inv.getStackInSlot(DONOR + d);
             if (acc == null) continue;

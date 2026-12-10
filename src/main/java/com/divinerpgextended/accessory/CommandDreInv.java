@@ -37,7 +37,7 @@ import com.mojang.authlib.GameProfile;
  */
 public class CommandDreInv extends CommandBase {
 
-    private static final Map<UUID, Accessories> PENDING = new HashMap<UUID, Accessories>();
+    private static final Map<UUID, Accessories> PENDING = new HashMap<>();
 
     /** What to open for the admin (taken when the window is created). */
     public static Accessories takePending(EntityPlayer p) {

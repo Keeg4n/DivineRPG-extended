@@ -13,7 +13,7 @@ import net.minecraft.world.World;
  */
 public class EntitySafeLightning extends EntityLightningBolt {
 
-    private static final ThreadLocal<boolean[]> BEFORE = new ThreadLocal<boolean[]>();
+    private static final ThreadLocal<boolean[]> BEFORE = new ThreadLocal<>();
 
     /** The player who summoned the lightning (null - unknown): it does not hit them, and hits other players only where PvP is allowed. */
     public EntityPlayer caster;

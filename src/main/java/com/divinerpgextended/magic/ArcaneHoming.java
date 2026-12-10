@@ -41,10 +41,10 @@ public class ArcaneHoming {
     public static final double ICE_R = 3.5;
 
     /** {projectile, owner, target, kind}. */
-    private static final List<Object[]> LIVE = new ArrayList<Object[]>();
+    private static final List<Object[]> LIVE = new ArrayList<>();
 
     static void track(EntityThrowable t, EntityPlayer owner, Entity target, int kind) {
-        LIVE.add(new Object[] { new WeakReference<EntityThrowable>(t), owner, target, kind });
+        LIVE.add(new Object[] { new WeakReference<>(t), owner, target, kind });
     }
 
     /** Divine's homing: the target is whoever the player sees, otherwise the nearest enemy. preset - already chosen (an Arcana boss) or null. */

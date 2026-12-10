@@ -97,11 +97,11 @@ public class MortumBosses {
     }
 
     /** Armed runes of each Demon's spell: {x, y, z, explosion tick} (weak keys: a Demon gone from the world takes his runes along). */
-    private static final Map<EntityTwilightDemon, List<double[]>> ARMED_RUNES = new WeakHashMap<EntityTwilightDemon, List<double[]>>();
+    private static final Map<EntityTwilightDemon, List<double[]>> ARMED_RUNES = new WeakHashMap<>();
 
     static List<double[]> armedRunes(EntityTwilightDemon d) {
         List<double[]> l = ARMED_RUNES.get(d);
-        if (l == null) ARMED_RUNES.put(d, l = new ArrayList<double[]>());
+        if (l == null) ARMED_RUNES.put(d, l = new ArrayList<>());
         return l;
     }
 
@@ -480,7 +480,7 @@ public class MortumBosses {
 
     /** The Demon's trophies ({@link #onDrops}): a full victory (phase 3) - a statue and more souls. Halite weapons are taken out by HaliteDrops. */
     public static List<ItemStack> trophies(EntityTwilightDemon d) {
-        List<ItemStack> l = new ArrayList<ItemStack>();
+        List<ItemStack> l = new ArrayList<>();
         if (phase(d) < 2) return l;
         l.add(new ItemStack(TwilightItemsOther.mortumSoul, 16));
         l.add(new ItemStack(Item.getItemFromBlock(VanillaBlocks.twilightDemonStatue)));
@@ -489,7 +489,7 @@ public class MortumBosses {
 
     /** Karot's trophies ({@link #onDrops}): souls by the strongest gear he mirrored, a statue for top gear. */
     public static List<ItemStack> trophies(EntityKarot k) {
-        List<ItemStack> l = new ArrayList<ItemStack>();
+        List<ItemStack> l = new ArrayList<>();
         float power = k.getEntityData().getFloat(MAX_POWER);
         l.add(new ItemStack(TwilightItemsOther.mortumSoul, 4 + (int) (power * 4)));
         if (power >= 1.5F) l.add(new ItemStack(Item.getItemFromBlock(VanillaBlocks.karotStatue)));

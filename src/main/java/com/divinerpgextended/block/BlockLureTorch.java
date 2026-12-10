@@ -173,7 +173,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
         int sx = x + r.nextInt(2 * RADIUS + 1) - RADIUS, sz = z + r.nextInt(2 * RADIUS + 1) - RADIUS;
         if (!w.blockExists(sx, y, sz)) return null; // a spot in an unloaded chunk - skip, we do not load
         BiomeGenBase b = w.getBiomeGenForCoords(sx, sz);
-        List<BiomeGenBase.SpawnListEntry> pool = new ArrayList<BiomeGenBase.SpawnListEntry>();
+        List<BiomeGenBase.SpawnListEntry> pool = new ArrayList<>();
         for (EnumCreatureType t : new EnumCreatureType[] { EnumCreatureType.monster, EnumCreatureType.creature, EnumCreatureType.waterCreature })
             for (Object o : b.getSpawnableList(t)) {
                 BiomeGenBase.SpawnListEntry e = (BiomeGenBase.SpawnListEntry) o;

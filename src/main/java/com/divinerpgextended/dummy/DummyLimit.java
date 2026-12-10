@@ -21,7 +21,7 @@ public class DummyLimit extends WorldSavedData {
     public static final String NAME = "divinerpgextended_dummies";
     public static final int MAX = 3;
 
-    private final Set<UUID> placed = new LinkedHashSet<UUID>();
+    private final Set<UUID> placed = new LinkedHashSet<>();
 
     public DummyLimit(String name) {
         super(name);

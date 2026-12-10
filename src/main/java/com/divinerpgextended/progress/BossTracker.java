@@ -37,9 +37,9 @@ import com.divinerpgextended.trinket.Trinket;
  */
 public class BossTracker {
 
-    private static final Map<EntityLivingBase, Set<UUID>> attackers = new WeakHashMap<EntityLivingBase, Set<UUID>>();
+    private static final Map<EntityLivingBase, Set<UUID>> attackers = new WeakHashMap<>();
     /** Ayeraco: who hit the fallen dragons of the horde - passed on to the living ones, the last one gives the wing to all of them. */
-    private static final Map<EntityLivingBase, Set<UUID>> horde = new WeakHashMap<EntityLivingBase, Set<UUID>>();
+    private static final Map<EntityLivingBase, Set<UUID>> horde = new WeakHashMap<>();
 
     /** Tracked: the recorded bosses, the Ayeraco dragons and the Frost Colossus. */
     static boolean tracked(Entity e) {
@@ -52,7 +52,7 @@ public class BossTracker {
         if (source instanceof EntityPlayer) {
             Set<UUID> set = attackers.get(event.entityLiving);
             if (set == null) {
-                set = new HashSet<UUID>();
+                set = new HashSet<>();
                 attackers.put(event.entityLiving, set);
             }
             set.add(((EntityPlayer) source).getUniqueID());
@@ -65,14 +65,14 @@ public class BossTracker {
         if (!tracked(event.entityLiving)) return;
 
         Set<UUID> ids = attackers.remove(event.entityLiving);
-        if (ids == null) ids = new HashSet<UUID>();
+        if (ids == null) ids = new HashSet<>();
         Entity killer = event.source.getEntity();
         if (killer instanceof EntityPlayer) ids.add(((EntityPlayer) killer).getUniqueID());
         if (boss == Boss.TWINS) { // the brother is still alive - no victory; those who hit this brother are counted together with the last one
             EntityLivingBase brother = MortumArenaBosses.brother(event.entityLiving, 64);
             if (brother != null) {
                 Set<UUID> rest = attackers.get(brother);
-                if (rest == null) attackers.put(brother, rest = new HashSet<UUID>());
+                if (rest == null) attackers.put(brother, rest = new HashSet<>());
                 rest.addAll(ids);
                 return;
             }
@@ -98,12 +98,12 @@ public class BossTracker {
             Trinket t = Trinket.COLOSSUS_PAULDRON;
             if (event.entityLiving instanceof EntityAyeraco) {
                 Set<UUID> all = horde.remove(event.entityLiving);
-                to = all == null ? new HashSet<UUID>() : all;
+                to = all == null ? new HashSet<>() : all;
                 to.addAll(ids);
                 java.util.List<EntityLivingBase> alive = flockAlive(event.entityLiving);
                 for (EntityLivingBase a : alive) {
                     Set<UUID> s = horde.get(a);
-                    if (s == null) horde.put(a, s = new HashSet<UUID>());
+                    if (s == null) horde.put(a, s = new HashSet<>());
                     s.addAll(to);
                 }
                 if (!alive.isEmpty()) return; // the wing - when the last of the five falls
@@ -149,7 +149,7 @@ public class BossTracker {
 
     /** The living dragons of the same Ayeraco horde (within the arena range). */
     static java.util.List<EntityLivingBase> flockAlive(EntityLivingBase dead) {
-        java.util.List<EntityLivingBase> l = new java.util.ArrayList<EntityLivingBase>();
+        java.util.List<EntityLivingBase> l = new java.util.ArrayList<>();
         for (Object o : dead.worldObj.getEntitiesWithinAABB(EntityAyeraco.class, dead.boundingBox.expand(128, 96, 128)))
             if (o != dead && ((EntityLivingBase) o).isEntityAlive()) l.add((EntityLivingBase) o);
         return l;

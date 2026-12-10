@@ -31,9 +31,9 @@ import com.divinerpgextended.world.twilight.TwilightWorld;
  */
 public class DerivedTexturePack implements IResourcePack {
 
-    private final Map<String, byte[]> cache = new HashMap<String, byte[]>();
+    private final Map<String, byte[]> cache = new HashMap<>();
     /** Our own pictures over Divine textures: the crab anchor and the Liopleurodon Anchor are summons, real anchors are drawn for them. */
-    static final Map<String, String> OWN = new HashMap<String, String>();
+    static final Map<String, String> OWN = new HashMap<>();
 
     static {
         OWN.put("divinerpg:textures/items/crabAnchor.png", "/assets/divinerpgextended/textures/items/anchor_crab.png");
@@ -99,7 +99,7 @@ public class DerivedTexturePack implements IResourcePack {
 
     @Override
     public Set<String> getResourceDomains() {
-        Set<String> d = new HashSet<String>();
+        Set<String> d = new HashSet<>();
         for (String k : DerivedTextures.recipes().keySet()) d.add(k.substring(0, k.indexOf(':')));
         d.add(ChestTextures.DOMAIN); // locked chests ({@link ChestTextures})
         d.add("divinerpg"); // our own anchors over Divine

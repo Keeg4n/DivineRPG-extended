@@ -36,7 +36,7 @@ public final class LairSites {
     /** The "ran out of time" answer: the search hit the allotted time, finish counting next tick (what was counted is in the cache). */
     public static final int[] UNFINISHED = new int[0];
     /** Per-world cache: seed + type + region -> site (NONE - the region has no site). */
-    private static final Map<Long, int[]> CACHE = new HashMap<Long, int[]>();
+    private static final Map<Long, int[]> CACHE = new HashMap<>();
 
     private LairSites() {}
 
@@ -56,7 +56,7 @@ public final class LairSites {
     }
 
     /** How far the pass over uncounted regions got: region key -> {point number, point check step}. */
-    private static final Map<Long, int[]> PROGRESS = new HashMap<Long, int[]>();
+    private static final Map<Long, int[]> PROGRESS = new HashMap<>();
 
     /** The same, but no longer than deadline: ran out of time - {@link #UNFINISHED}, the region pass continues from the same point. */
     static int[] site(World w, int type, int rx, int rz, long deadline) {
@@ -88,7 +88,7 @@ public final class LairSites {
     }
 
     /** The region's site before checking neighbors. */
-    private static final Map<Long, int[]> RAW = new HashMap<Long, int[]>();
+    private static final Map<Long, int[]> RAW = new HashMap<>();
 
     private static int[] raw(World w, int type, int rx, int rz, long deadline) {
         if (type == TOMB) return pyramid(w, rx, rz);
@@ -274,7 +274,7 @@ public final class LairSites {
 
     /** Sites within the radius (nearest regions first); farther than skip blocks from the player. */
     public static List<int[]> around(World w, int type, double px, double pz, int radius) {
-        List<int[]> out = new ArrayList<int[]>();
+        List<int[]> out = new ArrayList<>();
         int size = spacing(type);
         if (size <= 0) return out;
         int rx0 = Math.floorDiv((int) px, size), rz0 = Math.floorDiv((int) pz, size), rings = radius / size + 1;

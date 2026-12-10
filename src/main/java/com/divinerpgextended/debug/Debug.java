@@ -40,7 +40,7 @@ public final class Debug {
         public boolean chat = true, file = true, mobs;
     }
 
-    static final Map<UUID, Flags> ON = new ConcurrentHashMap<UUID, Flags>();
+    static final Map<UUID, Flags> ON = new ConcurrentHashMap<>();
     /** Client: the server turned debugging on for this player - record keys and windows. */
     static volatile boolean clientOn;
     private static DebugLog log;

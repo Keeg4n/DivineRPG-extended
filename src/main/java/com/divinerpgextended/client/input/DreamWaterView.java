@@ -84,10 +84,10 @@ public class DreamWaterView {
     /** The eyes were moved by this class. */
     private static boolean moved;
 
-    private static final Set<EntityLivingBase> flipped = new HashSet<EntityLivingBase>();
+    private static final Set<EntityLivingBase> flipped = new HashSet<>();
 
     /** The real head rotations for the duration of drawing: {yawHead, prevYawHead, pitch, prevPitch}. */
-    private static final java.util.Map<EntityLivingBase, float[]> head = new java.util.HashMap<EntityLivingBase, float[]>();
+    private static final java.util.Map<EntityLivingBase, float[]> head = new java.util.HashMap<>();
 
     /**
      * An inverted one (a player and any creature) is drawn upside down: a 180 degree rotation around the look axis through
@@ -102,7 +102,7 @@ public class DreamWaterView {
     }
 
     /** The creature's flip axis for this frame: {x, middle of the height, z, body rotation in radians}. */
-    private static final java.util.Map<EntityLivingBase, double[]> axis = new java.util.HashMap<EntityLivingBase, double[]>();
+    private static final java.util.Map<EntityLivingBase, double[]> axis = new java.util.HashMap<>();
 
     private static void flip(double[] a) {
         GL11.glPushMatrix();
@@ -131,7 +131,7 @@ public class DreamWaterView {
     }
 
     /** The nickname is being drawn: the flip is removed and not yet restored. */
-    private static final Set<EntityLivingBase> unflipped = new HashSet<EntityLivingBase>();
+    private static final Set<EntityLivingBase> unflipped = new HashSet<>();
 
     public static void onNamePost(RenderLivingEvent.Specials.Post e) {
         double[] a = unflipped.remove(e.entity) ? axis.get(e.entity) : null;

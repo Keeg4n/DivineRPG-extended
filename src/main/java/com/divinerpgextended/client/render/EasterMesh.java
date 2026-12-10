@@ -28,7 +28,7 @@ public final class EasterMesh {
 
     final ResourceLocation file;
     /** part -> bone -> group: two lookups with the caller's own strings, no key is built per draw (armor asks up to 7 bones x 3 passes per piece). */
-    final Map<String, Map<String, Group>> groups = new HashMap<String, Map<String, Group>>();
+    final Map<String, Map<String, Group>> groups = new HashMap<>();
     boolean loaded;
 
     /** One "part/bone" group: 23 numbers per quadrilateral and its display lists, one per scale it was drawn with (usually one). */
@@ -59,7 +59,7 @@ public final class EasterMesh {
         }
     }
 
-    private static final List<EasterMesh> LOADED = new ArrayList<EasterMesh>();
+    private static final List<EasterMesh> LOADED = new ArrayList<>();
     private static boolean listening;
 
     /** First load: the reload listener is registered before the mesh is added (registration calls it at once). */
@@ -103,14 +103,14 @@ public final class EasterMesh {
             InputStream in = Minecraft.getMinecraft().getResourceManager().getResource(file).getInputStream();
             BufferedReader r = new BufferedReader(new InputStreamReader(in, "UTF-8"));
             List<Float> cur = null;
-            Map<String, Map<String, List<Float>>> tmp = new HashMap<String, Map<String, List<Float>>>();
+            Map<String, Map<String, List<Float>>> tmp = new HashMap<>();
             for (String line; (line = r.readLine()) != null;) {
                 if (line.startsWith("p ")) {
                     String[] t = line.trim().split("\\s+");
                     Map<String, List<Float>> bones = tmp.get(t[1]);
-                    if (bones == null) tmp.put(t[1], bones = new HashMap<String, List<Float>>());
+                    if (bones == null) tmp.put(t[1], bones = new HashMap<>());
                     cur = bones.get(t[2]);
-                    if (cur == null) bones.put(t[2], cur = new ArrayList<Float>());
+                    if (cur == null) bones.put(t[2], cur = new ArrayList<>());
                 } else if (line.startsWith("q ") && cur != null) {
                     String[] t = line.trim().split("\\s+");
                     for (int i = 1; i < t.length; i++) cur.add(Float.parseFloat(t[i]));
@@ -118,7 +118,7 @@ public final class EasterMesh {
             }
             r.close();
             for (Map.Entry<String, Map<String, List<Float>>> p : tmp.entrySet()) {
-                Map<String, Group> bones = new HashMap<String, Group>();
+                Map<String, Group> bones = new HashMap<>();
                 for (Map.Entry<String, List<Float>> e : p.getValue().entrySet()) {
                     float[] a = new float[e.getValue().size()];
                     for (int i = 0; i < a.length; i++) a[i] = e.getValue().get(i);

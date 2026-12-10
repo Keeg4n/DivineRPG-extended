@@ -21,7 +21,7 @@ public final class Dump {
 
     static final String PROP = System.getProperty("dre.asm.dump");
     static final File DIR = PROP == null ? null : new File("true".equalsIgnoreCase(PROP) ? "asm-dump" : PROP);
-    private static final Map<String, byte[]> BEFORE = new ConcurrentHashMap<String, byte[]>();
+    private static final Map<String, byte[]> BEFORE = new ConcurrentHashMap<>();
 
     private Dump() {}
 

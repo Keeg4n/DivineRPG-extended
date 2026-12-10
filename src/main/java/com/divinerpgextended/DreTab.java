@@ -50,7 +50,7 @@ public final class DreTab extends CreativeTabs {
     }
 
     private static Set<String> set(String... s) {
-        return new HashSet<String>(Arrays.asList(s));
+        return new HashSet<>(Arrays.asList(s));
     }
 
     static final Set<String> GEAR_NAMES = set("icePick", "rimePick", "halitePickaxe", "haliteAxe", "haliteShovel", "haliteMultitool", "arcanePick",
@@ -94,15 +94,15 @@ public final class DreTab extends CreativeTabs {
 
     /** Wanderer armor in the list - set by set at the start (one look: helmet, chestplate, leggings, boots). */
     public static void wandererSetsFirst(java.util.List<ItemStack> list) {
-        java.util.List<java.util.List<ItemStack>> pieces = new java.util.ArrayList<java.util.List<ItemStack>>();
-        java.util.Set<Item> armor = new HashSet<Item>();
+        java.util.List<java.util.List<ItemStack>> pieces = new java.util.ArrayList<>();
+        java.util.Set<Item> armor = new HashSet<>();
         for (Item piece : ModItems.wanderer) {
-            java.util.List<ItemStack> looks = new java.util.ArrayList<ItemStack>();
+            java.util.List<ItemStack> looks = new java.util.ArrayList<>();
             for (ItemStack s : list) if (s != null && s.getItem() == piece) looks.add(s);
             pieces.add(looks);
             armor.add(piece);
         }
-        java.util.List<ItemStack> sets = new java.util.ArrayList<ItemStack>();
+        java.util.List<ItemStack> sets = new java.util.ArrayList<>();
         for (int look = 0;; look++) {
             boolean any = false;
             for (java.util.List<ItemStack> looks : pieces) if (look < looks.size()) {

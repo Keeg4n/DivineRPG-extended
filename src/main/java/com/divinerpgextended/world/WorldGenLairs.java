@@ -66,7 +66,7 @@ public class WorldGenLairs implements IWorldGenerator {
     public static class Pending extends WorldSavedData {
 
         private static final String NAME = "divinerpgextended_crab_pending";
-        final List<int[]> list = new ArrayList<int[]>();
+        final List<int[]> list = new ArrayList<>();
 
         public Pending(String name) {
             super(name);
@@ -167,7 +167,7 @@ public class WorldGenLairs implements IWorldGenerator {
             Pending p = Pending.get(w);
             if (p.list.isEmpty()) return;
             boolean slow = w.getTotalWorldTime() % 100 == 50; // between the tomb's turns (it loads chunks the same way)
-            for (int[] s : new ArrayList<int[]>(p.list)) {
+            for (int[] s : new ArrayList<>(p.list)) {
                 if (!ready(w, s[0], s[1])) {
                     if (!slow) continue;
                     if (w.getClosestPlayer(s[0], 62, s[1], 96) != null) fill(w, s[0], s[1], 12);
@@ -275,7 +275,7 @@ public class WorldGenLairs implements IWorldGenerator {
             double[] p = node[1 + rand.nextInt(N - 2)][rand.nextInt(N)];
             c.blob(p[0], p[1] + 0.5, p[2], 2.8 + rand.nextDouble(), 1.9);
         }
-        List<double[]> pockets = new ArrayList<double[]>();
+        List<double[]> pockets = new ArrayList<>();
         for (int n = 0; n < 14; n++) {
             double[] p = node[rand.nextInt(N - 1)][rand.nextInt(N)];
             double a = rand.nextDouble() * Math.PI * 2, len = 4 + rand.nextInt(4);
@@ -329,7 +329,7 @@ public class WorldGenLairs implements IWorldGenerator {
         }
 
         // Kraken lamps and aqua lamps in the ceiling
-        List<int[]> lamps = new ArrayList<int[]>();
+        List<int[]> lamps = new ArrayList<>();
         for (int[] p : c.path) {
             if (rand.nextInt(6) != 0 || near(lamps, p, 7)) continue;
             int y = p[1];
@@ -340,9 +340,9 @@ public class WorldGenLairs implements IWorldGenerator {
         }
 
         // shark nests under the floor throughout the labyrinth, but not right at the entrance
-        List<int[]> path = new ArrayList<int[]>(c.path);
+        List<int[]> path = new ArrayList<>(c.path);
         Collections.shuffle(path, rand);
-        List<int[]> nests = new ArrayList<int[]>();
+        List<int[]> nests = new ArrayList<>();
         for (int[] p : path) {
             if (nests.size() >= 10) break;
             double sdx = p[0] - start[0], sdz = p[2] - start[2];
@@ -557,15 +557,15 @@ public class WorldGenLairs implements IWorldGenerator {
 
     /** Labyrinth skeleton by "recursive backtracker" on a grid of cols x rows nodes from (si, sj): edges {i1, j1, i2, j2}. */
     static List<int[]> mazeEdges(Random rand, int cols, int rows, int si, int sj) {
-        List<int[]> edges = new ArrayList<int[]>();
+        List<int[]> edges = new ArrayList<>();
         boolean[][] seen = new boolean[cols][rows];
-        List<int[]> stack = new ArrayList<int[]>();
+        List<int[]> stack = new ArrayList<>();
         stack.add(new int[] { si, sj });
         seen[si][sj] = true;
         int[][] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         while (!stack.isEmpty()) {
             int[] c = stack.get(stack.size() - 1);
-            List<int[]> next = new ArrayList<int[]>();
+            List<int[]> next = new ArrayList<>();
             for (int[] d : dirs) {
                 int nx = c[0] + d[0], nz = c[1] + d[1];
                 if (nx >= 0 && nz >= 0 && nx < cols && nz < rows && !seen[nx][nz]) next.add(new int[] { nx, nz });
@@ -587,8 +587,8 @@ public class WorldGenLairs implements IWorldGenerator {
 
         final int bx, by, bz, sx, sy, sz, maxX;
         final boolean[] grid;
-        final List<int[]> cells = new ArrayList<int[]>();
-        final List<int[]> path = new ArrayList<int[]>();
+        final List<int[]> cells = new ArrayList<>();
+        final List<int[]> path = new ArrayList<>();
 
         Carver(int bx, int by, int bz, int sx, int sy, int sz, int maxX) {
             this.bx = bx;

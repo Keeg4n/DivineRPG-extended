@@ -140,7 +140,7 @@ public class ItemLairMap extends Item {
     private static final long BUDGET_NS = 20_000_000L;
 
     /** Unfinished searches: player -> {type, x, z} of the place where the map was unfolded. */
-    private static final java.util.Map<EntityPlayer, double[]> UNFOLDING = new java.util.WeakHashMap<EntityPlayer, double[]>();
+    private static final java.util.Map<EntityPlayer, double[]> UNFOLDING = new java.util.WeakHashMap<>();
 
     private static ItemStack overworld(ItemStack stack, World world, EntityPlayer player, final int t) {
         if (!answer(world, player, t, player.posX, player.posZ, System.nanoTime() + BUDGET_NS)) {
@@ -236,7 +236,7 @@ public class ItemLairMap extends Item {
     }
 
     /** Whether the spawn has a jungle (computed once per world: otherwise jungle temples stand in warm green lands). */
-    private static final java.util.Map<World, Boolean> JUNGLES = new java.util.WeakHashMap<World, Boolean>();
+    private static final java.util.Map<World, Boolean> JUNGLES = new java.util.WeakHashMap<>();
 
     /**
      * Jungle temple with the Ancient Dramcryx lair: temple places are from the seed (the vanilla generator's grid), the building kind is by the

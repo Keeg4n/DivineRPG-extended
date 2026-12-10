@@ -234,7 +234,7 @@ public class IceikaDecor implements IWorldGenerator {
     public static class Seen extends WorldSavedData {
 
         static final String NAME = "dre_iceika_chests";
-        private final java.util.Set<Long> at = new java.util.HashSet<Long>();
+        private final java.util.Set<Long> at = new java.util.HashSet<>();
 
         public Seen(String name) {
             super(name);

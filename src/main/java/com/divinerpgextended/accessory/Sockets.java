@@ -96,7 +96,7 @@ public final class Sockets {
 
     /** What is inside (copies - change via {@link #insert} and {@link #extract}). */
     public static List<ItemStack> contents(ItemStack armor) {
-        List<ItemStack> out = new ArrayList<ItemStack>();
+        List<ItemStack> out = new ArrayList<>();
         NBTTagList l = list(armor);
         for (int i = 0; l != null && i < l.tagCount(); i++) {
             ItemStack s = ItemStack.loadItemStackFromNBT(l.getCompoundTagAt(i));

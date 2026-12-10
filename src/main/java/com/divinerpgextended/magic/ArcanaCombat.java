@@ -67,7 +67,7 @@ public class ArcanaCombat {
      * Magic weapons of the Overworld, the Nether and the Frost lands (Whirlwind, Corrupted Cannon, Ghast Cannon, Sound of Music and Sound of Carols):
      * their own damage, as in Divine, but arcane - it hits mobs through armor, for a player arcana takes it first.
      */
-    static final java.util.Set<Item> OWN_DAMAGE = new java.util.HashSet<Item>();
+    static final java.util.Set<Item> OWN_DAMAGE = new java.util.HashSet<>();
     /** The projectile's own damage, but arcane: the projectile marker. */
     static final String PIERCE = "dreArcPierce";
 
@@ -79,14 +79,14 @@ public class ArcanaCombat {
     static final String VOLLEY = "dreArcVolley";
     public static final String DMG = "dreArcDmg", MOB = "dreArcMob", NEXT_SHOT = "dreNextShot", SAVED = "dreArcSaved";
     /** Base arcane damage of a projectile by the weapon in hand (on entering Arcana). */
-    static final Map<Item, Float> BASE = new HashMap<Item, Float>();
+    static final Map<Item, Float> BASE = new HashMap<>();
     /** Bonus of Arcana swords to the hit (arcane damage). */
     public static final float SWORD_BONUS = 8.0F, MAGE_RESIST = 0.5F;
     /** By how much lower than Divine falling stars and meteors are placed (Divine - 25 blocks above the target). */
     static final double DROP_LOWER = 13.0;
 
-    private static final Set<String> MAGES = new HashSet<String>();
-    private static final Set<String> VETHEA_ARCANE = new HashSet<String>();
+    private static final Set<String> MAGES = new HashSet<>();
+    private static final Set<String> VETHEA_ARCANE = new HashSet<>();
 
     static {
         for (String m : new String[] { "EntityMage", "EntityMystic", "EntitySorcerer", "EntitySpellbinder" }) MAGES.add("net.divinerpg.entities.twilight." + m);
@@ -203,7 +203,7 @@ public class ArcanaCombat {
     }
 
     /** The player's aim point for this tick (the exploder fires 30 bullets at once - the ray is computed once). */
-    private static final Map<EntityPlayer, Object[]> AIM = new java.util.WeakHashMap<EntityPlayer, Object[]>();
+    private static final Map<EntityPlayer, Object[]> AIM = new java.util.WeakHashMap<>();
     static final double AIM_RANGE = 32;
 
     /** Where the player is looking: the first creature on the ray, otherwise a block, otherwise a point at AIM_RANGE. */
@@ -364,7 +364,7 @@ public class ArcanaCombat {
 
     /** Arcane sword hit: its own damage type, through armor. */
     public static final String ARCANE = "dre.arcane";
-    private static final java.util.List<Object[]> PENDING = new java.util.ArrayList<Object[]>();
+    private static final java.util.List<Object[]> PENDING = new java.util.ArrayList<>();
 
     public static DamageSource arcaneSource(EntityPlayer p) {
         return new EntityDamageSource(ARCANE, p).setDamageBypassesArmor();
@@ -409,7 +409,7 @@ public class ArcanaCombat {
     /** Deal the deferred arcane hits (at the end of the server tick). */
     public static void flushEdges() {
         if (PENDING.isEmpty()) return;
-        java.util.List<Object[]> now = new java.util.ArrayList<Object[]>(PENDING);
+        java.util.List<Object[]> now = new java.util.ArrayList<>(PENDING);
         PENDING.clear();
         for (Object[] h : now) {
             EntityLivingBase t = (EntityLivingBase) h[0];

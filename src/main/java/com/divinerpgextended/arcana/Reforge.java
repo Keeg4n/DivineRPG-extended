@@ -69,7 +69,7 @@ public enum Reforge {
 
     /** Random property for a sword of this world (properties of other worlds do not drop). */
     public static Reforge roll(Random r, WeaponOrigin origin) {
-        List<Reforge> pool = new ArrayList<Reforge>();
+        List<Reforge> pool = new ArrayList<>();
         int total = 0;
         for (Reforge f : values()) {
             if (f.world != null && f.world != origin) continue;

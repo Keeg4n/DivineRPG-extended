@@ -108,7 +108,7 @@ public class Vatticus {
 
     /** Side tip: a random one from what the player has not done yet. */
     private static String tip(EntityPlayer p) {
-        List<String> l = new ArrayList<String>();
+        List<String> l = new ArrayList<>();
         if (!BossProgress.has(p, Boss.KING_OF_SCORCHERS)) l.add("scorchers");
         if (WarGeneral.statueCount(p) < 12) l.add("statues");
         if (FishingEvents.quests(p) < 10) l.add("leorna");

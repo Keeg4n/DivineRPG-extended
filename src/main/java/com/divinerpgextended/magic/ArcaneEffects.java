@@ -65,7 +65,7 @@ public class ArcaneEffects {
     /** Drink a potion: the effect on yourself (for the shared one - on players within 8 blocks too). Removed potions (return, call to arms, stillness) are empty. */
     public static void drink(EntityPlayer p, ArcaneEffect e, boolean strong, boolean longer, boolean shared) {
         if (p.worldObj.isRemote || e.removed()) return;
-        List<EntityPlayer> who = new java.util.ArrayList<EntityPlayer>();
+        List<EntityPlayer> who = new java.util.ArrayList<>();
         who.add(p);
         if (shared) for (Object o : p.worldObj.playerEntities) if (o != p && ((EntityPlayer) o).getDistanceSqToEntity(p) <= 64) who.add((EntityPlayer) o);
         int lvl = strong && e.leveled() ? 2 : 1;

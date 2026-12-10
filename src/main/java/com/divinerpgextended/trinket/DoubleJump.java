@@ -92,7 +92,7 @@ public class DoubleJump {
         p.playerNetServerHandler.floatingTickCount = 0;
     }
 
-    private static final Map<UUID, State> STATE = new HashMap<UUID, State>();
+    private static final Map<UUID, State> STATE = new HashMap<>();
     /** Client: jumps in the air, carpet ticks and dream wing ticks (sent by the server). */
     static int clientAllowed, clientCarpet, clientWing;
     /** Dream wing takeoff reserve by tier (ticks; climb speed up to 0.6 block per tick - enough for a 48-block floor). */
@@ -314,7 +314,7 @@ public class DoubleJump {
     }
 
     /** Client: ids of players on the carpet -> when it arrived (no update for 2 s - no carpet). */
-    static final Map<Integer, Long> CARPETS = new java.util.concurrent.ConcurrentHashMap<Integer, Long>();
+    static final Map<Integer, Long> CARPETS = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** Client: the world changed - entity IDs start over, the carpet marks of the old one go. */
     public static void forgetCarpets() {
@@ -358,7 +358,7 @@ public class DoubleJump {
         /** In this flight the player already stood on the carpet (for Wind Master: after that the carpet can also rise). */
         private static boolean carpetOn;
         /** Who is currently standing on the carpet (by the last frame) - they do not move their legs. */
-        private static final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<Integer>();
+        private static final java.util.Set<Integer> CARPET_NOW = new java.util.HashSet<>();
 
         /** They stand on the carpet, not run: damp the leg swing before rendering the player. */
         public static void onRenderPlayer(RenderPlayerEvent.Pre e) {

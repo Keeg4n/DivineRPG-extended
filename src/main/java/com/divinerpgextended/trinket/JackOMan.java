@@ -48,7 +48,7 @@ import com.divinerpgextended.registry.ModItems;
  */
 public class JackOMan {
 
-    private static final Map<UUID, long[]> PENDING = new HashMap<UUID, long[]>();
+    private static final Map<UUID, long[]> PENDING = new HashMap<>();
 
     // ---------------- Heads ----------------
 

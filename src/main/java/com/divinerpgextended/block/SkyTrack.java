@@ -96,7 +96,7 @@ public final class SkyTrack {
 
     /** Where you can go from this rail (offsets to neighboring rails, for sloped Divine ones - also one block up/down). */
     public static List<int[]> exits(IBlockAccess w, int x, int y, int z) {
-        List<int[]> out = new ArrayList<int[]>();
+        List<int[]> out = new ArrayList<>();
         ForgeDirection n = support(w, x, y, z);
         if (n == NONE) return out;
         if (floor(w.getBlock(x, y, z)) && corner(w, x, y, z) == NONE) {

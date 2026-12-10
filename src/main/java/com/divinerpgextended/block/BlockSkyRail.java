@@ -66,7 +66,7 @@ public class BlockSkyRail extends Block {
     /** Where it can connect: neighbors in the plane, a rail on the adjacent face behind the edge, a rail on a wall above an inner corner. */
     static java.util.List<ForgeDirection> candidates(IBlockAccess w, int x, int y, int z) {
         ForgeDirection n = support(w.getBlockMetadata(x, y, z));
-        java.util.List<ForgeDirection> out = new java.util.ArrayList<ForgeDirection>();
+        java.util.List<ForgeDirection> out = new java.util.ArrayList<>();
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
             if (d == n || d == n.getOpposite()) continue;
             if (track(w.getBlock(x + d.offsetX, y + d.offsetY, z + d.offsetZ)) || SkyTrack.outerTo(w, x, y, z, d)) out.add(d);
@@ -129,7 +129,7 @@ public class BlockSkyRail extends Block {
     /** Connections by neighbors (old rails without a saved shape). */
     static ForgeDirection[] dynamicLinks(IBlockAccess w, int x, int y, int z) {
         ForgeDirection n = support(w.getBlockMetadata(x, y, z));
-        java.util.List<ForgeDirection> out = new java.util.ArrayList<ForgeDirection>();
+        java.util.List<ForgeDirection> out = new java.util.ArrayList<>();
         for (ForgeDirection d : ForgeDirection.VALID_DIRECTIONS) {
             if (d == n || d == n.getOpposite()) continue;
             if (track(w.getBlock(x + d.offsetX, y + d.offsetY, z + d.offsetZ)) && !out.contains(d)) out.add(d);
@@ -328,7 +328,7 @@ public class BlockSkyRail extends Block {
      */
     public static class Adopt {
 
-        private static final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<Object[]>();
+        private static final java.util.ArrayDeque<Object[]> queue = new java.util.ArrayDeque<>();
 
         private static void queue(World w, int x, int y, int z) {
             queue.add(new Object[] { w, x, y, z });

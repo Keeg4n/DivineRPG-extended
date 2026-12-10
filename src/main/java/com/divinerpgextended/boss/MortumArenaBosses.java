@@ -120,7 +120,7 @@ public class MortumArenaBosses {
 
     /** Whose duel it is now; if the brother is dead, the survivor is always the duelist. */
     /** Whether the brother is alive (cached for a second: a search over 129 blocks every tick for every twin is expensive). */
-    private static final java.util.Map<EntityLivingBase, long[]> HAS_BROTHER = new java.util.WeakHashMap<EntityLivingBase, long[]>();
+    private static final java.util.Map<EntityLivingBase, long[]> HAS_BROTHER = new java.util.WeakHashMap<>();
 
     static boolean hasBrother(EntityLivingBase t) {
         long now = t.worldObj.getTotalWorldTime();
@@ -320,18 +320,18 @@ public class MortumArenaBosses {
     // ---------------- Eternal Archer
 
     /** Each Eternal Archer's armed arrow rains {x, y, z, fall tick} and the volley arrows piercing his gallery (weak keys). */
-    private static final Map<EntityEternalArcher, List<double[]>> RAINS = new WeakHashMap<EntityEternalArcher, List<double[]>>();
-    private static final Map<EntityEternalArcher, List<EntityArrow>> PIERCING = new WeakHashMap<EntityEternalArcher, List<EntityArrow>>();
+    private static final Map<EntityEternalArcher, List<double[]>> RAINS = new WeakHashMap<>();
+    private static final Map<EntityEternalArcher, List<EntityArrow>> PIERCING = new WeakHashMap<>();
 
     static List<double[]> rains(EntityEternalArcher a) {
         List<double[]> l = RAINS.get(a);
-        if (l == null) RAINS.put(a, l = new ArrayList<double[]>());
+        if (l == null) RAINS.put(a, l = new ArrayList<>());
         return l;
     }
 
     static List<EntityArrow> piercing(EntityEternalArcher a) {
         List<EntityArrow> l = PIERCING.get(a);
-        if (l == null) PIERCING.put(a, l = new ArrayList<EntityArrow>());
+        if (l == null) PIERCING.put(a, l = new ArrayList<>());
         return l;
     }
 
@@ -527,7 +527,7 @@ public class MortumArenaBosses {
         int[] h = LairSummons.home(f);
         if (h == null) return 0;
         int alive = souls(f).size(), made = 0;
-        List<int[]> graves = new ArrayList<int[]>();
+        List<int[]> graves = new ArrayList<>();
         for (int[] g : MortumArenas.graves()) {
             double dx = h[0] + g[0] + 0.5 - f.posX, dz = h[2] + g[1] + 0.5 - f.posZ;
             if (dx * dx + dz * dz <= GRAVE_R * GRAVE_R && graveIntact(f.worldObj, h, g)) graves.add(g);
@@ -552,7 +552,7 @@ public class MortumArenaBosses {
     }
 
     public static List<Entity> souls(EntityLiving f) {
-        List<Entity> l = new ArrayList<Entity>();
+        List<Entity> l = new ArrayList<>();
         for (Object o : f.worldObj.getEntitiesWithinAABB(EntityLiving.class, f.boundingBox.expand(SOUL_R, 12, SOUL_R)))
             if (((Entity) o).isEntityAlive() && ((Entity) o).getEntityData().getInteger(SOUL) == f.getEntityId()) l.add((Entity) o);
         return l;

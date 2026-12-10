@@ -63,7 +63,7 @@ public abstract class DreHandler extends TemplateRecipeHandler {
     }
 
     static List<String> tip(View v) {
-        List<String> l = new ArrayList<String>();
+        List<String> l = new ArrayList<>();
         l.add(tierChat(v.tier) + StatCollector.translateToLocal("dre.nei.tier." + v.tier));
         if (v.max > 1) l.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("dre.nei.count", v.min, v.max));
         return l;
@@ -78,11 +78,11 @@ public abstract class DreHandler extends TemplateRecipeHandler {
     public class Page extends CachedRecipe {
 
         final String title;
-        final List<String> notes = new ArrayList<String>();
-        final List<PositionedStack> inputs = new ArrayList<PositionedStack>();
-        final List<PositionedStack> others = new ArrayList<PositionedStack>();
-        final List<Integer> colors = new ArrayList<Integer>();
-        final List<PositionedStack> all = new ArrayList<PositionedStack>();
+        final List<String> notes = new ArrayList<>();
+        final List<PositionedStack> inputs = new ArrayList<>();
+        final List<PositionedStack> others = new ArrayList<>();
+        final List<Integer> colors = new ArrayList<>();
+        final List<PositionedStack> all = new ArrayList<>();
         PositionedStack result;
         int noteY;
 
@@ -91,7 +91,7 @@ public abstract class DreHandler extends TemplateRecipeHandler {
         }
 
         /** Cell tooltips, if NEI cannot do them itself (classic NEI). */
-        final java.util.Map<PositionedStack, List<String>> tips = new java.util.IdentityHashMap<PositionedStack, List<String>>();
+        final java.util.Map<PositionedStack, List<String>> tips = new java.util.IdentityHashMap<>();
 
         PositionedStack add(Object stacks, int x, int y, int color, List<String> tooltip, boolean input) {
             PositionedStack ps = new PositionedStack(stacks, x, y, false);

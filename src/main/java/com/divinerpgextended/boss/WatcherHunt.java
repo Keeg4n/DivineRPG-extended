@@ -84,16 +84,16 @@ public class WatcherHunt {
         int wind, dash, dashes, rest, hoverTimer;
         double aimX, aimY, aimZ, hoverX, hoverY, hoverZ, dirX, dirY, dirZ;
         boolean locked;
-        final Set<Entity> hitThisDash = new HashSet<Entity>();
-        final List<EntityWatcherEye> eyes = new ArrayList<EntityWatcherEye>();
+        final Set<Entity> hitThisDash = new HashSet<>();
+        final List<EntityWatcherEye> eyes = new ArrayList<>();
     }
 
     /** Lairs that are already of the new kind (while their world is loaded): dimension -> center x and z. */
-    static final java.util.Map<Integer, Set<Long>> TIDY = new java.util.HashMap<Integer, Set<Long>>();
+    static final java.util.Map<Integer, Set<Long>> TIDY = new java.util.HashMap<>();
 
     static Set<Long> tidied(World w) {
         Set<Long> s = TIDY.get(w.provider.dimensionId);
-        if (s == null) TIDY.put(w.provider.dimensionId, s = new HashSet<Long>());
+        if (s == null) TIDY.put(w.provider.dimensionId, s = new HashSet<>());
         return s;
     }
 
@@ -103,7 +103,7 @@ public class WatcherHunt {
     }
 
     /** Each Watcher's fight state (weak keys: a Watcher gone from the world takes it along). */
-    private static final java.util.Map<EntityTheWatcher, State> HUNT = new java.util.WeakHashMap<EntityTheWatcher, State>();
+    private static final java.util.Map<EntityTheWatcher, State> HUNT = new java.util.WeakHashMap<>();
 
     static State state(EntityTheWatcher w) {
         State s = HUNT.get(w);
@@ -433,7 +433,7 @@ public class WatcherHunt {
 
     // ---------------------------------------------------------------- damage
 
-    static final Set<Item> FIRE_SWORDS = new HashSet<Item>();
+    static final Set<Item> FIRE_SWORDS = new HashSet<>();
 
     static boolean fireSword(Item i) {
         if (FIRE_SWORDS.isEmpty()) {
@@ -551,7 +551,7 @@ public class WatcherHunt {
     public static int upgrade(World world, int[] c) {
         tidied(world).add(key(c));
         if (!WatcherVault.old(world, c[0], c[2])) return WatcherVault.seal(world, c[0], c[2]);
-        List<EntityPlayer> ps = new ArrayList<EntityPlayer>();
+        List<EntityPlayer> ps = new ArrayList<>();
         for (Object q : world.playerEntities) {
             EntityPlayer p = (EntityPlayer) q;
             if (vault(world, p.posX, p.posY + 1, p.posZ) != null) ps.add(p);

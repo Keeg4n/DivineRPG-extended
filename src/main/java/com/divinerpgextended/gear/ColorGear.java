@@ -66,7 +66,7 @@ public class ColorGear {
     public static final int REGEN_TICKS = 100;
     private static final UUID SPEED = UUID.fromString("2f6c1d8e-4b7a-4e21-9c3d-7a5b8e1f0c21"), STEADY = UUID.fromString(
         "5d9e2a71-3c4b-4f8d-a6e2-1b7c9d0e4f32"), BEDROCK = UUID.fromString("8a1b3c5d-7e9f-4a2b-8c4d-6e8f0a2b4c43");
-    private static final Map<Item, Hue> HUE = new HashMap<Item, Hue>();
+    private static final Map<Item, Hue> HUE = new HashMap<>();
     /** A hit by the mace wave - it does not spawn a wave itself. */
     private static boolean inWave;
 

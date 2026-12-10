@@ -202,7 +202,7 @@ public class GuiWandererAnvil extends GuiContainer {
 
     /** Tab help paragraphs ("" - an empty line between sections). */
     private static List<String> helpText(int mode) {
-        List<String> out = new ArrayList<String>();
+        List<String> out = new ArrayList<>();
         if (mode == AnvilLogic.UPGRADE) {
             out.add(t("dre.help.0.how"));
             out.add("");
@@ -244,7 +244,7 @@ public class GuiWandererAnvil extends GuiContainer {
     @SuppressWarnings("unchecked")
     private void openHelp() {
         int w = helpWidth() - 16;
-        helpLines = new ArrayList<String>();
+        helpLines = new ArrayList<>();
         for (String para : helpText(container.mode)) {
             if (para.isEmpty()) helpLines.add("");
             else helpLines.addAll(fontRendererObj.listFormattedStringToWidth(para, w));
@@ -375,7 +375,7 @@ public class GuiWandererAnvil extends GuiContainer {
             return;
         }
         super.drawScreen(mx, my, partial);
-        List<String> tip = new ArrayList<String>();
+        List<String> tip = new ArrayList<>();
         if (helpAt(mx, my)) tip.add(t("dre.gui.help"));
         else {
             int[] s = socketAt(mx, my);

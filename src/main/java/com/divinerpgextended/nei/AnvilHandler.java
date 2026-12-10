@@ -50,7 +50,7 @@ public class AnvilHandler extends DreHandler {
         Page p = new Page(StatCollector.translateToLocalFormatted("dre.nei.anvil.forge", StatCollector.translateToLocal("dre.core." + c.key() + ".name")));
         Item[][] sets = c.variants();
         for (int i = 0; i < 4; i++) {
-            List<ItemStack> l = new ArrayList<ItemStack>();
+            List<ItemStack> l = new ArrayList<>();
             for (Item[] set : sets) l.add(new ItemStack(set[i]));
             p.add(l, 3 + i * 18, ROW1, ARMOR_C, null, true);
         }
@@ -104,7 +104,7 @@ public class AnvilHandler extends DreHandler {
     }
 
     private List<Page> pages(int want) {
-        List<Page> l = new ArrayList<Page>();
+        List<Page> l = new ArrayList<>();
         for (ArmorCore c : ArmorCore.values()) l.add(forge(c, want));
         for (ArmorTier t : ArmorTier.values()) l.add(upgrade(t, want));
         for (ArmorCrown c : ArmorCrown.values()) l.add(crown(c, want));

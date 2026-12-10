@@ -42,7 +42,7 @@ public class Accessories implements IInventory {
     /** Bosses, each of which opens the second socket in its part of the Wanderer armor ({@link Sockets#SECOND}). */
     public static final Boss[] UNLOCKS = { Boss.LICH_KING, Boss.WATCHER, Boss.TWILIGHT_DEMON, Boss.KAROT };
     public static final String TAG = "dre_accessories";
-    private static final Map<UUID, Accessories> LIVE = new HashMap<UUID, Accessories>();
+    private static final Map<UUID, Accessories> LIVE = new HashMap<>();
 
     /** Owner (null - a snapshot from an offline player's file, read only). */
     final EntityPlayer player;

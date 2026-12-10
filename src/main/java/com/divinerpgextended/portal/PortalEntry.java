@@ -36,7 +36,7 @@ public final class PortalEntry {
     static final int COOLDOWN = 10, HOLD = 2;
 
     /** Players the add-on holds the pause for (they may go through), with the dimension they were in then. */
-    private static final Map<EntityPlayer, Integer> ARMED = new WeakHashMap<EntityPlayer, Integer>();
+    private static final Map<EntityPlayer, Integer> ARMED = new WeakHashMap<>();
 
     private PortalEntry() {}
 

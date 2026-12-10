@@ -130,7 +130,7 @@ public final class MortumArenas {
     }
 
     /** Arenas already checked for voids under the floor in this server run: "world:x:z". */
-    private static final java.util.Set<String> HEALED = new java.util.HashSet<String>();
+    private static final java.util.Set<String> HEALED = new java.util.HashSet<>();
 
     /**
      * Arenas built before 0.99.96 in places hang over a cave: the floor layer under the walls and stands was not filled. When a player is
@@ -222,7 +222,7 @@ public final class MortumArenas {
 
     /** Arena altars: {dx, y, dz} (for the twins - one on each brother's dais). */
     public static List<int[]> altars(Type t) {
-        List<int[]> l = new ArrayList<int[]>();
+        List<int[]> l = new ArrayList<>();
         int top = WorldGenNests.MORTUM_TOP;
         switch (t) {
             case TWINS: l.add(new int[] { -MortumTwins.DAIS_X, top + 2, -2 }); l.add(new int[] { MortumTwins.DAIS_X, top + 2, -2 }); break;
@@ -237,7 +237,7 @@ public final class MortumArenas {
 
     /** Graveyard graves (offsets from the center): the Soul Fiend raises souls from them. */
     public static List<int[]> graves() {
-        List<int[]> l = new ArrayList<int[]>();
+        List<int[]> l = new ArrayList<>();
         for (int dx = -18; dx <= 18; dx++) for (int dz = -18; dz <= 18; dz++) if (MortumGraveyard.grave(dx, dz)) l.add(new int[] { dx, dz });
         return l;
     }
@@ -293,7 +293,7 @@ public final class MortumArenas {
         return b != null ? b : fallback;
     }
 
-    private static final java.util.Map<String, Block> DIVINE = new java.util.HashMap<String, Block>();
+    private static final java.util.Map<String, Block> DIVINE = new java.util.HashMap<>();
 
     /** A Divine block by its registry name (some decorative bricks have no field in Divine); not found - the fallback. */
     public static Block divine(String name, Block fallback) {

@@ -76,7 +76,7 @@ final class NeiSort {
     static void place() {
         ItemSorter.SortEntry e = ItemSorter.find(NAME);
         if (e == null) return;
-        java.util.ArrayList<ItemSorter.SortEntry> l = new java.util.ArrayList<ItemSorter.SortEntry>(ItemSorter.list);
+        java.util.ArrayList<ItemSorter.SortEntry> l = new java.util.ArrayList<>(ItemSorter.list);
         l.remove(e);
         int at = l.indexOf(ItemSorter.find("nei.itemsort.mod"));
         l.add(at < 0 ? 0 : at + 1, e);

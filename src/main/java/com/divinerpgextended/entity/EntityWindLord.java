@@ -289,7 +289,7 @@ public class EntityWindLord extends EntityGroveGuardian {
     }
 
     /** Who hit the Lord (they get the victory sound). */
-    private final java.util.Set<java.util.UUID> fighters = new java.util.HashSet<java.util.UUID>();
+    private final java.util.Set<java.util.UUID> fighters = new java.util.HashSet<>();
     /** Victory sound: the client plays the dragon death voice for the whole world, so we send it only to those who hit. */
     public static final String VICTORY = "mob.enderdragon.end";
 

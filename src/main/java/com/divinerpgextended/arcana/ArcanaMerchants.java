@@ -47,15 +47,15 @@ public class ArcanaMerchants {
      * Owner -> the merchant he summoned (or met by the beacon). Weak: a merchant left in a world that unloads does not keep that world in
      * memory. A cleared reference answers like the old object did - it is not the living merchant asked about.
      */
-    private static final Map<UUID, java.lang.ref.WeakReference<Entity>> ACTIVE = new HashMap<UUID, java.lang.ref.WeakReference<Entity>>();
+    private static final Map<UUID, java.lang.ref.WeakReference<Entity>> ACTIVE = new HashMap<>();
 
     private static Entity active(UUID owner) {
         java.lang.ref.WeakReference<Entity> r = ACTIVE.get(owner);
         return r == null ? null : r.get();
     }
-    private static final Map<UUID, Long> LAST_SUMMON = new HashMap<UUID, Long>();
-    private static final Map<String, Long> LAST_BEACON = new HashMap<String, Long>();
-    private static final java.util.Set<UUID> FULL = new java.util.HashSet<UUID>();
+    private static final Map<UUID, Long> LAST_SUMMON = new HashMap<>();
+    private static final Map<String, Long> LAST_BEACON = new HashMap<>();
+    private static final java.util.Set<UUID> FULL = new java.util.HashSet<>();
 
     /** A cooldown that ran out counts as none: such entries are dropped when a new one is set, so the maps hold only running ones. */
     private static <K> void expire(Map<K, Long> m, long now, long cooldown) {
@@ -102,7 +102,7 @@ public class ArcanaMerchants {
             // the meeting took place: from now on he behaves as summoned by this player and leaves by the same rules
             tag.removeTag(BEACON);
             tag.setString(OWNER, p.getUniqueID().toString());
-            ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<Entity>(v));
+            ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<>(v));
         }
         if (tag.hasKey(OWNER)) tag.setLong(LAST, p.worldObj.getTotalWorldTime());
         return true;
@@ -225,7 +225,7 @@ public class ArcanaMerchants {
         v.getEntityData().setString(OWNER, p.getUniqueID().toString());
         v.getEntityData().setLong(LAST, now);
         w.spawnEntityInWorld(v);
-        ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<Entity>(v));
+        ACTIVE.put(p.getUniqueID(), new java.lang.ref.WeakReference<>(v));
         expire(LAST_SUMMON, now, SUMMON_COOLDOWN);
         LAST_SUMMON.put(p.getUniqueID(), now);
         if (w instanceof WorldServer) ((WorldServer) w).func_147487_a("portal", s[0], s[1] + 1, s[2], 60, 0.4, 0.8, 0.4, 0.5);

@@ -106,7 +106,7 @@ public class MeleeRoles {
     private static final String[] RAPIERS = { "rupeeRapier", "jungleRapier", "arlemiteStabber" };
     private static final String[] MAULS = { "aquaMaul", "bedrockMaul", "crabclawMaul", "furyMaul", "corruptedMaul", "terranMaul", "aquatoothMaul" };
 
-    private static final Map<Item, Kind> KINDS = new HashMap<Item, Kind>();
+    private static final Map<Item, Kind> KINDS = new HashMap<>();
 
     private static EntityPlayer striker;
     private static Entity struck;

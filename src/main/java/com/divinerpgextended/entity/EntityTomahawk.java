@@ -46,7 +46,7 @@ public class EntityTomahawk extends Entity {
     private float damage;
     /** What was thrown (the same is rendered; the client learns it via DataWatcher). */
     static final int ITEM = 10;
-    private final Set<Integer> hit = new HashSet<Integer>();
+    private final Set<Integer> hit = new HashSet<>();
     private boolean back;
     private double flown;
     /** How many targets were hit: the first is stunned, after {@link #TARGETS} the tomahawk drops. */

@@ -58,7 +58,7 @@ public class WorldGenTomb implements IWorldGenerator {
     public static class Pending extends WorldSavedData {
 
         private static final String NAME = "divinerpgextended_tombs_pending";
-        final List<int[]> list = new ArrayList<int[]>();
+        final List<int[]> list = new ArrayList<>();
 
         public Pending(String name) {
             super(name);
@@ -289,7 +289,7 @@ public class WorldGenTomb implements IWorldGenerator {
         String[] undead = { (String) EntityList.classToStringMapping.get(EntityAridWarrior.class),
             (String) EntityList.classToStringMapping.get(EntityDesertCrawler.class), "Zombie", "Skeleton" };
         int chests = 0, spawners = 0;
-        List<int[]> used = new ArrayList<int[]>();
+        List<int[]> used = new ArrayList<>();
         for (int[] e : ends) {
             int x = mx0 + e[0], z = mz0 + e[1];
             if (e[0] <= 3 && Math.abs(e[1] - exitZ) <= 3) continue; // not right at the entrance
@@ -446,14 +446,14 @@ public class WorldGenTomb implements IWorldGenerator {
     private static boolean[][] maze(Random rand, int mid) {
         boolean[][] open = new boolean[W][W];
         boolean[][] seen = new boolean[CELLS][CELLS];
-        List<int[]> stack = new ArrayList<int[]>();
+        List<int[]> stack = new ArrayList<>();
         stack.add(new int[] { 0, mid });
         seen[0][mid] = true;
         cell(open, 0, mid);
         int[][] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         while (!stack.isEmpty()) {
             int[] c = stack.get(stack.size() - 1);
-            List<int[]> next = new ArrayList<int[]>();
+            List<int[]> next = new ArrayList<>();
             for (int[] d : dirs) {
                 int nx = c[0] + d[0], nz = c[1] + d[1];
                 if (nx >= 0 && nz >= 0 && nx < CELLS && nz < CELLS && !seen[nx][nz]) next.add(new int[] { nx, nz });
@@ -483,7 +483,7 @@ public class WorldGenTomb implements IWorldGenerator {
 
     /** Centers of cells with one exit. */
     private static List<int[]> deadEnds(boolean[][] open) {
-        List<int[]> out = new ArrayList<int[]>();
+        List<int[]> out = new ArrayList<>();
         for (int cx = 0; cx < CELLS; cx++) {
             for (int cz = 0; cz < CELLS; cz++) {
                 int mx = cx * PITCH + 2, mz = cz * PITCH + 2, exits = 0;

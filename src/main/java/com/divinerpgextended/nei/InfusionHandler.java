@@ -39,7 +39,7 @@ public class InfusionHandler extends DreHandler {
     }
 
     private List<Page> pages() {
-        List<Page> l = new ArrayList<Page>();
+        List<Page> l = new ArrayList<>();
         for (Infusion.Recipe r : Infusion.all()) l.add(page(r));
         return l;
     }

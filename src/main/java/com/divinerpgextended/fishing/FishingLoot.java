@@ -65,8 +65,8 @@ public final class FishingLoot {
 
     static final class Table {
 
-        final List<Entry> common = new ArrayList<Entry>(), uncommon = new ArrayList<Entry>(),
-            rare = new ArrayList<Entry>(), veryRare = new ArrayList<Entry>();
+        final List<Entry> common = new ArrayList<>(), uncommon = new ArrayList<>(),
+            rare = new ArrayList<>(), veryRare = new ArrayList<>();
     }
 
     private static Map<Zone, Table> tables;
@@ -94,9 +94,9 @@ public final class FishingLoot {
 
     private static synchronized void init() {
         if (tables != null) return;
-        tables = new EnumMap<Zone, Table>(Zone.class);
+        tables = new EnumMap<>(Zone.class);
         for (Zone z : Zone.values()) tables.put(z, new Table());
-        junk = new ArrayList<Entry>();
+        junk = new ArrayList<>();
         add(junk, e(Items.leather_boots, 1, 1, 10), e(Items.leather, 1, 1, 10), e(Items.bone, 1, 2, 10),
             e(Items.glass_bottle, 1, 1, 10), e(Items.string, 1, 2, 5), e(Items.bowl, 1, 1, 10), e(Items.stick, 1, 2, 5),
             e(Items.rotten_flesh, 1, 1, 10), e(Blocks.tripwire_hook, 1, 1, 5));
@@ -230,7 +230,7 @@ public final class FishingLoot {
 
     /** All crates for display: one per zone, instead of the cave crate - three miner's ones. */
     public static List<ItemStack> crateKinds() {
-        List<ItemStack> l = new ArrayList<ItemStack>();
+        List<ItemStack> l = new ArrayList<>();
         for (Zone z : Zone.values()) {
             if (z != Zone.CAVE) l.add(new ItemStack(ModItems.crate, 1, z.ordinal()));
             else for (int t = 0; t < TIERS; t++) l.add(new ItemStack(ModItems.crate, 1, CRATE_MINE + t));
@@ -240,7 +240,7 @@ public final class FishingLoot {
 
     /** Ore of the modpack's mods by the ore dictionary: one block per name; no such ore in the modpack - null. */
     private static Entry dict(int min, int max, int w, String... names) {
-        List<ItemStack> l = new ArrayList<ItemStack>();
+        List<ItemStack> l = new ArrayList<>();
         for (String n : names) {
             for (ItemStack s : OreDictionary.getOres(n)) {
                 if (s == null || !(s.getItem() instanceof ItemBlock)) continue;
@@ -266,7 +266,7 @@ public final class FishingLoot {
         // Thaumcraft: stones with aspects - one row for six kinds
         Entry infused = dict(1, 2, 3, "oreInfusedAir", "oreInfusedFire", "oreInfusedWater", "oreInfusedEarth", "oreInfusedOrder", "oreInfusedEntropy");
         mine = new List[TIERS];
-        for (int i = 0; i < TIERS; i++) mine[i] = new ArrayList<Entry>();
+        for (int i = 0; i < TIERS; i++) mine[i] = new ArrayList<>();
         // weights - per the suggestion from the loot sheet (12.11.2026); copper, tin, aluminum (in RedServer Magic - Tinkers), silver, lead - if
         // they are in the modpack, with a small weight so they do not clog the crate
         Entry aluminum = dict(1, 2, 2, "oreAluminum");
@@ -279,16 +279,16 @@ public final class FishingLoot {
         addOres(mine[DEEP], e(Blocks.redstone_ore, 1, 3, 6), e(Blocks.gold_ore, 1, 2, 5), e(realmite, 1, 3, 6), e(Blocks.lapis_ore, 1, 2, 3),
             e(arlemite, 1, 1, 3), e(rupee, 1, 1, 3), e(Blocks.diamond_ore, 1, 1, 2), e(Blocks.emerald_ore, 1, 1, 1), dict(1, 2, 2, "oreSilver"),
             dict(1, 2, 2, "oreLead"));
-        lava = new ArrayList<Entry>();
+        lava = new ArrayList<>();
         addOres(lava, e(Blocks.quartz_ore, 2, 4, 10), e(netherite, 1, 2, 4), e(bloodgem, 1, 1, 3));
-        mineRare = new ArrayList<Entry>();
+        mineRare = new ArrayList<>();
         addOres(mineRare, e(Blocks.diamond_ore, 1, 1, 2), e(rupee, 1, 1, 2), e(Blocks.emerald_ore, 1, 1, 1));
     }
 
     /** Tier ore for display (NEI, autotests). */
     public static List<ItemStack> ores(int tier) {
         init();
-        List<ItemStack> l = new ArrayList<ItemStack>();
+        List<ItemStack> l = new ArrayList<>();
         for (Entry x : tier < 0 ? lava : mine[tier(tier)]) for (ItemStack a : x.alts) l.add(a.copy());
         return l;
     }
@@ -355,7 +355,7 @@ public final class FishingLoot {
     public static List<ItemStack> crate(Random r, Zone zone, int tier) {
         init();
         Table t = tables.get(zone);
-        List<ItemStack> out = new ArrayList<ItemStack>();
+        List<ItemStack> out = new ArrayList<>();
         if (zone == Zone.CAVE || zone == Zone.HELL) {
             List<Entry> ores = zone == Zone.HELL ? lava : mine[tier(tier)];
             int n = 5 + r.nextInt(4);
@@ -458,7 +458,7 @@ public final class FishingLoot {
 
     /** Quest fish (Leorna's tasks). */
     public static List<Fish> questFish() {
-        List<Fish> l = new ArrayList<Fish>();
+        List<Fish> l = new ArrayList<>();
         for (Fish f : Fish.values()) if (f.quest) l.add(f);
         return l;
     }
@@ -487,11 +487,11 @@ public final class FishingLoot {
     public static List<View> catches(Zone zone) {
         init();
         Table t = tables.get(zone);
-        List<View> out = new ArrayList<View>();
+        List<View> out = new ArrayList<>();
         view(out, t.common, View.COMMON);
         view(out, t.uncommon, View.UNCOMMON);
         if (zone == Zone.CAVE) { // ore of all tiers, 1-2 pieces
-            List<ItemStack> seen = new ArrayList<ItemStack>();
+            List<ItemStack> seen = new ArrayList<>();
             for (List<Entry> l : mine) for (Entry x : l) for (ItemStack a : x.alts) {
                 boolean dup = false;
                 for (ItemStack s : seen) dup |= s.isItemEqual(a);
@@ -529,7 +529,7 @@ public final class FishingLoot {
     /** Junk (any water except lava; without bait - every fourth catch). */
     public static List<View> junk() {
         init();
-        List<View> out = new ArrayList<View>();
+        List<View> out = new ArrayList<>();
         view(out, junk, View.JUNK);
         return out;
     }
@@ -542,7 +542,7 @@ public final class FishingLoot {
     public static List<View> crateContents(Zone zone, int tier) {
         init();
         Table t = tables.get(zone);
-        List<View> out = new ArrayList<View>();
+        List<View> out = new ArrayList<>();
         if (zone == Zone.CAVE || zone == Zone.HELL) {
             for (Entry x : zone == Zone.HELL ? lava : mine[tier(tier)]) for (ItemStack a : x.alts) out.add(new View(a.copy(), View.UNCOMMON, x.min, x.max));
             view(out, zone == Zone.HELL ? t.veryRare : mineRare, View.VERY_RARE);

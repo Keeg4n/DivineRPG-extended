@@ -51,7 +51,7 @@ public final class DivineFeatures {
     private static Boolean vetheaSwap, lheivaBelt;
 
     /** World provider classes whose chunk provider posted PopulateChunkEvent.Pre; Divine world providers already logged. */
-    private static final Set<Class<?>> POSTING = new HashSet<Class<?>>(), REPORTED = new HashSet<Class<?>>();
+    private static final Set<Class<?>> POSTING = new HashSet<>(), REPORTED = new HashSet<>();
 
     private DivineFeatures() {}
 

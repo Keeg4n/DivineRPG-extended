@@ -102,15 +102,15 @@ public class RangedRoles {
     public static final double KNOCK_KEEP = 0;
     /** Side pellets against a boss: share of damage (otherwise five pellets point blank wiped out a boss, and the Mortum set healed for each). */
     public static final float BOSS_SIDE = 0.3F;
-    private static final List<Entity> BLITZ_SHOTS = new ArrayList<Entity>();
+    private static final List<Entity> BLITZ_SHOTS = new ArrayList<>();
     /** The victim's velocity before the first pellet in a tick: at the end of the tick the knockback is trimmed. */
-    private static final java.util.Map<EntityLivingBase, double[]> KNOCK = new java.util.HashMap<EntityLivingBase, double[]>();
+    private static final java.util.Map<EntityLivingBase, double[]> KNOCK = new java.util.HashMap<>();
     /** Combat bonuses of quivers: arrows +10%, blitz and phaser +15%, slicer +1 ricochet target. */
     public static final float QUIVER_DMG = 1.10F, POUCH_DMG = 1.15F;
     private static final double SPREAD = 9; // degrees between pellets
 
     /** Flying slicers - for recharging totems. */
-    private static final List<Entity> TOTEM_SHOTS = new ArrayList<Entity>();
+    private static final List<Entity> TOTEM_SHOTS = new ArrayList<>();
     public static final String QUIVER_TAG = "dreQuiver";
 
     public static int kind(ItemStack held) {
@@ -150,9 +150,9 @@ public class RangedRoles {
     }
 
     /** Dust cartridge of phasers and blitzes: Divine sets it only for blitzes, a phaser gets the dust of the blitz of the same world. */
-    private static final java.util.Map<Item, Item> DUST = new java.util.HashMap<Item, Item>();
+    private static final java.util.Map<Item, Item> DUST = new java.util.HashMap<>();
     /** Weapons whose cartridge is set for a player for this tick (at the end of the tick - dust again). */
-    private static final java.util.Set<Item> ARMED = new java.util.HashSet<Item>();
+    private static final java.util.Set<Item> ARMED = new java.util.HashSet<>();
     static final String SHOOT_TIME = "CanShootTime";
     /**
      * At startup (server and client): phasers and blitzes shoot the dust of their own world. Divine checks and spends a cartridge only
@@ -358,7 +358,7 @@ public class RangedRoles {
     public static boolean clientQuiver;
     /** Client: whether a Dust Pouch is worn (the number on the phaser and blitz icon is "∞"). */
     public static boolean clientPouch;
-    private static final java.util.Map<EntityPlayer, String> QUIVER_SENT = new java.util.WeakHashMap<EntityPlayer, String>();
+    private static final java.util.Map<EntityPlayer, String> QUIVER_SENT = new java.util.WeakHashMap<>();
 
     /** Whether a quiver is worn: the bow shoots without arrows (on the client - by a flag from the server). */
     public static boolean quiverOn(EntityPlayer p) {

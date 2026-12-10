@@ -46,7 +46,7 @@ public class TradeHandler extends DreHandler {
     }
 
     private static List<String> lines(String... keys) {
-        List<String> l = new ArrayList<String>();
+        List<String> l = new ArrayList<>();
         for (String k : keys) l.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal(k));
         return l;
     }
@@ -64,13 +64,13 @@ public class TradeHandler extends DreHandler {
 
     private Page quest() {
         Page p = new Page(StatCollector.translateToLocal("dre.nei.merchant.quest"));
-        List<ItemStack> fish = new ArrayList<ItemStack>();
-        List<ItemStack> crates = new ArrayList<ItemStack>();
+        List<ItemStack> fish = new ArrayList<>();
+        List<ItemStack> crates = new ArrayList<>();
         for (Fish f : FishingLoot.questFish()) {
             fish.add(new ItemStack(ModItems.fish, 1, f.ordinal()));
             crates.add(new ItemStack(ModItems.crate, 1, f.zone.ordinal()));
         }
-        List<ItemStack> baits = new ArrayList<ItemStack>();
+        List<ItemStack> baits = new ArrayList<>();
         for (Bait b : Bait.values()) if (b.arcana) baits.add(new ItemStack(b.item(), 3));
         p.add(fish, gx(0), gy(0), tierColor(View.CRATE), lines("dre.nei.quest.fish"), true);
         p.result = p.add(new ItemStack(ArcanaItems.arcanium, 2), gx(3), gy(0), tierColor(View.UNCOMMON),
@@ -81,7 +81,7 @@ public class TradeHandler extends DreHandler {
         // reward ladder - second row
         int i = COLS;
         for (int m : FishingEvents.MILESTONES) {
-            List<String> tip = new ArrayList<String>();
+            List<String> tip = new ArrayList<>();
             tip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("dre.nei.quest.nth", m));
             p.add(FishingEvents.milestone(m), gx(i), gy(i), tierColor(View.VERY_RARE), tip, false);
             i++;

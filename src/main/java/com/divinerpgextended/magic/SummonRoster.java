@@ -25,9 +25,9 @@ import com.divinerpgextended.claims.Protection;
 final class SummonRoster<T extends EntityLiving> {
 
     private final int memory;
-    private final Map<UUID, List<T>> live = new HashMap<UUID, List<T>>();
+    private final Map<UUID, List<T>> live = new HashMap<>();
     /** Owner -> {weak reference to the target, when it was marked}: a target in a world that unloads does not keep the world in memory. */
-    private final Map<UUID, Object[]> target = new HashMap<UUID, Object[]>();
+    private final Map<UUID, Object[]> target = new HashMap<>();
 
     SummonRoster(int memory) {
         this.memory = memory;
@@ -36,7 +36,7 @@ final class SummonRoster<T extends EntityLiving> {
     /** The owner's live summons, oldest first; entries no longer in a loaded world drop off ({@link #present}). */
     List<T> of(EntityPlayer p) {
         List<T> l = live.get(p.getUniqueID());
-        if (l == null) live.put(p.getUniqueID(), l = new ArrayList<T>());
+        if (l == null) live.put(p.getUniqueID(), l = new ArrayList<>());
         for (java.util.Iterator<T> it = l.iterator(); it.hasNext();) if (!present(it.next())) it.remove();
         return l;
     }
@@ -57,7 +57,7 @@ final class SummonRoster<T extends EntityLiving> {
 
     /** All the owner's summons of this family leave, the list forgets him. */
     void dismissAll(EntityPlayer p) {
-        for (T e : new ArrayList<T>(of(p))) AnchorSummons.dismiss(e);
+        for (T e : new ArrayList<>(of(p))) AnchorSummons.dismiss(e);
         live.remove(p.getUniqueID());
     }
 
@@ -110,7 +110,7 @@ final class SummonRoster<T extends EntityLiving> {
 
     void mark(EntityPlayer p, Entity t) {
         if (t == p || AnchorSummons.own(p, t) || Protection.spare(p, t)) return; // other people's summons - allowed (PvP); claims protect players and peaceful creatures
-        target.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<Entity>(t), p.worldObj.getTotalWorldTime() });
+        target.put(p.getUniqueID(), new Object[] { new java.lang.ref.WeakReference<>(t), p.worldObj.getTotalWorldTime() });
     }
 
     /** The owner hits - the summons go to the same target; the owner is hit - they go at the attacker. */

@@ -29,7 +29,7 @@ import com.divinerpgextended.claims.Protection;
 public class SmeltNoFortune {
 
     private static Set<Block> ores;
-    private static final List<Broken> broken = new ArrayList<Broken>();
+    private static final List<Broken> broken = new ArrayList<>();
 
     private static class Broken {
 
@@ -50,7 +50,7 @@ public class SmeltNoFortune {
     /** Ores from the config (parsed on first access, when the blocks are already registered). */
     public static Set<Block> ores() {
         if (ores != null) return ores;
-        Set<Block> s = new HashSet<Block>();
+        Set<Block> s = new HashSet<>();
         for (String name : Config.smeltNoFortune) {
             Object b = Block.blockRegistry.getObject(name.trim());
             if (b instanceof Block && b != Blocks.air) s.add((Block) b);

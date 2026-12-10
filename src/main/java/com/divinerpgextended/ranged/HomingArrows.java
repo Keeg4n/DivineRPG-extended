@@ -50,7 +50,7 @@ public class HomingArrows {
 
     public static void onTick(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || arrows.isEmpty()) return;
-        for (EntityDivineArrow a : new ArrayList<EntityDivineArrow>(arrows)) {
+        for (EntityDivineArrow a : new ArrayList<>(arrows)) {
             if (a.isDead || a.ticksExisted > 120 || inGround(a) || !a.worldObj.blockExists((int) Math.floor(a.posX), (int) Math.floor(a.posY), (int) Math.floor(a.posZ))) {
                 arrows.remove(a);
                 continue;

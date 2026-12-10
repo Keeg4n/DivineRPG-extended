@@ -22,7 +22,7 @@ public class ArcaneSummons {
     /** Ghost aggro radius - the largest of the summons (slime 6 - crab 8 - eye 10 - shark 12). */
     public static final double AGGRO = 16;
     /** The owners' ghosts and their targets. */
-    static final SummonRoster<EntityArcaneWraith> ROSTER = new SummonRoster<EntityArcaneWraith>(MEMORY);
+    static final SummonRoster<EntityArcaneWraith> ROSTER = new SummonRoster<>(MEMORY);
 
     /** Forget the target of the owner's ghosts (whistle). */
     public static void forget(EntityPlayer p) {

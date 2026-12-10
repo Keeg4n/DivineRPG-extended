@@ -34,7 +34,7 @@ public final class DerivedTextures {
     public static final class Recipe {
         public final String out, md5, srcMd5;
         public final String[] src;
-        final Map<Integer, Integer> colors = new HashMap<Integer, Integer>(), pixels = new HashMap<Integer, Integer>();
+        final Map<Integer, Integer> colors = new HashMap<>(), pixels = new HashMap<>();
         int[] palette = new int[0], weight = new int[0];
 
         Recipe(String out, String src, String md5, String srcMd5) {
@@ -52,7 +52,7 @@ public final class DerivedTextures {
     /** All recipes by output "domain:path". */
     public static synchronized Map<String, Recipe> recipes() {
         if (recipes != null) return recipes;
-        Map<String, Recipe> m = new LinkedHashMap<String, Recipe>();
+        Map<String, Recipe> m = new LinkedHashMap<>();
         InputStream in = DerivedTextures.class.getResourceAsStream(FILE);
         if (in != null) {
             try {
@@ -136,7 +136,7 @@ public final class DerivedTextures {
     static BufferedImage recolor(BufferedImage s, Recipe r) {
         int w = s.getWidth(), h = s.getHeight();
         final int[] px = s.getRGB(0, 0, w, h, null, 0, w);
-        java.util.List<Integer> op = new java.util.ArrayList<Integer>(), opC = new java.util.ArrayList<Integer>(), opG = new java.util.ArrayList<Integer>();
+        java.util.List<Integer> op = new java.util.ArrayList<>(), opC = new java.util.ArrayList<>(), opG = new java.util.ArrayList<>();
         for (int i = 0; i < px.length; i++) {
             if (px[i] >>> 24 == 0) px[i] = 0;
             else {
@@ -146,7 +146,7 @@ public final class DerivedTextures {
         }
         if (r.palette.length == 0 || op.isEmpty()) return image(px, w, h);
         int[] out = new int[px.length];
-        java.util.List<Integer> palC = new java.util.ArrayList<Integer>(), palG = new java.util.ArrayList<Integer>();
+        java.util.List<Integer> palC = new java.util.ArrayList<>(), palG = new java.util.ArrayList<>();
         long wC = 0, wAll = 0;
         for (int i = 0; i < r.palette.length; i++) {
             wAll += r.weight[i];
@@ -161,7 +161,7 @@ public final class DerivedTextures {
             rank(px, opC, r, palC, out);
             rank(px, opG, r, palG, out);
         } else {
-            java.util.List<Integer> all = new java.util.ArrayList<Integer>();
+            java.util.List<Integer> all = new java.util.ArrayList<>();
             for (int i = 0; i < r.palette.length; i++) all.add(i);
             rank(px, op, r, all, out);
         }

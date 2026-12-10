@@ -212,7 +212,7 @@ public class WorldGenThrone implements IWorldGenerator {
      * Lamp light: the game silently does not compute it if there is an uncreated chunk within 17 blocks (at the edge of a Throne being built - always).
      * Such lamps wait in the world queue until the neighbors appear ({@link #flush}).
      */
-    private static final java.util.Map<World, Set<Long>> PENDING = new java.util.WeakHashMap<World, Set<Long>>();
+    private static final java.util.Map<World, Set<Long>> PENDING = new java.util.WeakHashMap<>();
 
     private static void relight(World w, int x, int y, int z) {
         if (w.doChunksNearChunkExist(x, y, z, 17)) {
@@ -220,7 +220,7 @@ public class WorldGenThrone implements IWorldGenerator {
             return;
         }
         Set<Long> q = PENDING.get(w);
-        if (q == null) PENDING.put(w, q = new HashSet<Long>());
+        if (q == null) PENDING.put(w, q = new HashSet<>());
         q.add(((long) x & 0x3FFFFFF) << 38 | ((long) z & 0x3FFFFFF) << 12 | y & 0xFFF);
     }
 

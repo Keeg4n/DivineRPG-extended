@@ -125,7 +125,7 @@ public class ColorTooltip {
     private static final class Formats {
 
         java.util.Locale locale;
-        final java.util.Map<String, java.text.DecimalFormat> byPattern = new java.util.HashMap<String, java.text.DecimalFormat>();
+        final java.util.Map<String, java.text.DecimalFormat> byPattern = new java.util.HashMap<>();
     }
 
     /**

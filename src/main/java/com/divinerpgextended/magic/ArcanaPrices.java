@@ -30,7 +30,7 @@ import com.divinerpgextended.trinket.Trinket;
 public class ArcanaPrices {
 
     /** Item -> {currency: 0 arcanium, 1 dungeon tokens; how many}. */
-    static final Map<Item, int[]> PRICE = new HashMap<Item, int[]>();
+    static final Map<Item, int[]> PRICE = new HashMap<>();
     public static final int WARD_PRICE = 20, CLARITY_PRICE = 25, BREWER_PRICE = 32;
 
     public static void init() {

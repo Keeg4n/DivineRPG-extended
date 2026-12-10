@@ -54,7 +54,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class WorldGates {
 
     /** The player's last safe place in a world he has reached: dimension and coordinates. */
-    private static final Map<UUID, double[]> SAFE = new HashMap<UUID, double[]>();
+    private static final Map<UUID, double[]> SAFE = new HashMap<>();
 
     public static void onDrops(LivingDropsEvent event) {
         if (!(event.entityLiving instanceof EntityTheWatcher) || event.entityLiving.worldObj.isRemote) return;
@@ -185,7 +185,7 @@ public class WorldGates {
         Chapter locked;
     }
 
-    private static final java.util.Map<java.util.UUID, Scan> SCANS = new java.util.HashMap<java.util.UUID, Scan>();
+    private static final java.util.Map<java.util.UUID, Scan> SCANS = new java.util.HashMap<>();
 
     /** Nightmare Bed outside Vethea: without the Spirit of the Universe bosses you cannot fall asleep - we say whom to defeat. */
     public static void onInteract(PlayerInteractEvent e) {

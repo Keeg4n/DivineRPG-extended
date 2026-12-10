@@ -56,10 +56,10 @@ public class AltarLogic {
     private static final String OLD_TAG = "dreAltar";
 
     /** The best enchantments (tier 0). */
-    public static final Set<Enchantment> BEST = new HashSet<Enchantment>(Arrays.asList(Enchantment.protection, Enchantment.sharpness,
+    public static final Set<Enchantment> BEST = new HashSet<>(Arrays.asList(Enchantment.protection, Enchantment.sharpness,
         Enchantment.looting, Enchantment.efficiency, Enchantment.silkTouch, Enchantment.fortune, Enchantment.power, Enchantment.infinity));
     /** Weak enchantments (tier 2); the rest, including enchantments from other mods, are medium. */
-    public static final Set<Enchantment> WEAK = new HashSet<Enchantment>(Arrays.asList(Enchantment.smite, Enchantment.baneOfArthropods,
+    public static final Set<Enchantment> WEAK = new HashSet<>(Arrays.asList(Enchantment.smite, Enchantment.baneOfArthropods,
         Enchantment.knockback, Enchantment.punch, Enchantment.fireProtection, Enchantment.blastProtection, Enchantment.projectileProtection));
 
     /** Items a book is enchanted for, and their weights (armor 4 in total, sword and pickaxe 3 each, bow 2, fishing rod 1). */
@@ -113,14 +113,14 @@ public class AltarLogic {
 
     /** Rolls of the three slots for an item (empty - slot closed). */
     public static List<List<EnchantmentData>> rollAll(Random r, ItemStack s) {
-        List<List<EnchantmentData>> out = new ArrayList<List<EnchantmentData>>();
+        List<List<EnchantmentData>> out = new ArrayList<>();
         for (int i = 0; i < SLOTS; i++) out.add(roll(r, s, i));
         return out;
     }
 
     /** Slot enchantments: exactly what "reveal" will show and what will go on the item. Empty - nothing to enchant with. */
     public static List<EnchantmentData> roll(Random r, ItemStack s, int slot) {
-        List<EnchantmentData> out = new ArrayList<EnchantmentData>();
+        List<EnchantmentData> out = new ArrayList<>();
         if (s == null || !s.isItemEnchantable()) return out;
         int base = EnchantmentHelper.calcItemStackEnchantability(r, slot, 15, s);
         if (base <= 0) return out;
@@ -156,7 +156,7 @@ public class AltarLogic {
      * the altar-only ones ({@link AltarEnchant}, the addon's own weapon enchantments).
      */
     public static Map<Integer, EnchantmentData> pool(ItemStack target, boolean book, int power) {
-        Map<Integer, EnchantmentData> m = new LinkedHashMap<Integer, EnchantmentData>();
+        Map<Integer, EnchantmentData> m = new LinkedHashMap<>();
         for (Enchantment e : Enchantment.enchantmentsList) {
             if (e == null || e.getWeight() <= 0) continue;
             if (!fits(e, target) || book && !e.isAllowedOnBooks()) continue;
@@ -207,7 +207,7 @@ public class AltarLogic {
 
     private static Map<String, Item[]> payments() {
         if (payments != null) return payments;
-        Map<String, Item[]> m = new HashMap<String, Item[]>();
+        Map<String, Item[]> m = new HashMap<>();
         for (String line : Config.altarRevealItems) {
             String[] kv = line.split("=");
             if (kv.length != 2) continue;

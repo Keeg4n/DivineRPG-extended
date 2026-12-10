@@ -107,7 +107,7 @@ public class ItemPetWhistle extends Item {
 
     /** The player's pets in their world (loaded ones). */
     public static List<Entity> pets(EntityPlayer p) {
-        List<Entity> out = new ArrayList<Entity>();
+        List<Entity> out = new ArrayList<>();
         for (Object o : p.worldObj.loadedEntityList.toArray()) {
             Entity e = (Entity) o;
             if (e.isEntityAlive() && pet(e) && owner(e) == p) out.add(e);

@@ -83,7 +83,7 @@ public class WorldGenNests implements IWorldGenerator {
         return new int[] { x, top(dim), z };
     }
 
-    private static final java.util.Map<Long, int[]> RIVER_SPOT = new java.util.concurrent.ConcurrentHashMap<Long, int[]>();
+    private static final java.util.Map<Long, int[]> RIVER_SPOT = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * A Mortum arena sits by Lethe: the river point nearest to (x, z) in the square, from it ext + 3 blocks sideways to where there is no river
@@ -95,7 +95,7 @@ public class WorldGenNests implements IWorldGenerator {
         int[] cached = RIVER_SPOT.get(key);
         if (cached != null) return cached.length == 0 ? null : cached;
         // the middle of the riverbed around, nearest points first; from each we try 16 directions until the circle ext around the arena turns out dry
-        java.util.List<int[]> pts = new java.util.ArrayList<int[]>();
+        java.util.List<int[]> pts = new java.util.ArrayList<>();
         for (int i = -100; i <= 100; i += 4) for (int k = -100; k <= 100; k += 4)
             if (Math.abs(MortumWorld.riverNoise(seed, x + i, z + k)) < MortumWorld.WIDTH * 0.3) pts.add(new int[] { x + i, z + k, i * i + k * k });
         java.util.Collections.sort(pts, new java.util.Comparator<int[]>() {

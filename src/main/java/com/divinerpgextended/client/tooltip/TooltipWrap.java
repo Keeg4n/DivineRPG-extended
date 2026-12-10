@@ -24,7 +24,7 @@ public class TooltipWrap {
         Minecraft mc = Minecraft.getMinecraft();
         ScaledResolution r = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
         int width = Math.max(120, Math.min(220, r.getScaledWidth() / 2 - 20));
-        List<String> out = new ArrayList<String>();
+        List<String> out = new ArrayList<>();
         boolean wrapped = false;
         for (int i = 0; i < e.toolTip.size(); i++) {
             String line = e.toolTip.get(i);

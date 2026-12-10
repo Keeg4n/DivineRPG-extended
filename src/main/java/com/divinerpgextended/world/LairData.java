@@ -16,7 +16,7 @@ public class LairData extends WorldSavedData {
     public static final int CARCINUS = Lair.CARCINUS.meta, SNOW = Lair.SNOW.meta, THRONE = Lair.THRONE.meta, TOMB = Lair.TOMB.meta;
 
     /** [type, x, y, z] */
-    private final List<int[]> lairs = new ArrayList<int[]>();
+    private final List<int[]> lairs = new ArrayList<>();
 
     public LairData(String name) {
         super(name);
@@ -51,7 +51,7 @@ public class LairData extends WorldSavedData {
 
     /** All entries of this type. */
     public java.util.List<int[]> all(int type) {
-        java.util.List<int[]> out = new java.util.ArrayList<int[]>();
+        java.util.List<int[]> out = new java.util.ArrayList<>();
         for (int[] l : lairs) if (l[0] == type) out.add(l);
         return out;
     }

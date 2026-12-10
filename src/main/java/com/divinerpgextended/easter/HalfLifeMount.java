@@ -33,7 +33,7 @@ public final class HalfLifeMount {
     private HalfLifeMount() {}
 
     /** Event -> variants; a variant is candidates in order (the first found). */
-    public static final Map<String, String[][]> EVENTS = new LinkedHashMap<String, String[][]>();
+    public static final Map<String, String[][]> EVENTS = new LinkedHashMap<>();
     static {
         ev("hev.pain", seq("hl1/player/pl_pain%d", 2, 4, 5, 6, 7));
         ev("hev.fallpain", seq("hl1/player/pl_fallpain%d", 1, 2, 3));
@@ -91,7 +91,7 @@ public final class HalfLifeMount {
     static File hl1, hl2vpk;
     static Vpk vpk;
     static boolean searched;
-    static final Map<String, byte[]> CACHE = new HashMap<String, byte[]>();
+    static final Map<String, byte[]> CACHE = new HashMap<>();
 
     /** The valve/sound folder of Half-Life (or null). */
     public static synchronized File halfLife() {
@@ -136,10 +136,10 @@ public final class HalfLifeMount {
      * and the libraries listed in their libraryfolders.vdf. Nothing else on the computer is searched or read.
      */
     public static List<File> libraries() {
-        Set<File> roots = new LinkedHashSet<File>();
+        Set<File> roots = new LinkedHashSet<>();
         String custom = System.getProperty("dre.steamLibrary", Config.halfLifePath);
         if (custom != null && !custom.trim().isEmpty()) for (String s : custom.split(";")) roots.add(new File(s.trim()));
-        List<File> out = new ArrayList<File>();
+        List<File> out = new ArrayList<>();
         for (File r : roots) {
             if (!r.isDirectory()) continue;
             if (!out.contains(r)) out.add(r);
@@ -151,7 +151,7 @@ public final class HalfLifeMount {
     static final Pattern VDF_PATH = Pattern.compile("\"path\"\\s*\"([^\"]+)\"");
 
     static List<File> libraryFolders(File vdf) {
-        List<File> out = new ArrayList<File>();
+        List<File> out = new ArrayList<>();
         if (!vdf.isFile()) return out;
         try {
             Matcher m = VDF_PATH.matcher(new String(readAll(new FileInputStream(vdf)), Charset.forName("UTF-8")));
@@ -246,7 +246,7 @@ public final class HalfLifeMount {
 
         final File dir;
         final String base;
-        final Map<String, long[]> entries = new HashMap<String, long[]>(); // path -> {archive, offset, length, preload start, preload length}
+        final Map<String, long[]> entries = new HashMap<>(); // path -> {archive, offset, length, preload start, preload length}
         final byte[] tree;
         final int dataStart;
 

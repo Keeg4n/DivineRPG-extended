@@ -68,7 +68,7 @@ public class ArcanaChests implements IWorldGenerator {
             }
             return null;
         }
-        List<int[]> ores = new ArrayList<int[]>();
+        List<int[]> ores = new ArrayList<>();
         for (int y = y0 + 1; y < y0 + H - 1; y++) for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
             if (w.getBlock(x, y, z) != ArcanaBlocks.arcaniumOre) continue;
             int face = open(w, x, y, z, x0, z0);
@@ -206,7 +206,7 @@ public class ArcanaChests implements IWorldGenerator {
 
     /** The chest's loot on opening. */
     public static List<ItemStack> loot(Kind k, Random r) {
-        List<ItemStack> out = new ArrayList<ItemStack>();
+        List<ItemStack> out = new ArrayList<>();
         switch (k) {
             case SLUDGE: // consumables
                 out.add(st(ArcanaItems.weakArcanaPotion, n(r, 2, 4)));
@@ -248,7 +248,7 @@ public class ArcanaChests implements IWorldGenerator {
     }
 
     private static ItemStack arcanePotion(Random r) {
-        List<ArcaneEffect> ok = new ArrayList<ArcaneEffect>();
+        List<ArcaneEffect> ok = new ArrayList<>();
         for (ArcaneEffect e : ArcaneEffect.values()) if (!e.removed()) ok.add(e);
         ArcaneEffect e = ok.get(r.nextInt(ok.size()));
         return ItemArcanePotion.of(e, e.leveled() && r.nextInt(10) < 3, false, false);

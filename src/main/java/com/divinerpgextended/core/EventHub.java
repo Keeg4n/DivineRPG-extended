@@ -39,7 +39,7 @@ public final class EventHub {
      * handler map (EventBus.listeners, public by the access transformer). Returns how many were taken off: 0 - none is registered.
      */
     public static int offForeign(Class<?> type) {
-        List<Object> found = new ArrayList<Object>();
+        List<Object> found = new ArrayList<>();
         for (Object h : MinecraftForge.EVENT_BUS.listeners.keySet()) if (type.isInstance(h)) found.add(h);
         for (Object h : found) MinecraftForge.EVENT_BUS.unregister(h);
         return found.size();

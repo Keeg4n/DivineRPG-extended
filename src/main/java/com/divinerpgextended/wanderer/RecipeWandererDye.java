@@ -22,7 +22,7 @@ public class RecipeWandererDye implements IRecipe {
     /** [piece, dye...] or null if there is anything extra in the grid. */
     private static java.util.List<ItemStack> find(InventoryCrafting inv) {
         ItemStack armor = null;
-        java.util.List<ItemStack> out = new java.util.ArrayList<ItemStack>();
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
         out.add(null);
         for (int i = 0; i < inv.getSizeInventory(); i++) {
             ItemStack s = inv.getStackInSlot(i);

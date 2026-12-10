@@ -42,7 +42,7 @@ public class SkythernWinds {
     private static final double LEAP_NEAR = 6, LEAP_ABOVE = 2.5, LEAP_FAR = 16;
     private static final String GUST_AT = "dreGustAt", LEAP_AT = "dreLeapAt";
     /** The push waits for the player's next tick: right after the damage event the game itself cancels half the speed with its knockback. */
-    private static final Map<EntityPlayer, double[]> PENDING = new WeakHashMap<EntityPlayer, double[]>();
+    private static final Map<EntityPlayer, double[]> PENDING = new WeakHashMap<>();
 
     /**
      * The full Skythern set works by weak gravity (the set's high jump is off then: ArmorSets.onJump). Not while DivineRPG's own set

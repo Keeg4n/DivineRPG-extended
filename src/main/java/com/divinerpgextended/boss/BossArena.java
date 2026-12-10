@@ -69,7 +69,7 @@ public class BossArena {
     public static final class Arena {
         public final int dim;
         public int cx, floor, cz, r;
-        public final Set<UUID> fighters = new HashSet<UUID>();
+        public final Set<UUID> fighters = new HashSet<>();
         long seen;
         /** Fight started: a fighter has been in the arena. */
         boolean on;
@@ -90,7 +90,7 @@ public class BossArena {
         }
     }
 
-    private static final Map<Integer, Arena> ACTIVE = new ConcurrentHashMap<Integer, Arena>();
+    private static final Map<Integer, Arena> ACTIVE = new ConcurrentHashMap<>();
 
     /** A boss that has an arena: Divine and addon bosses, except the Hive Queen. */
     public static boolean applies(Entity e) {

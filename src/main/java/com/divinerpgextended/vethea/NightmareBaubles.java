@@ -26,7 +26,7 @@ public class NightmareBaubles {
     private static Method onWornTick, onEquipped, onUnequipped, playerBaubles;
     private static boolean looked;
     /** Which of the player's accessories are currently taken off by the nightmare (by slot). */
-    private static final Map<UUID, ItemStack[]> MASKED = new HashMap<UUID, ItemStack[]>();
+    private static final Map<UUID, ItemStack[]> MASKED = new HashMap<>();
 
     private static synchronized void lookup() {
         if (looked) return;

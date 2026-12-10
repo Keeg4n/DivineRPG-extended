@@ -41,15 +41,15 @@ public class TwilightRelight {
     private static final long BUDGET_NS = 1000000L;
 
     /** Chunk -> re-check position: Minecraft's step (0..4095) * 16 + the block in the step's column (0..15). */
-    private static final java.util.Map<Chunk, Integer> pending = new java.util.WeakHashMap<Chunk, Integer>();
+    private static final java.util.Map<Chunk, Integer> pending = new java.util.WeakHashMap<>();
     /**
      * The keys of {@link #pending}, nearest to (sortX, sortZ) first, held weakly like the map holds them. A new chunk is put in its place, the
      * whole list is sorted again only when the player enters another chunk, and finished chunks leave from the front - no sort every tick.
      */
-    private static final List<Entry> order = new ArrayList<Entry>();
+    private static final List<Entry> order = new ArrayList<>();
     private static int sortX, sortZ;
     /** The world the pending chunks belong to: another world (respawn, reconnect) starts over. */
-    private static WeakReference<World> world = new WeakReference<World>(null);
+    private static WeakReference<World> world = new WeakReference<>(null);
 
     /** A pending chunk and its distance to (sortX, sortZ), kept so the order holds even after the chunk is collected. */
     private static final class Entry extends WeakReference<Chunk> {
@@ -90,7 +90,7 @@ public class TwilightRelight {
         }
         if (world.get() != mc.theWorld) { // the old world's chunks are never drawn again
             forget();
-            world = new WeakReference<World>(mc.theWorld);
+            world = new WeakReference<>(mc.theWorld);
         }
         final int px = (int) Math.floor(mc.thePlayer.posX) >> 4, pz = (int) Math.floor(mc.thePlayer.posZ) >> 4;
         boolean moved = px != sortX || pz != sortZ;

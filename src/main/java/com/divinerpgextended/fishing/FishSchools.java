@@ -40,7 +40,7 @@ public class FishSchools {
         }
     }
 
-    private static final List<School> ACTIVE = new ArrayList<School>();
+    private static final List<School> ACTIVE = new ArrayList<>();
 
     /** A bobber in a school. */
     public static synchronized boolean near(World w, double x, double y, double z) {

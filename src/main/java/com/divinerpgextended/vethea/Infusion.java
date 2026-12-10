@@ -85,7 +85,7 @@ public final class Infusion {
 
     public static synchronized List<Recipe> own() {
         if (own != null) return own;
-        List<Recipe> l = new ArrayList<Recipe>();
+        List<Recipe> l = new ArrayList<>();
         // wings: templates from the Hunger; I - amthirmis, II - cermile (from the Hive Queen), III - tempering with Karos, then quadrotic
         l.add(new Recipe(new ItemStack(VetheaItems.amthirmisLump), 8, DreamItem.stack(DreamItem.WINGS_TEMPLATE),
             wings(Trinket.DREAM_WINGS_1, false), null));
@@ -106,7 +106,7 @@ public final class Infusion {
     static List<Recipe> divine() {
         // Divine fills its table when its altar ticks: the add-on may look before any altar did
         if (RecipesInfusionTable.recipes.isEmpty()) RecipesInfusionTable.addRecipes();
-        List<Recipe> l = new ArrayList<Recipe>();
+        List<Recipe> l = new ArrayList<>();
         for (Map.Entry<RecipesInfusionTable.InfusionRecipe, Item> e : RecipesInfusionTable.recipes.entrySet()) {
             RecipesInfusionTable.InfusionRecipe r = e.getKey();
             if (r.lump == null || r.template == null || e.getValue() == null) continue;
@@ -118,7 +118,7 @@ public final class Infusion {
     /** All altar recipes (Divine and the addon) - for the altar window, tooltips and NEI. */
     public static synchronized List<Recipe> all() {
         if (all != null) return all;
-        List<Recipe> l = new ArrayList<Recipe>(own());
+        List<Recipe> l = new ArrayList<>(own());
         List<Recipe> d = divine();
         l.addAll(d);
         if (d.isEmpty()) return l; // Divine is not ready yet - do not remember
@@ -168,7 +168,7 @@ public final class Infusion {
 
     /** Recipes where the item is a template (for the tooltip on templates). */
     public static List<Recipe> byTemplate(ItemStack t) {
-        List<Recipe> l = new ArrayList<Recipe>();
+        List<Recipe> l = new ArrayList<>();
         for (Recipe r : all()) if (same(t, r.template) && (r.tempered == null || r.tempered == tempered(t))) l.add(r);
         return l;
     }

@@ -35,14 +35,14 @@ import com.divinerpgextended.wanderer.ItemWandererArmor;
  */
 public class AccessoryWear {
 
-    private static final Map<String, Integer> lists = new HashMap<String, Integer>();
+    private static final Map<String, Integer> lists = new HashMap<>();
     /** Not looked up yet in {@link Worn#lists}. */
     private static final int UNKNOWN = Integer.MIN_VALUE;
     /**
      * What each drawn player wears, decoded once: the socket items, the fit profiles and their display lists. Every frame only a cheap read of
      * the armor (items, socket ids and damage values in the NBT, the Wanderer look) is compared with it; any change decodes it again.
      */
-    private static final Map<EntityPlayer, Worn> WORN = new WeakHashMap<EntityPlayer, Worn>();
+    private static final Map<EntityPlayer, Worn> WORN = new WeakHashMap<>();
 
     public static void onRender(RenderPlayerEvent.Specials.Post e) {
         if (!Config.accessoriesOnBody) return;
@@ -171,7 +171,7 @@ public class AccessoryWear {
 
     /** Keys of the accessories in the sockets of worn armor (no repeats). */
     static List<String> worn(ItemStack[] armorInventory) {
-        List<String> out = new ArrayList<String>();
+        List<String> out = new ArrayList<>();
         for (ItemStack armor : armorInventory) {
             if (armor == null || !Sockets.socketable(armor)) continue;
             for (ItemStack s : Sockets.contents(armor)) {

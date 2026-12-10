@@ -144,7 +144,7 @@ public final class DreamCrops {
 
         @Override
         public ArrayList<ItemStack> getDrops(World w, int x, int y, int z, int meta, int fortune) {
-            ArrayList<ItemStack> l = new ArrayList<ItemStack>();
+            ArrayList<ItemStack> l = new ArrayList<>();
             for (int i = 0; i < 3; i++) if (w.rand.nextInt(15) <= meta) l.add(new ItemStack(ModItems.dreamMelonSeeds));
             return l;
         }

@@ -55,7 +55,7 @@ public class BrewingHandler extends DreHandler {
     }
 
     private List<Page> pages() {
-        List<Page> l = new ArrayList<Page>();
+        List<Page> l = new ArrayList<>();
         for (ArcaneEffect e : ArcaneEffect.values()) if (!e.removed()) l.add(page(e));
         return l;
     }

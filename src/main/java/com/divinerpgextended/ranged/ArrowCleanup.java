@@ -21,7 +21,7 @@ public class ArrowCleanup {
 
     public static final int GROUND_TICKS = 100, EVERY = 5;
     /** Tracked arrows: true - shot by a player (then "never picked up" (0) counts too, otherwise only "infinite" (2)). */
-    private static final Map<Entity, Boolean> ARROWS = new WeakHashMap<Entity, Boolean>();
+    private static final Map<Entity, Boolean> ARROWS = new WeakHashMap<>();
     private static int tick;
 
     public static void onJoin(EntityJoinWorldEvent e) {

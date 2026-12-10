@@ -52,7 +52,7 @@ public class EntityAncientDramcryx extends EntityDreBoss {
     private double cdx, cdz;
     private boolean called;
     /** Spores: {x, y, z, cloud tick, end tick}. */
-    private final List<double[]> spores = new ArrayList<double[]>();
+    private final List<double[]> spores = new ArrayList<>();
 
     public EntityAncientDramcryx(World w) {
         super(w);

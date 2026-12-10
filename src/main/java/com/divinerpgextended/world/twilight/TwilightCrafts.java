@@ -225,7 +225,7 @@ public final class TwilightCrafts {
      */
     @SuppressWarnings({ "unchecked", "rawtypes" })
     private static void noVanillaSticks(List<IRecipe> list) {
-        java.util.Set<Item> world = new java.util.HashSet<Item>();
+        java.util.Set<Item> world = new java.util.HashSet<>();
         for (WorldWood w : WorldWood.values()) world.add(Item.getItemFromBlock(w.planks()));
         for (Iterator<IRecipe> it = list.iterator(); it.hasNext();) {
             IRecipe r = it.next();
@@ -266,7 +266,7 @@ public final class TwilightCrafts {
         for (Item i : armor) remove(i);
         String[][] shapes = { { "CMC", "FPF" }, { "CPC", "MCM", "FCF" }, { "CPC", "M M", "F F" }, { "MPM", "F F" } };
         for (int k = 0; k < 4; k++) {
-            List<Object> in = new java.util.ArrayList<Object>();
+            List<Object> in = new java.util.ArrayList<>();
             for (String row : shapes[k]) in.add(gear == null ? row.replace('P', ' ') : row);
             in.addAll(java.util.Arrays.asList('C', c, 'F', fin, 'M', am));
             if (gear != null) in.addAll(java.util.Arrays.asList('P', gear));

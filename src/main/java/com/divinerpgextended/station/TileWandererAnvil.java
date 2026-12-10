@@ -19,7 +19,7 @@ import com.divinerpgextended.audit.Audit;
 public class TileWandererAnvil extends TileEntity {
 
     /** Items left in the block from old versions. */
-    private final List<ItemStack> legacy = new ArrayList<ItemStack>();
+    private final List<ItemStack> legacy = new ArrayList<>();
 
     @Override
     public boolean canUpdate() {
@@ -33,7 +33,7 @@ public class TileWandererAnvil extends TileEntity {
 
     /** Take the old items out of the block (first from the block, then someone receives them). */
     List<ItemStack> takeLegacy() {
-        List<ItemStack> out = new ArrayList<ItemStack>(legacy);
+        List<ItemStack> out = new ArrayList<>(legacy);
         if (!legacy.isEmpty()) {
             legacy.clear();
             markDirty();

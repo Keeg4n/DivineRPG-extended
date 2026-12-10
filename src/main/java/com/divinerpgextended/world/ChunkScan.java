@@ -60,7 +60,7 @@ public final class ChunkScan {
         final boolean low;
 
         Table() {
-            List<Block> found = new ArrayList<Block>();
+            List<Block> found = new ArrayList<>();
             for (Object o : Block.blockRegistry) {
                 if (!(o instanceof Block)) continue;
                 byte k = kindOf((Block) o);
@@ -133,7 +133,7 @@ public final class ChunkScan {
                 byte k = t.kind[id];
                 if (k == TORCH) {
                     if (!torches) continue;
-                    if (found == null) found = new HashSet<Long>();
+                    if (found == null) found = new HashSet<>();
                     found.add(TorchWards.key(bx + lx, y0 + ly, bz + lz));
                 } else if (k == RAIL) {
                     again |= BlockSkyRail.Adopt.found(w, c, lx, y0 + ly, lz);

@@ -36,7 +36,7 @@ public class DreBossBar {
     /** Draws the strips: drawTexturedModalRect is not static. */
     private static final Gui GUI = new Gui();
     /** The strip texture by theme, made once instead of every frame. */
-    private static final java.util.Map<String, ResourceLocation> TEX = new java.util.HashMap<String, ResourceLocation>();
+    private static final java.util.Map<String, ResourceLocation> TEX = new java.util.HashMap<>();
 
     /**
      * Every frame a living entity is drawn (its renderer's doRender, cancelled draws too): one of our bosses shows its bar, so the bar is up while

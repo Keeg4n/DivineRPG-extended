@@ -57,7 +57,7 @@ public final class ArcanaRules {
         }
     }
 
-    static final Map<String, Spec> SPECS = new HashMap<String, Spec>();
+    static final Map<String, Spec> SPECS = new HashMap<>();
     /** Starlight staff and Starlight are one Divine class: we tell them apart by their price (25 and 5). */
     static final float STARLIGHT_STAFF = 15F, STARLIGHT = 4F;
     public static final float MAGE_STAFF = 8F;
@@ -82,7 +82,7 @@ public final class ArcanaRules {
     }
 
     /** Last spend per player and weapon ("c"/"s" + uuid + owner): in single player the client and the server thread both write it. */
-    private static final Map<String, Long> LAST_USE = new java.util.concurrent.ConcurrentHashMap<String, Long>();
+    private static final Map<String, Long> LAST_USE = new java.util.concurrent.ConcurrentHashMap<>();
 
     private ArcanaRules() {}
 
@@ -138,7 +138,7 @@ public final class ArcanaRules {
     }
 
     /** Spends the add-on made ahead of Divine code that asks for them right after (the Storm Sword's ring): player -> owner. Server only. */
-    private static final Map<EntityPlayer, String> PAID = new WeakHashMap<EntityPlayer, String>();
+    private static final Map<EntityPlayer, String> PAID = new WeakHashMap<>();
 
     /** The add-on has already made p's spend for owner: Divine's own ask for it, next in the same use, is refused. Server only. */
     public static void paidAhead(EntityPlayer p, String owner) {

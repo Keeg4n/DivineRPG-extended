@@ -69,7 +69,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
     private boolean leaping;
     /** Shrine springs: when each wakes up again (world time) and who has stood in it for how long. */
     private final long[] springWake = new long[4];
-    private final java.util.Map<Integer, Integer> inSpring = new java.util.HashMap<Integer, Integer>();
+    private final java.util.Map<Integer, Integer> inSpring = new java.util.HashMap<>();
     /** How long you can stand in a spring before the geyser, how long it sleeps afterwards, healing (Forest Tracker) once per 5 ticks. */
     public static final int SPRING_STAY = 30, SPRING_SLEEP = 400;
     public static final float SPRING_HEAL = 1.0F;
@@ -304,7 +304,7 @@ public class EntityAncientGolem extends EntityGroveGuardian {
         if (home == null) return;
         long now = worldObj.getTotalWorldTime();
         WorldServer ws = (WorldServer) worldObj;
-        java.util.Set<Integer> seen = new java.util.HashSet<Integer>();
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
         List<EntityPlayer> near = players(30);
         for (int i = 0; i < 4; i++) {
             int[] s = WorldGenNests.spring(i);
