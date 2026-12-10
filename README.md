@@ -69,6 +69,22 @@ Requires JDK 8.
      clone's `build/libs/BukkitEventsLib-1.7.10.jar`.
 2. Run `./gradlew build`. The jar appears in `build/libs/`.
 
+Only these jars belong in `libs/`: ForgeGradle puts every jar of `libs/` on the compile classpath, and an IDE resolves a class from
+the first jar that has it, so another DivineRPG jar there (for example a DivineRPG of another version) hides the access-transformed
+classes of the dev jar.
+
+## Opening in an IDE
+
+After the libs above are in place:
+
+- IntelliJ IDEA: open `build.gradle` as a project (Gradle JVM: JDK 8). `./gradlew setupDecompWorkspace` once beforehand attaches
+  the Minecraft sources.
+- Eclipse: run `./gradlew setupDecompWorkspace eclipse`, then File > Import > Existing Projects into Workspace, the repository
+  folder.
+
+The project compiles in the IDE with no errors and no warnings at the IDE's default settings (the Eclipse compiler with the
+generated `.classpath` is how this is checked).
+
 ## Tests
 
 - Unit tests (`src/test`, JUnit 4) run without the game: `./gradlew test`, also part of `./gradlew build`.
