@@ -116,7 +116,6 @@ public class EntityAncientDramcryx extends EntityDreBoss {
     }
 
     /** The living Enthralled Dramcryxes it summoned. */
-    @SuppressWarnings("unchecked")
     public int adds() {
         int n = 0;
         for (Object o : worldObj.getEntitiesWithinAABB(EntityLiving.class, boundingBox.expand(40, 16, 40)))

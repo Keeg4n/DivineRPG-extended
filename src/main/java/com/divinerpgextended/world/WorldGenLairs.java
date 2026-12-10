@@ -697,24 +697,6 @@ public class WorldGenLairs implements IWorldGenerator {
         return v < 7 ? Blocks.packed_ice : IceikaBlocks.frozenStone;
     }
 
-    /** A column from floor to ceiling: thick at the base and at the vault, thin in the middle. */
-    private static void pillar(World world, Carver c, int x, int yMid, int z, Random rand) {
-        if (!c.has(x, yMid, z)) return;
-        int lo = yMid, hi = yMid;
-        while (c.has(x, lo - 1, z)) lo--;
-        while (c.has(x, hi + 1, z)) hi++;
-        int h = hi - lo + 1;
-        if (h < 3) return;
-        for (int y = lo; y <= hi; y++) {
-            double t = (y - lo) / (double) (h - 1), r = 0.9 + 1.5 * Math.abs(t - 0.5) * 2;
-            for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-                if (dx * dx + dz * dz > r * r || !c.has(x + dx, y, z + dz)) continue;
-                set(world, x + dx, y, z + dz, rand.nextInt(4) == 0 ? IceikaBlocks.frozenStone : Blocks.packed_ice);
-            }
-        }
-    }
-
-    /** An igloo of snow blocks with an entrance tunnel to the west; in the floor - a pit descending into the cave. */
     /** Radius of snow around the igloo if snow does not lie there on its own (a cold but not snowy biome). */
     static final int SNOW_COVER = 18;
 

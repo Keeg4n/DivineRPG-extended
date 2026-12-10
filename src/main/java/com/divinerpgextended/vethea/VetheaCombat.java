@@ -210,7 +210,6 @@ public class VetheaCombat {
     /** In Vethea an explosion does not destroy lying items. */
     public static void onExplode(ExplosionEvent.Detonate e) {
         if (!Nightmare.inVetheaWorld(e.world)) return;
-        @SuppressWarnings("unchecked")
         List<Entity> list = e.getAffectedEntities();
         for (Iterator<Entity> it = list.iterator(); it.hasNext();) if (it.next() instanceof EntityItem) it.remove();
     }

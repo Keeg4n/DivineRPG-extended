@@ -273,7 +273,7 @@ public class AyeracoHorde {
     /** All AI tasks of the dragon go (running ones are reset): the horde flies by steer alone. */
     static void dropTasks(EntityAITasks tasks) {
         if (tasks.taskEntries.isEmpty()) return;
-        for (Object o : new ArrayList<Object>(tasks.taskEntries)) tasks.removeTask(((EntityAITasks.EntityAITaskEntry) o).action);
+        for (Object o : new ArrayList<Object>((List<?>) tasks.taskEntries)) tasks.removeTask(((EntityAITasks.EntityAITaskEntry) o).action);
     }
 
     /** Divine's one-tick ability pulses at half health (blue strength, yellow speed) are taken off: the horde has its own auras. */

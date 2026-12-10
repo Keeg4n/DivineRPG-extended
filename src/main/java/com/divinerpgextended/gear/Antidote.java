@@ -1,5 +1,6 @@
 package com.divinerpgextended.gear;
 
+import java.util.Collection;
 import java.util.ArrayList;
 
 import net.divinerpg.utils.items.VanillaItemsArmor;
@@ -51,7 +52,7 @@ public final class Antidote {
         double speed = Config.jungleDebuffSpeed;
         if (p.worldObj.isRemote || speed <= 1 || !has(p)) return 0;
         int extra = (int) Math.round(PERIOD * (speed - 1)), n = 0;
-        for (Object o : new ArrayList<Object>(p.getActivePotionEffects())) {
+        for (Object o : new ArrayList<Object>((Collection<?>) p.getActivePotionEffects())) {
             PotionEffect pe = (PotionEffect) o;
             int id = pe.getPotionID();
             Potion po = id >= 0 && id < Potion.potionTypes.length ? Potion.potionTypes[id] : null;

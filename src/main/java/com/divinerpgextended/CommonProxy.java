@@ -51,7 +51,6 @@ import com.divinerpgextended.rules.Ticks;
 import com.divinerpgextended.rules.WorldRules;
 import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.vethea.DreamPie;
-import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.vethea.VetheaCombat;
 import com.divinerpgextended.vethea.VetheaStash;
 import com.divinerpgextended.wanderer.RecipeWandererDye;
@@ -129,8 +128,6 @@ public class CommonProxy {
             RecipeSorter.Category.SHAPELESS, "after:minecraft:shapeless");
         GameRegistry.addRecipe(new NetherArsenal.Reload());
 
-        // Wanderer Anvil: leaving the server and death close the window - items from the slots are returned to the player
-        Nightmare nightmare = new Nightmare();
         // DebugEvents and DebugWatch are on the buses only while someone has /dredebug on (Debug.start, Debug.stop)
         fishingRecipes();
         DreAchievements.register();

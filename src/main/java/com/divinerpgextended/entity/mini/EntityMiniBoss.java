@@ -30,11 +30,9 @@ import com.divinerpgextended.world.twilight.TwilightWorld;
  */
 public abstract class EntityMiniBoss extends EntityMob {
 
-    private final boolean flies;
 
     protected EntityMiniBoss(World w, float width, float height, boolean flies) {
         super(w);
-        this.flies = flies;
         setSize(width, height);
         experienceValue = 60;
         isImmuneToFire = true;

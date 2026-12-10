@@ -168,7 +168,6 @@ public class ArcanaChests implements IWorldGenerator {
         long key = RegionTally.key(region(v[0]), region(v[2]), k.ordinal());
         int how = RegionTally.get(w, TALLY).decide(key, new Random(hash(w, v[0], v[1], v[2])), Config.arcanaChestChance, Config.arcanaChestPity);
         if (how == 0) return false;
-        boolean pity = how == 2;
         place(w, v[0], v[1], v[2], k, v[4]);
         return true;
     }

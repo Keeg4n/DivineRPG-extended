@@ -14,6 +14,7 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.item.ItemLairMap;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
@@ -97,23 +98,23 @@ public class EntityWanderer extends EntityVillager {
         Item gem = w.gem();
         if (w == TwilightWorld.MORTUM) { // a map to every Mortum arena
             for (MortumArenas.Type t : MortumArenas.Type.values())
-                l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.arenaMap(t))));
+                Trades.add(l, new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.arenaMap(t))));
         } else {
-            l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.NEST)));
+            Trades.add(l, new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(ModItems.lairMap, 1, ItemLairMap.NEST)));
             // sanctum seal: in the island dungeons it is always there, but in dimensions with thin islands (Apalachia) there are few of them
-            l.add(new MerchantRecipe(new ItemStack(gem, SEAL_PRICE), new ItemStack(ModItems.sanctumSeal, 1, w.meta)));
+            Trades.add(l, new MerchantRecipe(new ItemStack(gem, SEAL_PRICE), new ItemStack(ModItems.sanctumSeal, 1, w.meta)));
         }
-        l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(ModBlocks.worldTorch[w.ordinal()], 8)));
-        if (w.arrow() != null) l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(w.arrow(), 16)));
-        l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(w.sapling(), 2)));
+        Trades.add(l, new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(ModBlocks.worldTorch[w.ordinal()], 8)));
+        if (w.arrow() != null) Trades.add(l, new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(w.arrow(), 16)));
+        Trades.add(l, new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(w.sapling(), 2)));
         // materials of the dimension's mobs for one another: unlucky with one mob - make up with another (2 to 1)
         TwilightMaterial[] m = TwilightMaterial.ofWorld(w);
         for (int i = 0; i < 3; i++) {
-            l.add(new MerchantRecipe(new ItemStack(ModItems.twilightMaterial, 2, m[i].ordinal()),
+            Trades.add(l, new MerchantRecipe(new ItemStack(ModItems.twilightMaterial, 2, m[i].ordinal()),
                 new ItemStack(ModItems.twilightMaterial, 1, m[(i + 1) % 3].ordinal())));
         }
-        l.add(new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(Items.cooked_beef, 4)));
-        l.add(new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(Items.potionitem, 1, 8229))); // Healing II
+        Trades.add(l, new MerchantRecipe(new ItemStack(gem, 1), new ItemStack(Items.cooked_beef, 4)));
+        Trades.add(l, new MerchantRecipe(new ItemStack(gem, 2), new ItemStack(Items.potionitem, 1, 8229))); // Healing II
         return l;
     }
 

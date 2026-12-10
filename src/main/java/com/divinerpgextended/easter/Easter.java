@@ -227,7 +227,6 @@ public final class Easter {
         }
 
         /** Suit helmet: which look and how to change it. */
-        @SuppressWarnings("unchecked")
         public static void onTooltip(ItemTooltipEvent e) {
             if (!hev(e.itemStack) || e.itemStack.getItem() != VanillaItemsArmor.realmiteHelmet) return;
             e.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocal(goggles(e.itemStack) ? "dre.tooltip.hev_goggles" : "dre.tooltip.hev_helmet"));

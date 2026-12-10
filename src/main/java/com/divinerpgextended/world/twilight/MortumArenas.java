@@ -489,7 +489,6 @@ public final class MortumArenas {
             Voxels vx = voxels();
             boolean vox = vx != null && vx.has(dx, dz);
             int env = vx == null ? Integer.MIN_VALUE : vx.envelope(dx, dz);
-            int ax = Math.abs(dx), az = Math.abs(dz), far = Math.max(ax, az);
             boolean tunnel = false; // cut passages to the arena did not join with the terrain - there are none
             double out = outside(dx, dz), o = out > 0 ? ragged(dx, dz, out) : out;
             boolean slope = out > 0 && o <= SLOPE && slopes();

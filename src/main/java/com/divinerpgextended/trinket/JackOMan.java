@@ -32,6 +32,7 @@ import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.fishing.Rod;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
@@ -123,11 +124,11 @@ public class JackOMan {
         for (Object o : orig) {
             MerchantRecipe r = (MerchantRecipe) o;
             if (tradeTier(r.getItemToSell()) <= tier) {
-                list.add(new InfiniteTrade(r.getItemToBuy(), r.getSecondItemToBuy(), r.getItemToSell()));
+                Trades.add(list, new InfiniteTrade(r.getItemToBuy(), r.getSecondItemToBuy(), r.getItemToSell()));
             }
         }
         if (tier >= 1) {
-            list.add(new InfiniteTrade(new ItemStack(Items.bone, 40), new ItemStack(Blocks.pumpkin, 16),
+            Trades.add(list, new InfiniteTrade(new ItemStack(Items.bone, 40), new ItemStack(Blocks.pumpkin, 16),
                 new ItemStack(ModItems.rods[Rod.JACK.ordinal()])));
         }
         return true;

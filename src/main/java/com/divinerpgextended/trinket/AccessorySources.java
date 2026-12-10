@@ -27,6 +27,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.registry.ModItems;
 
@@ -102,7 +103,7 @@ public class AccessorySources {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.trinket) it.remove();
         }
-        list.add(offer);
+        Trades.add(list, offer);
     }
 
     /** From DivineMerchants before trading, on both sides: the scabbard at Merik, the scarf at the workshop merchant. */

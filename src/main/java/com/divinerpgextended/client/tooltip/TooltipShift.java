@@ -58,7 +58,7 @@ public class TooltipShift {
      * addInformation of the event's item into a fresh list, asked once per event: {@link EarlyWeaponsTooltip} (the Cyclopsian Staff and the
      * Serenade of Death) and {@link #apply} both need it with the same stack, player and flag within the same event.
      */
-    @SuppressWarnings({ "unchecked", "rawtypes" })
+    @SuppressWarnings("rawtypes")
     static Info info(ItemTooltipEvent e) {
         Info i = info;
         if (i != null && i.event == e) return i;
@@ -79,7 +79,6 @@ public class TooltipShift {
     }
 
     /** Hide descriptions (from {@link TooltipWrap}, after all the other steps). */
-    @SuppressWarnings({ "unchecked", "rawtypes" })
     static void apply(ItemTooltipEvent e) {
         if (e.itemStack == null || e.toolTip.size() < 2 || GuiScreen.isShiftKeyDown()) return;
         Item item = e.itemStack.getItem();

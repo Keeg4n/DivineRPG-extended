@@ -353,7 +353,6 @@ public class MortumArenaBosses {
     }
 
     /** Runners: Mortum baslisks run out of the southern gallery entrance and chase the target - you can't sit it out in one place. */
-    @SuppressWarnings("unchecked")
     public static int runners(EntityLiving a, EntityLivingBase p) {
         int[] h = LairSummons.home(a);
         if (h == null) return 0;
@@ -552,7 +551,6 @@ public class MortumArenaBosses {
         return made;
     }
 
-    @SuppressWarnings("unchecked")
     public static List<Entity> souls(EntityLiving f) {
         List<Entity> l = new ArrayList<Entity>();
         for (Object o : f.worldObj.getEntitiesWithinAABB(EntityLiving.class, f.boundingBox.expand(SOUL_R, 12, SOUL_R)))

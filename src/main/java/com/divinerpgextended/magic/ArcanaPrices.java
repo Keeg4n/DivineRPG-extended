@@ -17,6 +17,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.common.ChestGenHooks;
 
 import com.divinerpgextended.arcana.FurnaceRoles;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
@@ -108,9 +109,9 @@ public class ArcanaPrices {
             buy.setItemDamage(0);
         }
         if (v instanceof EntityVatticus) {
-            if (!ward) list.add(new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, WARD_PRICE), new ItemStack(ModItems.trinket, 1, Trinket.ARCANE_WARD.ordinal())));
-            if (!clarity) list.add(new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, CLARITY_PRICE), new ItemStack(ModItems.trinket, 1, Trinket.CLARITY_CRYSTAL.ordinal())));
-            if (!brewer) list.add(new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, BREWER_PRICE), new ItemStack(brewerItem)));
+            if (!ward) Trades.add(list, new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, WARD_PRICE), new ItemStack(ModItems.trinket, 1, Trinket.ARCANE_WARD.ordinal())));
+            if (!clarity) Trades.add(list, new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, CLARITY_PRICE), new ItemStack(ModItems.trinket, 1, Trinket.CLARITY_CRYSTAL.ordinal())));
+            if (!brewer) Trades.add(list, new MerchantRecipe(new ItemStack(ArcanaItems.arcanium, BREWER_PRICE), new ItemStack(brewerItem)));
         }
     }
 }

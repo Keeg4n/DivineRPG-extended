@@ -31,6 +31,7 @@ import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.item.ItemArcanePick;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
@@ -94,8 +95,8 @@ public class FishingEvents {
             if (sell != null && sell.getItem() instanceof ItemArcanePick) it.remove();
         }
         if (ItemArcanePick.mortumDone(p))
-            list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, ItemArcanePick.PRICE), null, new ItemStack(ModItems.arcanePick)));
-        if (ItemArcanePick.divineDone(p)) list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium,
+            Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, ItemArcanePick.PRICE), null, new ItemStack(ModItems.arcanePick)));
+        if (ItemArcanePick.divineDone(p)) Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium,
             ItemArcanePick.CHARGE_PRICE), new ItemStack(ModItems.arcanePick), new ItemStack(ModItems.arcanePickCharged)));
     }
 
@@ -111,7 +112,7 @@ public class FishingEvents {
             if (sell != null && sell.getItem() == ArcanaItems.wraithbane) it.remove();
         }
         if (ProgressSync.has(p, Boss.CADILLION_SKYTHERN))
-            list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, WRAITHBANE_PRICE), null, new ItemStack(ArcanaItems.wraithbane)));
+            Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, WRAITHBANE_PRICE), null, new ItemStack(ArcanaItems.wraithbane)));
     }
 
     public static final int HEIVA_BELT_PRICE = 30, WINGS_TEMPLATE_PRICE = 8, MIDNIGHT_TEMPLATE_PRICE = 8;
@@ -126,15 +127,15 @@ public class FishingEvents {
         for (int i = 0; i < list.size(); i++) {
             ItemStack sell = ((MerchantRecipe) list.get(i)).getItemToSell();
             if (sell != null && sell.getItem() == VetheaItems.heivaBelt)
-                list.set(i, new InfiniteTrade(new ItemStack(VetheaItems.polishedPearls, HEIVA_BELT_PRICE), null, new ItemStack(VetheaItems.heivaBelt)));
+                Trades.set(list, i, new InfiniteTrade(new ItemStack(VetheaItems.polishedPearls, HEIVA_BELT_PRICE), null, new ItemStack(VetheaItems.heivaBelt)));
         }
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.dreamItem) it.remove();
         }
-        list.add(new InfiniteTrade(new ItemStack(VetheaItems.dirtyPearls, WINGS_TEMPLATE_PRICE), null,
+        Trades.add(list, new InfiniteTrade(new ItemStack(VetheaItems.dirtyPearls, WINGS_TEMPLATE_PRICE), null,
             DreamItem.stack(DreamItem.WINGS_TEMPLATE)));
-        list.add(new InfiniteTrade(new ItemStack(VetheaItems.cleanPearls, MIDNIGHT_TEMPLATE_PRICE), null,
+        Trades.add(list, new InfiniteTrade(new ItemStack(VetheaItems.cleanPearls, MIDNIGHT_TEMPLATE_PRICE), null,
             DreamItem.stack(DreamItem.QUEEN_TEMPLATE)));
     }
 
@@ -158,7 +159,7 @@ public class FishingEvents {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() instanceof ItemDreRod) it.remove();
         }
-        list.add(offer);
+        Trades.add(list, offer);
     }
 
     private static long day(World w) {

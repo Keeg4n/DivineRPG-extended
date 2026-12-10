@@ -25,7 +25,6 @@ public class BlockWorldTorch extends BlockTorch {
     public final TwilightWorld world;
     /** Torch key: twilight world, "nether", "iceika" or "vethea" (texture, name, particles). */
     public final String key;
-    private final float r, g, b;
 
     public BlockWorldTorch(TwilightWorld world, int color) {
         this(world, world.key(), color);
@@ -44,9 +43,6 @@ public class BlockWorldTorch extends BlockTorch {
     private BlockWorldTorch(TwilightWorld world, String key, int color) {
         this.world = world;
         this.key = key;
-        r = (color >> 16 & 255) / 255F;
-        g = (color >> 8 & 255) / 255F;
-        b = (color & 255) / 255F;
         setLightLevel(1.0F);
         setHardness(0.0F);
         setStepSound(soundTypeWood);

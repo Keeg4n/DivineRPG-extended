@@ -30,6 +30,7 @@ import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.item.ItemPetWhistle;
 import com.divinerpgextended.registry.ModItems;
 
@@ -152,7 +153,7 @@ public class ItemPetCarrier extends Item {
                     ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
                     if (sell != null && sell.getItem() == ModItems.petCarrier) it.remove();
                 }
-                list.add(new InfiniteTrade(new ItemStack(Items.leather, 8), new ItemStack(VanillaItemsOther.shadowCoins, 6),
+                Trades.add(list, new InfiniteTrade(new ItemStack(Items.leather, 8), new ItemStack(VanillaItemsOther.shadowCoins, 6),
                     new ItemStack(ModItems.petCarrier)));
             }
         }

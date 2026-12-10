@@ -71,6 +71,8 @@ public class TooltipRu {
      * search builds tooltips on its worker threads too. Least recently used lines go first.
      */
     private static final Map<String, String> CACHE = new LinkedHashMap<String, String>(64, 0.75F, true) {
+        private static final long serialVersionUID = 1L;
+
 
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {

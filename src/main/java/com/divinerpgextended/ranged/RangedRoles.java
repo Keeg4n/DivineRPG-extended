@@ -509,7 +509,7 @@ public class RangedRoles {
     public static void onFrostArcher(EntityJoinWorldEvent e) {
         if (e.world.isRemote || !(e.entity instanceof EntityFrostArcher)) return;
         EntityFrostArcher a = (EntityFrostArcher) e.entity;
-        for (Object o : new java.util.ArrayList<Object>(a.tasks.taskEntries)) {
+        for (Object o : new ArrayList<Object>((List<?>) a.tasks.taskEntries)) {
             EntityAITasks.EntityAITaskEntry t = (EntityAITasks.EntityAITaskEntry) o;
             if (!(t.action instanceof EntityAIArrowAttack)) continue;
             a.tasks.removeTask(t.action);

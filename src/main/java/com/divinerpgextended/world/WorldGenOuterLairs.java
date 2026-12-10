@@ -319,7 +319,7 @@ public class WorldGenOuterLairs implements IWorldGenerator {
 
         @Override
         protected boolean column(int dx, int dz, int[] col) {
-            int R = RADIUS[AYERACO], top = FLOOR[AYERACO];
+            int top = FLOOR[AYERACO];
             double r = Math.sqrt(dx * dx + dz * dz);
             // breather islets on the way to the End center: so that in Angelic armor you can catch your breath (arcana)
             double along = dx * toX + dz * toZ, across = Math.abs(dx * toZ - dz * toX);

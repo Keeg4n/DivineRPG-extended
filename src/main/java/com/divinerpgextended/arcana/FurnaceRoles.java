@@ -1,5 +1,6 @@
 package com.divinerpgextended.arcana;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -38,6 +39,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
@@ -349,7 +351,7 @@ public class FurnaceRoles {
      */
     private static void cleanup(World w) {
         Modules m = Modules.get(w);
-        for (Object k : new java.util.ArrayList<Object>(m.data.func_150296_c())) {
+        for (Object k : new ArrayList<Object>((Set<?>) m.data.func_150296_c())) {
             String[] xyz = ((String) k).split(",");
             int x = Integer.parseInt(xyz[0]), y = Integer.parseInt(xyz[1]), z = Integer.parseInt(xyz[2]);
             if (!w.blockExists(x, y, z)) continue;
@@ -432,15 +434,15 @@ public class FurnaceRoles {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.furnaceModule) it.remove();
         }
-        list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 12), new ItemStack(ArcanaItems.dungeonTokens, 8),
+        Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 12), new ItemStack(ArcanaItems.dungeonTokens, 8),
             new ItemStack(ModItems.furnaceModule, 1, 0)));
-        list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 10), new ItemStack(ArcanaItems.chargedCollector, 1),
+        Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 10), new ItemStack(ArcanaItems.chargedCollector, 1),
             new ItemStack(ModItems.furnaceModule, 1, 1)));
         for (Iterator<?> it = list.iterator(); it.hasNext();) {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.trinket) it.remove();
         }
-        list.add(new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 16), new ItemStack(ArcanaItems.chargedCollector, 1),
+        Trades.add(list, new InfiniteTrade(new ItemStack(ArcanaItems.arcanium, 16), new ItemStack(ArcanaItems.chargedCollector, 1),
             new ItemStack(ModItems.trinket, 1, Trinket.POCKET_MAGNET.ordinal())));
     }
 }

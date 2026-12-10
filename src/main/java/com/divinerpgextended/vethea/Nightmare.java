@@ -1,5 +1,6 @@
 package com.divinerpgextended.vethea;
 
+import com.google.common.collect.Multimap;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Collection;
@@ -186,8 +187,7 @@ public class Nightmare {
             if (FOREIGN_WEAPONS.contains(c.getName())) return true;
         }
         if (foreignWeapons().contains(i)) return true;
-        @SuppressWarnings("rawtypes")
-        Collection c = s.getAttributeModifiers().get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName());
+        Collection<?> c = ((Multimap<?, ?>) s.getAttributeModifiers()).asMap().get(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName());
         return c != null && !c.isEmpty();
     }
 
@@ -291,7 +291,6 @@ public class Nightmare {
         EntityPlayer p = owner(e.explosion);
         if (p == null || !active(p) || vethean(p.getHeldItem())) return;
         e.getAffectedBlocks().clear();
-        @SuppressWarnings("unchecked")
         List<Entity> list = e.getAffectedEntities();
         for (java.util.Iterator<Entity> it = list.iterator(); it.hasNext();) {
             Entity t = it.next();

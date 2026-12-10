@@ -36,6 +36,7 @@ import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.client.gui.GuiBestiary;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
@@ -280,7 +281,7 @@ public final class Bestiary {
             ItemStack sell = ((MerchantRecipe) it.next()).getItemToSell();
             if (sell != null && sell.getItem() == ModItems.bestiary) it.remove();
         }
-        list.add(new InfiniteTrade(new ItemStack(Items.book), new ItemStack(VanillaItemsOther.shadowCoins, PRICE_COINS), new ItemStack(ModItems.bestiary)));
+        Trades.add(list, new InfiniteTrade(new ItemStack(Items.book), new ItemStack(VanillaItemsOther.shadowCoins, PRICE_COINS), new ItemStack(ModItems.bestiary)));
         return true;
     }
 
