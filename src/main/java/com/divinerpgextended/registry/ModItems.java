@@ -11,7 +11,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.DreTab;
 import com.divinerpgextended.arcana.ItemFurnaceModule;
 import com.divinerpgextended.arcana.ItemMemoryCrystal;
 import com.divinerpgextended.arcana.ItemPetCarrier;
@@ -66,7 +65,7 @@ import com.divinerpgextended.fishing.ItemFishGuide;
 import com.divinerpgextended.fishing.ItemNightmareDrill;
 import com.divinerpgextended.fishing.ItemWanderingSoul;
 import com.divinerpgextended.fishing.ItemWormShovel;
-import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.halite.ItemMeta;

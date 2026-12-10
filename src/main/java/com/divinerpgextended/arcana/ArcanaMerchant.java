@@ -11,7 +11,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.progress.BossProgress;

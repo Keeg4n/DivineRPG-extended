@@ -15,7 +15,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.arcana.WeaponOrigin;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Net;

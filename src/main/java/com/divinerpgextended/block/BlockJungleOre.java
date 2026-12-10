@@ -9,7 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.registry.ModItems;
 

@@ -34,7 +34,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;

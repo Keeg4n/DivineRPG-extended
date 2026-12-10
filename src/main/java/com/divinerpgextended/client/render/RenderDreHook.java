@@ -14,7 +14,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.fishing.EntityDreHook;
-import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.model.Rod;
 
 /** A bobber like the vanilla fishing rod's, but with its own sprite and a colored (for late ones - glowing) line; in Dream Water - upside down. */
 public class RenderDreHook extends Render {

@@ -1,4 +1,4 @@
-package com.divinerpgextended.fishing;
+package com.divinerpgextended.model;
 
 /**
  * Rods and their fishing power (rod power + bait power decide how fast it bites and how rare the

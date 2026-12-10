@@ -26,7 +26,7 @@ import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.PlayerData;
 

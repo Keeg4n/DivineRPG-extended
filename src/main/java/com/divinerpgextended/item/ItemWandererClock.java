@@ -17,8 +17,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.TwilightCrafts;

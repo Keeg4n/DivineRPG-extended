@@ -32,7 +32,7 @@ minecraft {
     runDir = "run"
     // Tags.VERSION is the mod version
     replace "@EXT_VERSION@", project.version
-    replaceIn "com/divinerpgextended/Tags.java"
+    replaceIn "com/divinerpgextended/core/Tags.java"
 }
 
 dependencies {

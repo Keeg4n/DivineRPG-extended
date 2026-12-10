@@ -26,7 +26,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.entity.EntityCharon;
 import com.divinerpgextended.entity.EntityGondola;

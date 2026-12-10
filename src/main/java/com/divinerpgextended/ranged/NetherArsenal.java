@@ -29,7 +29,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;

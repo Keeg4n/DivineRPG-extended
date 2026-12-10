@@ -11,7 +11,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

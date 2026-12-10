@@ -13,7 +13,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.block.BlockCloud;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.ItemData;

@@ -19,7 +19,7 @@ import net.minecraft.util.IChatComponent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.compat.HawkEye;
 
 /**

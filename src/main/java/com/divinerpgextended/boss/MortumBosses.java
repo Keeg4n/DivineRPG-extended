@@ -40,7 +40,7 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.entity.EntityShadowBolt;
 import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.realm.Realm;

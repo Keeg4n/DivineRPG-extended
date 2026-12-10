@@ -12,7 +12,7 @@ import net.minecraft.network.play.server.S1DPacketEntityEffect;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.vethea.Nightmare;
 import com.divinerpgextended.wanderer.ArmorData;
 import com.divinerpgextended.wanderer.Perk;

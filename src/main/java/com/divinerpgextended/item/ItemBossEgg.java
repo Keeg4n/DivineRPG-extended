@@ -14,7 +14,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.entity.EntityAncientDramcryx;
 import com.divinerpgextended.entity.EntityAncientGolem;
 import com.divinerpgextended.entity.EntityCarcinus;

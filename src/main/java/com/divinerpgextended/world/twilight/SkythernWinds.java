@@ -12,7 +12,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.entity.mini.EntityMiniBoss;

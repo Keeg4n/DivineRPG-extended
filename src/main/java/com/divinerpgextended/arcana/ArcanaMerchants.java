@@ -18,7 +18,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;

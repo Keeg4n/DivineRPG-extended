@@ -1,4 +1,4 @@
-package com.divinerpgextended;
+package com.divinerpgextended.registry;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -10,8 +10,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.fishing.Rod;
-import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.model.Rod;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

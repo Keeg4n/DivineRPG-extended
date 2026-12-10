@@ -12,7 +12,7 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.ServerBalance;
+import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.weapon.FrostBite;
 
 import cpw.mods.fml.relauncher.Side;

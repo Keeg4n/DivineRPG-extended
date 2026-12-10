@@ -21,8 +21,8 @@ import net.minecraftforge.common.ISpecialArmor;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.common.util.FakePlayer;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.client.render.ModelWandererArmor;

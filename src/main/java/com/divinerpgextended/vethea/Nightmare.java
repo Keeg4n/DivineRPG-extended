@@ -55,7 +55,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.fishing.Zone;

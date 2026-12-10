@@ -23,9 +23,10 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.DreAchievements;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.model.Rod;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.block.BlockArcaneConcentrate;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.core.Trace;

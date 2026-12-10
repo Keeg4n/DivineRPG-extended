@@ -20,7 +20,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.progress.BossProgress;

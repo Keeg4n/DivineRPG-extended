@@ -1,4 +1,4 @@
-package com.divinerpgextended;
+package com.divinerpgextended.util;
 
 import java.util.Iterator;
 

@@ -1,6 +1,5 @@
 package com.divinerpgextended.core;
 
-import com.divinerpgextended.ServerBalance;
 import com.divinerpgextended.accessory.AccessoryMessages;
 import com.divinerpgextended.arcana.MerchantMessages;
 import com.divinerpgextended.bestiary.Bestiary;

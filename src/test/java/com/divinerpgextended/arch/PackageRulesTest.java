@@ -26,7 +26,6 @@ public class PackageRulesTest {
     /** "file -> used class" (below com.divinerpgextended) that break a rule today. Never add a line. */
     static final List<String> ALLOWED = Arrays.asList(
         // core: the one list of network messages names every feature's message classes
-        "core/Net.java -> ServerBalance",
         "core/Net.java -> accessory.AccessoryMessages",
         "core/Net.java -> arcana.MerchantMessages",
         "core/Net.java -> bestiary.Bestiary",

@@ -11,7 +11,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.halite.HaliteTools;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;

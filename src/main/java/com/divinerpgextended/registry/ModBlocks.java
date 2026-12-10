@@ -15,7 +15,6 @@ import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.DreTab;
 import com.divinerpgextended.block.BlockApalachiaRail;
 import com.divinerpgextended.block.BlockArcaneConcentrate;
 import com.divinerpgextended.block.BlockArenaAltar;

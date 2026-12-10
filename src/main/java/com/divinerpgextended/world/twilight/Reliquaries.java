@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.block.BlockLockedChest.Kind;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;

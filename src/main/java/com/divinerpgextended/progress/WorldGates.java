@@ -25,7 +25,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
 import com.divinerpgextended.boss.Boss;

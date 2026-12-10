@@ -27,7 +27,7 @@ import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.entity.EntityLairCrab;
 import com.divinerpgextended.fishing.FishingEvents;
-import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;

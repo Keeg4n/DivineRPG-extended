@@ -22,7 +22,7 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.block.BlockBurrow;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.realm.Realm;

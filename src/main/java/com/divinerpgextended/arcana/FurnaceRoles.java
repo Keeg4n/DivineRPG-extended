@@ -37,7 +37,7 @@ import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.DreAchievements;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.registry.ModBlocks;

@@ -16,7 +16,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 

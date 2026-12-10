@@ -6,7 +6,7 @@ import net.minecraft.block.BlockTorch;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.client.render.TorchFX;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.TwilightWorld;

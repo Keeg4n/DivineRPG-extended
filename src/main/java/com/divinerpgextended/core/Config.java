@@ -1,11 +1,10 @@
-package com.divinerpgextended;
+package com.divinerpgextended.core;
 
 import java.io.File;
 
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
-import com.divinerpgextended.core.Dre;
 
 /** All balance numbers, so they can be changed without a rebuild. */
 public class Config {

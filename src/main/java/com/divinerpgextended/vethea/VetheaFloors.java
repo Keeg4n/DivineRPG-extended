@@ -37,8 +37,8 @@ import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;

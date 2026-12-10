@@ -7,8 +7,8 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.util.FakePlayer;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;

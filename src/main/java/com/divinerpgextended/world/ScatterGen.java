@@ -13,7 +13,7 @@ import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.world.gen.core.GenMath;
 
 
@@ -114,7 +114,7 @@ public class ScatterGen extends MapGenScatteredFeature {
 
     /**
      * A pyramid or jungle temple (with a lair under them) in region (rx, rz) is allowed: no same kind closer than
-     * {@link com.divinerpgextended.Config#lairGap} blocks with a higher region priority. Witch huts are not limited.
+     * {@link com.divinerpgextended.core.Config#lairGap} blocks with a higher region priority. Witch huts are not limited.
      */
     public static boolean allowed(World w, int rx, int rz) {
         long key = (w.getSeed() * 31 + rx) * 0x9E3779B97F4A7C15L ^ rz * 0xC2B2AE3D27D4EB4FL ^ Config.lairGap;

@@ -27,7 +27,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.model.Rod;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;

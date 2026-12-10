@@ -20,8 +20,8 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossArena;

@@ -13,8 +13,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.WorldChunkManager;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.Lair;
 import com.divinerpgextended.world.LairData;
@@ -133,7 +133,7 @@ public class ItemLairMap extends Item {
 
     /**
      * Carcinus, ice cave, tomb: the nearest of the built lairs and of the places from the world seed where a lair will still be
-     * ({@link com.divinerpgextended.world.LairSites}). Closer than {@link com.divinerpgextended.Config#mapSkipNear} blocks a place
+     * ({@link com.divinerpgextended.world.LairSites}). Closer than {@link com.divinerpgextended.core.Config#mapSkipNear} blocks a place
      * counts as found - the map leads to the next; places where building failed are skipped.
      */
     /** Search per tick: no longer than this, so the game does not hang (in single player the server is in the same process). */
@@ -171,7 +171,7 @@ public class ItemLairMap extends Item {
 
     /**
      * Carcinus, ice cave, tomb: the nearest of the built lairs and of the places from the world seed where a lair will still be
-     * ({@link com.divinerpgextended.world.LairSites}). Closer than {@link com.divinerpgextended.Config#mapSkipNear} blocks a place
+     * ({@link com.divinerpgextended.world.LairSites}). Closer than {@link com.divinerpgextended.core.Config#mapSkipNear} blocks a place
      * counts as found - the map leads to the next; places where building failed are skipped. false - did not finish before
      * the deadline, finish later.
      */

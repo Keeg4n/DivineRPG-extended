@@ -19,7 +19,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.accessory.WearData;
 import com.divinerpgextended.core.ItemData;

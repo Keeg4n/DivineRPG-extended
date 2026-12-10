@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.gen.core.ColumnStructure;

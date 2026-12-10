@@ -29,8 +29,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.boss.LairSummons;
 import com.divinerpgextended.core.Trace;

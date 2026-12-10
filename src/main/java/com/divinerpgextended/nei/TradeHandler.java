@@ -12,13 +12,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.ServerBalance;
+import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.fishing.Bait;
 import com.divinerpgextended.fishing.Fish;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.fishing.FishingLoot;
 import com.divinerpgextended.fishing.FishingLoot.View;
-import com.divinerpgextended.fishing.Rod;
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.vethea.DreamItem;
 

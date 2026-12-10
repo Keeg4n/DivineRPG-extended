@@ -24,7 +24,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightWorld;

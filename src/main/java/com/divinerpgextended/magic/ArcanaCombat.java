@@ -34,7 +34,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
@@ -133,7 +133,7 @@ public class ArcanaCombat {
         return b == null ? 0 : b * ArcanaRules.stage(p) * crown(p);
     }
 
-    /** R8 arcana Crown: arcane damage x{@link com.divinerpgextended.Config#crownArcanaDamage}. */
+    /** R8 arcana Crown: arcane damage x{@link com.divinerpgextended.core.Config#crownArcanaDamage}. */
     public static float crown(EntityPlayer p) {
         return p != null && ArmorData.equippedCrown(p) == ArmorCrown.ARCANA
             ? Config.crownArcanaDamage : 1F;

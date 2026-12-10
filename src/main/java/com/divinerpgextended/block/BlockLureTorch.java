@@ -21,7 +21,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.client.render.TorchFX;
 import com.divinerpgextended.progress.ProgressSpawns;

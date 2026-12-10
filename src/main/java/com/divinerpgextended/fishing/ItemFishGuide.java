@@ -9,8 +9,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreTab;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.model.Rod;
+import com.divinerpgextended.registry.DreTab;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

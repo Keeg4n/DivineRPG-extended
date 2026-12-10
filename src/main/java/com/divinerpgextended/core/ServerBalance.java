@@ -1,8 +1,7 @@
-package com.divinerpgextended;
+package com.divinerpgextended.core;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;

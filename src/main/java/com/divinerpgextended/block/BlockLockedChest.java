@@ -22,8 +22,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DreTab;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.registry.DreTab;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

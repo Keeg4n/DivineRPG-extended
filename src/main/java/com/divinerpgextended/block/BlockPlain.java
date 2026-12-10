@@ -3,7 +3,7 @@ package com.divinerpgextended.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 
 /**
  * A block with no behaviour of its own (Rime Ore, world lamps, gate stones), in the add-on's creative tab: what it is - hardness, light,

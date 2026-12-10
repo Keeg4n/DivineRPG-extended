@@ -111,6 +111,7 @@ import com.divinerpgextended.magic.EntitySummonFrost;
 import com.divinerpgextended.magic.EntitySummonScorcher;
 import com.divinerpgextended.magic.EntitySummonShark;
 import com.divinerpgextended.magic.EntitySummonSlime;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.DoubleJump;
 import com.divinerpgextended.weapon.FrostBite;

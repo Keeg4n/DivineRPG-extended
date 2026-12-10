@@ -11,8 +11,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.item.ToolInfo;
 import com.divinerpgextended.registry.ModItems;
 

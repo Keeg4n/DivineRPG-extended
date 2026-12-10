@@ -19,7 +19,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 
 /**
  * Easter egg sounds read from the player's own installed games, only from the Steam libraries listed in the halfLifePath

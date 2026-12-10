@@ -4,7 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 import com.divinerpgextended.DivineRPGExtended;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.vethea.VetheaFloors;
@@ -20,7 +20,7 @@ import io.netty.buffer.ByteBuf;
 /**
  * To the client - which bosses are killed. Needed by Divine merchants: their window builds the trade list on the client, and for the list by
  * progress to match the server's, the client must know the progress. Sent on login, right after a boss is counted, and when the
- * once-a-second check sees a change since the last send (a new entity after respawn, another world, or every {@link com.divinerpgextended.DreUtil#SYNC_KEEP_ALIVE} ticks in
+ * once-a-second check sees a change since the last send (a new entity after respawn, another world, or every {@link com.divinerpgextended.util.DreUtil#SYNC_KEEP_ALIVE} ticks in
  * case of desync - sent anyway).
  */
 public class ProgressSync {

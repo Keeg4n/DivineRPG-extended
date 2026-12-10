@@ -57,7 +57,7 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.compat.Thaumcraft;
 import com.divinerpgextended.core.Trace;

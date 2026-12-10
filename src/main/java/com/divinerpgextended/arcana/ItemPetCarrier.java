@@ -27,7 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
 import com.divinerpgextended.DreAchievements;
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trades;

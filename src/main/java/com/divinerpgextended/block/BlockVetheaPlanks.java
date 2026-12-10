@@ -4,7 +4,7 @@ import net.divinerpg.utils.blocks.VetheaBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 
 /**
  * Planks from Vethea wood (Divine's Vethea logs have no planks): a plank in 4 from a log, in the ore dictionary as plankWood - from them

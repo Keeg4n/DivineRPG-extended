@@ -8,6 +8,7 @@ import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.trinket.Trinket;
 import com.divinerpgextended.trinket.TrinketEffects;
 

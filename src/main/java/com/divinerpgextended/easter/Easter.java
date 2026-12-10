@@ -23,8 +23,8 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.oredict.RecipeSorter;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Net;
 

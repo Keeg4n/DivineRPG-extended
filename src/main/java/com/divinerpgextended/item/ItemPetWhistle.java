@@ -34,7 +34,7 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.core.ItemData;

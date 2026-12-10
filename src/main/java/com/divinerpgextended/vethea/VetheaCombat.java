@@ -17,7 +17,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.compat.DivineFeatures;

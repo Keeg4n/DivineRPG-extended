@@ -1,4 +1,4 @@
-package com.divinerpgextended;
+package com.divinerpgextended.core;
 
 public final class Tags {
 

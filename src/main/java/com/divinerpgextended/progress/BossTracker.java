@@ -20,7 +20,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossDrops;

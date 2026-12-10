@@ -15,8 +15,8 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.Config;
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.core.Config;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.entity.EntityWanderer;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;

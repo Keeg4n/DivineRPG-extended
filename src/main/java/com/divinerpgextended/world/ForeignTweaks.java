@@ -6,7 +6,7 @@ import net.divinerpg.items.base.ItemDivineArmor;
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.item.Item;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.realm.Realm;

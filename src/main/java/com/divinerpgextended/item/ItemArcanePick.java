@@ -19,7 +19,7 @@ import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.mining.MiningGuard;
 import com.divinerpgextended.progress.ProgressSync;

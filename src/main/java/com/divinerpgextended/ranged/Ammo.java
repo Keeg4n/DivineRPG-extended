@@ -16,7 +16,7 @@ import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.item.ItemStormBow;

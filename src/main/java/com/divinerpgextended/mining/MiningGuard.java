@@ -10,7 +10,7 @@ import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

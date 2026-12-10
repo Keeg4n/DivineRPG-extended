@@ -3,6 +3,7 @@ package com.divinerpgextended;
 import com.divinerpgextended.accessory.CommandDreInv;
 import com.divinerpgextended.cold.CommandBlizzard;
 import com.divinerpgextended.core.Dre;
+import com.divinerpgextended.core.Tags;
 import com.divinerpgextended.debug.CommandDreDebug;
 import com.divinerpgextended.entity.mini.CommandMiniBoss;
 import com.divinerpgextended.mining.MiningGuard;

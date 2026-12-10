@@ -1,4 +1,4 @@
-package com.divinerpgextended;
+package com.divinerpgextended.compat;
 
 import java.lang.reflect.Field;
 import java.util.Map;

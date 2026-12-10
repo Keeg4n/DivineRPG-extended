@@ -12,7 +12,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.DreUtil;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.entity.EntitySafeLightning;
 import com.divinerpgextended.magic.ArcanaRules;

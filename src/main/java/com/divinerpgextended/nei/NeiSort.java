@@ -6,7 +6,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.DreTab;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.wanderer.ArmorCrown;
 import com.divinerpgextended.wanderer.ArmorData;
 import com.divinerpgextended.wanderer.ItemWandererArmor;

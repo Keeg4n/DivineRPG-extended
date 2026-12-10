@@ -15,7 +15,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.Config;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.easter.BlockSofa;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.realm.Realm;
