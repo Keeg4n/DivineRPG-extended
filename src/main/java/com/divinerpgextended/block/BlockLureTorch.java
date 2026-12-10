@@ -21,10 +21,10 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.progress.ProgressSpawns;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.relauncher.Side;

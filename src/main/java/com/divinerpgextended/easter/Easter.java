@@ -24,9 +24,9 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.oredict.RecipeSorter;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

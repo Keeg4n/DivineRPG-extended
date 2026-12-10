@@ -17,8 +17,8 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.mini.EntitySleepwalker;
 import com.divinerpgextended.gear.DivineSet;

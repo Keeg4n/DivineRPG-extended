@@ -13,9 +13,9 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

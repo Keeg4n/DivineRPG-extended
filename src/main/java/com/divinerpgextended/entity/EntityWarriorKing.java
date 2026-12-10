@@ -19,9 +19,9 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.boss.LairSummons;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.ranged.RangedRoles;

@@ -6,8 +6,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.block.BlockBossAltar;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.registry.ModBlocks;
 
 import cpw.mods.fml.common.eventhandler.Event;

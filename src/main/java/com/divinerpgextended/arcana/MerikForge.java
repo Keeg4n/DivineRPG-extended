@@ -21,11 +21,11 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.registry.DreAchievements;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.DreAchievements;
+import com.divinerpgextended.util.DreUtil;
 
 /**
  * Reforging at Captain Merik: sneak and right click with a Divine sword in hand - the price; once more within 5 seconds - reforge

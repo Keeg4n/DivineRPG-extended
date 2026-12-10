@@ -12,12 +12,12 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossArena;
 import com.divinerpgextended.boss.BossDamage;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.entity.EntityGroveGuardian;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

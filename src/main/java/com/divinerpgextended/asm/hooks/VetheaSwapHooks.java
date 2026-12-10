@@ -4,8 +4,8 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagList;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.asm.VetheaSwapTransformer;
+import com.divinerpgextended.core.Config;
 
 /**
  * The inventory swap of DivineRPG's Nightmare Bed and Vethea portal while the temporary bridge {@link VetheaSwapTransformer} is on:

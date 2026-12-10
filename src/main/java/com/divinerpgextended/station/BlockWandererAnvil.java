@@ -13,8 +13,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.core.Dre;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.GuiIds;
 
 /**

@@ -29,7 +29,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
@@ -41,6 +40,7 @@ import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.entity.EntityMusicNote;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 import com.divinerpgextended.progress.BossProgress;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.eventhandler.Event;
 

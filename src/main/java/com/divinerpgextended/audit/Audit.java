@@ -19,8 +19,8 @@ import net.minecraft.util.IChatComponent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.compat.HawkEye;
+import com.divinerpgextended.core.Config;
 
 /**
  * Audit log for admins: valuable actions with items and progress that log plugins do not see (mod storages and

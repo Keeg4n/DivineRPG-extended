@@ -37,14 +37,14 @@ import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.world.gen.core.GenMath;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

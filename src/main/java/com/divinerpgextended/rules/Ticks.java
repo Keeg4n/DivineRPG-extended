@@ -1,6 +1,5 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
@@ -31,6 +30,7 @@ import com.divinerpgextended.magic.ArcaneEffects;
 import com.divinerpgextended.magic.ArcaneHoming;
 import com.divinerpgextended.mining.RimeSmelting;
 import com.divinerpgextended.portal.PortalEntry;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.progress.WorldGates;
 import com.divinerpgextended.ranged.ArrowCleanup;

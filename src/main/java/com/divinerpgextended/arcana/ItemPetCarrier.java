@@ -26,12 +26,12 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
-import com.divinerpgextended.registry.DreAchievements;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.item.ItemPetWhistle;
+import com.divinerpgextended.registry.DreAchievements;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;

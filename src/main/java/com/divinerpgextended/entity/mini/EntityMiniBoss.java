@@ -19,8 +19,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.world.twilight.TwilightCrafts;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

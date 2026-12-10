@@ -15,8 +15,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.accessory.Sockets;
+import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.magic.ArcaneSummons;
 import com.divinerpgextended.ranged.Ammo;

@@ -18,10 +18,10 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;

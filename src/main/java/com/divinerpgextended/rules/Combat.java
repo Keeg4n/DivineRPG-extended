@@ -5,7 +5,6 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.arcana.MerikForge;
 import com.divinerpgextended.arcana.PetTraining;
 import com.divinerpgextended.arcana.WarGeneral;
@@ -38,6 +37,7 @@ import com.divinerpgextended.magic.ArcanaCombat;
 import com.divinerpgextended.magic.ArcaneEffects;
 import com.divinerpgextended.magic.ArcanePhases;
 import com.divinerpgextended.magic.ArcaneSummons;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.progress.BossTracker;
 import com.divinerpgextended.progress.ProgressSpawns;
 import com.divinerpgextended.progress.WorldGates;

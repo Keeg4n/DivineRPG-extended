@@ -29,9 +29,9 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Net;
 
 import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;

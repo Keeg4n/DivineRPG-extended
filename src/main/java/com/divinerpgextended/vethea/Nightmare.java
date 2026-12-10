@@ -1,6 +1,5 @@
 package com.divinerpgextended.vethea;
 
-import com.google.common.collect.Multimap;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Collection;
@@ -63,6 +62,7 @@ import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
+import com.google.common.collect.Multimap;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.registry.GameData;

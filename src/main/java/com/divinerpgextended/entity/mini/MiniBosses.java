@@ -10,9 +10,9 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.cold.Blizzard;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.vethea.VetheaFloors;

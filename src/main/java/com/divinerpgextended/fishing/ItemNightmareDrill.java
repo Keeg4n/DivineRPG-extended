@@ -18,9 +18,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.item.ToolInfo;
 import com.divinerpgextended.mining.MiningGuard;
+import com.divinerpgextended.registry.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

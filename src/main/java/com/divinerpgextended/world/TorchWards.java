@@ -20,10 +20,10 @@ import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ChunkEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.block.BlockWorldTorch;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.realm.Realm;
 
 import cpw.mods.fml.common.eventhandler.Event;

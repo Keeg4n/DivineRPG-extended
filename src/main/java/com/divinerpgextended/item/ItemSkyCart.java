@@ -9,10 +9,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.block.BlockSkyRail;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntitySkyCart;
+import com.divinerpgextended.registry.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

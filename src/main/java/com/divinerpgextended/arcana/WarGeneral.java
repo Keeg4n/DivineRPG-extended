@@ -20,13 +20,13 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

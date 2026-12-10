@@ -34,12 +34,12 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.core.ClientSide;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.core.ClientSide;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.magic.ArcaneMinion;
 import com.divinerpgextended.magic.ArcaneSummons;
+import com.divinerpgextended.registry.DreTab;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

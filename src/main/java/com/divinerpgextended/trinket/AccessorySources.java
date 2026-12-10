@@ -24,12 +24,12 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.util.DreUtil;
 
 
 /**

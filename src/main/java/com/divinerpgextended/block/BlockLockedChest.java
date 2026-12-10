@@ -23,8 +23,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.registry.DreTab;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

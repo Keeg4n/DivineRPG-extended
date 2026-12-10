@@ -9,8 +9,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.util.DreUtil;
 
 /**
  * Golden Fish: eat it - permanently +1 heart (+2 health), up to {@link #MAX} in total. The count is stored in the player's persistent data

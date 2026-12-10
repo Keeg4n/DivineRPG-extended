@@ -21,9 +21,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.ranged.Ammo;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.weapon.RelicEffects;
 import com.divinerpgextended.world.twilight.WorldWeather;
 

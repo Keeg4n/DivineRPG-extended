@@ -7,8 +7,8 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

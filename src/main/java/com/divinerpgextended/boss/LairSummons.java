@@ -19,8 +19,8 @@ import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.block.BlockBossAltar;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;

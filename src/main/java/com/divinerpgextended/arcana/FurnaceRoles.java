@@ -36,13 +36,13 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.registry.DreAchievements;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.core.Trades;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

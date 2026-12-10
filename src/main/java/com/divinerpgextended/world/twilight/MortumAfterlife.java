@@ -7,10 +7,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.entity.EntityLostSoul;
 import com.divinerpgextended.entity.mini.EntityMiniBoss;
 import com.divinerpgextended.realm.Realm;

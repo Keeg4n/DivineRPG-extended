@@ -27,16 +27,16 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.model.Rod;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.item.ItemArcanePick;
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.progress.ProgressSync;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.vethea.DreamItem;
 
 /** Fishing: replacement of the vanilla bobber, rods at traders, bait hints, Leorna's tasks. */

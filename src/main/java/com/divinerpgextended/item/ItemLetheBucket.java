@@ -7,10 +7,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.block.BlockDreamWater;
 import com.divinerpgextended.block.BlockLethe;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 

@@ -57,7 +57,6 @@ import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.claims.Protection;
 import com.divinerpgextended.compat.Thaumcraft;
 import com.divinerpgextended.core.Trace;
@@ -71,6 +70,7 @@ import com.divinerpgextended.ranged.RangedRoles;
 import com.divinerpgextended.ranged.ThrowStack;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.TrinketEffects;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.vethea.Nightmare;
 
 import cpw.mods.fml.common.eventhandler.Event;

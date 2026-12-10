@@ -29,13 +29,13 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.BossDamage;
 import com.divinerpgextended.boss.LairSummons;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.world.twilight.TwilightMaterial;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 

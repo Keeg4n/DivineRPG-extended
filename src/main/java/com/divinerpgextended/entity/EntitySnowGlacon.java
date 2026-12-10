@@ -27,8 +27,8 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.core.Config;
 
 /**
  * Snow Glacon: throws Frost Charges, summons small Glacons and flying Frosts (no more than six

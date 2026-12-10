@@ -12,8 +12,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.item.ToolInfo;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;

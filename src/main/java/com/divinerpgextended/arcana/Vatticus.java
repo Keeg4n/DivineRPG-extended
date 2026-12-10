@@ -16,7 +16,6 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
@@ -26,6 +25,7 @@ import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.progress.Milestone;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.trinket.ItemTrinket;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

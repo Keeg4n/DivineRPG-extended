@@ -3,10 +3,10 @@ package com.divinerpgextended.progress;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Net;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.vethea.VetheaFloors;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

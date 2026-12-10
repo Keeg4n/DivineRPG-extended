@@ -5,8 +5,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.divinerpgextended.core.EventHub;
-import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.fishing.Zone;
+import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 

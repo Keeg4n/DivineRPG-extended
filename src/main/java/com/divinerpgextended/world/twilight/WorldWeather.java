@@ -16,9 +16,9 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.entity.EntityRockfall;
 import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.realm.Realm;

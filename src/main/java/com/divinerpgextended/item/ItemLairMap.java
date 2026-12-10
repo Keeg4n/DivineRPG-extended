@@ -14,8 +14,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.WorldChunkManager;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.world.Lair;
 import com.divinerpgextended.world.LairData;
 import com.divinerpgextended.world.LairSites;

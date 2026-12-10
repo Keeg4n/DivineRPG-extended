@@ -15,8 +15,8 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.world.twilight.MortumArenas;
 
 import cpw.mods.fml.relauncher.Side;

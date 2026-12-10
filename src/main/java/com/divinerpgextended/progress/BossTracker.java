@@ -20,12 +20,12 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossDrops;
 import com.divinerpgextended.boss.MortumArenaBosses;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.entity.EntityFrostColossus;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.trinket.AccessorySources;
 import com.divinerpgextended.trinket.Trinket;
 

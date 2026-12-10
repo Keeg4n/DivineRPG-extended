@@ -10,8 +10,8 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.item.ItemSoulHarvest;
+import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;

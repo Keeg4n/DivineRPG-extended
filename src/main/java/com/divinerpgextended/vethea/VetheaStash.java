@@ -6,8 +6,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.EnumChatFormatting;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.core.PlayerData;
+import com.divinerpgextended.util.DreUtil;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
 

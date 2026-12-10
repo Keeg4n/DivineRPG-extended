@@ -1,7 +1,7 @@
 package com.divinerpgextended.gear;
 
-import java.util.Collection;
 import java.util.ArrayList;
+import java.util.Collection;
 
 import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.entity.player.EntityPlayer;

@@ -7,9 +7,8 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.util.FakePlayer;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.accessory.Accessories;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.gear.DivineSet;
@@ -17,6 +16,7 @@ import com.divinerpgextended.gear.Gear;
 import com.divinerpgextended.gear.HomeArmor;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.trinket.Trinket;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.wanderer.ArmorData;
 import com.divinerpgextended.wanderer.Perk;
 import com.divinerpgextended.wanderer.PerkEffects;

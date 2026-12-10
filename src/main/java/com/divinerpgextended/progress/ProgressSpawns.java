@@ -55,9 +55,9 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.bestiary.Bestiary;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.halite.RecipeTwilightSpirit;

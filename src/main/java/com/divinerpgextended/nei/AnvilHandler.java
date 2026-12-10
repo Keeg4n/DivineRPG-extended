@@ -7,8 +7,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.station.AnvilLogic;
 import com.divinerpgextended.wanderer.ArmorCore;

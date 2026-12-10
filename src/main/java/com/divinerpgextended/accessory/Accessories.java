@@ -15,8 +15,8 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.common.DimensionManager;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;

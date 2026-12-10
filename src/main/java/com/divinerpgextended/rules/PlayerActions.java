@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.accessory.SocketGuard;
 import com.divinerpgextended.arcana.DivineMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
@@ -48,6 +47,7 @@ import com.divinerpgextended.magic.ArcanaRules;
 import com.divinerpgextended.mining.MiningTiers;
 import com.divinerpgextended.mining.SmeltNoFortune;
 import com.divinerpgextended.portal.PortalFrames;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.progress.WorldGates;
 import com.divinerpgextended.ranged.AmmoShots;
 import com.divinerpgextended.ranged.NetherArsenal;

@@ -5,8 +5,8 @@ import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.core.Tags;
 import com.divinerpgextended.core.Dre;
+import com.divinerpgextended.core.Tags;
 import com.divinerpgextended.registry.ModBlocks;
 
 import codechicken.nei.api.API;

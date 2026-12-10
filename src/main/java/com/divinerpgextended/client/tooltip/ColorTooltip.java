@@ -10,10 +10,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.boss.KingRace;
 import com.divinerpgextended.cold.ColdMobs;
+import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.gear.ColorGear;
 import com.divinerpgextended.gear.CorruptedGear;
 import com.divinerpgextended.registry.ModItems;

@@ -14,7 +14,6 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.entity.EntityAncientDramcryx;
 import com.divinerpgextended.entity.EntityAncientGolem;
 import com.divinerpgextended.entity.EntityCarcinus;
@@ -25,6 +24,7 @@ import com.divinerpgextended.entity.EntityLiopleurodonBoss;
 import com.divinerpgextended.entity.EntitySnowGlacon;
 import com.divinerpgextended.entity.EntityWarriorKing;
 import com.divinerpgextended.entity.EntityWindLord;
+import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
 import cpw.mods.fml.relauncher.Side;

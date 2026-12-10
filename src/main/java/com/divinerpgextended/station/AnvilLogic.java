@@ -9,10 +9,10 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.core.Config;
 import com.divinerpgextended.accessory.Sockets;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.ranged.Ammo;

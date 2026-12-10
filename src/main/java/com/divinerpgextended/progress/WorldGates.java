@@ -25,11 +25,11 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
-import com.divinerpgextended.core.Config;
-import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.bestiary.Bestiary.Chapter;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.realm.Realm;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

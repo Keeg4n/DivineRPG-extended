@@ -28,14 +28,14 @@ import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import com.divinerpgextended.registry.DreAchievements;
-import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trades;
 import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.progress.ProgressSync;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.registry.ModItems;
+import com.divinerpgextended.util.DreUtil;
 
 
 /**
