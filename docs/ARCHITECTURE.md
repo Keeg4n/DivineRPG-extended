@@ -119,13 +119,13 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `halite` | halite and the dimension spirits |
 | `item` | own items: lair maps, clocks and time gears, reliquary weapons, tempering, recipes |
 | `magic` | arcana combat and costs, arcane potions and brewer, summons |
-| `model` | concept enums that several features share and that need no other add-on class: `Rod` (fishing rods and their power) |
+| `model` | concepts that several features share and that need no other add-on class: `Rod` (fishing rods and their power), `AltarEnchant` (an enchantment only the corrupt altar gives) |
 | `mining` | mining rules: unbreakable blocks for the wrong tool (`MiningGuard`), pickaxe tiers, smelting |
 | `portal` | portal frames, the twilight teleporter |
 | `progress` | the player's progress: killed bosses (`BossProgress`, synced to the client), the progression chain (`Milestone`), when achievements are given (`AchievementChecks`), Divine mobs by rank, passes to the worlds, /dreboss, /drerank |
 | `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
-| `registry` | `ModItems`, `ModBlocks` (the made items and blocks), `DreTab` (creative tabs), `DreAchievements` (the achievements and `give`), textures derived from Divine's |
+| `registry` | `ModItems`, `ModBlocks` (the made items and blocks), `DreTab` (creative tabs), `DreAchievements` (the achievements and `give`), `GuiIds` (the ids of the add-on's screens), textures derived from Divine's |
 | `station` | the Wanderer Anvil and the corruption altar (logic, containers; their screens are in client/gui) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
 | `util` | `DreUtil`: small shared helpers (chat lines, giving and taking items, removing recipes) |
