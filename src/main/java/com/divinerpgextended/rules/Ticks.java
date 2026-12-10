@@ -1,6 +1,6 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;

@@ -1,4 +1,4 @@
-package com.divinerpgextended;
+package com.divinerpgextended.registry;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +31,6 @@ import com.divinerpgextended.model.Rod;
 import com.divinerpgextended.magic.ArcanaReserve;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.registry.ModBlocks;
-import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.wanderer.ArmorData;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

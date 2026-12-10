@@ -26,7 +26,7 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.core.ItemData;

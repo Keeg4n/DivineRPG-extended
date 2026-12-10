@@ -21,7 +21,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossDrops;
 import com.divinerpgextended.boss.MortumArenaBosses;

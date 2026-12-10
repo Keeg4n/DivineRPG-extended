@@ -39,6 +39,7 @@ import com.divinerpgextended.magic.PotionArcane;
 import com.divinerpgextended.mining.MiningGuard;
 import com.divinerpgextended.ranged.NetherArsenal;
 import com.divinerpgextended.ranged.RangedRoles;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.registry.ModItems;
 import com.divinerpgextended.rules.Combat;

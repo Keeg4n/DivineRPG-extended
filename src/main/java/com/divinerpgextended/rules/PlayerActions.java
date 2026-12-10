@@ -15,7 +15,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.accessory.SocketGuard;
 import com.divinerpgextended.arcana.DivineMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;

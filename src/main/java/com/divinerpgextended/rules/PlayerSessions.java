@@ -1,6 +1,6 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.Vatticus;

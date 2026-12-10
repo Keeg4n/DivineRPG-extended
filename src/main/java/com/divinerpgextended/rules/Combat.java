@@ -5,7 +5,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.DreAchievements;
+import com.divinerpgextended.registry.DreAchievements;
 import com.divinerpgextended.arcana.MerikForge;
 import com.divinerpgextended.arcana.PetTraining;
 import com.divinerpgextended.arcana.WarGeneral;
