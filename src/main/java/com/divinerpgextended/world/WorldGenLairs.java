@@ -18,8 +18,8 @@ import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.gen.core.GenMath;
@@ -55,7 +55,7 @@ public class WorldGenLairs implements IWorldGenerator {
         }
         int[] snow = LairSites.siteInChunk(world, LairSites.SNOW, chunkX, chunkZ);
         if (snow != null) {
-            if (snowDungeon(world, rand, snow[0], snow[1]) != null) DivineRPGExtended.LOG.info("Glacon ice dome, entrance: " + snow[0] + " " + snow[1]);
+            if (snowDungeon(world, rand, snow[0], snow[1]) != null) Dre.LOG.info("Glacon ice dome, entrance: " + snow[0] + " " + snow[1]);
             else LairData.get(world).fail(LairData.SNOW, snow[0], snow[1]);
         }
     }
@@ -176,7 +176,7 @@ public class WorldGenLairs implements IWorldGenerator {
                 }
                 p.list.remove(s);
                 p.markDirty();
-                if (crabLair(w, populateRandom(w.getSeed(), s[0] >> 4, s[1] >> 4), s[0], s[1])) DivineRPGExtended.LOG.info("Carcinus lair: " + s[0] + " " + s[1]);
+                if (crabLair(w, populateRandom(w.getSeed(), s[0] >> 4, s[1] >> 4), s[0], s[1])) Dre.LOG.info("Carcinus lair: " + s[0] + " " + s[1]);
                 else LairData.get(w).fail(LairData.CARCINUS, s[0], s[1]); // the terrain did not fit - the map will skip this site
                 release(w, s[0], s[1]);
             }
@@ -236,7 +236,7 @@ public class WorldGenLairs implements IWorldGenerator {
             }
         }
         if (ym == 0) {
-            DivineRPGExtended.LOG.info("Carcinus lair did not generate at " + cx + " " + cz + ": entrances at the waterline " + entrances
+            Dre.LOG.info("Carcinus lair did not generate at " + cx + " " + cz + ": entrances at the waterline " + entrances
                 + (entrances > 0 ? ", bed above the tunnels too deep (best " + bestBed + ")" : ""));
             return false;
         }

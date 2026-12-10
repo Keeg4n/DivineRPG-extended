@@ -22,6 +22,7 @@ import com.divinerpgextended.bestiary.Bestiary;
 import com.divinerpgextended.cold.ColdHandler;
 import com.divinerpgextended.compat.Bukkit;
 import com.divinerpgextended.compat.DivineFeatures;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.easter.Easter;
@@ -90,7 +91,7 @@ public class CommonProxy {
 
     public void init(FMLInitializationEvent event) {
         Items.snowball.setMaxStackSize(64);
-        NetworkRegistry.INSTANCE.registerGuiHandler(DivineRPGExtended.instance, new GuiHandler());
+        NetworkRegistry.INSTANCE.registerGuiHandler(Dre.mod, new GuiHandler());
 
         ArcanaCombat.init();
         ArcanaPrices.init();

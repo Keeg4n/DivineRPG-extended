@@ -5,6 +5,8 @@ import java.io.File;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
+import com.divinerpgextended.core.Dre;
+
 /** All balance numbers, so they can be changed without a rebuild. */
 public class Config {
 
@@ -532,7 +534,7 @@ public class Config {
     }
 
     private static void warn(String key, String was, String used) {
-        DivineRPGExtended.LOG.warn("Config {}: {} is out of range, {} is used instead", key, was, used);
+        Dre.LOG.warn("Config {}: {} is out of range, {} is used instead", key, was, used);
     }
 
     public static int fullReduction(int tier) {

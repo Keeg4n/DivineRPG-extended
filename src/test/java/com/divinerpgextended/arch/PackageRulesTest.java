@@ -45,9 +45,6 @@ public class PackageRulesTest {
         "core/Net.java -> trinket.DoubleJump",
         "core/Net.java -> world.NoteInstruments",
         "core/Net.java -> world.twilight.WorldStateMessage",
-        // compat: the mod's logger
-        "compat/Bukkit.java -> DivineRPGExtended",
-        "compat/HawkEye.java -> DivineRPGExtended",
         // debug: the state snapshots read feature state
         "debug/DebugEvents.java -> accessory.Accessories",
         "debug/DebugEvents.java -> accessory.Sockets",

@@ -9,6 +9,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.fishing.Rod;
 import com.divinerpgextended.registry.ModItems;
 
@@ -121,7 +122,7 @@ public final class DreTab extends CreativeTabs {
     /** Distribute the registered items and blocks of the addon across the tabs (after registration; client only - tabs exist only there). */
     @SideOnly(Side.CLIENT)
     public static void sort() {
-        String prefix = DivineRPGExtended.MODID + ":";
+        String prefix = Dre.MODID + ":";
         for (Object k : Item.itemRegistry.getKeys()) {
             String key = (String) k;
             if (!key.startsWith(prefix)) continue;

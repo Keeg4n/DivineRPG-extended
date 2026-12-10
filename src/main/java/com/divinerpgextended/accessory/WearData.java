@@ -10,7 +10,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
+
 
 /**
  * Accessory placement on the body (tools/concepts/acc_export.py -> {@link #FILE}): for each accessory and armor profile - parts
@@ -80,7 +81,7 @@ public final class WearData {
                 else rows.add(f);
             }
         } catch (IOException ex) {
-            DivineRPGExtended.LOG.warn("Accessory fit not read: " + ex);
+            Dre.LOG.warn("Accessory fit not read: " + ex);
         } finally {
             try {
                 in.close();

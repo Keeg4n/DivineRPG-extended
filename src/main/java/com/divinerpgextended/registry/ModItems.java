@@ -11,12 +11,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreTab;
 import com.divinerpgextended.arcana.ItemFurnaceModule;
 import com.divinerpgextended.arcana.ItemMemoryCrystal;
 import com.divinerpgextended.arcana.ItemPetCarrier;
 import com.divinerpgextended.bestiary.ItemBestiary;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.dummy.ItemTrainingDummy;
 import com.divinerpgextended.easter.EntitySeat;
@@ -352,61 +352,61 @@ public final class ModItems {
 
     /** The add-on's entities (mod entity ids 0-48) and their names for the minimap. */
     private static void registerEntities() {
-        EntityRegistry.registerModEntity(EntityGreatCadillion.class, "GreatCadillion", 0, DivineRPGExtended.instance,
+        EntityRegistry.registerModEntity(EntityGreatCadillion.class, "GreatCadillion", 0, Dre.mod,
             80, 3, true);
-        EntityRegistry.registerModEntity(EntityCarcinus.class, "Carcinus", 1, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntitySnowGlacon.class, "SnowGlacon", 2, DivineRPGExtended.instance, 80, 3,
+        EntityRegistry.registerModEntity(EntityCarcinus.class, "Carcinus", 1, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntitySnowGlacon.class, "SnowGlacon", 2, Dre.mod, 80, 3,
             true);
-        EntityRegistry.registerModEntity(EntityFrostCharge.class, "FrostCharge", 3, DivineRPGExtended.instance, 64, 10,
+        EntityRegistry.registerModEntity(EntityFrostCharge.class, "FrostCharge", 3, Dre.mod, 64, 10,
             true);
-        EntityRegistry.registerModEntity(EntityLairCrab.class, "LairCrab", 4, DivineRPGExtended.instance, 64, 3, true);
-        EntityRegistry.registerModEntity(EntityLairCrab.King.class, "LairKingCrab", 5, DivineRPGExtended.instance, 64,
+        EntityRegistry.registerModEntity(EntityLairCrab.class, "LairCrab", 4, Dre.mod, 64, 3, true);
+        EntityRegistry.registerModEntity(EntityLairCrab.King.class, "LairKingCrab", 5, Dre.mod, 64,
             3, true);
-        EntityRegistry.registerModEntity(EntityFrostColossus.class, "FrostColossus", 6, DivineRPGExtended.instance,
+        EntityRegistry.registerModEntity(EntityFrostColossus.class, "FrostColossus", 6, Dre.mod,
             128, 3, true);
-        EntityRegistry.registerModEntity(EntityLichKing.class, "LichKing", 7, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityIcicle.class, "Icicle", 8, DivineRPGExtended.instance, 64, 10, true);
-        EntityRegistry.registerModEntity(EntityDreHook.class, "DreHook", 9, DivineRPGExtended.instance, 64, 5, true);
-        EntityRegistry.registerModEntity(EntityWanderer.class, "Wanderer", 10, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityCharon.class, "Charon", 16, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityGondola.class, "Gondola", 17, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityShadowBolt.class, "ShadowBolt", 18, DivineRPGExtended.instance, 64, 5, true);
-        EntityRegistry.registerModEntity(EntityAncientGolem.class, "AncientGolem", 11, DivineRPGExtended.instance, 96, 3, true);
-        EntityRegistry.registerModEntity(EntityAncientDramcryx.class, "AncientDramcryx", 19, DivineRPGExtended.instance, 96, 3, true);
-        EntityRegistry.registerModEntity(EntityWarriorKing.class, "WarriorKing", 12, DivineRPGExtended.instance, 96, 3, true);
-        EntityRegistry.registerModEntity(EntityWindLord.class, "WindLord", 13, DivineRPGExtended.instance, 112, 3, true);
-        EntityRegistry.registerModEntity(EntityBoulder.class, "Boulder", 14, DivineRPGExtended.instance, 64, 5, true);
-        EntityRegistry.registerModEntity(EntitySkyCart.class, "SkyCart", 15, DivineRPGExtended.instance, 80, 1, true);
-        EntityRegistry.registerModEntity(EntityTrainingDummy.class, "TrainingDummy", 20, DivineRPGExtended.instance, 64, 20, false);
-        EntityRegistry.registerModEntity(EntityArcaneWraith.class, "ArcaneWraith", 21, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntitySeat.class, "SofaSeat", 22, DivineRPGExtended.instance, 64, 20, false);
-        EntityRegistry.registerModEntity(EntityWatcherEye.class, "WatcherEye", 23, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntityLostSoul.class, "LostSoul", 24, DivineRPGExtended.instance, 64, 20, false);
-        EntityRegistry.registerModEntity(EntityRockfall.class, "Rockfall", 25, DivineRPGExtended.instance, 64, 5, true);
-        EntityRegistry.registerModEntity(EntityNoonCori.class, "NoonCori", 26, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityOldVerek.class, "OldVerek", 27, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityStonebreaker.class, "Stonebreaker", 28, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntitySkyGrabber.class, "SkyGrabber", 29, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityMourner.class, "Mourner", 30, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntitySleepwalker.class, "Sleepwalker", 31, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityBlizzardSpruce.class, "BlizzardSpruce", 32, DivineRPGExtended.instance, 80, 3, true);
-        EntityRegistry.registerModEntity(EntityBlizzardSnowman.class, "BlizzardSnowman", 33, DivineRPGExtended.instance, 64, 3, true);
-        EntityRegistry.registerModEntity(EntitySnowClump.class, "SnowClump", 34, DivineRPGExtended.instance, 64, 10, true);
-        EntityRegistry.registerModEntity(EntityTomahawk.class, "Tomahawk", 35, DivineRPGExtended.instance, 64, 1, true);
-        EntityRegistry.registerModEntity(EntityLiopleurodonBoss.class, "LioBoss", 36, DivineRPGExtended.instance, 96, 2, true);
-        EntityRegistry.registerModEntity(EntityWaterJet.class, "WaterJet", 37, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntitySummonCrab.class, "SummonCrab", 38, DivineRPGExtended.instance, 64, 3, true);
-        EntityRegistry.registerModEntity(EntitySummonShark.class, "SummonShark", 39, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntitySummonSlime.class, "SummonSlime", 40, DivineRPGExtended.instance, 64, 3, true);
-        EntityRegistry.registerModEntity(EntitySummonEye.class, "SummonEye", 41, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntitySummonScorcher.class, "SummonScorcher", 42, DivineRPGExtended.instance, 64, 3, true);
-        EntityRegistry.registerModEntity(EntitySummonAyeraco.class, "SummonAyeraco", 43, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntitySummonFrost.class, "SummonFrost", 44, DivineRPGExtended.instance, 64, 2, true);
-        EntityRegistry.registerModEntity(EntityFrostShard.class, "FrostShard", 45, DivineRPGExtended.instance, 64, 10, true);
+        EntityRegistry.registerModEntity(EntityLichKing.class, "LichKing", 7, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityIcicle.class, "Icicle", 8, Dre.mod, 64, 10, true);
+        EntityRegistry.registerModEntity(EntityDreHook.class, "DreHook", 9, Dre.mod, 64, 5, true);
+        EntityRegistry.registerModEntity(EntityWanderer.class, "Wanderer", 10, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityCharon.class, "Charon", 16, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityGondola.class, "Gondola", 17, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityShadowBolt.class, "ShadowBolt", 18, Dre.mod, 64, 5, true);
+        EntityRegistry.registerModEntity(EntityAncientGolem.class, "AncientGolem", 11, Dre.mod, 96, 3, true);
+        EntityRegistry.registerModEntity(EntityAncientDramcryx.class, "AncientDramcryx", 19, Dre.mod, 96, 3, true);
+        EntityRegistry.registerModEntity(EntityWarriorKing.class, "WarriorKing", 12, Dre.mod, 96, 3, true);
+        EntityRegistry.registerModEntity(EntityWindLord.class, "WindLord", 13, Dre.mod, 112, 3, true);
+        EntityRegistry.registerModEntity(EntityBoulder.class, "Boulder", 14, Dre.mod, 64, 5, true);
+        EntityRegistry.registerModEntity(EntitySkyCart.class, "SkyCart", 15, Dre.mod, 80, 1, true);
+        EntityRegistry.registerModEntity(EntityTrainingDummy.class, "TrainingDummy", 20, Dre.mod, 64, 20, false);
+        EntityRegistry.registerModEntity(EntityArcaneWraith.class, "ArcaneWraith", 21, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntitySeat.class, "SofaSeat", 22, Dre.mod, 64, 20, false);
+        EntityRegistry.registerModEntity(EntityWatcherEye.class, "WatcherEye", 23, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntityLostSoul.class, "LostSoul", 24, Dre.mod, 64, 20, false);
+        EntityRegistry.registerModEntity(EntityRockfall.class, "Rockfall", 25, Dre.mod, 64, 5, true);
+        EntityRegistry.registerModEntity(EntityNoonCori.class, "NoonCori", 26, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityOldVerek.class, "OldVerek", 27, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityStonebreaker.class, "Stonebreaker", 28, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntitySkyGrabber.class, "SkyGrabber", 29, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityMourner.class, "Mourner", 30, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntitySleepwalker.class, "Sleepwalker", 31, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityBlizzardSpruce.class, "BlizzardSpruce", 32, Dre.mod, 80, 3, true);
+        EntityRegistry.registerModEntity(EntityBlizzardSnowman.class, "BlizzardSnowman", 33, Dre.mod, 64, 3, true);
+        EntityRegistry.registerModEntity(EntitySnowClump.class, "SnowClump", 34, Dre.mod, 64, 10, true);
+        EntityRegistry.registerModEntity(EntityTomahawk.class, "Tomahawk", 35, Dre.mod, 64, 1, true);
+        EntityRegistry.registerModEntity(EntityLiopleurodonBoss.class, "LioBoss", 36, Dre.mod, 96, 2, true);
+        EntityRegistry.registerModEntity(EntityWaterJet.class, "WaterJet", 37, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntitySummonCrab.class, "SummonCrab", 38, Dre.mod, 64, 3, true);
+        EntityRegistry.registerModEntity(EntitySummonShark.class, "SummonShark", 39, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntitySummonSlime.class, "SummonSlime", 40, Dre.mod, 64, 3, true);
+        EntityRegistry.registerModEntity(EntitySummonEye.class, "SummonEye", 41, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntitySummonScorcher.class, "SummonScorcher", 42, Dre.mod, 64, 3, true);
+        EntityRegistry.registerModEntity(EntitySummonAyeraco.class, "SummonAyeraco", 43, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntitySummonFrost.class, "SummonFrost", 44, Dre.mod, 64, 2, true);
+        EntityRegistry.registerModEntity(EntityFrostShard.class, "FrostShard", 45, Dre.mod, 64, 10, true);
         // projectiles of Divine weapons whose use the add-on performs: tracked as Divine tracks its projectiles, drawn by Divine's renderers
-        EntityRegistry.registerModEntity(EntityMusicNote.class, "MusicNote", 46, DivineRPGExtended.instance, 250, 5, true);
-        EntityRegistry.registerModEntity(EntityCarolNote.class, "CarolNote", 47, DivineRPGExtended.instance, 250, 5, true);
-        EntityRegistry.registerModEntity(EntityAttractorPull.class, "AttractorPull", 48, DivineRPGExtended.instance, 250, 5, true);
+        EntityRegistry.registerModEntity(EntityMusicNote.class, "MusicNote", 46, Dre.mod, 250, 5, true);
+        EntityRegistry.registerModEntity(EntityCarolNote.class, "CarolNote", 47, Dre.mod, 250, 5, true);
+        EntityRegistry.registerModEntity(EntityAttractorPull.class, "AttractorPull", 48, Dre.mod, 250, 5, true);
         listForMinimap();
     }
 

@@ -24,8 +24,8 @@ import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.claims.Protection;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.gear.ColorGear;
@@ -159,10 +159,10 @@ public final class DreEnchants {
                 Enchantment busy = id > 0 && id < Enchantment.enchantmentsList.length ? Enchantment.enchantmentsList[id] : null;
                 id = free();
                 if (id < 0) {
-                    DivineRPGExtended.LOG.error("Enchantment " + k.key() + ": no free enchantment ID left, not registered");
+                    Dre.LOG.error("Enchantment " + k.key() + ": no free enchantment ID left, not registered");
                     continue;
                 }
-                DivineRPGExtended.LOG.warn("Enchantment " + k.key() + ": ID " + k.id + " is taken" + (busy != null ? " by " + busy.getName() + " (" + busy.getClass().getName() + ")" : "")
+                Dre.LOG.warn("Enchantment " + k.key() + ": ID " + k.id + " is taken" + (busy != null ? " by " + busy.getName() + " (" + busy.getClass().getName() + ")" : "")
                     + ", using " + id + "; set enchants." + k.key() + ".id to a free one, the same on the server and the clients");
             }
             ENCH[k.ordinal()] = new Ench(id, k);

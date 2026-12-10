@@ -7,7 +7,7 @@ import net.divinerpg.utils.items.VanillaItemsArmor;
 import net.minecraft.item.Item;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.gear.DivineSet;
 import com.divinerpgextended.realm.Realm;
 
@@ -32,7 +32,7 @@ public final class ForeignTweaks {
     }
 
     private static void log(String s) {
-        DivineRPGExtended.LOG.info(s);
+        Dre.LOG.info(s);
     }
 
     /**
@@ -77,7 +77,7 @@ public final class ForeignTweaks {
                 }
             }
         } catch (Exception ex) {
-            DivineRPGExtended.LOG.warn("Jack sets: could not set protection - " + ex);
+            Dre.LOG.warn("Jack sets: could not set protection - " + ex);
         }
         return n;
     }
@@ -99,7 +99,7 @@ public final class ForeignTweaks {
             }
             return n;
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Tinkers islands: could not extend the dimension blacklist - " + t);
+            Dre.LOG.warn("Tinkers islands: could not extend the dimension blacklist - " + t);
             return -1;
         }
     }

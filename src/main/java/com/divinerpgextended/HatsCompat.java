@@ -6,6 +6,8 @@ import java.util.Map;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 
+import com.divinerpgextended.core.Dre;
+
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
@@ -36,9 +38,9 @@ public final class HatsCompat {
                 spawners.put(c, Boolean.TRUE);
                 n++;
             }
-            DivineRPGExtended.LOG.info("Hats: spawner logic is written for subclasses of the vanilla spawner (" + n + ") - no crash when mobs spawn nearby");
+            Dre.LOG.info("Hats: spawner logic is written for subclasses of the vanilla spawner (" + n + ") - no crash when mobs spawn nearby");
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Hats: could not fix its spawner cache", t);
+            Dre.LOG.warn("Hats: could not fix its spawner cache", t);
         }
     }
 }

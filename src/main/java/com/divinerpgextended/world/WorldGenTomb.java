@@ -23,8 +23,8 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.block.BlockBurrow;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -134,7 +134,7 @@ public class WorldGenTomb implements IWorldGenerator {
                 it.remove();
                 p.markDirty();
                 if (w.getBlock(t[0], t[1], t[2]) == Blocks.stone_pressure_plate && build(w, w.rand, t[0], t[1], t[2])) {
-                    DivineRPGExtended.LOG.info("Ancient Tomb: " + t[0] + " " + t[2]);
+                    Dre.LOG.info("Ancient Tomb: " + t[0] + " " + t[2]);
                 }
                 release(w, t[0], t[1], t[2]);
             }

@@ -21,9 +21,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.progress.BossProgress;
 import com.divinerpgextended.station.GuiHandler;
@@ -93,7 +93,7 @@ public class CommandDreInv extends CommandBase {
         }
         PENDING.put(admin.getUniqueID(), acc);
         try {
-            admin.openGui(DivineRPGExtended.instance, GuiHandler.ACCESSORIES, admin.worldObj, acc.unlocked, acc.readOnly ? 1 : 0, 0);
+            admin.openGui(Dre.mod, GuiHandler.ACCESSORIES, admin.worldObj, acc.unlocked, acc.readOnly ? 1 : 0, 0);
         } finally {
             PENDING.remove(admin.getUniqueID()); // the window takes it at once; if it did not, the map must not keep the player
         }

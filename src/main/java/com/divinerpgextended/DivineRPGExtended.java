@@ -1,10 +1,8 @@
 package com.divinerpgextended;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import com.divinerpgextended.accessory.CommandDreInv;
 import com.divinerpgextended.cold.CommandBlizzard;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.debug.CommandDreDebug;
 import com.divinerpgextended.entity.mini.CommandMiniBoss;
 import com.divinerpgextended.mining.MiningGuard;
@@ -23,7 +21,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 
 @Mod(
-    modid = DivineRPGExtended.MODID,
+    modid = Dre.MODID,
     name = "DivineRPG Extended",
     version = Tags.VERSION,
     // after RedServer's BukkitEventsLib when it is there (compat/Bukkit); mcmod.info, which FML reads instead, says the same
@@ -31,11 +29,10 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     acceptedMinecraftVersions = "[1.7.10]")
 public class DivineRPGExtended {
 
-    public static final String MODID = "divinerpgextended";
-    public static final Logger LOG = LogManager.getLogger(MODID);
-
-    @Mod.Instance(MODID)
-    public static DivineRPGExtended instance;
+    // FML makes exactly one, before any of its events
+    public DivineRPGExtended() {
+        Dre.mod = this;
+    }
 
     @SidedProxy(
         clientSide = "com.divinerpgextended.ClientProxy",

@@ -3,7 +3,7 @@ package com.divinerpgextended.accessory;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ChatComponentTranslation;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.station.GuiHandler;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -35,7 +35,7 @@ public final class AccessoryMessages {
                 p.addChatMessage(new ChatComponentTranslation("dre.accessories.gone"));
                 return null;
             }
-            p.openGui(DivineRPGExtended.instance, GuiHandler.ACCESSORIES, p.worldObj, Accessories.unlocked(p), 0, 0);
+            p.openGui(Dre.mod, GuiHandler.ACCESSORIES, p.worldObj, Accessories.unlocked(p), 0, 0);
             return null;
         }
     }

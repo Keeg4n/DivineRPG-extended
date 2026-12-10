@@ -7,10 +7,10 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.EnumChatFormatting;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreUtil;
 import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.compat.DivineFeatures;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.PlayerData;
 
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -39,19 +39,19 @@ public class VetheaStash {
     public static void warnVetheaInventory() {
         if (!Config.warnVetheaInventory || !Config.vetheaNightmare) return;
         if (Bridge.VETHEA_SWAP.on()) {
-            if (DivineFeatures.vetheaSwap() != null) DivineRPGExtended.LOG.warn("config/{} has a Vethea inventory setting, but this "
+            if (DivineFeatures.vetheaSwap() != null) Dre.LOG.warn("config/{} has a Vethea inventory setting, but this "
                 + "DivineRPG's Nightmare Bed and Vethea portal are 1.4.1.5's and do not read it: the add-on's temporary bridge keeps the "
                 + "inventory while the nightmare is on", DivineFeatures.CONFIG);
             return;
         }
         if (!DivineFeatures.vetheaSwapOn()) return;
         if (DivineFeatures.vetheaSwap() == null) {
-            DivineRPGExtended.LOG.info("The Vethea nightmare is on, and this DivineRPG swaps the inventory at the Nightmare Bed and the "
+            Dre.LOG.info("The Vethea nightmare is on, and this DivineRPG swaps the inventory at the Nightmare Bed and the "
                 + "Vethea portal with no setting to turn it off (DivineRPG 1.4.2.3 and builds with the fix have one); its code there is not "
                 + "1.4.1.5's, so the add-on's bridge stood down. DivineRPG Extended leaves the swap alone; the nightmare works with the "
                 + "Vethea inventory the swap hands out.");
         } else {
-            DivineRPGExtended.LOG.warn("The Vethea nightmare is on: set {} - while it is true, DivineRPG swaps the inventory at the "
+            Dre.LOG.warn("The Vethea nightmare is on: set {} - while it is true, DivineRPG swaps the inventory at the "
                 + "Nightmare Bed and the Vethea portal. DivineRPG Extended leaves the swap alone.",
                 DivineFeatures.line(DivineFeatures.VETHEA_INVENTORY, DivineFeatures.VETHEA_SWAP, false));
         }

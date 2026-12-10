@@ -7,7 +7,8 @@ import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
+
 
 /**
  * HawkEye (a Bukkit log plugin on a hybrid server) for the audit ({@link com.divinerpgextended.audit.Audit}): an OTHER-type entry with the
@@ -39,11 +40,11 @@ public final class HawkEye {
             getWorlds = bukkit.getMethod("getWorlds");
             plugin = pl;
             ok = true;
-            DivineRPGExtended.LOG.info("Audit: HawkEye found, addon actions are written to it (actions \"DRE ...\", type OTHER)");
+            Dre.LOG.info("Audit: HawkEye found, addon actions are written to it (actions \"DRE ...\", type OTHER)");
         } catch (ClassNotFoundException e) {
             // no HawkEye classes - nothing to write to
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Audit: HawkEye is present, but connecting to its API failed", t);
+            Dre.LOG.warn("Audit: HawkEye is present, but connecting to its API failed", t);
         }
     }
 
@@ -70,7 +71,7 @@ public final class HawkEye {
             String d = data.length() > 200 ? data.substring(0, 200) : data;
             add.invoke(null, plugin, "DRE " + action, p.getCommandSenderName(), loc, d);
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Audit: writing to HawkEye failed", t);
+            Dre.LOG.warn("Audit: writing to HawkEye failed", t);
             ok = false;
         }
     }

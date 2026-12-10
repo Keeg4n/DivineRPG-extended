@@ -27,7 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.PlayerData;
 
 
@@ -253,7 +253,7 @@ public class AltarLogic {
             if (p.isSneaking() && held != null && !held.getItem().doesSneakBypassUse(e.world, e.x, e.y, e.z, p)) return;
             e.setCanceled(true);
             PlayerData.peek(p).removeTag(OLD_TAG);
-            p.openGui(DivineRPGExtended.instance, GuiHandler.ALTAR, e.world, e.x, e.y, e.z);
+            p.openGui(Dre.mod, GuiHandler.ALTAR, e.world, e.x, e.y, e.z);
             p.triggerAchievement(DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
         }
     }

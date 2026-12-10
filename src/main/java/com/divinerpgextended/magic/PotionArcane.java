@@ -6,7 +6,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -45,10 +45,10 @@ public class PotionArcane extends Potion {
             int id = k < fixed.length ? fixed[k] : -1;
             k++;
             if (id <= 0 || id > MAX_ID || Potion.potionTypes[id] != null) {
-                if (id > 0) DivineRPGExtended.LOG.warn("Arcane potion id " + id + " for " + e.key() + " is taken or out of range, picking a free one");
+                if (id > 0) Dre.LOG.warn("Arcane potion id " + id + " for " + e.key() + " is taken or out of range, picking a free one");
                 while (next > 31 && Potion.potionTypes[next] != null) next--;
                 if (next <= 31) {
-                    DivineRPGExtended.LOG.error("No free potion id for arcane effect " + e.key());
+                    Dre.LOG.error("No free potion id for arcane effect " + e.key());
                     continue;
                 }
                 id = next--;

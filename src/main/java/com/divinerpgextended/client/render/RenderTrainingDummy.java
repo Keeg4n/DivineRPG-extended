@@ -20,7 +20,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.mojang.authlib.GameProfile;
 
@@ -52,7 +52,7 @@ public class RenderTrainingDummy extends RenderBiped {
             r.doRender(t, x, y, z, yaw, pt);
         } catch (Throwable ex) { // another mod's player renderer did not accept the double - then the old model
             broken = true;
-            DivineRPGExtended.LOG.warn("Dummy: player render failed, drawing with a simple model: " + ex);
+            Dre.LOG.warn("Dummy: player render failed, drawing with a simple model: " + ex);
             drawFallback(e, x, y, z, yaw, pt);
             return;
         }

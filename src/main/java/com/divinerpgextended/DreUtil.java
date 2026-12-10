@@ -15,6 +15,7 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 
 import com.divinerpgextended.audit.Audit;
+import com.divinerpgextended.core.Dre;
 
 /** Small player helpers the add-on's features share: chat lines, giving and taking items, removing crafting recipes. */
 public final class DreUtil {
@@ -77,7 +78,7 @@ public final class DreUtil {
         try {
             return kind.getConstructor(World.class).newInstance(w);
         } catch (Exception e) {
-            if (UNMADE.add(kind)) DivineRPGExtended.LOG.warn("Cannot create " + kind.getName() + " with a (World) constructor: " + (e.getCause() != null ? e.getCause() : e));
+            if (UNMADE.add(kind)) Dre.LOG.warn("Cannot create " + kind.getName() + " with a (World) constructor: " + (e.getCause() != null ? e.getCause() : e));
             return null;
         }
     }
@@ -93,7 +94,7 @@ public final class DreUtil {
                 removed++;
             }
         }
-        DivineRPGExtended.LOG.info("Recipes removed: " + item.getUnlocalizedName() + ": " + removed);
+        Dre.LOG.info("Recipes removed: " + item.getUnlocalizedName() + ": " + removed);
     }
 
     /**

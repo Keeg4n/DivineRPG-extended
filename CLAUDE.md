@@ -46,7 +46,7 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 ## Code
 
 - Imports, never fully qualified class names in code.
-- catch only around foreign or reflective code, log once (DivineRPGExtended.LOG); never an empty catch.
+- catch only around foreign or reflective code, log once (core/Dre.LOG); never an empty catch.
 - Network messages are registered only in core/Net; a new one takes a free number.
 - Client-only code lives in client/ (and @SideOnly); common code reaches it through the proxy.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).

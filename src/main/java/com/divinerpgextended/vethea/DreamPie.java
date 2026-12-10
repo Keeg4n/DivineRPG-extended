@@ -7,7 +7,7 @@ import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -41,7 +41,7 @@ public final class DreamPie {
      */
     static void setFood(Item item, int food) {
         if (!(item instanceof ItemVetheanFood)) {
-            DivineRPGExtended.LOG.warn("Dream Pie: could not change how much it fills (not Divine's Vethea food: {})", item);
+            Dre.LOG.warn("Dream Pie: could not change how much it fills (not Divine's Vethea food: {})", item);
             return;
         }
         ItemVetheanFood f = (ItemVetheanFood) item;

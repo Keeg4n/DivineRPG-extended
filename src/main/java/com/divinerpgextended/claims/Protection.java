@@ -17,8 +17,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.compat.Bukkit;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.entity.EntityTomahawk;
 import com.divinerpgextended.halite.Halite;
 import com.divinerpgextended.item.ItemPetWhistle;
@@ -39,7 +39,7 @@ public final class Protection {
     private static boolean warnedBuild, warnedBreak, warnedHit;
 
     private static void warn(String what, Throwable t) {
-        DivineRPGExtended.LOG.warn("Claims: " + what + " cannot be checked - it is refused everywhere (" + t + ")");
+        Dre.LOG.warn("Claims: " + what + " cannot be checked - it is refused everywhere (" + t + ")");
     }
 
     /** Spawn protection and adventure mode. */

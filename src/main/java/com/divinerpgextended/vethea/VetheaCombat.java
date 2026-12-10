@@ -18,10 +18,10 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 
 import com.divinerpgextended.Config;
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.asm.Bridge;
 import com.divinerpgextended.compat.DivineFeatures;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.entity.mini.EntitySleepwalker;
 import com.divinerpgextended.gear.DivineSet;
@@ -223,15 +223,15 @@ public class VetheaCombat {
     public static void warnLheivaBelt() {
         Boolean belt = DivineFeatures.lheivaBelt();
         if (Bridge.LHEIVA_BELT.on()) {
-            if (belt != null) DivineRPGExtended.LOG.warn("config/{} has an L'Heiva belt setting, but this DivineRPG's L'Heiva is 1.4.1.5's "
+            if (belt != null) Dre.LOG.warn("config/{} has an L'Heiva belt setting, but this DivineRPG's L'Heiva is 1.4.1.5's "
                 + "and does not read it: the add-on's temporary bridge lets players hurt her without the belt", DivineFeatures.CONFIG);
             return;
         }
         if (belt == null) {
-            DivineRPGExtended.LOG.info("This DivineRPG has no setting for L'Heiva's belt check and its L'Heiva is not 1.4.1.5's, so the "
+            Dre.LOG.info("This DivineRPG has no setting for L'Heiva's belt check and its L'Heiva is not 1.4.1.5's, so the "
                 + "add-on's bridge stood down: players still need a Band of Heiva Hunting in their inventory to hurt her");
         } else if (belt) {
-            DivineRPGExtended.LOG.warn("DivineRPG: set {} - DivineRPG Extended's Vethea rules expect L'Heiva to be beaten without the Band "
+            Dre.LOG.warn("DivineRPG: set {} - DivineRPG Extended's Vethea rules expect L'Heiva to be beaten without the Band "
                 + "of Heiva Hunting", DivineFeatures.line(DivineFeatures.VETHEA_MOBS, DivineFeatures.LHEIVA_BELT, false));
         }
     }

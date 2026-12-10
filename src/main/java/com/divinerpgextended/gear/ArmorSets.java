@@ -16,8 +16,8 @@ import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.world.BlockEvent.HarvestDropsEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.magic.ArcanaCombat;
@@ -112,8 +112,8 @@ public class ArmorSets {
             replaced = false;
             why = e.toString();
         }
-        if (replaced) DivineRPGExtended.LOG.info("DivineRPG armor set handler replaced by the add-on's ArmorSets");
-        else DivineRPGExtended.LOG.warn("DivineRPG's armor set handler (EventArmorFullSet) was not taken off: " + why
+        if (replaced) Dre.LOG.info("DivineRPG armor set handler replaced by the add-on's ArmorSets");
+        else Dre.LOG.warn("DivineRPG's armor set handler (EventArmorFullSet) was not taken off: " + why
             + ". DivineRPG's own set bonuses apply; the add-on's set rules stand down so no bonus counts twice");
     }
 

@@ -5,8 +5,8 @@ import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.Tags;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.registry.ModBlocks;
 
 import codechicken.nei.api.API;
@@ -53,13 +53,13 @@ public class NEIDivineRPGExtendedConfig implements IConfigureNEI {
         try {
             NeiSort.install();
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("NEI: addon item order not connected - " + t);
+            Dre.LOG.warn("NEI: addon item order not connected - " + t);
         }
         if (!Nei.gtnh()) return;
         try {
             NeiGtnh.setup(fishing, brewing);
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("NEI: catalysts and tab descriptions not connected - " + t);
+            Dre.LOG.warn("NEI: catalysts and tab descriptions not connected - " + t);
         }
     }
 

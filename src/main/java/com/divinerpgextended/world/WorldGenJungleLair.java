@@ -17,7 +17,7 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.registry.ModBlocks;
 import com.divinerpgextended.world.gen.core.GenMath;
@@ -50,7 +50,7 @@ public class WorldGenJungleLair implements IWorldGenerator {
             // a vanilla temple (without our own temple generator) next to another - no lair: lairs of one kind no closer than lairGap
             if (!ScatterGen.allowed(world, Math.floorDiv(t.minX >> 4, ScatterGen.MAX), Math.floorDiv(t.minZ >> 4, ScatterGen.MAX))) continue;
             int[] a = build(world, new Random(GenMath.seed(world.getSeed(), t.minX, t.minZ, 0)), t);
-            if (a != null) DivineRPGExtended.LOG.info("Jungle lair under temple " + t.minX + " " + t.minZ + ": altar " + a[0] + " " + a[1] + " " + a[2]);
+            if (a != null) Dre.LOG.info("Jungle lair under temple " + t.minX + " " + t.minZ + ": altar " + a[0] + " " + a[1] + " " + a[2]);
         }
     }
 

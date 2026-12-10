@@ -19,7 +19,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.util.FakePlayer;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.mojang.authlib.GameProfile;
 
 /**
@@ -133,7 +133,7 @@ public class DummyGhost extends FakePlayer {
                 arcanaDelay = h.regenDelay;
             }
         } catch (Throwable t) {
-            DivineRPGExtended.LOG.warn("Dummy: hit not counted as a player hit, shown as is: " + t);
+            Dre.LOG.warn("Dummy: hit not counted as a player hit, shown as is: " + t);
             return amount;
         }
         return HEALTH - getHealth();

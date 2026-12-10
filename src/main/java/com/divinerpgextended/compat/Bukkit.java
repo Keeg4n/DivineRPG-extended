@@ -9,7 +9,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 
 import cpw.mods.fml.common.Loader;
 
@@ -74,8 +74,8 @@ public final class Bukkit {
     /** Once in postInit: which route the claim checks take. Without the library on a hybrid server this is a warning. */
     public static void logRoute() {
         Route r = route();
-        if (r == Route.REFLECTION) DivineRPGExtended.LOG.warn(r.line());
-        else DivineRPGExtended.LOG.info(r.line());
+        if (r == Route.REFLECTION) Dre.LOG.warn(r.line());
+        else Dre.LOG.info(r.line());
     }
 
     private static boolean library() {
@@ -272,11 +272,11 @@ public final class Bukkit {
                 wgRegions = wgManager.getReturnType().getMethod("getApplicableRegions", locationClass);
                 wgAllows = wgRegions.getReturnType().getMethod("allows", sf);
             }
-            DivineRPGExtended.LOG.info("Claims: weapon effects are checked against the WorldGuard pvp flag");
+            Dre.LOG.info("Claims: weapon effects are checked against the WorldGuard pvp flag");
         } catch (Throwable t) {
             wgChecked = true;
             pvpFlag = null;
-            DivineRPGExtended.LOG.warn("Claims: WorldGuard pvp flag cannot be read, Bukkit probe events remain", t);
+            Dre.LOG.warn("Claims: WorldGuard pvp flag cannot be read, Bukkit probe events remain", t);
         }
     }
 
