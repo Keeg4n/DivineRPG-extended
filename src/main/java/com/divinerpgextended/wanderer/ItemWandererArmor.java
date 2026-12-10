@@ -22,10 +22,10 @@ import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.common.util.FakePlayer;
 
 import com.divinerpgextended.core.Config;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.accessory.Goggles;
 import com.divinerpgextended.audit.Audit;
-import com.divinerpgextended.client.render.ModelWandererArmor;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
@@ -39,7 +39,7 @@ import thaumcraft.api.nodes.IRevealer;
 /**
  * Wanderer armor: one armor for the whole game. Protection is computed the same as for Divine armor: a full set gives the
  * tier's damage reduction percentage, the pieces share it in the proportion 5/8/7/4 of 24. Each tier R1-R7 has its own look: the model
- * ({@link com.divinerpgextended.client.render.ModelWandererArmor}) and piece icons; without a look - like divine armor.
+ * (client/render/ModelWandererArmor) and piece icons; without a look - like divine armor.
  * Binds to whoever puts it on first ({@link ArmorData#owner}): on someone else it does not protect and gives no effects. Dyed
  * with dyes in the crafting table ({@link RecipeWandererDye}), this is look only: the piece's main material matches the color.
  */
@@ -185,7 +185,7 @@ public class ItemWandererArmor extends ItemArmor implements ISpecialArmor, IReve
     @Override
     @SideOnly(Side.CLIENT)
     public ModelBiped getArmorModel(EntityLivingBase entity, ItemStack stack, int slot) {
-        return hasLook(ArmorData.tier(stack)) ? ModelWandererArmor.forMob(look(stack), armorType, ArmorData.color(stack)) : null;
+        return hasLook(ArmorData.tier(stack)) ? Dre.client.wandererArmorModel(look(stack), armorType, ArmorData.color(stack)) : null;
     }
 
     private double pieceRatio(ItemStack stack) {

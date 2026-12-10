@@ -126,6 +126,11 @@ public class TorchFX extends EntityFX {
         Minecraft.getMinecraft().effectRenderer.addEffect(fx);
     }
 
+    private static TwilightWorld twilight(String key) {
+        for (TwilightWorld t : TwilightWorld.values()) if (t.key().equals(key)) return t;
+        return null;
+    }
+
     private static double jit(Random r, double d) {
         return (r.nextDouble() - 0.5) * d;
     }
@@ -139,8 +144,9 @@ public class TorchFX extends EntityFX {
         if (r.nextInt(4) == 0) w.spawnParticle("dripWater", x, y - 0.1, z, 0, 0, 0);
     }
 
-    /** Particles of the {@code world} torch (null - Nether) at the head (x, y, z). */
-    public static void spawn(World w, TwilightWorld world, String key, double x, double y, double z, Random r) {
+    /** Particles of the torch with this key (block/BlockWorldTorch: a twilight world, "nether", "iceika" or "vethea") at the head (x, y, z). */
+    public static void spawn(World w, String key, double x, double y, double z, Random r) {
+        TwilightWorld world = twilight(key); // null - Nether, Iceika, Vethea
         int set = Minecraft.getMinecraft().gameSettings.particleSetting; // 0 - all, 1 - fewer, 2 - minimum
         if (set == 2 && r.nextInt(3) != 0) return;
         boolean less = set > 0;

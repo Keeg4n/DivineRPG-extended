@@ -1,5 +1,7 @@
 package com.divinerpgextended;
 
+import java.util.Random;
+
 import net.divinerpg.client.render.EntityResourceLocation;
 import net.divinerpg.client.render.entity.twilight.model.ModelCori;
 import net.divinerpg.client.render.entity.twilight.model.ModelDenseDemon;
@@ -17,6 +19,7 @@ import net.divinerpg.utils.blocks.TwilightBlocks;
 import net.divinerpg.utils.items.IceikaItems;
 import net.divinerpg.utils.items.TwilightItemsOther;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderSnowMan;
 import net.minecraft.client.renderer.entity.RenderSnowball;
@@ -25,7 +28,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.WorldEvent;
@@ -37,7 +42,9 @@ import com.divinerpgextended.client.ClientTicks;
 import com.divinerpgextended.client.DivineSoundCategories;
 import com.divinerpgextended.client.HevSounds;
 import com.divinerpgextended.client.Tooltips;
+import com.divinerpgextended.client.gui.ClientGuiHandler;
 import com.divinerpgextended.client.gui.GuiBestiary;
+import com.divinerpgextended.client.gui.GuiMemoryCrystal;
 import com.divinerpgextended.client.input.AmmoLoadKey;
 import com.divinerpgextended.client.input.MaulSwingClient;
 import com.divinerpgextended.client.render.BossCrown;
@@ -47,6 +54,7 @@ import com.divinerpgextended.client.render.EasterClient;
 import com.divinerpgextended.client.render.ModelBlizzardSpruce;
 import com.divinerpgextended.client.render.ModelSummonEye;
 import com.divinerpgextended.client.render.ModelSummonFrost;
+import com.divinerpgextended.client.render.ModelWandererArmor;
 import com.divinerpgextended.client.render.RenderAncientDramcryx;
 import com.divinerpgextended.client.render.RenderAncientGolem;
 import com.divinerpgextended.client.render.RenderBoulder;
@@ -67,6 +75,9 @@ import com.divinerpgextended.client.render.RenderWanderer;
 import com.divinerpgextended.client.render.RenderWandererAnvil;
 import com.divinerpgextended.client.render.RenderWarriorKing;
 import com.divinerpgextended.client.render.RenderWindLord;
+import com.divinerpgextended.client.render.TorchFX;
+import com.divinerpgextended.core.ClientSide;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.EventHub;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.entity.EntityAncientDramcryx;
@@ -118,8 +129,14 @@ import com.divinerpgextended.weapon.FrostBite;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.network.IGuiHandler;
 
-public class ClientProxy extends CommonProxy {
+public class ClientProxy extends CommonProxy implements ClientSide {
+
+    // FML makes it at the mod's construction, before any of its events
+    public ClientProxy() {
+        Dre.client = this;
+    }
 
     @Override
     public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
@@ -129,8 +146,13 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public EntityPlayer clientPlayer() {
+    public EntityPlayer player() {
         return Minecraft.getMinecraft().thePlayer;
+    }
+
+    @Override
+    protected IGuiHandler guiHandler() {
+        return new ClientGuiHandler();
     }
 
     @Override
@@ -268,19 +290,44 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void playerTickClient(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
+    public void playerTick(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {
         ClientTicks.playerTick(e);
     }
 
     @Override
-    public void interactClient(PlayerInteractEvent e) {
+    public void interact(PlayerInteractEvent e) {
         AmmoLoadKey.onInteract(e);
     }
 
     @Override
-    public void worldUnloadClient(WorldEvent.Unload e) {
+    public void worldUnload(WorldEvent.Unload e) {
         FrostBite.CLIENT.clear(); // entity IDs start over: an old one would put ice on another mob
         DoubleJump.forgetCarpets();
         GuiBestiary.forgetModels();
+    }
+
+    @Override
+    public void openMemoryCrystal(int met, int unlocked) {
+        GuiMemoryCrystal.open(met, unlocked);
+    }
+
+    @Override
+    public void openBestiary(NBTTagCompound kills, int claimed) {
+        GuiBestiary.open(kills, claimed);
+    }
+
+    @Override
+    public void torchParticles(World w, String key, double x, double y, double z, Random r) {
+        TorchFX.spawn(w, key, x, y, z, r);
+    }
+
+    @Override
+    public void lureBubbles(World w, double x, double y, double z, Random r) {
+        TorchFX.bubbles(w, x, y, z, r);
+    }
+
+    @Override
+    public ModelBiped wandererArmorModel(int tier, int armorType, int color) {
+        return ModelWandererArmor.forMob(tier, armorType, color);
     }
 }

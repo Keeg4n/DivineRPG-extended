@@ -313,7 +313,7 @@ public class MetricsRatchetTest {
 
     /**
      * Static collections keyed by a World, an Entity or a TileEntity (the element type of a list or set) that are neither weak nor
-     * touched by the world-unload or logout steps (WorldRules.worldUnload, PlayerSessions logout, the client proxy's world unload and
+     * touched by the world-unload or logout steps (WorldRules.worldUnload, PlayerSessions logout, the client's world unload in ClientProxy and
      * the steps they call).
      */
     static Measure unswept() throws IOException {
@@ -447,7 +447,10 @@ public class MetricsRatchetTest {
             while (m.find()) todo.add(new Object[] { s, m.end(), SourceTree.blockEnd(s.bare, m.end()), depth });
         }
 
-        /** The add-on files a qualifier names ("ranged.RangedRoles.", "AnvilWork.Events.", "...proxy." - both proxies). */
+        /**
+         * The add-on files a qualifier names ("ranged.RangedRoles.", "AnvilWork.Events.", "...proxy." - both proxies, "Dre.client." -
+         * ClientProxy, which is core/ClientSide on a client).
+         */
         private static List<Source> resolve(Source from, String qualifier) throws IOException {
             List<String> seg = new ArrayList<String>();
             for (String p : qualifier.split("\\.")) if (!p.trim().isEmpty()) seg.add(p.trim());
@@ -455,6 +458,10 @@ public class MetricsRatchetTest {
             if (!seg.isEmpty() && seg.get(seg.size() - 1).equals("proxy")) {
                 out.add(SourceTree.get("ClientProxy.java"));
                 out.add(SourceTree.get("CommonProxy.java"));
+                return out;
+            }
+            if (seg.size() >= 2 && seg.get(seg.size() - 1).equals("client") && seg.get(seg.size() - 2).equals("Dre")) {
+                out.add(SourceTree.get("ClientProxy.java"));
                 return out;
             }
             int k = 0;

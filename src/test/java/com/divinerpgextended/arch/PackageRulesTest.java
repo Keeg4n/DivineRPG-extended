@@ -55,18 +55,7 @@ public class PackageRulesTest {
         "debug/DebugEvents.java -> vethea.Nightmare",
         "debug/DebugWatch.java -> accessory.Accessories",
         "debug/DebugWatch.java -> accessory.Sockets",
-        "debug/DebugWatch.java -> boss.Boss",
-        // client/ from common code: GUIs opened by the GUI handler or a message, client hooks of the coremod, tooltips and models
-        "arcana/MerchantMessages.java -> client.gui.GuiMemoryCrystal",
-        "bestiary/Bestiary.java -> client.gui.GuiBestiary",
-        "block/BlockLureTorch.java -> client.render.TorchFX",
-        "block/BlockWorldTorch.java -> client.render.TorchFX",
-        "item/ItemPetWhistle.java -> client.tooltip.TooltipShift",
-        "wanderer/ItemWandererArmor.java -> client.render.ModelWandererArmor",
-        "magic/ItemArcanePotion.java -> client.tooltip.TooltipShift",
-        "station/GuiHandler.java -> client.gui.GuiAccessories",
-        "station/GuiHandler.java -> client.gui.GuiArcaneBrewer",
-        "station/GuiHandler.java -> client.gui.GuiInfusion");
+        "debug/DebugWatch.java -> boss.Boss");
 
     private static final Pattern IMPORT = Pattern.compile("^\\s*import\\s+(?:static\\s+)?com\\.divinerpgextended\\.([\\w.]+?)(\\.\\*)?\\s*;",
         Pattern.MULTILINE);
@@ -144,8 +133,8 @@ public class PackageRulesTest {
     public void onlyClientCodeUsesClient() throws IOException {
         List<String> fresh = new ArrayList<String>();
         for (String v : violations()) if (v.contains(" -> client.") && !ALLOWED.contains(v)) fresh.add(v);
-        if (!fresh.isEmpty()) fail("only client/ and the proxies use client/ (common code calls the client through the proxy or a "
-            + "@SideOnly method). New uses:\n  " + String.join("\n  ", fresh));
+        if (!fresh.isEmpty()) fail("only client/ and the proxies use client/ (common code calls the client through core/ClientSide, "
+            + "Dre.client). New uses:\n  " + String.join("\n  ", fresh));
     }
 
     /** A listed use that is gone stays gone: its line goes. */

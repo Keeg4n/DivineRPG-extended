@@ -1,6 +1,5 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
@@ -17,6 +16,7 @@ import com.divinerpgextended.boss.BossNoFly;
 import com.divinerpgextended.boss.WatcherHunt;
 import com.divinerpgextended.cold.Blizzard;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.entity.mini.MiniBosses;
 import com.divinerpgextended.fishing.FishSchools;
@@ -103,7 +103,7 @@ public class Ticks {
         VetheaFloors.onTick(e);
         VetheaStash.onTick(e);
         DreAchievements.Handler.onTick(e);
-        DivineRPGExtended.proxy.playerTickClient(e); // client-only steps (ClientProxy)
+        Dre.client.playerTick(e); // client-only steps (ClientProxy)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

@@ -37,7 +37,7 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - NBT keys are constants owned by their feature (`public static final String SOULS = "dreSouls";`): a "dre..." literal appears only
   in the constant declaration. A saved key is never renamed.
 - Static collections only as caches. One keyed by a World, an Entity or a TileEntity is weak (WeakHashMap, MapMaker().weakKeys())
-  or is cleared by a step of WorldRules.worldUnload / PlayerSessions logout (ClientProxy.worldUnloadClient on the client).
+  or is cleared by a step of WorldRules.worldUnload / PlayerSessions logout (ClientProxy.worldUnload on the client).
 - One concept = one enum with fields (Boss, Realm, DivineSet, TwilightWorld, Lair): put the behaviour on the enum, do not switch on
   it outside the enum.
 - Saved enums never change order and only grow at the end (SavedEnumsTest, SavedWorldNumbersTest, BossOrderTest pin them). The
@@ -48,7 +48,8 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Imports, never fully qualified class names in code.
 - catch only around foreign or reflective code, log once (core/Dre.LOG); never an empty catch.
 - Network messages are registered only in core/Net; a new one takes a free number.
-- Client-only code lives in client/ (and @SideOnly); common code reaches it through the proxy.
+- Client-only code lives in client/ (and @SideOnly); common code reaches it only through core/ClientSide (Dre.client), which
+  ClientProxy implements.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
 - A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (claims/Protection,
   claims/TeleportGuard). Valuable item and progress actions go to audit/Audit.

@@ -33,7 +33,7 @@ import com.divinerpgextended.audit.Audit;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.BossMinions;
 import com.divinerpgextended.boss.MortumArenaBosses;
-import com.divinerpgextended.client.gui.GuiBestiary;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.PlayerData;
 import com.divinerpgextended.core.Trades;
@@ -358,7 +358,7 @@ public final class Bestiary {
 
         @Override
         public IMessage onMessage(Open msg, MessageContext ctx) {
-            GuiBestiary.open(msg.kills == null ? new NBTTagCompound() : msg.kills, msg.claimed);
+            Dre.client.openBestiary(msg.kills == null ? new NBTTagCompound() : msg.kills, msg.claimed);
             return null;
         }
     }

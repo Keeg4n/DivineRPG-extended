@@ -6,8 +6,8 @@ import net.minecraft.block.BlockTorch;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.registry.DreTab;
-import com.divinerpgextended.client.render.TorchFX;
 import com.divinerpgextended.realm.Realm;
 import com.divinerpgextended.world.twilight.TwilightWorld;
 
@@ -65,7 +65,7 @@ public class BlockWorldTorch extends BlockTorch {
         blockIcon = reg.registerIcon(getTextureName());
     }
 
-    /** World particles above the torch head (like the vanilla one, shifted toward the wall): {@link com.divinerpgextended.client.render.TorchFX}. */
+    /** World particles above the torch head (like the vanilla one, shifted toward the wall): client/render/TorchFX. */
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(World w, int x, int y, int z, Random rand) {
@@ -75,6 +75,6 @@ public class BlockWorldTorch extends BlockTorch {
         else if (meta == 2) { px += off; py += up; }
         else if (meta == 3) { pz -= off; py += up; }
         else if (meta == 4) { pz += off; py += up; }
-        TorchFX.spawn(w, world, key, px, py, pz, rand);
+        Dre.client.torchParticles(w, key, px, py, pz, rand);
     }
 }

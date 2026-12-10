@@ -26,7 +26,7 @@ import cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent;
  */
 public class ClientTicks {
 
-    /** From Ticks.playerTick through the proxy: right after the common steps, as when this was its own listener. */
+    /** From Ticks.playerTick through Dre.client (ClientProxy): right after the common steps, as when this was its own listener. */
     public static void playerTick(PlayerTickEvent e) {
         DreamWaterView.onTick(e);
         TwilightRelight.onTick(e);

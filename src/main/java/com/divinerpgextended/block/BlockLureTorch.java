@@ -21,9 +21,9 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.claims.Protection;
-import com.divinerpgextended.client.render.TorchFX;
 import com.divinerpgextended.progress.ProgressSpawns;
 import com.divinerpgextended.registry.ModBlocks;
 
@@ -125,7 +125,7 @@ public class BlockLureTorch extends BlockTorch implements ITileEntityProvider {
         else if (meta == 2) { px += off; py += up; }
         else if (meta == 3) { pz -= off; py += up; }
         else if (meta == 4) { pz += off; py += up; }
-        TorchFX.bubbles(w, px, py, pz, r);
+        Dre.client.lureBubbles(w, px, py, pz, r);
     }
 
     /** Burning torch: until which tick it burns; calls Divine mobs. */

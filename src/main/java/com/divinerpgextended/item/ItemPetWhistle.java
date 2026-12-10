@@ -34,9 +34,9 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.divinerpgextended.core.ClientSide;
 import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.audit.Audit;
-import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.magic.ArcaneMinion;
 import com.divinerpgextended.magic.ArcaneSummons;
@@ -230,7 +230,7 @@ public class ItemPetWhistle extends Item {
         /** An egg with a pet: who is inside. */
         public static void onTooltip(ItemTooltipEvent e) {
             if (!ItemData.has(e.itemStack, PET)) return;
-            e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + TooltipShift.KEEP
+            e.toolTip.add(1, EnumChatFormatting.LIGHT_PURPLE + ClientSide.TOOLTIP_KEEP
                 + StatCollector.translateToLocalFormatted("dre.tooltip.egg_pet", e.itemStack.getTagCompound().getString("DrePetName")));
         }
 

@@ -29,12 +29,13 @@ compat, asm, debug, nei                               other mods and plugins, th
   add-on's enchantments in loadComplete (after every mod has taken its IDs).
 - `CommonProxy` / `ClientProxy` - registration: `Config`, items and blocks (`registry/ModItems`, `registry/ModBlocks`), the network
   (`core/Net.register`), recipes, world generators (`world/Generators.register`), the rule pipelines; the client proxy adds the client
-  pipelines, renderers and models. Three proxy methods carry client steps out of common pipelines: `playerTickClient` (from
-  `Ticks.playerTick` to `ClientTicks.playerTick`), `interactClient` (a step of `PlayerActions.interact`) and `worldUnloadClient`
-  (from `WorldRules.worldUnload`).
-- Root package, besides the proxies: `Config` (all balance numbers, the config file), `ServerBalance` (the server's balance values
-  sent to the client for tooltips and NEI), `DreUtil` (small shared helpers), `DreTab` (creative tabs), `DreAchievements`,
-  `HatsCompat` (fills a cache of the Hats mod), `Tags` (the version, substituted by the build).
+  pipelines, renderers and models and the GUI handler that makes the screens (`client/gui/ClientGuiHandler`).
+- `core/ClientSide` - what common code asks of the client, called as `Dre.client`: on a dedicated server its defaults (nothing
+  happens), on a client `ClientProxy`, which passes each call to its class in client/. The client steps of common pipelines
+  (`playerTick` from `Ticks.playerTick` to `ClientTicks.playerTick`, `interact` from `PlayerActions.interact`, `worldUnload` from
+  `WorldRules.worldUnload`), the client's player, the screens a message opens, torch particles, the Wanderer armor model and the
+  tooltip line mark `TOOLTIP_KEEP`.
+- Root package, besides the proxies: `DreAchievements`.
 
 ### core
 
@@ -43,12 +44,18 @@ is the listed exception).
 
 | Class | What |
 |---|---|
+| `Dre` | the mod id, the log, the FML mod object (`Dre.mod`, for openGui and registerModEntity) and `Dre.client` |
+| `ClientSide` | what common code asks of the client (see Entry) |
+| `Config` | all balance numbers, the config file |
+| `ServerBalance` | the server's balance values sent to the client for tooltips and NEI |
+| `Tags` | the version, substituted by the build |
 | `EventHub` | the only way handlers go on the buses: `forge(h)`, `fml(h)`, `off(h)` |
 | `Steps` | `Steps.run(e, steps...)` - runs a pipeline's steps in order and stops after the one that cancels the event; `Steps.live(e)` for LivingTicks |
 | `Net` | the network channel (`"dre_cold"`, historical) and the one list of messages with their fixed discriminators |
 | `PlayerData` | the player's persisted compound (`EntityPlayer.PERSISTED_NBT_TAG`, survives death); `peek` for reads that must not create it |
 | `ItemData` | an item stack's NBT: getters never create a tag, `strip` drops an emptied one |
 | `Trace` | notes for /dredebug; costs one field read while nobody traces |
+| `Trades` | the one unchecked add and set of a villager trade (`MerchantRecipeList` is a raw list in 1.7.10) |
 
 ### The rule pipelines
 
@@ -94,14 +101,16 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `halite` | halite and the dimension spirits |
 | `item` | own items: lair maps, clocks and time gears, reliquary weapons, tempering, recipes |
 | `magic` | arcana combat and costs, arcane potions and brewer, summons |
+| `model` | concept enums that several features share and that need no other add-on class: `Rod` (fishing rods and their power) |
 | `mining` | mining rules: unbreakable blocks for the wrong tool (`MiningGuard`), pickaxe tiers, smelting |
 | `portal` | portal frames, the twilight teleporter |
 | `progress` | the player's progress: killed bosses (`BossProgress`, synced to the client), the progression chain (`Milestone`), Divine mobs by rank, passes to the worlds, /dreboss, /drerank |
 | `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
-| `registry` | `ModItems`, `ModBlocks`, textures derived from Divine's |
+| `registry` | `ModItems`, `ModBlocks`, `DreTab` (creative tabs), textures derived from Divine's |
 | `station` | the Wanderer Anvil and the corruption altar (logic, containers, GUIs) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
+| `util` | `DreUtil`: small shared helpers (chat lines, giving and taking items, removing recipes) |
 | `vethea` | the Vethea nightmare, floors, infusion, Vethea combat |
 | `wanderer` | Wanderer armor: the item, its NBT (`ArmorData`), tiers, perks and their effects, the core, the crown, dyeing, /dreflyspeed |
 | `weapon` | melee weapons: roles, the add-on's enchantments, Overworld weapons, Aquatooth, ender and ice weapons, the scythe, relic effects |
@@ -112,9 +121,9 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 
 - `client` - everything that exists only on the client. The package itself holds the four client pipelines and the sounds;
   `client/render` renderers, models, textures and particles, `client/gui` screens and inventory widgets, `client/hud` overlays,
-  `client/tooltip` tooltip lines, `client/input` keys and movement. Its classes are reached from `ClientProxy` or from `@SideOnly(Side.CLIENT)` methods of common classes. Common code that names a
-  client class is a listed exception in `PackageRulesTest` (GUIs opened by `station/GuiHandler` and by messages, the coremod's
-  client hooks, tooltip, model and particle helpers).
+  `client/tooltip` tooltip lines, `client/input` keys and movement, `client/hooks` the coremod's hooks in client-only classes. Its
+  classes are reached only from `ClientProxy` (which is `core/ClientSide` for common code), from `client/gui/ClientGuiHandler` and
+  from each other: no common class names a client class (`PackageRulesTest`).
 - `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
   hybrid server, see "Bukkit" below), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `BukkitEventsLib` -
   the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below). Uses only core.
@@ -155,7 +164,7 @@ public void hurtLow(LivingHurtEvent e) {
 - `LivingTicks` runs on every living entity every tick, so each step names the entities it is for with one cheap check:
   `if (Steps.live(e) && player) SetPerks.onUpdate(e);`. Steps run on the server unless marked "also on the client".
 - Tick pipelines call their steps directly; each step checks its own phase and side.
-- A step that is client-only and belongs to a common pipeline goes through the proxy (`DivineRPGExtended.proxy::interactClient`).
+- A step that is client-only and belongs to a common pipeline goes through `core/ClientSide` (`Dre.client::interact`).
 - A new step is one line in the right place. A new listener is needed only for an event type and priority no pipeline listens to
   yet; it goes into the pipeline class, and the commit says why (the admin counts listeners).
 - Own items, blocks and entities do not need steps for themselves: their logic is in their own overrides. Example: the Wind Totem
@@ -274,7 +283,7 @@ in memory, so it is either weak or swept:
 
 - weak: `new WeakHashMap<...>()`, `new MapMaker().weakKeys().makeMap()`, `Collections.newSetFromMap(new WeakHashMap<...>())`;
 - swept: a step of `WorldRules.worldUnload` (server: `RangedRoles`, `EarlyWeapons`, `weapon/EnderGear`, `MeleeRoles`, `ArcaneHoming`,
-  `AnchorSummons`, `AyeracoHorde`, `WatcherHunt`), of `ClientProxy.worldUnloadClient` (`FrostBite.CLIENT`, `DoubleJump` carpets,
+  `AnchorSummons`, `AyeracoHorde`, `WatcherHunt`), of `ClientProxy.worldUnload` (`FrostBite.CLIENT`, `DoubleJump` carpets,
   `GuiBestiary` models) or of the logout listeners of `PlayerSessions`.
 
 ```java
@@ -314,8 +323,8 @@ BukkitEventsLib or by reflection); when that fails it logs once (`warnedBuild`) 
 **Network messages only in core/Net.** The message class stays with its feature (`cold/ColdMessage`); `Net.register` adds the line
 `CH.registerMessage(Handler.class, Message.class, NUMBER, Side.CLIENT)` with a free number.
 
-**Client code in client/.** `ClientProxy` registers the client pipelines and renderers; a common pipeline reaches a client step
-through the proxy (`Ticks.playerTick` -> `proxy.playerTickClient` -> `ClientTicks.playerTick`).
+**Client code in client/.** `ClientProxy` registers the client pipelines and renderers; common code reaches the client only
+through `core/ClientSide` (`Ticks.playerTick` -> `Dre.client.playerTick` -> `ClientProxy` -> `ClientTicks.playerTick`).
 
 **Package dependencies.** core uses no other add-on package; compat and debug use only core; only client/ and the two proxies use
 client/. `PackageRulesTest` lists today's exceptions; the list only shrinks.

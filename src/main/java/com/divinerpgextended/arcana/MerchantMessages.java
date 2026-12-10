@@ -1,6 +1,6 @@
 package com.divinerpgextended.arcana;
 
-import com.divinerpgextended.client.gui.GuiMemoryCrystal;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.magic.ArcanaReserve;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -74,7 +74,7 @@ public final class MerchantMessages {
 
         @Override
         public IMessage onMessage(Open msg, MessageContext ctx) {
-            GuiMemoryCrystal.open(msg.met, msg.unlocked);
+            Dre.client.openMemoryCrystal(msg.met, msg.unlocked);
             return null;
         }
     }

@@ -3,7 +3,7 @@ package com.divinerpgextended.progress;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 
-import com.divinerpgextended.DivineRPGExtended;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.core.Net;
@@ -34,7 +34,7 @@ public class ProgressSync {
      * conquered (their nightmare does not interfere with anything on this client).
      */
     public static int dream(EntityPlayer p) {
-        return p == DivineRPGExtended.proxy.clientPlayer() ? clientDream : -1;
+        return p == Dre.client.player() ? clientDream : -1;
     }
 
     /** The client player's killed bosses as last sent ({@link BossProgress#mask} on the server). */

@@ -8,11 +8,11 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.NoteBlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.arcana.FurnaceRoles;
 import com.divinerpgextended.boss.AyeracoHorde;
 import com.divinerpgextended.boss.WatcherHunt;
 import com.divinerpgextended.compat.DivineFeatures;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.magic.AnchorSummons;
 import com.divinerpgextended.magic.ArcaneHoming;
@@ -50,7 +50,7 @@ public class WorldRules {
     @SubscribeEvent
     public void worldUnload(WorldEvent.Unload e) {
         if (e.world.isRemote) {
-            DivineRPGExtended.proxy.worldUnloadClient(e);
+            Dre.client.worldUnload(e);
             return;
         }
         RangedRoles.onWorldUnload(e);

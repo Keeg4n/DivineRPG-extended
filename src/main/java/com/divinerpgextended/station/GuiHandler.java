@@ -8,9 +8,6 @@ import net.minecraft.world.World;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.accessory.CommandDreInv;
 import com.divinerpgextended.accessory.ContainerAccessories;
-import com.divinerpgextended.client.gui.GuiAccessories;
-import com.divinerpgextended.client.gui.GuiArcaneBrewer;
-import com.divinerpgextended.client.gui.GuiInfusion;
 import com.divinerpgextended.magic.ContainerArcaneBrewer;
 import com.divinerpgextended.magic.TileArcaneBrewer;
 import com.divinerpgextended.vethea.ContainerInfusion;
@@ -41,18 +38,9 @@ public class GuiHandler implements IGuiHandler {
         return null;
     }
 
+    /** The screens are client code: ClientGuiHandler (client/gui), which the client registers instead of this one. */
     @Override
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
-        TileEntity te = world.getTileEntity(x, y, z);
-        if (id == ANVIL && te instanceof TileWandererAnvil) {
-            return new GuiWandererAnvil(player.inventory, (TileWandererAnvil) te);
-        }
-        if (id == ACCESSORIES) return new GuiAccessories(player, x, y == 1);
-        if (id == BREWER && te instanceof TileArcaneBrewer) {
-            return new GuiArcaneBrewer(player.inventory, (TileArcaneBrewer) te);
-        }
-        if (id == ALTAR && AltarLogic.altar(world, x, y, z)) return new GuiCorruptAltar(player.inventory, world, x, y, z);
-        if (id == INFUSION && te instanceof TileEntityInfusionTable) return new GuiInfusion(player.inventory, (TileEntityInfusionTable) te);
         return null;
     }
 }

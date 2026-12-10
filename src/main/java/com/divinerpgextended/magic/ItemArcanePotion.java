@@ -14,8 +14,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.divinerpgextended.core.ClientSide;
 import com.divinerpgextended.registry.DreTab;
-import com.divinerpgextended.client.tooltip.TooltipShift;
 import com.divinerpgextended.registry.ModItems;
 
 import cpw.mods.fml.relauncher.Side;
@@ -91,12 +91,12 @@ public class ItemArcanePotion extends Item {
         int m = s.getItemDamage();
         ArcaneEffect e = ArcaneEffect.of(m);
         if (e.removed()) {
-            list.add(TooltipShift.KEEP + EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.potion.removed"));
+            list.add(ClientSide.TOOLTIP_KEEP + EnumChatFormatting.DARK_GRAY + StatCollector.translateToLocal("dre.potion.removed"));
             return;
         }
         boolean strong = (m & STRONG) != 0 && e.leveled();
         int sec = e.seconds * ((m & LONG) != 0 ? 2 : 1);
-        list.add(TooltipShift.KEEP + EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.effect." + e.key())
+        list.add(ClientSide.TOOLTIP_KEEP + EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.effect." + e.key())
             + (strong ? " II" : "") + String.format(" (%d:%02d)", sec / 60, sec % 60));
         list.add(EnumChatFormatting.LIGHT_PURPLE + StatCollector.translateToLocal("dre.potion." + e.key() + (strong ? ".desc2" : ".desc1")));
         if ((m & SHARED) != 0) list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal("dre.potion.shared.desc"));

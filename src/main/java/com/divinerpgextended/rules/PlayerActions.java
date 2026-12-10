@@ -15,7 +15,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.DreAchievements;
 import com.divinerpgextended.accessory.SocketGuard;
 import com.divinerpgextended.arcana.DivineMerchants;
@@ -30,6 +29,7 @@ import com.divinerpgextended.boss.MortumArenaBosses;
 import com.divinerpgextended.boss.MortumBosses;
 import com.divinerpgextended.claims.TeleportGuard;
 import com.divinerpgextended.cold.ColdHandler;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.EntityClicks;
 import com.divinerpgextended.core.Steps;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
@@ -105,7 +105,7 @@ public class PlayerActions {
             AltarLogic.Open::onInteract,
             Infusion.Open::onInteract,
             ClockGuard::onInteract,
-            DivineRPGExtended.proxy::interactClient); // client-only clicks (ClientProxy)
+            Dre.client::interact); // client-only clicks (ClientProxy)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

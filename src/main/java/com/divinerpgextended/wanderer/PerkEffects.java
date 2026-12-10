@@ -35,8 +35,8 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.divinerpgextended.core.Config;
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.boss.Boss;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.core.Trace;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
@@ -292,7 +292,7 @@ public class PerkEffects {
     public static void onWalkSpeed(TickEvent.PlayerTickEvent event) {
         EntityPlayer p = event.player;
         // on a client only its own player walks by these values: other players are moved by positions from the server
-        if (p.worldObj.isRemote && p != DivineRPGExtended.proxy.clientPlayer()) return;
+        if (p.worldObj.isRemote && p != Dre.client.player()) return;
         highStep(p);
         if (ArmorData.equippedTier(p) == 0 || Nightmare.inVethea(p)) return;
         float mult = 1F;

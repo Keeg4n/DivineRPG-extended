@@ -49,11 +49,11 @@ import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
-import com.divinerpgextended.DivineRPGExtended;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.boss.ArenaCalm;
 import com.divinerpgextended.boss.Boss;
 import com.divinerpgextended.boss.MortumBosses;
+import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.ItemData;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.entity.EntityGreatCadillion;
@@ -485,7 +485,7 @@ public class RangedRoles {
         if (e.phase != TickEvent.Phase.END) return;
         EntityPlayer p = e.player;
         // on a client only its own player lends Infinity (the server returns it within the same tick, others never get it)
-        if (p.worldObj.isRemote && p != DivineRPGExtended.proxy.clientPlayer()) return;
+        if (p.worldObj.isRemote && p != Dre.client.player()) return;
         ItemStack[] inv = p.inventory.mainInventory;
         for (int i = 0; i < inv.length; i++) {
             ItemStack s = inv[i];

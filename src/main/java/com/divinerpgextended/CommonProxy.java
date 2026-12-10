@@ -7,14 +7,11 @@ import net.divinerpg.utils.items.TwilightItemsOther;
 import net.divinerpg.utils.items.VanillaItemsOther;
 import net.divinerpg.utils.items.VanillaItemsWeapons;
 import net.divinerpg.utils.items.VetheaItems;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.oredict.RecipeSorter;
 
 import com.divinerpgextended.asm.Bridge;
@@ -75,6 +72,7 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.network.IGuiHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -94,7 +92,7 @@ public class CommonProxy {
 
     public void init(FMLInitializationEvent event) {
         Items.snowball.setMaxStackSize(64);
-        NetworkRegistry.INSTANCE.registerGuiHandler(Dre.mod, new GuiHandler());
+        NetworkRegistry.INSTANCE.registerGuiHandler(Dre.mod, guiHandler());
 
         ArcanaCombat.init();
         ArcanaPrices.init();
@@ -224,19 +222,10 @@ public class CommonProxy {
             handle);
     }
 
-    /** The player of this client (null on the server). */
-    public EntityPlayer clientPlayer() {
-        return null;
+    /** The GUI handler: on a client the one that also makes the screens (ClientProxy). */
+    protected IGuiHandler guiHandler() {
+        return new GuiHandler();
     }
-
-    /** Client-only steps of the player's tick (Ticks.playerTick); none on a dedicated server. */
-    public void playerTickClient(cpw.mods.fml.common.gameevent.TickEvent.PlayerTickEvent e) {}
-
-    /** Client-only steps of a click (PlayerActions.interact); none on a dedicated server. */
-    public void interactClient(PlayerInteractEvent e) {}
-
-    /** Client-only steps when the client's world unloads: disconnect, world change (WorldRules.worldUnload); none on a dedicated server. */
-    public void worldUnloadClient(WorldEvent.Unload e) {}
 
     public void postInit(FMLPostInitializationEvent event) {
         HatsCompat.apply();

@@ -15,5 +15,8 @@ public final class Dre {
      */
     public static Object mod;
 
+    /** The client's side of common code: the defaults on a dedicated server, ClientProxy on a client (set by its constructor). */
+    public static ClientSide client = new ClientSide() {};
+
     private Dre() {}
 }

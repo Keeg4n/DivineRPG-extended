@@ -11,19 +11,19 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
+import com.divinerpgextended.core.ClientSide;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Descriptions of Divine and addon items are under Shift. Without Shift you see the name, vanilla lines (enchantments, attributes), the mod name
- * (Waila etc.) and lines with the {@link #KEEP} mark; the rest - descriptions from the items themselves (together with Divine numbers: damage,
+ * (Waila etc.) and lines with the {@link ClientSide#TOOLTIP_KEEP} mark; the rest - descriptions from the items themselves (together with Divine numbers: damage,
  * uses, armor effects) and tooltips appended by events - is hidden, replaced by the line "Shift - description".
  */
 @SideOnly(Side.CLIENT)
 public class TooltipShift {
 
-    /** The mark of a line that is visible even without Shift (invisible color reset codes). */
-    public static final String KEEP = "§r§r";
     /** The start of the line with the mod name (Waila, NEI). */
     private static final String MOD_NAME = "§9§o";
     private static ItemTooltipEvent seen;
@@ -106,7 +106,7 @@ public class TooltipShift {
                 origin.add(l);
                 continue;
             }
-            if (i > 0 && n != null && n > 0 && !l.startsWith(KEEP) && !l.startsWith(MOD_NAME)) {
+            if (i > 0 && n != null && n > 0 && !l.startsWith(ClientSide.TOOLTIP_KEEP) && !l.startsWith(MOD_NAME)) {
                 hide.put(l, n - 1);
                 if (EnumChatFormatting.getTextWithoutFormattingCodes(l).trim().length() > 0) hidden = true;
                 continue;
