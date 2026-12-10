@@ -3,8 +3,6 @@ package com.divinerpgextended.registry;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.divinerpg.entities.vanilla.EntityCrab;
-import net.divinerpg.entities.vanilla.EntityKingCrab;
 import net.divinerpg.libs.DivineRPGAchievements;
 import net.divinerpg.utils.blocks.ArcanaBlocks;
 import net.divinerpg.utils.items.ArcanaItems;
@@ -17,29 +15,13 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.Achievement;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.accessory.Accessories;
-import com.divinerpgextended.arcana.ArcanaMerchant;
-import com.divinerpgextended.arcana.WarGeneral;
-import com.divinerpgextended.boss.Boss;
-import com.divinerpgextended.cold.ColdHandler;
-import com.divinerpgextended.entity.EntityLairCrab;
-import com.divinerpgextended.fishing.FishingEvents;
 import com.divinerpgextended.model.Rod;
-import com.divinerpgextended.magic.ArcanaReserve;
-import com.divinerpgextended.progress.BossProgress;
-import com.divinerpgextended.realm.Realm;
-import com.divinerpgextended.wanderer.ArmorData;
-
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Addon achievements - on the same page as the Divine achievements (to the right of their tree): the main branch is the path through the bosses, the side ones are
  * the Anvil, fishing, Arcana merchants, Jack. An achievement is granted together with all its parents (otherwise Minecraft will not give it),
- * and what was already done before the achievements appeared is counted on join and every 5 seconds.
+ * and what was already done before the achievements appeared is counted on join and every 5 seconds (progress/AchievementChecks).
  */
 public final class DreAchievements {
 
@@ -131,71 +113,5 @@ public final class DreAchievements {
         if (mp.func_147099_x().hasAchievementUnlocked(a)) return;
         if (a.parentAchievement != null) give(p, a.parentAchievement);
         p.triggerAchievement(a);
-    }
-
-    public static Achievement forBoss(Boss b) {
-        switch (b) {
-            case CARCINUS: return carcinus;
-            case SNOW_GLACON: return snowGlacon;
-            case LICH_KING: return lichKing;
-            case ANCIENT_ENTITY: return ancientEntity;
-            case WATCHER: return watcher;
-            case CADILLION_EDEN: return eden;
-            case CADILLION_WILDWOOD: return wildwood;
-            case CADILLION_APALACHIA: return apalachia;
-            case CADILLION_SKYTHERN: return skythern;
-            case TWILIGHT_DEMON: return twilightDemon;
-            case KAROT: return karot;
-            default: return null;
-        }
-    }
-
-    /** Handler: crab, check of what was already done on join and every 5 seconds. */
-    public static class Handler {
-
-        public static void onKill(LivingDeathEvent e) {
-            if (!(e.source.getEntity() instanceof EntityPlayer)) return;
-            if (e.entityLiving instanceof EntityCrab || e.entityLiving instanceof EntityKingCrab || e.entityLiving instanceof EntityLairCrab) {
-                give((EntityPlayer) e.source.getEntity(), crab);
-            }
-        }
-
-        /** Numbed: frostbite from the cold of Iceika. */
-        public static void onHurt(LivingHurtEvent e) {
-            if (e.entityLiving instanceof EntityPlayer && e.source == ColdHandler.FROSTBITE) {
-                give((EntityPlayer) e.entityLiving, frostbite);
-            }
-        }
-
-        public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-            check(e.player);
-        }
-
-        public static void onTick(TickEvent.PlayerTickEvent e) {
-            if (e.phase == TickEvent.Phase.END && !e.player.worldObj.isRemote && e.player.ticksExisted % 100 == 0) check(e.player);
-        }
-
-        /** Everything that can be learned from the saved progress. */
-        private static void check(EntityPlayer p) {
-            for (Boss b : Boss.values()) if (BossProgress.has(p, b)) give(p, forBoss(b));
-            if (Realm.ARCANA.is(p.dimension)) give(p, DivineRPGAchievements.whatLiesWithin);
-            if (FishingEvents.quests(p) >= 1) give(p, fishQuest);
-            if (FishingEvents.quests(p) >= 10) give(p, goldenRod);
-            if (ArcanaMerchant.metMask(p) != 0) give(p, memoryCrystal);
-            if (WarGeneral.statueCount(p) >= 1) give(p, hallOfFame);
-            if (WarGeneral.ordersDone(p) >= 3) give(p, corporal);
-            if (ArcanaReserve.tasks(p) >= 1) give(p, research);
-            if (Accessories.unlocked(p) >= Accessories.SIZE) give(p, allSlots);
-            if (p.inventory.hasItem(ModItems.rimeIngot)) give(p, rime);
-            int tier = ArmorData.equippedTier(p);
-            if (tier >= 2) give(p, temper);
-            for (ItemStack s : p.inventory.armorInventory) {
-                if (s != null && !ArmorData.perks(s).isEmpty()) give(p, perk);
-            }
-        }
-
-        public static void onCraft(PlayerEvent.ItemCraftedEvent e) {
-            if (e.crafting != null && e.crafting.getItem() == Item.getItemFromBlock(ModBlocks.wandererAnvil)) give(e.player, anvil);
-        }
     }
 }

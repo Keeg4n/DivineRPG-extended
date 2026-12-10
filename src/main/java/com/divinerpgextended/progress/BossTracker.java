@@ -29,7 +29,6 @@ import com.divinerpgextended.entity.EntityFrostColossus;
 import com.divinerpgextended.trinket.AccessorySources;
 import com.divinerpgextended.trinket.Trinket;
 
-
 /**
  * Counts the boss for all players who dealt damage to it, not just the one who finished it. The same players, if they have reached the
  * boss's stage, get its accessories - also the Frost Colossus pauldron (the Lich King's stage) and the Ayeraco wing (everyone who hit any
@@ -135,7 +134,7 @@ public class BossTracker {
                     up.getChatStyle().setColor(EnumChatFormatting.GOLD);
                     player.addChatMessage(up);
                 }
-                DreAchievements.give(player, DreAchievements.forBoss(boss));
+                DreAchievements.give(player, AchievementChecks.forBoss(boss));
                 ChatComponentTranslation msg = new ChatComponentTranslation(
                     "dre.chat.boss_unlocked",
                     new ChatComponentTranslation(boss.langKey()));

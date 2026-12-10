@@ -1,6 +1,6 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.registry.DreAchievements;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.core.ServerBalance;
 import com.divinerpgextended.accessory.Accessories;
 import com.divinerpgextended.arcana.Vatticus;
@@ -40,7 +40,7 @@ public class PlayerSessions {
         Easter.Events.onLogin(e);
         ProgressSync.onLogin(e);
         WarGeneral.onLogin(e);
-        DreAchievements.Handler.onLogin(e);
+        AchievementChecks.onLogin(e);
         DreamWaterWorlds.onLogin(e);
         ServerBalance.onLogin(e);
     }

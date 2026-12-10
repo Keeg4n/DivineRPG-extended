@@ -5,7 +5,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
-import com.divinerpgextended.registry.DreAchievements;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.arcana.MerikForge;
 import com.divinerpgextended.arcana.PetTraining;
 import com.divinerpgextended.arcana.WarGeneral;
@@ -151,7 +151,7 @@ public class Combat {
             PetTraining::onHurt,
             Bestiary::onHurt,
             TrinketEffects::onHurt,
-            DreAchievements.Handler::onHurt);
+            AchievementChecks::onHurt);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -200,7 +200,7 @@ public class Combat {
             AnvilWork.Events::onDeath,
             WarGeneral::onDeath,
             VetheaFloors::onDeath,
-            DreAchievements.Handler::onKill,
+            AchievementChecks::onKill,
             MortumArenaBosses::onDeath,
             HiveSwarm::onDeath,
             LunaFight::onDeath);

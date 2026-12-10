@@ -1,6 +1,6 @@
 package com.divinerpgextended.rules;
 
-import com.divinerpgextended.registry.DreAchievements;
+import com.divinerpgextended.progress.AchievementChecks;
 import com.divinerpgextended.accessory.MinersAmulet;
 import com.divinerpgextended.arcana.ArcanaMerchants;
 import com.divinerpgextended.arcana.FurnaceRoles;
@@ -102,7 +102,7 @@ public class Ticks {
         NightmareBaubles.onTick(e);
         VetheaFloors.onTick(e);
         VetheaStash.onTick(e);
-        DreAchievements.Handler.onTick(e);
+        AchievementChecks.onTick(e);
         Dre.client.playerTick(e); // client-only steps (ClientProxy)
     }
 
