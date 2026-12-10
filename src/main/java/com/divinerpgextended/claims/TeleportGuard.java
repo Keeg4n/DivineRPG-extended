@@ -1,5 +1,7 @@
 package com.divinerpgextended.claims;
 
+import java.util.function.Predicate;
+
 import net.divinerpg.items.arcana.ItemEnderScepter;
 import net.divinerpg.items.vanilla.ItemTeleportationCrystal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -18,7 +20,6 @@ import org.apache.logging.log4j.LogManager;
 
 import com.divinerpgextended.compat.Bukkit;
 import com.divinerpgextended.compat.DivineFeatures;
-import com.divinerpgextended.weapon.EnderGear;
 
 import cpw.mods.fml.common.eventhandler.Event;
 
@@ -31,6 +32,9 @@ import cpw.mods.fml.common.eventhandler.Event;
  * off. The Bukkit event itself is sent by {@link Bukkit#teleport} (through BukkitEventsLib when the server has it).
  */
 public final class TeleportGuard {
+
+    /** An ender weapon pinned the player (weapon/EnderGear.pinned, set by setup/Bindings). */
+    public static Predicate<EntityPlayer> enderPinned = p -> false;
 
     private static boolean warned;
 
@@ -74,7 +78,7 @@ public final class TeleportGuard {
 
     /** An ender weapon pinned the player: no item teleport, with a message. */
     private static boolean pinned(EntityPlayer p) {
-        if (!EnderGear.pinned(p)) return false;
+        if (!enderPinned.test(p)) return false;
         p.addChatMessage(new ChatComponentTranslation("dre.chat.teleport_pinned"));
         return true;
     }

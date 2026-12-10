@@ -1,5 +1,7 @@
 package com.divinerpgextended.claims;
 
+import java.util.function.Function;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityOwnable;
@@ -11,6 +13,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
@@ -19,9 +22,6 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import com.divinerpgextended.compat.Bukkit;
 import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.entity.EntityTomahawk;
-import com.divinerpgextended.halite.Halite;
-import com.divinerpgextended.item.ItemPetWhistle;
 
 /**
  * Protected regions with PvP disabled: addon weapon and armor effects (ignite, poison, slowness, wave, damage reflection) do not affect
@@ -33,6 +33,13 @@ import com.divinerpgextended.item.ItemPetWhistle;
  * {@link Bukkit}; here - what a check that cannot be made means (refused) and the Forge checks.
  */
 public final class Protection {
+
+    /** Whose a boss loot share is (the player's UUID; null - anyone's): halite/Halite.owner, set by setup/Bindings. */
+    public static Function<ItemStack, String> shareOwner = s -> null;
+    /** The player a pet or summon belongs to (null - none): item/ItemPetWhistle.owner, set by setup/Bindings. */
+    public static Function<Entity, EntityPlayer> petOwner = e -> null;
+    /** Who threw one of the add-on's thrown weapons (null - not one): entity/EntityTomahawk.owner, set by setup/Bindings. */
+    public static Function<Entity, Entity> thrownBy = e -> null;
 
     /** Our own trial block events are being posted: addon listeners with side effects (furnace modules dropping) ignore them. */
     public static boolean probing;
@@ -108,7 +115,7 @@ public final class Protection {
 
     /** An item on the ground may be pulled or brought to the player: not someone else's boss loot share, not out of someone else's region. */
     public static boolean mayFetch(EntityPlayer p, EntityItem it) {
-        String own = Halite.owner(it.getEntityItem());
+        String own = shareOwner.apply(it.getEntityItem());
         if (own != null && !own.equals(p.getUniqueID().toString())) return false;
         String vanillaOwner = it.func_145798_i();
         if (vanillaOwner != null && !vanillaOwner.isEmpty() && !vanillaOwner.equals(p.getCommandSenderName()) && it.lifespan - it.age > 200) return false;
@@ -145,7 +152,7 @@ public final class Protection {
     public static EntityPlayer playerOf(Entity a) {
         for (int i = 0; i < 3 && a != null; i++) {
             if (a instanceof EntityPlayer) return (EntityPlayer) a;
-            EntityPlayer pet = ItemPetWhistle.owner(a); // tamed Divine pets (owner by name), ghosts, arcana summons
+            EntityPlayer pet = petOwner.apply(a); // tamed Divine pets (owner by name), ghosts, arcana summons
             if (pet != null) return pet;
             Entity next = null;
             if (a instanceof IEntityOwnable) {
@@ -155,7 +162,7 @@ public final class Protection {
             if (next == null && a instanceof EntityThrowable) next = ((EntityThrowable) a).getThrower();
             if (next == null && a instanceof EntityArrow) next = ((EntityArrow) a).shootingEntity;
             if (next == null && a instanceof EntityFireball) next = ((EntityFireball) a).shootingEntity;
-            if (next == null && a instanceof EntityTomahawk) next = ((EntityTomahawk) a).owner();
+            if (next == null) next = thrownBy.apply(a);
             a = next;
         }
         return null;

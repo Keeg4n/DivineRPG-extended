@@ -20,7 +20,7 @@ import com.divinerpgextended.arch.SourceTree.Source;
  * The layers of the add-on's packages (docs/ARCHITECTURE.md, "Layers and packages"): a file uses its own top-level package and the
  * packages of the layers below its own, never one above. The feature packages make one layer and also use each other; how tangled they
  * are is the package cycle of MetricsRatchetTest. A use is what PackageRulesTest counts: an import or a fully qualified name in code.
- * The uses that break the rule today are listed in {@link #ALLOWED}; the list only shrinks.
+ * There are no exceptions ({@link #ALLOWED} is empty and stays so).
  */
 public class LayersTest {
 
@@ -39,12 +39,8 @@ public class LayersTest {
 
     static final int FEATURES = 5;
 
-    /** "file -> used class" that break the layers today. Never add a line. */
-    static final List<String> ALLOWED = Arrays.asList(
-        // features ask the coremod whether one of its bridges or patches is on
-        "vethea/VetheaCombat.java -> asm.Bridge",
-        "vethea/VetheaStash.java -> asm.Bridge",
-        "weapon/WeaponLightning.java -> asm.hooks.ArcanaHooks");
+    /** "file -> used class" that break the layers today: none. Never add a line. */
+    static final List<String> ALLOWED = Arrays.<String>asList();
 
     private static final Map<String, Integer> LAYER = new HashMap<String, Integer>();
 

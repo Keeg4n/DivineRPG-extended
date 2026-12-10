@@ -1,5 +1,7 @@
 package com.divinerpgextended.weapon;
 
+import java.util.function.BooleanSupplier;
+
 import net.divinerpg.items.arcana.ItemStormSword;
 import net.divinerpg.items.vanilla.ItemSerenadeStriker;
 import net.divinerpg.libs.DivineRPGAchievements;
@@ -13,7 +15,6 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.util.DreUtil;
-import com.divinerpgextended.asm.hooks.ArcanaHooks;
 import com.divinerpgextended.entity.EntitySafeLightning;
 import com.divinerpgextended.magic.ArcanaRules;
 
@@ -34,6 +35,8 @@ public final class WeaponLightning {
     /** Divine's arcana price of the Storm Sword's special effect (ItemStormSword.canUseSpecialEffect). */
     static final float STORM_ARCANA = 20;
     static final String STORM_OWNER = "ItemStormSword";
+    /** The coremod made Divine's arcana spend refusable (asm/hooks/ArcanaHooks.useBarPatched, set by setup/Bindings). */
+    public static BooleanSupplier arcanaSpendRefusable = () -> false;
 
     private WeaponLightning() {}
 
@@ -72,7 +75,7 @@ public final class WeaponLightning {
 
     /** ItemStormSword's special effect: arcana, then a ring of bolts around the player; Divine's own effect right after is refused. */
     static void stormSword(World w, EntityPlayer p) {
-        if (!ArcanaHooks.useBarPatched) return; // Divine's spend could not be refused: its sword stays as it is
+        if (!arcanaSpendRefusable.getAsBoolean()) return; // Divine's spend could not be refused: its sword stays as it is
         ArcanaHelper h = ArcanaHelper.getProperties(p);
         if (h != null && ArcanaRules.useBar(h, STORM_ARCANA, STORM_OWNER)) {
             for (int r = 2; r < 5; r += 2) {

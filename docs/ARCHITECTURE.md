@@ -31,10 +31,11 @@ The packages are layers. A file uses its own top-level package and the layers be
 ```
 
 A lower layer that has to reach a higher one does it the other way round: common code asks the client through the interface
-`core/ClientSide`, which `ClientProxy` implements; `registry` holds the items, and `setup` makes them. The feature packages are one
-layer and use each other; 24 of them still form one cycle of uses (each reaches every other one), and `MetricsRatchetTest` pins that
-number (`package_cycle_max`): it only goes down. `LayersTest` lists today's exceptions (features that ask the coremod whether a patch
-is on); the list only shrinks.
+`core/ClientSide`, which `ClientProxy` implements; `registry` holds the items, and `setup` makes them; a question a lower package
+asks the features (claims: whose is this pet, this loot share; the Storm Sword: is the coremod's arcana patch on) is a function field
+with a safe default in the asking package, and `setup/Bindings` sets the answer in preInit. `LayersTest` has no exceptions. The feature
+packages are one layer and use each other; 22 of them still form one cycle of uses (each reaches every other one), and
+`MetricsRatchetTest` pins that number (`package_cycle_max`): it only goes down.
 
 ### Entry
 
@@ -47,6 +48,8 @@ is on); the list only shrinks.
   fluids, in their fixed order (the order gives ids in new worlds: new ones go at the end). The made objects are held by
   `registry/ModItems` and `registry/ModBlocks`, which name no feature class.
 - `setup/Messages` - the one list of network messages with their fixed discriminators; the channel is `core/Net.CH`.
+- `setup/Bindings` - the answers lower packages get from the features and the coremod (see "Layers and packages"); first in
+  preInit. `setup/StartupNotes` - the startup log notes on the coremod's bridges and the admin's DivineRPG build.
 - `core/ClientSide` - what common code asks of the client, called as `Dre.client`: on a dedicated server its defaults (nothing
   happens), on a client `ClientProxy`, which passes each call to its class in client/. The client steps of common pipelines
   (`playerTick` from `Ticks.playerTick` to `ClientTicks.playerTick`, `interact` from `PlayerActions.interact`, `worldUnload` from

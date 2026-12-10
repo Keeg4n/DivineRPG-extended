@@ -49,14 +49,14 @@ import com.divinerpgextended.rules.PlayerActions;
 import com.divinerpgextended.rules.PlayerSessions;
 import com.divinerpgextended.rules.Ticks;
 import com.divinerpgextended.rules.WorldRules;
+import com.divinerpgextended.setup.Bindings;
 import com.divinerpgextended.setup.BlockRegistration;
 import com.divinerpgextended.setup.ItemRegistration;
 import com.divinerpgextended.setup.Messages;
+import com.divinerpgextended.setup.StartupNotes;
 import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.util.DreUtil;
 import com.divinerpgextended.vethea.DreamPie;
-import com.divinerpgextended.vethea.VetheaCombat;
-import com.divinerpgextended.vethea.VetheaStash;
 import com.divinerpgextended.wanderer.RecipeWandererDye;
 import com.divinerpgextended.weapon.AquatoothEffects;
 import com.divinerpgextended.weapon.DreEnchants;
@@ -82,6 +82,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
+        Bindings.bind(); // what lower packages ask the features and the coremod
         ScatterGen.register();
         Config.load(event.getSuggestedConfigurationFile());
         MeleeRoles.config(Config.file()); // melee.<subtype>: windows and damage
@@ -286,8 +287,8 @@ public class CommonProxy {
         // what the admin's DivineRPG does itself and what the coremod's temporary bridges did (one log line)
         DivineFeatures.detect(Loader.instance().getConfigDir(), Bridge.summary());
         Bukkit.logRoute(); // how the claim checks reach Bukkit: BukkitEventsLib, reflection or no Bukkit (one log line)
-        VetheaStash.warnVetheaInventory();
-        VetheaCombat.warnLheivaBelt();
+        StartupNotes.warnVetheaInventory();
+        StartupNotes.warnLheivaBelt();
     }
 
 }
