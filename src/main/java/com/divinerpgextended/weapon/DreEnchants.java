@@ -29,7 +29,7 @@ import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Net;
 import com.divinerpgextended.dummy.EntityTrainingDummy;
 import com.divinerpgextended.gear.ColorGear;
-import com.divinerpgextended.station.AltarEnchant;
+import com.divinerpgextended.model.AltarEnchant;
 import com.divinerpgextended.vethea.WeaponKind;
 
 import cpw.mods.fml.common.gameevent.PlayerEvent;

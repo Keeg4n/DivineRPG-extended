@@ -16,8 +16,8 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.ItemData;
+import com.divinerpgextended.registry.GuiIds;
 import com.divinerpgextended.registry.ModItems;
-import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.trinket.Trinket;
 
 /**
@@ -187,7 +187,7 @@ public final class Infusion {
             if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.world.isRemote || e.entityPlayer.isSneaking()) return;
             if (e.world.getBlock(e.x, e.y, e.z) != VetheaBlocks.infusionTable || !(e.world.getTileEntity(e.x, e.y, e.z) instanceof TileEntityInfusionTable)) return;
             e.setCanceled(true);
-            e.entityPlayer.openGui(Dre.mod, GuiHandler.INFUSION, e.world, e.x, e.y, e.z);
+            e.entityPlayer.openGui(Dre.mod, GuiIds.INFUSION, e.world, e.x, e.y, e.z);
         }
     }
 }

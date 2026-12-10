@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 
 import com.divinerpgextended.registry.DreTab;
 import com.divinerpgextended.core.Dre;
+import com.divinerpgextended.registry.GuiIds;
 
 /**
  * Wanderer Anvil. Drawn with a model ({@link com.divinerpgextended.client.render.RenderWandererAnvil}), not a cube; meta 0-3 -
@@ -65,7 +66,7 @@ public class BlockWandererAnvil extends BlockContainer {
         if (world.isRemote) return true;
         TileEntity te = world.getTileEntity(x, y, z);
         if (te instanceof TileWandererAnvil) ((TileWandererAnvil) te).releaseLegacy(player); // items that lay in the block from old versions
-        player.openGui(Dre.mod, GuiHandler.ANVIL, world, x, y, z);
+        player.openGui(Dre.mod, GuiIds.ANVIL, world, x, y, z);
         return true;
     }
 

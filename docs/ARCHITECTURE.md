@@ -34,7 +34,7 @@ A lower layer that has to reach a higher one does it the other way round: common
 `core/ClientSide`, which `ClientProxy` implements; `registry` holds the items, and `setup` makes them; a question a lower package
 asks the features (claims: whose is this pet, this loot share; the Storm Sword: is the coremod's arcana patch on) is a function field
 with a safe default in the asking package, and `setup/Bindings` sets the answer in preInit. `LayersTest` has no exceptions. The feature
-packages are one layer and use each other; 22 of them still form one cycle of uses (each reaches every other one), and
+packages are one layer and use each other; 21 of them still form one cycle of uses (each reaches every other one), and
 `MetricsRatchetTest` pins that number (`package_cycle_max`): it only goes down.
 
 ### Entry

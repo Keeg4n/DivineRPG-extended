@@ -29,7 +29,8 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.PlayerData;
-
+import com.divinerpgextended.model.AltarEnchant;
+import com.divinerpgextended.registry.GuiIds;
 
 /**
  * Corruption altar from Divine, with the addon's rules.
@@ -253,7 +254,7 @@ public class AltarLogic {
             if (p.isSneaking() && held != null && !held.getItem().doesSneakBypassUse(e.world, e.x, e.y, e.z, p)) return;
             e.setCanceled(true);
             PlayerData.peek(p).removeTag(OLD_TAG);
-            p.openGui(Dre.mod, GuiHandler.ALTAR, e.world, e.x, e.y, e.z);
+            p.openGui(Dre.mod, GuiIds.ALTAR, e.world, e.x, e.y, e.z);
             p.triggerAchievement(DivineRPGAchievements.perfectlyCorrupted); // as with the Divine altar
         }
     }

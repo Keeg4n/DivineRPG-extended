@@ -4,7 +4,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.ChatComponentTranslation;
 
 import com.divinerpgextended.core.Dre;
-import com.divinerpgextended.station.GuiHandler;
+import com.divinerpgextended.registry.GuiIds;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -35,7 +35,7 @@ public final class AccessoryMessages {
                 p.addChatMessage(new ChatComponentTranslation("dre.accessories.gone"));
                 return null;
             }
-            p.openGui(Dre.mod, GuiHandler.ACCESSORIES, p.worldObj, Accessories.unlocked(p), 0, 0);
+            p.openGui(Dre.mod, GuiIds.ACCESSORIES, p.worldObj, Accessories.unlocked(p), 0, 0);
             return null;
         }
     }
