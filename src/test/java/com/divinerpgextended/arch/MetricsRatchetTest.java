@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -86,11 +88,17 @@ public class MetricsRatchetTest {
         check("instanceof_per_1000_lines", instanceofDensity());
     }
 
+    @Test
+    public void largestPackageCycle() throws IOException {
+        check("package_cycle_max", packageCycle());
+    }
+
     /** The file holds exactly the measured keys. */
     @Test
     public void everyThresholdIsMeasured() throws IOException {
         assertEquals(FILE, new TreeSet<String>(Arrays.asList("fqn_names", "empty_catch", "dre_nbt_key_literals",
-            "unswept_world_entity_collections", "subscribe_event_outside_debug", "instanceof_per_1000_lines")), limits().stringPropertyNames());
+            "unswept_world_entity_collections", "subscribe_event_outside_debug", "instanceof_per_1000_lines", "package_cycle_max")),
+            limits().stringPropertyNames());
     }
 
     private static Properties limits() throws IOException {
@@ -521,5 +529,65 @@ public class MetricsRatchetTest {
             while (m.find()) where.add(s.at(m.start()));
         }
         return new Measure(Math.round(where.size() * 100000.0 / lines) / 100.0, where);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------
+    // (g) the largest cycle of package uses
+
+    /**
+     * The top-level packages of the largest cycle of package uses (uses as PackageRulesTest and LayersTest count them): each of them
+     * reaches every other one through uses, so none can be read or changed without the others. Today these are feature packages.
+     */
+    static Measure packageCycle() throws IOException {
+        Map<String, Set<String>> g = new TreeMap<String, Set<String>>();
+        for (Source s : SourceTree.all()) {
+            Set<String> to = g.computeIfAbsent(s.pkg(), k -> new TreeSet<String>());
+            for (String t : PackageRulesTest.uses(s)) to.add(PackageRulesTest.top(t));
+        }
+        List<String> best = new ArrayList<String>();
+        for (List<String> c : new Tarjan(g).components) if (c.size() > best.size()) best = c;
+        if (best.size() < 2) best = new ArrayList<String>();
+        Collections.sort(best);
+        return new Measure(best);
+    }
+
+    /** Tarjan's strongly connected components of a small graph. */
+    private static final class Tarjan {
+
+        final List<List<String>> components = new ArrayList<List<String>>();
+        private final Map<String, Set<String>> g;
+        private final Map<String, Integer> index = new HashMap<String, Integer>(), low = new HashMap<String, Integer>();
+        private final Deque<String> stack = new ArrayDeque<String>();
+        private final Set<String> onStack = new HashSet<String>();
+
+        Tarjan(Map<String, Set<String>> g) {
+            this.g = g;
+            for (String v : g.keySet()) if (!index.containsKey(v)) visit(v);
+        }
+
+        private void visit(String v) {
+            index.put(v, index.size());
+            low.put(v, index.get(v));
+            stack.push(v);
+            onStack.add(v);
+            for (String w : g.getOrDefault(v, Collections.<String>emptySet())) {
+                if (!index.containsKey(w)) {
+                    visit(w);
+                    low.put(v, Math.min(low.get(v), low.get(w)));
+                } else if (onStack.contains(w)) {
+                    low.put(v, Math.min(low.get(v), index.get(w)));
+                }
+            }
+            if (low.get(v).equals(index.get(v))) {
+                List<String> c = new ArrayList<String>();
+                String w;
+                do {
+                    w = stack.pop();
+                    onStack.remove(w);
+                    c.add(w);
+                } while (!w.equals(v));
+                components.add(c);
+            }
+        }
     }
 }

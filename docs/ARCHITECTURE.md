@@ -14,15 +14,27 @@ Everything below is about `src/main/java/com/divinerpgextended`. The short rules
 
 ## Layers and packages
 
+The packages are layers. A file uses its own top-level package and the layers below its own, never one above (`LayersTest`):
+
 ```
-DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
-setup                                                 making the items, blocks and entities; the one list of network messages
-core                                                  Dre, ClientSide, Config, EventHub, Steps, Net, PlayerData, ItemData, Trace
-rules, client (its four pipeline classes)             the rule pipelines: one listener per event type and priority
-feature packages                                      items, blocks, entities and the steps of their rules
-client/render, gui, hud, tooltip, input               renderers and models, screens, HUDs, tooltip lines, input (client only)
-compat, asm, debug, nei                               other mods and plugins, the coremod, /dredebug, NEI pages
+9  (root): DivineRPGExtended, CommonProxy, ClientProxy   entry: hands the FML events to the proxies, which call setup and the pipelines
+8  setup                                               making the items, blocks and entities; the one list of network messages
+7  client, client/*                                    everything client-only: its pipelines, renderers, screens, HUDs, tooltips, input
+6  rules, nei, debug, asm                              the rule pipelines (one listener per event type and priority), NEI pages,
+                                                       /dredebug, the coremod
+5  feature packages                                    items, blocks, entities and the steps of their rules
+4  registry                                            the made items and blocks (ModItems, ModBlocks), creative tabs, achievements
+3  util, model, realm                                  small helpers, concept enums several features share, the worlds
+2  audit                                               the admin audit log
+1  compat                                              other mods and server plugins, reached without linking against them
+0  core                                                Dre, ClientSide, Config, EventHub, Steps, Net, PlayerData, ItemData, Trace
 ```
+
+A lower layer that has to reach a higher one does it the other way round: common code asks the client through the interface
+`core/ClientSide`, which `ClientProxy` implements; `registry` holds the items, and `setup` makes them. The feature packages are one
+layer and use each other; 24 of them still form one cycle of uses (each reaches every other one), and `MetricsRatchetTest` pins that
+number (`package_cycle_max`): it only goes down. `LayersTest` lists today's exceptions (features that ask the coremod whether a patch
+is on); the list only shrinks.
 
 ### Entry
 
@@ -329,8 +341,9 @@ the line `Net.CH.registerMessage(Handler.class, Message.class, NUMBER, Side.CLIE
 **Client code in client/.** `ClientProxy` registers the client pipelines and renderers; common code reaches the client only
 through `core/ClientSide` (`Ticks.playerTick` -> `Dre.client.playerTick` -> `ClientProxy` -> `ClientTicks.playerTick`).
 
-**Package dependencies.** core uses no other add-on package; compat and debug use only core; only client/ and the two proxies use
-client/. `PackageRulesTest` lists today's exceptions; the list only shrinks.
+**Package dependencies.** The layers above (`LayersTest`). Stricter on top of them (`PackageRulesTest`): core uses no other add-on
+package; compat and debug use only core; only client/ and the two proxies use client/. Both tests list today's exceptions; the
+lists only shrink.
 
 **Imports, not fully qualified names.** Write `import net.divinerpg.utils.items.VanillaItemsOther;` and `VanillaItemsOther.crabClaw`,
 not the full name in the code. `MetricsRatchetTest` counts the full names left (`fqn_names`); there are thousands from older code,

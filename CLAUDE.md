@@ -50,6 +50,9 @@ docs/ARCHITECTURE.md before moving code; the tests in src/test/java/com/divinerp
 - Network messages are registered only in setup/Messages; a new one takes a free number.
 - Client-only code lives in client/ (and @SideOnly); common code reaches it only through core/ClientSide (Dre.client), which
   ClientProxy implements.
+- Packages are layers (docs/ARCHITECTURE.md, LayersTest): core < compat < audit < util, model, realm < registry < features <
+  rules, nei, debug, asm < client < setup < entry. Use only your own package and lower layers; reach a higher one the other way
+  round (core/ClientSide, setup making what registry holds). The feature cycle (package_cycle_max) only shrinks.
 - core uses no other add-on package; compat and debug use only core; only client/ and the proxies use client/ (PackageRulesTest).
 - A mechanic that breaks or places blocks, hits an area or teleports respects protected regions (claims/Protection,
   claims/TeleportGuard). Valuable item and progress actions go to audit/Audit.
