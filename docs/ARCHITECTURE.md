@@ -16,7 +16,7 @@ Everything below is about `src/main/java/com/divinerpgextended`. The short rules
 
 ```
 DivineRPGExtended -> CommonProxy / ClientProxy        entry: registries, recipes, the rule pipelines, renderers
-setup                                                 the one list of network messages
+setup                                                 making the items, blocks and entities; the one list of network messages
 core                                                  Dre, ClientSide, Config, EventHub, Steps, Net, PlayerData, ItemData, Trace
 rules, client (its four pipeline classes)             the rule pipelines: one listener per event type and priority
 feature packages                                      items, blocks, entities and the steps of their rules
@@ -28,9 +28,12 @@ compat, asm, debug, nei                               other mods and plugins, th
 
 - `DivineRPGExtended` - the `@Mod`: hands preInit, init and postInit to the proxy, registers the commands in serverStarting and the
   add-on's enchantments in loadComplete (after every mod has taken its IDs).
-- `CommonProxy` / `ClientProxy` - registration: `Config`, items and blocks (`registry/ModItems`, `registry/ModBlocks`), the network
+- `CommonProxy` / `ClientProxy` - registration: `Config`, items and blocks (`setup/ItemRegistration`, `setup/BlockRegistration`), the network
   (`setup/Messages.register`), recipes, world generators (`world/Generators.register`), the rule pipelines; the client proxy adds the client
   pipelines, renderers and models and the GUI handler that makes the screens (`client/gui/ClientGuiHandler`).
+- `setup/ItemRegistration`, `setup/BlockRegistration` - make and register the items, their recipes, the entities, the blocks and
+  fluids, in their fixed order (the order gives ids in new worlds: new ones go at the end). The made objects are held by
+  `registry/ModItems` and `registry/ModBlocks`, which name no feature class.
 - `setup/Messages` - the one list of network messages with their fixed discriminators; the channel is `core/Net.CH`.
 - `core/ClientSide` - what common code asks of the client, called as `Dre.client`: on a dedicated server its defaults (nothing
   happens), on a client `ClientProxy`, which passes each call to its class in client/. The client steps of common pipelines
@@ -107,7 +110,7 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `progress` | the player's progress: killed bosses (`BossProgress`, synced to the client), the progression chain (`Milestone`), when achievements are given (`AchievementChecks`), Divine mobs by rank, passes to the worlds, /dreboss, /drerank |
 | `ranged` | ranged weapons: ammo, ranged roles, homing arrows, throwing stacks, Nether weapons, arrow cleanup |
 | `realm` | `Realm`: the worlds and the one place that reads dimension ids |
-| `registry` | `ModItems`, `ModBlocks`, `DreTab` (creative tabs), `DreAchievements` (the achievements and `give`), textures derived from Divine's |
+| `registry` | `ModItems`, `ModBlocks` (the made items and blocks), `DreTab` (creative tabs), `DreAchievements` (the achievements and `give`), textures derived from Divine's |
 | `station` | the Wanderer Anvil and the corruption altar (logic, containers; their screens are in client/gui) |
 | `trinket` | accessory items and effects, double jump, Jack O Man |
 | `util` | `DreUtil`: small shared helpers (chat lines, giving and taking items, removing recipes) |

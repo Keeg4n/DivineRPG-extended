@@ -49,6 +49,8 @@ import com.divinerpgextended.rules.PlayerActions;
 import com.divinerpgextended.rules.PlayerSessions;
 import com.divinerpgextended.rules.Ticks;
 import com.divinerpgextended.rules.WorldRules;
+import com.divinerpgextended.setup.BlockRegistration;
+import com.divinerpgextended.setup.ItemRegistration;
 import com.divinerpgextended.setup.Messages;
 import com.divinerpgextended.station.GuiHandler;
 import com.divinerpgextended.util.DreUtil;
@@ -85,8 +87,8 @@ public class CommonProxy {
         MeleeRoles.config(Config.file()); // melee.<subtype>: windows and damage
         DreEnchants.config(Config.file()); // enchants.*
         Config.save();
-        ModItems.register();
-        ModBlocks.register();
+        ItemRegistration.register();
+        BlockRegistration.register();
         ColdHandler.init();
         Messages.register(); // all network messages
     }
