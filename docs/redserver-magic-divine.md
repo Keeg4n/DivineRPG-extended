@@ -1,5 +1,26 @@
 # DivineRPG of the RedServer Magic pack vs. our fixes
 
+## DivineRPG 1.4.2.3 (the Magic pack since 2026-12-17)
+
+Compared on 2026-12-17: `DivineRPG-1.4.2.3.jar` of the Magic client (sha1 33898c51, `Reference.MOD_VERSION` 1.4.2.3) against
+DivineRPG 1.4.2.3 of CurseForge (sha1 b5934ae7, it says 1.4.2), classes as `javap -c -p` with constant pool indexes, offsets and
+branch targets removed. 468 of the 958 classes differ, mostly by recompiling. The textures are the same (all 1719).
+
+- Only in the admin's build: `net.divinerpg.Protection` (the client jar refuses a dedicated server, as his 1.4.1.5 did) and
+  `items.base.WorldGenSantaHouse`. Only in the release: `UpdateChecker`, `DevHatEvent`, `EventClientLogin`, `EventHarvest`,
+  `EventOverlay`, `BlockModPlank`.
+- His fixes of 1.4.1.5 are carried over: the Ayeraco summon messages (`TileEntityAyeracoSpawn` has no `sendMessageToAll`, the release
+  has 6) and the Ayeraco sibling save (null checks in `EntityAyeraco*.writeEntityToNBT`, none in the release).
+- The Vethea inventory swap: 1.4.2.3 has the setting `Enable Vethea-exclusive inventory system`; the release reads it at the Nightmare
+  Bed and the Vethea portal, the admin's build at the bed only: his portal is his 1.4.1.5 portal behind the portal cooldown check of
+  1.4.2.3 and swaps always. With the setting off, entering by the bed does not swap and leaving by the portal does, and the next swap
+  overwrites the stored inventory. The add-on's swap bridge makes his portal follow the setting (`docs/asm-patches.md`).
+- Five of the six bugs of the add-on's temporary bridges are in both 1.4.2.3 jars with the code of 1.4.1.5 (the Vethea population with
+  new switches): the bridges apply there.
+- The `redserver-fixes` branch is based on 1.4.1.5: 16 of its 31 commits apply to 1.4.2.3 as they are, 15 need porting.
+
+## DivineRPG 1.4.1.5 (the Magic pack until 2026-12-17)
+
 Compared on 2026-12-01: `DivineRPG-1.4.1.5.jar` of the Magic client (`.redserver/clients/Magic/mods`, 19 589 817 bytes, has the
 RedServer `net.divinerpg.Protection` class) against the original DivineRPG 1.4.1.5 (21 827 315 bytes). Every class is recompiled, so
 classes were compared as `javap -c -p` with constant pool indexes, offsets and branch targets removed.

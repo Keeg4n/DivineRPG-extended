@@ -1,7 +1,7 @@
 # Architecture
 
-DivineRPG Extended is a Forge 1.7.10 add-on for DivineRPG 1.4.1.5. It is one jar next to the DivineRPG jar of the modpack (the
-server admin's build of 1.4.1.5, which the add-on never changes). The jar holds:
+DivineRPG Extended is a Forge 1.7.10 add-on for DivineRPG 1.4.2.3 (1.4.1.5 works too). It is one jar next to the DivineRPG jar of
+the modpack (the server admin's build of 1.4.2.3 since 17.12.2026, of 1.4.1.5 before; the add-on never changes it). The jar holds:
 
 - the mod `divinerpgextended` (`DivineRPGExtended`, `dependencies = "required-after:divinerpg"`);
 - a coremod, `asm/DreCorePlugin` (manifest `FMLCorePlugin`, `FMLCorePluginContainsFMLMod`), with bytecode patches on Minecraft, Forge
@@ -149,12 +149,12 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
   bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls (those called from client-only classes, the camera and the
   armor models, are client code and live in `client/hooks`), `Dump` writes the changed classes with
   `-Ddre.asm.dump=true`. `Bridge` is the bridges' shared helper: the rule (patch only methods whose fingerprint is that of a known DivineRPG
-  1.4.1.5: the upstream release or the admin's build),
+  release: 1.4.1.5 or 1.4.2.3, the upstream release or the admin's build),
   their log lines and what each one did; `BridgeTransformer` their common transformer. `docs/asm-patches.md` describes each patch;
   `TransformerTargetsTest` runs every transformer over the real jars given by `-PtestJars` and treats each jar with DivineRPG classes
-  (plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine patches must apply and verify there, every
-  DivineRPG line of the access transformer must name a member it has, and each bridge must patch where that DivineRPG lacks its fix and
-  only there.
+  (the admin's and the CurseForge 1.4.2.3, plain 1.4.1.5, the build with the redserver fixes) as a DivineRPG of its own: both Divine
+  patches must apply and verify there, every DivineRPG line of the access transformer must name a member it has, and each bridge must
+  patch where a known release lacks its fix and only there.
 - `debug` - /dredebug: per-player traces in chat and CSV logs (`logs/dre-debug`). Its listeners go on the buses only while someone
   has it on (`Debug.listen`); the features feed it through `core/Trace`. The state snapshots read feature state (listed exceptions).
 - `nei` - NEI pages (fishing, crates, trades, anvil, brewing, infusion), classic and GTNH NEI.
@@ -191,12 +191,13 @@ public void hurtLow(LivingHurtEvent e) {
 
 ## The add-on and DivineRPG
 
-DivineRPG is never edited and has no hooks into the add-on: the admin runs his own build of 1.4.1.5 and may update it. The add-on
+DivineRPG is never edited and has no hooks into the add-on: the admin runs his own build of 1.4.2.3 and may update it. The add-on
 sees Divine as a library and works through Forge events, the access transformer and its own code.
 
-- **Compiling.** The add-on compiles against `libs/DivineRPG-1.4.1.5-dev.jar` (compileOnly; also on the test classpath). The jar is
-  not in git: `tools/divine_dev_jar.sh` checks out clean 1.4.1.5 (Keeg4n/DivineRPG at 56bf38b55, upstream 1.4.1.5 with stable MCP
-  names), applies the DivineRPG lines of the access transformer to its sources and compiles it. In game, FML applies the same lines
+- **Compiling.** The add-on compiles against `libs/DivineRPG-1.4.2.3-dev.jar` (compileOnly; also on the test classpath). The jar is
+  not in git: `tools/divine_dev_jar.sh` checks out clean 1.4.2.3 (upstream DivineRPG at c2676f6ab, stable MCP names), applies the
+  DivineRPG lines of the access transformer to its sources and compiles it. Every member the add-on uses is in 1.4.1.5 as well
+  (`tools/divine_refs_check.py` checks the built jar against a Divine jar). In game, FML applies the same lines
   to the real Divine classes (FMLAT in the manifest).
 - **The access transformer.** A private or protected Divine member the add-on needs is a line in the DivineRPG section of
   `divinerpgextended_at.cfg`, instead of reflection. Today: the shooter fields the add-on tunes (`ItemProjectileShooter` ammo,
@@ -218,8 +219,9 @@ sees Divine as a library and works through Forge events, the access transformer 
   DivineRPG's redserver-fixes branch: the infinite furnaces' sides, bosses as `IBossDisplayData`, twilight trees with the +8 shift,
   Vethea decoration only in existing chunks, no Vethea inventory swap while the nightmare is on, L'Heiva without the belt. The owner's
   decision, until the admin's DivineRPG has the fixes: each one patches a method only when its bytecode is exactly that of a known
-  DivineRPG 1.4.1.5 - the upstream release or the admin's own build (fingerprints recorded from both jars, `asm/Bridge`) - so on a
-  DivineRPG with the fix it switches itself off and logs so. What each bridge did ends the `DivineFeatures` startup line; the Vethea swap and L'Heiva notes (`vethea/VetheaStash`,
+  DivineRPG release - 1.4.1.5 or 1.4.2.3, the upstream release or the admin's own build (fingerprints recorded from those jars,
+  `asm/Bridge`) - so on a DivineRPG with the fix it switches itself off and logs so. 1.4.2.3 still has five of the bugs; its swap
+  setting is read by the admin's bed but not by his portal, which the swap bridge makes follow the same setting. What each bridge did ends the `DivineFeatures` startup line; the Vethea swap and L'Heiva notes (`vethea/VetheaStash`,
   `vethea/VetheaCombat`) follow it. See "Temporary bridges" in `docs/asm-patches.md`.
 - **Divine handlers replaced.** DivineRPG's armor set handler (`EventArmorFullSet`: set bonuses on hurt, attack, jump and
   twilight ore drops) is taken off the Forge bus in postInit (`ArmorSets.replaceDivine` -> `EventHub.offForeign`, which reads the
