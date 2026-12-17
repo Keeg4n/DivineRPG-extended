@@ -28,12 +28,14 @@ public class VetheaGenTransformer extends BridgeTransformer {
     private static final String BIG_CHECK = "checkBlockLine([I[I)I", BIG_VALID = "validTreeLocation()Z";
 
     /**
-     * Target class, then its methods with their fingerprints ("name+desc fingerprint [fingerprint]"): in the upstream DivineRPG 1.4.1.5
-     * release, then in the admin's own build where his code differs (the three forests and inverse trees: redundant re-checks of a
-     * copied local dropped, the same World calls).
+     * Target class, then its methods with their fingerprints ("name+desc fingerprint [fingerprint...]"): in the upstream DivineRPG
+     * 1.4.1.5 release, then in the admin's own build where his code differs (the three forests and inverse trees: redundant re-checks of
+     * a copied local dropped, the same World calls), then in DivineRPG 1.4.2.3 where it differs (the population: switches for the hunger
+     * houses, crypts, pyramids and the new hive, which checks its spot for air as the pyramids do; the upstream release and the admin's
+     * build alike). The other decorations of 1.4.2.3 are 1.4.1.5's.
      */
     private static final String[][] PRINTS = {
-        { "net.divinerpg.dimensions.vethea.ChunkProviderVethea", POPULATE + " deb2e037e0ad998e" },
+        { "net.divinerpg.dimensions.vethea.ChunkProviderVethea", POPULATE + " deb2e037e0ad998e 60db599c43d4e756" },
         { "net.divinerpg.dimensions.vethea.WorldGenVetheanFlower", GENERATE + " e23dcbd6c3e05955" },
         { "net.divinerpg.dimensions.vethea.all.CeilingTexture", "placeBlockCircle(Lnet/minecraft/world/World;Ljava/util/Random;IIII)V 1e48fab9e586c895" },
         { "net.divinerpg.dimensions.vethea.all.WorldGenConeDown", "placeBlockCircle(Lnet/minecraft/world/World;IIII)V adb85390bfa034c5" },

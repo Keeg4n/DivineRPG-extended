@@ -12,10 +12,10 @@ import com.divinerpgextended.asm.hooks.LheivaHooks;
 
 /**
  * Temporary bridge ({@link Bridge#LHEIVA_BELT}; the fix 7f40c93c4 of redserver-fixes gives DivineRPG a setting for it). In DivineRPG
- * 1.4.1.5 L'Heiva can be hurt only by a player who carries a Band of Heiva Hunting, with no way to turn that off; the add-on's Vethea
- * rules (the mob weaknesses of vethea/VetheaCombat) expect her to be beaten without it. The one belt check of her attackEntityFrom goes
- * through {@link LheivaHooks}, which lets any player hurt her, as in the released add-on; damage without a player stays as DivineRPG has
- * it. A DivineRPG with the setting is left to it (vethea/VetheaCombat names the line to set).
+ * 1.4.1.5 and 1.4.2.3 L'Heiva can be hurt only by a player who carries a Band of Heiva Hunting, with no way to turn that off; the add-on's
+ * Vethea rules (the mob weaknesses of vethea/VetheaCombat) expect her to be beaten without it. The one belt check of her attackEntityFrom
+ * goes through {@link LheivaHooks}, which lets any player hurt her, as in the released add-on; damage without a player stays as DivineRPG
+ * has it. A DivineRPG with the setting is left to it (vethea/VetheaCombat names the line to set).
  */
 public class LheivaTransformer extends BridgeTransformer {
 

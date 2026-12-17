@@ -17,8 +17,9 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * What the server's DivineRPG build does itself. The add-on runs next to plain DivineRPG 1.4.1.5 or a build with any subset of the
- * fixes of Keeg4n/DivineRPG redserver-fixes (FIXES-REDSERVER.md there); where Divine has a capability, the add-on leaves the job to it.
+ * What the server's DivineRPG build does itself. The add-on runs next to plain DivineRPG 1.4.2.3 (the server's since 17.12.2026) or
+ * 1.4.1.5, or a build with any subset of the fixes of Keeg4n/DivineRPG redserver-fixes (FIXES-REDSERVER.md there); where Divine has a
+ * capability, the add-on leaves the job to it.
  * Found once in postInit ({@link #detect}), without reflection into Divine's members, and logged as one line:
  * <ul>
  * <li>{@link #bossData()} - EntityDivineRPGBoss implements IBossDisplayData (fix 65ad1955b), a class check. Boss.isBoss accepts both
@@ -31,9 +32,10 @@ import org.apache.logging.log4j.Logger;
  * looked up as a resource of Divine's class loader, nothing is loaded or called;</li>
  * <li>population events cannot be known before chunks generate: {@link #onPopulatePre} notes the worlds whose chunk provider posts
  * PopulateChunkEvent.Pre, and {@link #onGenerate} logs once per Divine world, at its first new chunk, whether its provider does;</li>
- * <li>the coremod's temporary bridges (asm/Bridge: fixes patched into DivineRPG only where it is still 1.4.1.5) and what each one did,
- * handed in by the proxy as a text. Where DivineRPG has the fix, its bridge is skipped: the Vethea swap and L'Heiva bridges stand down
- * exactly where the build has the setting read above, because that setting changes the very methods the bridge would patch.</li>
+ * <li>the coremod's temporary bridges (asm/Bridge: fixes patched into DivineRPG only where its code is still that of a known release) and
+ * what each one did, handed in by the proxy as a text. Where DivineRPG has the fix, its bridge is skipped: the Vethea swap and L'Heiva
+ * bridges stand down exactly where the build has the setting read above, because that setting changes the very methods the bridge would
+ * patch (the admin's 1.4.2.3 reads the Vethea one at the bed only: its portal is bridged and follows the setting).</li>
  * </ul>
  */
 public final class DivineFeatures {

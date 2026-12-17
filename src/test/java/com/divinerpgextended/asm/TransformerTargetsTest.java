@@ -10,6 +10,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -53,15 +54,15 @@ import com.divinerpgextended.arch.DivineBoundaryTest;
  * obfuscated names that only a running game has, and 1.7.10 no longer changes. The Goggles patch, which applies only with Thaumcraft,
  * is expected when a scanned jar has Thaumcraft.
  * <p>
- * DivineRPG: the admin runs plain 1.4.1.5 or a build with some of the redserver-fixes commits, so every scanned jar with net/divinerpg
- * classes (the modpack's DivineRPG-1.4.1.5.jar, the fixes build) is a DivineRPG of its own: it must have every Divine target, the arcana
+ * DivineRPG: the admin runs his build of 1.4.2.3 (1.4.1.5 until 17.12.2026) and may take some of the redserver-fixes commits, so every
+ * scanned jar with net/divinerpg classes (the Magic client's DivineRPG-1.4.2.3.jar, the CurseForge one, the modpack's
+ * DivineRPG-1.4.1.5.jar, a fixes build) is a DivineRPG of its own: it must have every Divine target, the arcana
  * patch must take over every reserve constant and the spend there, and every DivineRPG line of the access transformer must name a
  * member it has (FML skips a line whose member is missing without a word; a dev jar with MCP names is not checked for that).
  * <p>
  * The temporary bridges ({@link Bridge}) are checked per DivineRPG jar against a check of the fix of their own ({@link #hasFix}, not
- * the fingerprints): a class that already has the fix is left alone, a class of a release DivineRPG 1.4.1.5 that lacks it is patched
- * (both known originals: the upstream release and the admin's own build), and a patched class has the fix. Other DivineRPG versions
- * are reported, not required.
+ * the fingerprints): a class that already has the fix is left alone, a class of a known release (1.4.1.5, 1.4.2.3: upstream and the
+ * admin's builds) that lacks it is patched, and a patched class has the fix. Other DivineRPG versions are reported, not required.
  */
 public class TransformerTargetsTest {
 
@@ -115,6 +116,11 @@ public class TransformerTargetsTest {
     private static final Map<File, Map<String, byte[]>> RAW = new LinkedHashMap<File, Map<String, byte[]>>();
     /** DivineRPG jars (with net/divinerpg classes) -> DivineRPG's version in them. */
     private static final Map<File, String> DIVINE = new LinkedHashMap<File, String>();
+    /**
+     * DivineRPG versions whose release jars the bridges know (Reference.MOD_VERSION): 1.4.1.5, the CurseForge 1.4.2.3 (it says 1.4.2)
+     * and the admin's build of 1.4.2.3.
+     */
+    private static final Set<String> RELEASES = new HashSet<String>(Arrays.asList("1.4.1.5", "1.4.2", "1.4.2.3"));
     /** DivineRPG jars with MCP names, not reobfuscated (the dev jar the add-on compiles against): the game never sees them. */
     private static final Set<File> DEOBF = new LinkedHashSet<File>();
     private static final List<String> BROKEN = new ArrayList<String>();
@@ -377,11 +383,11 @@ public class TransformerTargetsTest {
     /**
      * The temporary bridges on every DivineRPG jar. Whether a class has the fix is found by {@link #hasFix}, not by the fingerprints the
      * bridges decide by: where DivineRPG has the fix the bridge must leave the class alone (nothing applied twice), on a release
-     * DivineRPG 1.4.1.5 without the fix it must patch it, and a class it patched must have the fix. The release jars of 1.4.1.5 that
-     * ~/mc/tools/build_mod.sh scans are both known originals (the upstream release of the modpack's server folder, the admin's own build
-     * of the Magic client) and the build of the redserver fixes: all bridged on the first two, none on the third. A release 1.4.1.5 of
-     * any other build fails here until its fingerprints are recorded. Other jars (DivineRPG 1.4.2.x, a dev jar with MCP names) are
-     * reported only.
+     * DivineRPG release ({@link #RELEASES}) without the fix it must patch it, and a class it patched must have the fix. The jars
+     * ~/mc/tools/build_mod.sh scans are the known originals (1.4.1.5: the upstream release of the modpack's server folder and the admin's
+     * own build; 1.4.2.3: the CurseForge release and the admin's build of the Magic client) and the build of the redserver fixes: bridged
+     * where the class lacks the fix, none on the fixes build. A release of any other build fails here until its fingerprints are recorded.
+     * Other jars (a dev jar with MCP names, other versions) are reported only.
      */
     @Test
     public void bridgesApplyExactlyWhereDivineLacksTheFix() {
@@ -391,7 +397,7 @@ public class TransformerTargetsTest {
         for (Map.Entry<File, String> d : DIVINE.entrySet()) {
             File jar = d.getKey();
             String where = label(jar);
-            boolean strict = "1.4.1.5".equals(d.getValue());
+            boolean strict = RELEASES.contains(d.getValue());
             report.append(where).append(" (DivineRPG ").append(d.getValue()).append("):");
             if (DEOBF.contains(jar)) { // MCP names: no 1.4.1.5 fingerprint matches, every bridge stands down, the fix checks cannot read it
                 report.append(" MCP names, not checked; ");
@@ -401,6 +407,7 @@ public class TransformerTargetsTest {
                 String name = b.getClass().getSimpleName();
                 Set<String> done = CHANGED.get(jar).get(name);
                 int patched = 0, had = 0, lacks = 0, found = 0;
+                List<String> unbridged = new ArrayList<String>();
                 for (String cls : b.targets()) {
                     byte[] raw = RAW.get(jar).get(cls);
                     if (raw == null) {
@@ -415,10 +422,11 @@ public class TransformerTargetsTest {
                     if (changed && !hasFix(name, cls, node(after))) problems.add(where + ": " + name + " patched " + cls + ", the fix is not there");
                     if (changed) patched++;
                     else if (before) had++;
-                    else lacks++;
+                    else { lacks++; unbridged.add(cls.substring(cls.lastIndexOf('.') + 1)); }
                 }
                 report.append(' ').append(name).append(' ').append(found == 0 ? "no targets" : patched == found ? "bridged"
-                    : had == found ? "skipped (has the fix)" : "bridged " + patched + ", has the fix " + had + ", lacks it unbridged " + lacks)
+                    : had == found ? "skipped (has the fix)"
+                    : "bridged " + patched + ", has the fix " + had + ", lacks it unbridged " + lacks + " " + unbridged)
                     .append(found > 1 ? " [" + found + " classes]" : "").append(';');
             }
             report.append(' ');

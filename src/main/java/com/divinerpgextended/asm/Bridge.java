@@ -33,13 +33,13 @@ import org.objectweb.asm.tree.VarInsnNode;
  * DivineRPG itself, in the redserver-fixes branch of Keeg4n/DivineRPG (FIXES-REDSERVER.md there, one commit per fix). Until the
  * server's DivineRPG has a fix, its bridge patches it in at load time; once DivineRPG has it, the bridge switches itself off.
  * <ul>
- * <li>The rule: a bridge changes a class only when every method it changes there is exactly one of the two known originals of
- * DivineRPG 1.4.1.5 - the upstream release (the jar of ~/mc/server-pack) or the server admin's own build of it (the DivineRPG jar of
- * the RedServer Magic client, which his server runs): the {@link #fingerprint} of the method equals one recorded from those jars (the
- * transformer's table). Any other bytecode (a build with the fix, a later DivineRPG, another build of 1.4.1.5) leaves the class
- * untouched. The boss bridge only adds an interface: it checks that the class does not implement it yet.</li>
+ * <li>The rule: a bridge changes a class only when every method it changes there is exactly one of the known originals: the upstream
+ * releases of DivineRPG 1.4.1.5 (the jar of ~/mc/server-pack) and 1.4.2.3 (CurseForge), or the server admin's own builds of them (the
+ * DivineRPG jar of the RedServer Magic client, which his server runs; 1.4.2.3 since 17.12.2026): the {@link #fingerprint} of the method
+ * equals one recorded from those jars (the transformer's table). Any other bytecode (a build with the fix, a later DivineRPG, another
+ * build) leaves the class untouched. The boss bridge only adds an interface: it checks that the class does not implement it yet.</li>
  * <li>One log line per bridge: "{@code <what>: bridged (temporary, until DivineRPG has the fix)}" or
- * "{@code <what>: DivineRPG already differs from 1.4.1.5 here (fixed build?), bridge skipped}".</li>
+ * "{@code <what>: DivineRPG differs from the known releases here (fixed build?), bridge skipped}".</li>
  * <li>What each bridge did is kept here: {@link #on} for the add-on's startup notes, {@link #summary} for the startup line of
  * compat/DivineFeatures (a class not loaded yet is judged from its bytes in the jar).</li>
  * </ul>
@@ -80,7 +80,7 @@ public enum Bridge {
     }
 
     synchronized void skipped(String cls) {
-        if (skipped.isEmpty()) LOG.info("{}: DivineRPG already differs from 1.4.1.5 here (fixed build?), bridge skipped", what);
+        if (skipped.isEmpty()) LOG.info("{}: DivineRPG differs from the known releases here (fixed build?), bridge skipped", what);
         skipped.add(cls);
     }
 
@@ -108,8 +108,9 @@ public enum Bridge {
 
     /**
      * Whether every method of the table is in the class with one of its recorded fingerprints. A table entry is
-     * "name+desc fingerprint [fingerprint]" (SRG names, as in DivineRPG's release jars): the fingerprint of the method in the upstream
-     * DivineRPG 1.4.1.5 release, then - only where his code differs there - the one in the server admin's own build of 1.4.1.5.
+     * "name+desc fingerprint [fingerprint...]" (SRG names, as in DivineRPG's release jars): the fingerprint of the method in the upstream
+     * DivineRPG 1.4.1.5 release, then - only where the code differs - the ones of the admin's build of 1.4.1.5, of the 1.4.2.3 release
+     * and of the admin's build of 1.4.2.3 (the transformer's table says which is which).
      */
     static boolean original(ClassNode node, String... table) {
         for (String entry : table) {

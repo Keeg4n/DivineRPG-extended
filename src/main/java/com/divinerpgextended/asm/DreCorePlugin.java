@@ -21,11 +21,11 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
  * ({@link ArcanaTransformer}: ArcanaHelper and its client bar), Thaumcraft interfaces of built-in goggles on its armor
  * ({@link GogglesTransformer}).</li>
  * <li>DivineRPG, temporary bridges ({@link Bridge}): fixes of DivineRPG bugs from the redserver-fixes branch of DivineRPG, patched in
- * only while the server's DivineRPG is still 1.4.1.5 at that place, each switching itself off when DivineRPG has the fix - infinite
- * furnaces for hoppers and pipes ({@link FurnaceTransformer}), bosses as IBossDisplayData ({@link BossStatusTransformer}), twilight
- * trees with the +8 shift ({@link TreeShiftTransformer}), Vethea decoration only in existing chunks ({@link VetheaGenTransformer}), no
- * Vethea inventory swap while the add-on's nightmare is on ({@link VetheaSwapTransformer}), L'Heiva without the Band of Heiva Hunting
- * ({@link LheivaTransformer}).</li>
+ * only while the server's DivineRPG is still a known release (1.4.1.5, 1.4.2.3) at that place, each switching itself off when DivineRPG has
+ * the fix - infinite furnaces for hoppers and pipes ({@link FurnaceTransformer}), bosses as IBossDisplayData
+ * ({@link BossStatusTransformer}), twilight trees with the +8 shift ({@link TreeShiftTransformer}), Vethea decoration only in existing
+ * chunks ({@link VetheaGenTransformer}), no Vethea inventory swap while the add-on's nightmare is on ({@link VetheaSwapTransformer}),
+ * L'Heiva without the Band of Heiva Hunting ({@link LheivaTransformer}).</li>
  * </ul>
  * TransformerTargetsTest checks every patch against the real jars, DivineBoundaryTest pins the list; see docs/asm-patches.md.
  */

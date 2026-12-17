@@ -1,6 +1,7 @@
 package com.divinerpgextended.asm;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -16,7 +17,9 @@ import com.divinerpgextended.asm.hooks.VetheaSwapHooks;
  * clear it and load the other copy, with no setting to turn that off. The add-on's Vethea nightmare does not want the swap (foreign items
  * work in reverse there), so the three inventory calls of these two methods go through {@link VetheaSwapHooks}: while the nightmare is
  * on (Config.vetheaNightmare) there is no swap, as in the released add-on; with it off, DivineRPG swaps as before. A DivineRPG with the
- * setting is left to it (compat/DivineFeatures reads the setting and vethea/VetheaStash names the line to set).
+ * setting is left to it (compat/DivineFeatures reads the setting and vethea/VetheaStash names the line to set). The admin's build of
+ * 1.4.2.3 has the setting, but only its bed reads it: its portal still swaps always, so the bridge patches the portal there with the
+ * hooks that follow DivineRPG's setting, as the bed does ({@link #FOLLOWS_SETTING}).
  */
 public class VetheaSwapTransformer extends BridgeTransformer {
 
@@ -25,13 +28,21 @@ public class VetheaSwapTransformer extends BridgeTransformer {
     /**
      * Target class, its method that swaps and that method's fingerprints: in the upstream DivineRPG 1.4.1.5 release, then in the admin's
      * own build (the bed keeps the player's persisted data in a local instead of a field shared by all players and has a light message;
-     * the portal lost a dead load). The same three inventory calls in both, so the bridge does the same there.
+     * the portal lost a dead load), then the portal of the admin's build of 1.4.2.3 (his 1.4.1.5 portal behind the portal cooldown check
+     * of 1.4.2.3). The same three inventory calls in all, so the bridge does the same there.
      */
     private static final String[][] PRINTS = {
         { "net.divinerpg.blocks.vethea.BlockNightmareBed",
             "func_149727_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/player/EntityPlayer;IFFF)Z f519951d92ac96ae 8fb5ff685f60ae12" },
         { "net.divinerpg.blocks.vethea.BlockVetheaPortal",
-            "func_149670_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/Entity;)V 2b03fec148853de3 2691bcefd78fddbe" } };
+            "func_149670_a(Lnet/minecraft/world/World;IIILnet/minecraft/entity/Entity;)V 2b03fec148853de3 2691bcefd78fddbe"
+                + " 87d1b2361789f41c" } };
+
+    /**
+     * Fingerprints of methods in a DivineRPG that has the swap setting (the admin's 1.4.2.3 portal): their calls go to the hooks that
+     * follow DivineRPG's setting (VetheaSwapHooks.writeIfSet...), the others to those of the add-on's nightmare (VetheaSwapHooks.write...).
+     */
+    private static final List<String> FOLLOWS_SETTING = Arrays.asList("87d1b2361789f41c");
 
     public VetheaSwapTransformer() {
         super(Bridge.VETHEA_SWAP, column(PRINTS, 0));
@@ -46,9 +57,11 @@ public class VetheaSwapTransformer extends BridgeTransformer {
     @Override
     boolean patch(String cls, ClassNode node) {
         String entry = entry(cls);
-        List<MethodInsnNode> calls = swapCalls(Bridge.method(node, entry.substring(0, entry.indexOf(' '))));
+        MethodNode m = Bridge.method(node, entry.substring(0, entry.indexOf(' ')));
+        String suffix = FOLLOWS_SETTING.contains(Bridge.fingerprint(m)) ? "IfSet" : "";
+        List<MethodInsnNode> calls = swapCalls(m);
         for (MethodInsnNode c : calls) {
-            c.name = hook(c.name + c.desc);
+            c.name = hook(c.name + c.desc) + suffix;
             c.setOpcode(INVOKESTATIC);
             c.owner = HOOKS;
             c.desc = "(L" + INV + ";" + c.desc.substring(1);
