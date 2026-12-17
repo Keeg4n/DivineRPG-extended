@@ -91,12 +91,12 @@ The base every other package may use; it uses no other add-on package (`PackageR
 | `client/Tooltips` | ItemTooltip (HIGHEST, NORMAL, LOW, LOWEST) | 4 |
 | `client/ClientScreens` | GuiScreen InitGui Post, DrawScreen Pre and Post, ActionPerformed Pre: the widgets in the inventory model frame (`AccessoryButton`, `MilestoneBadge`) | 4 |
 
-That is 107 listeners. Six more live outside the pipelines: `client/HevSounds.Events` (3, sound, chat and client tick of the
-Half-Life easter egg), `client/input/MaulSwingClient` (2, mouse and keyboard), `nei/NeiGtnh` (1, GTNH NEI only). 113 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
+That is 107 listeners. Three more live outside the pipelines: `client/input/MaulSwingClient` (2, mouse and keyboard),
+`nei/NeiGtnh` (1, GTNH NEI only). 110 without debug/, the number `MetricsRatchetTest` pins. The 38 listeners of
 `debug/` are on the buses only while someone has /dredebug on.
 
-Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `HevSounds.init` and `NeiGtnh` register
-their own handler through `EventHub`, and `WorldRules.Generation` goes on `MinecraftForge.TERRAIN_GEN_BUS` directly in
+Handlers are registered through `EventHub` in `CommonProxy.init` and `ClientProxy.init`; `NeiGtnh` registers
+its own handler through `EventHub`, and `WorldRules.Generation` goes on `MinecraftForge.TERRAIN_GEN_BUS` directly in
 `CommonProxy.init`. World generators are not events: `world/Generators` registers them with FML by weight from one list.
 
 ### Feature packages
@@ -112,7 +112,7 @@ their own handler through `EventHub`, and `WorldRules.Generation` goes on `Minec
 | `claims` | protected regions (`Protection`) and fast teleports into them (`TeleportGuard`) |
 | `cold` | Iceika cold and blizzard, cold mobs |
 | `dummy` | the training dummy |
-| `easter` | easter eggs (renamed items, the sofa, Half-Life sounds) |
+| `easter` | easter eggs (renamed items, the sofa) |
 | `entity`, `entity/mini` | own entities: bosses, projectiles, the Wanderer, mini-bosses |
 | `fishing` | rods, baits, zones, fish, crates, Leorna's quests |
 | `gear` | `DivineSet` (Divine armor sets), `Gear` (what a player wears) and the rules over Divine armor: set bonuses, home armor, colors and corruption, End armor |

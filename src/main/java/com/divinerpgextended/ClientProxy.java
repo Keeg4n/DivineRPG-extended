@@ -40,7 +40,6 @@ import com.divinerpgextended.client.ClientRender;
 import com.divinerpgextended.client.ClientScreens;
 import com.divinerpgextended.client.ClientTicks;
 import com.divinerpgextended.client.DivineSoundCategories;
-import com.divinerpgextended.client.HevSounds;
 import com.divinerpgextended.client.Tooltips;
 import com.divinerpgextended.client.gui.ClientGuiHandler;
 import com.divinerpgextended.client.gui.GuiBestiary;
@@ -141,7 +140,6 @@ public class ClientProxy extends CommonProxy implements ClientSide {
     @Override
     public void preInit(cpw.mods.fml.common.event.FMLPreInitializationEvent event) {
         super.preInit(event);
-        HevSounds.addPack(Minecraft.getMinecraft().mcDataDir); // Half-Life sounds, if installed
         DerivedTexturePack.install(); // textures from the DivineRPG textures are assembled here, they are not in the jar
     }
 

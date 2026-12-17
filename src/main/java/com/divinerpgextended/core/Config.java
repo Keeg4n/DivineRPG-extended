@@ -105,8 +105,6 @@ public class Config {
     /** Boss arena ({@link com.divinerpgextended.boss.BossArena}). */
     public static boolean bossArenaHold = true;
     public static int bossArenaLeaveSeconds = 60, bossArenaRadius = 24, bossSummonClearRadius = 8;
-    /** Easter eggs: where to look for Half-Life and Half-Life 2 (Steam libraries separated by ";"); empty - search on your own. */
-    public static String halfLifePath = "";
     /** Easter eggs (H.E.V. suit, crowbar, RPG-7, couch with an RPG); false - disabled for everyone on the server. */
     public static boolean easterEggs = true;
     public static boolean dungeonSpawners = false;
@@ -353,8 +351,8 @@ public class Config {
             "Boss arena: if no fighters are left on it (left, teleported, died, logged out), the boss waits this many seconds and disappears without trophies. If even one returns, the wait starts over. 0 - disappears immediately; -1 - never disappears");
         easterEggs = cfg.getBoolean("easterEggs", b, easterEggs,
             "Easter eggs: a few renamed items get their own look, and a special couch appears in new chunks. false - disabled: items are ordinary, the couch is not placed. The server's setting applies to all players");
-        halfLifePath = cfg.getString("halfLifePath", b, halfLifePath,
-            "Easter egg sounds: the mod reads them only from the Steam library folders listed here (the folder that contains steamapps; several - separated by ;), e.g. D:/SteamLibrary. Nothing is searched on its own. Empty - no such sounds");
+        // the Half-Life sounds are gone: an existing file loses their Steam library setting
+        if (cfg.getCategory(b).containsKey("halfLifePath")) cfg.getCategory(b).remove("halfLifePath");
         bossArenaHold = cfg.getBoolean("bossArenaHold", b, bossArenaHold,
             "While the boss is alive, a fighter at the arena edge is pushed back to the center (the only way out is teleport). false - leaving is allowed, only the bossArenaLeaveSeconds rule remains");
         bossArenaRadius = cfg.getInt("bossArenaRadius", b, bossArenaRadius, 8, 128,

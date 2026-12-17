@@ -32,7 +32,6 @@ import net.minecraftforge.client.event.TextureStitchEvent;
 
 import org.lwjgl.opengl.GL11;
 
-import com.divinerpgextended.client.HevSounds;
 import com.divinerpgextended.easter.BlockSofa;
 import com.divinerpgextended.easter.Easter;
 import com.divinerpgextended.easter.EntitySeat;
@@ -98,7 +97,6 @@ public final class EasterClient {
                 return null;
             }
         });
-        HevSounds.init();
     }
 
     /** After Divine: wrappers over its renderers (ordinary items and projectiles are drawn as before). */

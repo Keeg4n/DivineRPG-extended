@@ -36,8 +36,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * <ul>
  * <li>Realmite armor named "H.E.V" - the H.E.V. suit from Half-Life: its own model (the helmet has two looks - the Mark IV helmet or
  * Gordon's glasses, switched at the crafting table: the helmet alone in the grid), the suit voice in chat (login,
- * fractures, critical health), morphine at low health no more than once per {@link #MORPHINE_EVERY} ticks; with the sounds of
- * Half-Life, if they are installed ({@link com.divinerpgextended.client.HevSounds}).</li>
+ * fractures, critical health), morphine at low health no more than once per {@link #MORPHINE_EVERY} ticks.</li>
  * <li>Realmite sword named "crowbar" - a crowbar.</li>
  * <li>Merik's Rocket Launcher named "rpg" - an RPG-7, the rocket flies as a PG-7 grenade.</li>
  * <li>An Arcana Storm Sword thrown on the ground becomes Musou no Hitotachi when struck by lightning: a 3D katana in hand and on
