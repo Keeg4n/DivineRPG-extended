@@ -12,6 +12,7 @@ An add-on for [DivineRPG](https://modrinth.com/mod/divinerpg) 1.4.2.3 (1.4.1.5 w
 - **Jack o'Man and the Livestock Merchant.** Night trading by stage, accessories made from mob heads, skills for Overworld pets, pet carrying.
 - **Accessory slots**, unlocked by bosses.
 - **NEI integration** (fishing, crate and merchant tabs) and a creative tab of its own.
+- **Thaumcraft aspects** for DivineRPG and add-on items, blocks and mobs: each world has its own elements, rarer things give more; mobs can be scanned with the Thaumometer.
 
 ## Installation
 

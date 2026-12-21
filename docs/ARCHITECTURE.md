@@ -144,7 +144,10 @@ its own handler through `EventHub`, and `WorldRules.Generation` goes on `Minecra
   from each other: no common class names a client class (`PackageRulesTest`).
 - `compat` - other mods and server plugins the add-on never links against at run time: `Bukkit` (claims, PvP flag, teleports on a
   hybrid server, see "Bukkit" below), `HawkEye`, `Thaumcraft`, reached through reflection and FML's registries; `BukkitEventsLib` -
-  the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below). Uses only core.
+  the calls into RedServer's library; `DivineFeatures` - what the admin's DivineRPG build does itself (see below); `AspectTable` -
+  Thaumcraft aspects of DivineRPG and add-on items, blocks and mobs (assets/divinerpgextended/thaumcraft/aspects.txt, made by
+  tools/thaum_aspects.py from the aspect sheet), which `ThaumcraftAspects`, the one class naming Thaumcraft's aspect API, registers
+  in loadComplete when Thaumcraft is installed. Uses only core.
 - `asm` - the coremod: `DreCorePlugin` lists 22 transformers (8 on Minecraft and Forge, 6 on other mods, 2 on DivineRPG, 6 temporary
   bridges on DivineRPG), `asm/hooks` holds the static methods the patched code calls (those called from client-only classes, the camera and the
   armor models, are client code and live in `client/hooks`), `Dump` writes the changed classes with

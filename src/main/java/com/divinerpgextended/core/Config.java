@@ -165,6 +165,8 @@ public class Config {
     public static boolean auditLog = true, auditHawkEye = true;
     /** Overworld melee weapon kinds: everything as a whole and combat between players; the kind numbers are in {@link com.divinerpgextended.weapon.MeleeRoles.Kind}. */
     public static boolean meleeRoles = true, meleeRolesPvp = false;
+    /** Thaumcraft aspects of DivineRPG and add-on items, blocks and mobs from the add-on's table (compat/AspectTable). */
+    public static boolean thaumcraftAspects = true;
 
     /** The file Config was read from, open until the features have read their sections ({@link #file}). */
     private static Configuration opened;
@@ -474,6 +476,9 @@ public class Config {
             "Overworld and Nether melee weapon subtypes (knife, rapier, sword, sledgehammer): each has its own target invulnerability window after a hit and its own damage. false - all weapons as in vanilla Minecraft, both against mobs and between players");
         meleeRolesPvp = cfg.getBoolean("pvp", "melee", meleeRolesPvp,
             "The same rules in player-versus-player combat (own numbers: windowTicksPvp, damagePvp). false - hits on players as in vanilla Minecraft. Claims that forbid PvP are not bypassed. TiC handles its own rapiers and cleavers itself, this switch does not affect them. The grounded crit of the full Terran set also applies to players only with this setting");
+        thaumcraftAspects = cfg.getBoolean("aspects", "thaumcraft", thaumcraftAspects,
+            "Thaumcraft aspects of DivineRPG and add-on items, blocks and mobs from the add-on's table (Thaumcraft still adds its own weapon, armor and tool aspects). "
+                + "false - Thaumcraft guesses item aspects from recipes, Divine mobs have none. Keep the same value on the server and the clients");
         tierFullReduction = range("tierFullReduction", tierFullReduction, 0, 100);
         coreForgeStones = range("coreForgeStones", coreForgeStones, 0, Integer.MAX_VALUE);
         cadillionHealth = range("cadillionHealth", cadillionHealth, 1, Integer.MAX_VALUE);

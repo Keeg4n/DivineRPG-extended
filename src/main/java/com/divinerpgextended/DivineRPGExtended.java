@@ -2,6 +2,8 @@ package com.divinerpgextended;
 
 import com.divinerpgextended.accessory.CommandDreInv;
 import com.divinerpgextended.cold.CommandBlizzard;
+import com.divinerpgextended.compat.Thaumcraft;
+import com.divinerpgextended.core.Config;
 import com.divinerpgextended.core.Dre;
 import com.divinerpgextended.core.Tags;
 import com.divinerpgextended.debug.CommandDreDebug;
@@ -72,5 +74,7 @@ public class DivineRPGExtended {
     public void loadComplete(FMLLoadCompleteEvent event) {
         // own melee enchantments (only from the corrupt altar): after every mod's init and postInit, so a later one never meets a taken ID
         DreEnchants.register();
+        // Thaumcraft aspects of the add-on's table: after Thaumcraft's postInit, whose ore dictionary aspects would overwrite them
+        if (Config.thaumcraftAspects) Thaumcraft.registerAspects();
     }
 }

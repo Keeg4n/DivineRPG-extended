@@ -7,12 +7,15 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.divinerpgextended.core.Dre;
+
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Thaumcraft, when the modpack has it: found through FML and its registries, never linked (the add-on runs without it). The Wanderer
- * armor's Thaumcraft interfaces are stripped by FML's @Optional with the same mod id when it is absent.
+ * armor's Thaumcraft interfaces are stripped by FML's @Optional with the same mod id when it is absent; its aspect API is named only by
+ * ThaumcraftAspects, which is loaded only when Thaumcraft is there.
  */
 public final class Thaumcraft {
 
@@ -46,6 +49,19 @@ public final class Thaumcraft {
                 if (en != null && en.getClass().getName().equals("thaumcraft.common.lib.enchantment.EnchantmentRepair")) repair = en;
         }
         return repair;
+    }
+
+    /**
+     * The add-on's aspects of DivineRPG and own items, blocks and mobs (compat/AspectTable), when Thaumcraft is installed. Called after
+     * every mod's postInit: Thaumcraft's own ore dictionary aspects (logWood and the like) would overwrite them otherwise.
+     */
+    public static void registerAspects() {
+        if (!loaded()) return;
+        try {
+            ThaumcraftAspects.register(AspectTable.load());
+        } catch (Throwable t) {
+            Dre.LOG.warn("Thaumcraft: the add-on's aspect table was not registered", t);
+        }
     }
 
     /**

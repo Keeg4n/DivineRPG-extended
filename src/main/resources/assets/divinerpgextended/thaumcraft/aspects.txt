@@ -1,0 +1,1475 @@
+# DivineRPG Extended: Thaumcraft aspects of DivineRPG and add-on items, blocks and mobs.
+# Made by tools/thaum_aspects.py from the aspect sheet: change the sheet, not this file.
+# item <registry name> <metadata> <aspect>=<amount>...
+# mob <entity name> <aspect>=<amount>...
+item divinerpg:Bricks 0 aqua=3 potentia=2 terra=1
+item divinerpg:Bricks 1 metallum=2 potentia=2 terra=1
+item divinerpg:Bricks 2 terra=1 sensus=1
+item divinerpg:Bricks 3 vitreus=4 lucrum=2 terra=2
+item divinerpg:Bricks 4 metallum=2 lucrum=2 terra=1
+item divinerpg:Bricks 5 terra=1 sensus=1
+item divinerpg:Bricks 6 metallum=2 terra=2
+item divinerpg:Bricks 7 vitreus=4 lucrum=2 terra=2
+item divinerpg:Bricks 8 ignis=3 terra=1
+item divinerpg:Bricks 9 metallum=2 infernus=1 terra=1
+item divinerpg:Bricks 10 terra=1 sensus=1
+item divinerpg:Bricks 11 terra=1 sensus=1
+item divinerpg:Bricks 12 metallum=2 ordo=1 terra=1
+item divinerpg:Bricks 13 metallum=2 terra=2
+item divinerpg:Bricks 14 terra=1 sensus=1
+item divinerpg:CandyCane 0 fames=1 gelum=1
+item divinerpg:CandyCane 1 fames=1 gelum=1
+item divinerpg:CandyCane 2 fames=1 gelum=1
+item divinerpg:CandyCane 3 fames=1 gelum=1
+item divinerpg:CandyCane 4 fames=1 gelum=1
+item divinerpg:Minibricks 0 lucrum=3 vitreus=2 terra=1
+item divinerpg:Minibricks 1 metallum=2 ordo=1 terra=1
+item divinerpg:Minibricks 2 metallum=2 potentia=2 terra=1
+item divinerpg:Minibricks 3 terra=1 sensus=1
+item divinerpg:Minibricks 4 victus=1 vitreus=1 terra=1 ignis=1
+item divinerpg:Minibricks 5 metallum=2 infernus=1 terra=1
+item divinerpg:Minibricks 6 terra=7 tutamen=5
+item divinerpg:acceleron 0 motus=5 potentia=3 praecantatio=2
+item divinerpg:acid 0 venenum=7 sensus=1
+item divinerpg:acidBlock 0 venenum=1 sensus=1
+item divinerpg:advancedMushroomStew 0 messis=5 corpus=3
+item divinerpg:altarOfCorruption 0 praecantatio=10 vitium=6 fabrico=4
+item divinerpg:amthirmisBacksword 0 sensus=3 desidia=7
+item divinerpg:amthirmisBow 0 sensus=4 desidia=10
+item divinerpg:amthirmisCannon 0 sensus=3 desidia=7 telum=5
+item divinerpg:amthirmisClaw 0 sensus=3 desidia=7
+item divinerpg:amthirmisDisk 0 sensus=3 desidia=7 telum=5
+item divinerpg:amthirmisHammer 0 sensus=3 desidia=7
+item divinerpg:amthirmisLump 0 sensus=2 desidia=5
+item divinerpg:amthirmisStaff 0 sensus=3 desidia=7 telum=5
+item divinerpg:ancientBrick 0 terra=1 praecantatio=1
+item divinerpg:ancientBrickDoor 0 terra=1 motus=1 praecantatio=1
+item divinerpg:ancientEntityStatue 0 terra=6 praecantatio=4
+item divinerpg:ancientKey 0 instrumentum=5 terra=3 praecantatio=2
+item divinerpg:ancientStone 0 terra=1 praecantatio=1
+item divinerpg:ancientTile 0 ordo=1 praecantatio=1
+item divinerpg:angelicBoots 0 volatus=14 lux=10 tutamen=2
+item divinerpg:angelicChestplate 0 volatus=29 lux=19 tutamen=4
+item divinerpg:angelicHelmet 0 volatus=19 lux=13 tutamen=3
+item divinerpg:angelicLeggings 0 volatus=24 lux=16 tutamen=4
+item divinerpg:apalachiaAxe 0 terra=18 ordo=12
+item divinerpg:apalachiaBlade 0 terra=14 ordo=9
+item divinerpg:apalachiaBlitz 0 terra=15 ordo=9 telum=6
+item divinerpg:apalachiaBlock 0 terra=2 ordo=2
+item divinerpg:apalachiaBoots 0 terra=27 ordo=18 tutamen=3
+item divinerpg:apalachiaBow 0 terra=18 ordo=12
+item divinerpg:apalachiaChestplate 0 terra=54 ordo=36 tutamen=6
+item divinerpg:apalachiaChunk 0 terra=29 ordo=19
+item divinerpg:apalachiaDirt 0 terra=1 ordo=1
+item divinerpg:apalachiaDust 0 terra=3 ordo=2
+item divinerpg:apalachiaFragments 0 terra=7 ordo=5
+item divinerpg:apalachiaGem 0 terra=14 ordo=10
+item divinerpg:apalachiaGrass 0 herba=1 terra=1
+item divinerpg:apalachiaHelmet 0 terra=36 ordo=24 tutamen=4
+item divinerpg:apalachiaLeaves 0 herba=1
+item divinerpg:apalachiaLeggings 0 terra=45 ordo=30 tutamen=5
+item divinerpg:apalachiaLog 0 arbor=2 terra=2
+item divinerpg:apalachiaOre 0 terra=2 ordo=2
+item divinerpg:apalachiaPhaser 0 terra=15 ordo=9 telum=6
+item divinerpg:apalachiaPickaxe 0 terra=18 ordo=12
+item divinerpg:apalachiaPlanks 0 arbor=1
+item divinerpg:apalachiaRails 0 iter=4 machina=2 terra=2
+item divinerpg:apalachiaSapling 0 herba=1 arbor=1 terra=1
+item divinerpg:apalachiaShovel 0 terra=18 ordo=12
+item divinerpg:apalachiaSlab 0 arbor=1
+item divinerpg:apalachiaSlicer 0 terra=2 ordo=1 telum=1
+item divinerpg:apalachiaSoul 0 spiritus=7 terra=5
+item divinerpg:apalachiaStairs 0 arbor=1
+item divinerpg:apalachiaTallgrass 0 herba=1 ordo=1
+item divinerpg:aquaBall 0 aqua=4 potentia=2
+item divinerpg:aquaMaul 0 aqua=5 potentia=4
+item divinerpg:aquaTorch 0 lux=1 aqua=1
+item divinerpg:aquamarine 0 aqua=5 praecantatio=3
+item divinerpg:aquamarinePlant 0 aqua=1 praecantatio=1
+item divinerpg:aquamarineSeeds 0 herba=1 aqua=1
+item divinerpg:aquastriveBoots 0 aqua=14 motus=10 tutamen=2
+item divinerpg:aquastriveChestplate 0 aqua=29 motus=19 tutamen=4
+item divinerpg:aquastriveHelmet 0 aqua=19 motus=13 tutamen=3
+item divinerpg:aquastriveLeggings 0 aqua=24 motus=16 tutamen=4
+item divinerpg:aquaticBlazeRod 0 aqua=3 ignis=2 potentia=1
+item divinerpg:aquaticDagger 0 aqua=5 metallum=4
+item divinerpg:aquaticIngot 0 aqua=4 metallum=2
+item divinerpg:aquaticPellets 0 aqua=2
+item divinerpg:aquaticTrident 0 aqua=5 metallum=4
+item divinerpg:aquaton 0 aqua=5 potentia=4
+item divinerpg:aquatoothMaul 0 aqua=5 bestia=4
+item divinerpg:aquatoothSword 0 aqua=5 bestia=4
+item divinerpg:arcanaExtractor 0 praecantatio=2 machina=1 vacuos=1
+item divinerpg:arcanaHardPortalFrame 0 iter=1 praecantatio=1
+item divinerpg:arcanaPortal 0 iter=2 praecantatio=2
+item divinerpg:arcanaPortalFrame 0 praecantatio=5 iter=3 terra=2
+item divinerpg:arcaniteBlade 0 praecantatio=9 metallum=6
+item divinerpg:arcaniteBlaster 0 praecantatio=10 metallum=6 telum=4
+item divinerpg:arcaniteDirt 0 terra=1 praecantatio=1
+item divinerpg:arcaniteGrass 0 herba=1 praecantatio=1
+item divinerpg:arcaniteRails 0 iter=4 machina=2 praecantatio=2
+item divinerpg:arcaniteTubes 0 machina=1 praecantatio=1
+item divinerpg:arcanium 0 praecantatio=6 metallum=4
+item divinerpg:arcaniumAttractor 0 praecantatio=10 metallum=6 telum=4
+item divinerpg:arcaniumMetal 0 metallum=2 praecantatio=2
+item divinerpg:arcaniumOre 0 praecantatio=2 metallum=1 terra=1
+item divinerpg:arcaniumPower 0 potentia=2 praecantatio=2
+item divinerpg:arcaniumReflector 0 praecantatio=10 metallum=6 telum=4
+item divinerpg:arcaniumSaber 0 praecantatio=9 metallum=6
+item divinerpg:arcaniumTorch 0 lux=1 praecantatio=1
+item divinerpg:arksianeLump 0 sensus=3 desidia=8 alienis=5
+item divinerpg:arksianeWrathbow 0 sensus=7 desidia=16 alienis=10
+item divinerpg:arksianeWrathcannon 0 sensus=7 desidia=16 telum=10
+item divinerpg:arksianeWrathclaw 0 sensus=5 desidia=12 alienis=8
+item divinerpg:arksianeWrathdisk 0 sensus=7 desidia=16 telum=10
+item divinerpg:arksianeWrathhammer 0 sensus=5 desidia=12 alienis=8
+item divinerpg:arksianeWrathstaff 0 sensus=7 desidia=16 telum=10
+item divinerpg:arksianeWrathsword 0 sensus=5 desidia=12 alienis=8
+item divinerpg:arlemiteAxe 0 metallum=6 potentia=4
+item divinerpg:arlemiteBlock 0 metallum=18 potentia=12
+item divinerpg:arlemiteBoots 0 metallum=9 potentia=6 tutamen=1
+item divinerpg:arlemiteChestplate 0 metallum=18 potentia=12 tutamen=3
+item divinerpg:arlemiteHelmet 0 metallum=12 potentia=8 tutamen=2
+item divinerpg:arlemiteHoe 0 metallum=6 potentia=4
+item divinerpg:arlemiteIngot 0 metallum=3 potentia=2
+item divinerpg:arlemiteLeggings 0 metallum=15 potentia=10 tutamen=2
+item divinerpg:arlemiteOre 0 metallum=2 potentia=1 terra=1
+item divinerpg:arlemitePickaxe 0 metallum=6 potentia=4
+item divinerpg:arlemiteShickaxe 0 metallum=6 potentia=4
+item divinerpg:arlemiteShovel 0 metallum=6 potentia=4
+item divinerpg:arlemiteStabber 0 metallum=5 potentia=3
+item divinerpg:ayeracoStatue 0 terra=8 alienis=5 praecantatio=3
+item divinerpg:backswordTemplate 0 fabrico=7 sensus=1
+item divinerpg:bacon 0 corpus=4 ignis=2
+item divinerpg:bacterialAcid 0 venenum=1 sensus=1
+item divinerpg:bandOfHeivaHunting 0 sensus=5 telum=11 bestia=7
+item divinerpg:barredDoor 0 metallum=2 vinculum=1 sensus=1
+item divinerpg:baseSpawnCrystal 0 vitreus=7 praecantatio=5 mortuus=3
+item divinerpg:bedrockAxe 0 terra=12 tutamen=7 vacuos=5
+item divinerpg:bedrockBoots 0 terra=18 tutamen=3 vacuos=7
+item divinerpg:bedrockChestplate 0 terra=36 tutamen=5 vacuos=14
+item divinerpg:bedrockHelmet 0 terra=24 tutamen=3 vacuos=10
+item divinerpg:bedrockLeggings 0 terra=30 tutamen=5 vacuos=12
+item divinerpg:bedrockMaul 0 terra=9 tutamen=5 vacuos=4
+item divinerpg:bedrockPickaxe 0 terra=12 tutamen=7 vacuos=5
+item divinerpg:bedrockShovel 0 terra=12 tutamen=7 vacuos=5
+item divinerpg:bedrockSword 0 terra=9 tutamen=5 vacuos=4
+item divinerpg:blackEnderSword 0 alienis=7 iter=5
+item divinerpg:blazePumpkin 0 messis=1 ignis=1
+item divinerpg:bloodgem 0 victus=2 vitreus=2 infernus=1
+item divinerpg:bloodgemBlock 0 victus=2 vitreus=1 infernus=1
+item divinerpg:bloodgemOre 0 victus=1 vitreus=1 terra=1 ignis=1
+item divinerpg:bloodgemSword 0 victus=4 vitreus=2 infernus=2
+item divinerpg:blossomedWeedWoodVine 0 herba=1
+item divinerpg:blueChristmasLights 0 lux=2 sensus=1 gelum=1
+item divinerpg:blueDiamondChunk 0 vitreus=2 lucrum=1
+item divinerpg:blueDivineSword 0 lux=7 praecantatio=5
+item divinerpg:blueEnderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:blueEnderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:blueEnderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:blueEnderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:blueEnderSword 0 alienis=7 iter=5
+item divinerpg:blueFence 0 machina=1 sensus=1
+item divinerpg:blueRupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:blueRupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:blueRupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:blueRupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:blueStone 0 terra=1 sensus=1
+item divinerpg:blueVane 0 pannus=1 sensus=1
+item divinerpg:bluefireBow 0 ignis=7 praecantatio=5
+item divinerpg:bluefireStone 0 ignis=4 praecantatio=2
+item divinerpg:bluefireSword 0 ignis=5 praecantatio=4
+item divinerpg:boiledEgg 0 corpus=4 ignis=2
+item divinerpg:boneChest 0 vacuos=6 mortuus=4
+item divinerpg:bowTemplate 0 fabrico=7 sensus=1
+item divinerpg:bowheadAnchor 0 aqua=5 bestia=3 telum=2
+item divinerpg:bowheadCannon 0 aqua=5 bestia=3 telum=2
+item divinerpg:brittleLeaves 0 herba=1
+item divinerpg:bucketOfTar 0 metallum=2 limus=1 tenebrae=1
+item divinerpg:bulbatobe 0 herba=1 sensus=1
+item divinerpg:callOfTheWatcher 0 sensus=2 alienis=4 praecantatio=3 ignis=2
+item divinerpg:cannonTemplate 0 fabrico=7 sensus=1
+item divinerpg:captainsSparkler 0 ignis=9 lux=6 telum=5 praecantatio=4
+item divinerpg:cermileBacksword 0 sensus=4 desidia=9
+item divinerpg:cermileBow 0 sensus=5 desidia=12
+item divinerpg:cermileCannon 0 sensus=4 desidia=9 telum=6
+item divinerpg:cermileClaw 0 sensus=4 desidia=9
+item divinerpg:cermileDisk 0 sensus=4 desidia=9 telum=6
+item divinerpg:cermileHammer 0 sensus=4 desidia=9
+item divinerpg:cermileLump 0 sensus=2 desidia=6
+item divinerpg:cermileStaff 0 sensus=4 desidia=9 telum=6
+item divinerpg:chargedCollector 0 praecantatio=7 potentia=5
+item divinerpg:checker 0 terra=1 ordo=1
+item divinerpg:cheese 0 corpus=4 ignis=2
+item divinerpg:chickenDinner 0 messis=5 corpus=3
+item divinerpg:chocolateLog 0 messis=5 gelum=3
+item divinerpg:clawTemplate 0 fabrico=7 sensus=1
+item divinerpg:cleanPearls 0 lucrum=7 sensus=1
+item divinerpg:coalstone 0 terra=1 gelum=1
+item divinerpg:coalstoneFurnace 0 ignis=2 fabrico=1 gelum=1
+item divinerpg:coalstoneStairs 0 terra=1 gelum=1
+item divinerpg:collector 0 praecantatio=6 vacuos=4
+item divinerpg:corruptedAxe 0 vitium=7 tenebrae=5
+item divinerpg:corruptedBoots 0 vitium=11 tenebrae=7 tutamen=2
+item divinerpg:corruptedBullet 0 vitium=1 telum=1
+item divinerpg:corruptedCannon 0 vitium=6 tenebrae=4 telum=2
+item divinerpg:corruptedChestplate 0 vitium=22 tenebrae=14 tutamen=3
+item divinerpg:corruptedHelmet 0 vitium=14 tenebrae=10 tutamen=2
+item divinerpg:corruptedLeggings 0 vitium=18 tenebrae=12 tutamen=3
+item divinerpg:corruptedMaul 0 vitium=5 tenebrae=4
+item divinerpg:corruptedPickaxe 0 vitium=7 tenebrae=5
+item divinerpg:corruptedShards 0 vitium=4 tenebrae=2
+item divinerpg:corruptedShovel 0 vitium=7 tenebrae=5
+item divinerpg:corruptedStone 0 vitium=7 tenebrae=5
+item divinerpg:crabAnchor 0 aqua=3 bestia=2 telum=1
+item divinerpg:crabClaw 0 aqua=2 bestia=1
+item divinerpg:crabclawCannon 0 aqua=4 bestia=2 telum=2
+item divinerpg:crabclawMaul 0 aqua=4 bestia=2
+item divinerpg:crackleSpike 0 herba=1 sensus=1
+item divinerpg:crate 0 arbor=1 vacuos=1
+item divinerpg:creeperPumpkin 0 messis=1 perditio=1
+item divinerpg:cyanVane 0 pannus=1 sensus=1
+item divinerpg:cyclopsEye 0 sensus=1 bestia=2
+item divinerpg:cyclopsEyeShards 0 sensus=1 bestia=2
+item divinerpg:cyclopsPumpkin 0 messis=1 sensus=1
+item divinerpg:cyclopsianStaff 0 sensus=1 bestia=3 telum=2
+item divinerpg:cyclopsianSword 0 sensus=1 bestia=3
+item divinerpg:darkBridge 0 tenebrae=6 iter=4
+item divinerpg:darkDegradedBrick 0 tenebrae=1 praecantatio=1
+item divinerpg:darkDreamBricks 0 terra=1 sensus=1
+item divinerpg:darkstone 0 terra=1 tenebrae=1
+item divinerpg:darvenArrow 0 sensus=1 desidia=1 telum=1
+item divinerpg:darvenBacksword 0 sensus=4 desidia=9
+item divinerpg:darvenBow 0 sensus=5 desidia=12
+item divinerpg:darvenCannon 0 sensus=4 desidia=9 telum=6
+item divinerpg:darvenClaw 0 sensus=4 desidia=9
+item divinerpg:darvenDisk 0 sensus=4 desidia=9 telum=6
+item divinerpg:darvenHammer 0 sensus=4 desidia=9
+item divinerpg:darvenLump 0 sensus=2 desidia=6
+item divinerpg:darvenStaff 0 sensus=4 desidia=9 telum=6
+item divinerpg:deathBringer 0 mortuus=7 perditio=5
+item divinerpg:deathHoundSpawner 0 mortuus=2 machina=1 praecantatio=1
+item divinerpg:deathcryxSpawner 0 mortuus=2 machina=1 praecantatio=1
+item divinerpg:decorativeFrostedChest 0 vacuos=2 gelum=2
+item divinerpg:degradedBoots 0 sensus=6 desidia=14 tutamen=3
+item divinerpg:degradedBrick 0 perditio=1 praecantatio=1
+item divinerpg:degradedBrickDoor 0 perditio=1 motus=1 praecantatio=1
+item divinerpg:degradedChestplate 0 sensus=11 desidia=29 tutamen=5
+item divinerpg:degradedHelmet 0 sensus=7 desidia=19 tutamen=3
+item divinerpg:degradedHood 0 sensus=7 desidia=19 tutamen=3
+item divinerpg:degradedKey 0 instrumentum=5 perditio=3 praecantatio=2
+item divinerpg:degradedLeggings 0 sensus=9 desidia=24 tutamen=5
+item divinerpg:degradedMask 0 sensus=7 desidia=19 tutamen=3
+item divinerpg:degradedTemplate 0 fabrico=7 sensus=1
+item divinerpg:demonBrambles 0 herba=1 mortuus=1
+item divinerpg:demonFurnace 0 ignis=1 fabrico=1 infernus=1 praecantatio=1
+item divinerpg:demonFurnaceOn 0 ignis=1 fabrico=1 infernus=1 praecantatio=1
+item divinerpg:demonizedBoots 0 sensus=8 desidia=20 ira=13 tutamen=4
+item divinerpg:demonizedChestplate 0 sensus=16 desidia=40 ira=26 tutamen=7
+item divinerpg:demonizedHelmet 0 sensus=11 desidia=26 ira=18 tutamen=5
+item divinerpg:demonizedHood 0 sensus=11 desidia=26 ira=18 tutamen=5
+item divinerpg:demonizedLeggings 0 sensus=14 desidia=33 ira=22 tutamen=6
+item divinerpg:demonizedMask 0 sensus=11 desidia=26 ira=18 tutamen=5
+item divinerpg:demonizedTemplate 0 fabrico=11 sensus=2 ira=4
+item divinerpg:densosCrystal 0 praecantatio=14 spiritus=8 mortuus=5
+item divinerpg:densosStatue 0 terra=12 mortuus=7 praecantatio=5
+item divinerpg:dirtyPearls 0 lucrum=6 sensus=1
+item divinerpg:diskTemplate 0 fabrico=7 sensus=1
+item divinerpg:divineAccumulator 0 lux=6 potentia=4 praecantatio=2
+item divinerpg:divineAxe 0 lux=10 praecantatio=6
+item divinerpg:divineBoots 0 lux=14 praecantatio=10 tutamen=2
+item divinerpg:divineChestplate 0 lux=29 praecantatio=19 tutamen=4
+item divinerpg:divineHelmet 0 lux=19 praecantatio=13 tutamen=3
+item divinerpg:divineLeaves 0 herba=1
+item divinerpg:divineLeggings 0 lux=24 praecantatio=16 tutamen=4
+item divinerpg:divineLog 0 arbor=2 lux=2
+item divinerpg:divineMossStone 0 terra=1 herba=1
+item divinerpg:divinePickaxe 0 lux=10 praecantatio=6
+item divinerpg:divinePlanks 0 arbor=1
+item divinerpg:divineRock 0 terra=1 lux=1
+item divinerpg:divineShards 0 lux=5 praecantatio=3
+item divinerpg:divineShickaxe 0 lux=10 praecantatio=6
+item divinerpg:divineShovel 0 lux=10 praecantatio=6
+item divinerpg:divineSlab 0 arbor=1
+item divinerpg:divineStairs 0 arbor=1
+item divinerpg:divineStone 0 lux=10 praecantatio=6
+item divinerpg:divineSword 0 lux=7 praecantatio=5
+item divinerpg:donut 0 messis=4 fabrico=2
+item divinerpg:dramixAltar 0 praecantatio=2 tenebrae=1 ordo=1
+item divinerpg:dramixStatue 0 terra=12 praecantatio=8
+item divinerpg:dreamCake 0 messis=14 sensus=3
+item divinerpg:dreamCarrot 0 messis=14 sensus=3
+item divinerpg:dreamDirt 0 terra=1 sensus=1
+item divinerpg:dreamFlint 0 ignis=7 sensus=1
+item divinerpg:dreamGrass 0 herba=1 sensus=1
+item divinerpg:dreamLampOff 0 lux=3 sensus=1
+item divinerpg:dreamMelon 0 messis=14 sensus=3
+item divinerpg:dreamPie 0 messis=14 sensus=3
+item divinerpg:dreamSours 0 sano=14 sensus=3
+item divinerpg:dreamStone 0 terra=1 sensus=1
+item divinerpg:dreamSweets 0 sano=14 sensus=3
+item divinerpg:dreamglow 0 herba=1 sensus=1
+item divinerpg:dreamwoodLeaves 0 herba=1
+item divinerpg:dreamwoodLog 0 arbor=2 sensus=1
+item divinerpg:dualClaw 0 bestia=5 metallum=4
+item divinerpg:dungeonLamp 0 lux=2 praecantatio=2
+item divinerpg:dungeonPrisonerSpawner 0 humanus=2 machina=1 praecantatio=1
+item divinerpg:dungeonTokens 0 lucrum=5 praecantatio=3
+item divinerpg:duskBloom 0 herba=1 ordo=1
+item divinerpg:duskFlower 0 herba=1 ordo=1
+item divinerpg:dustBrambles 0 herba=1 aer=1
+item divinerpg:dustLily 0 herba=1 aer=1
+item divinerpg:edenArrow 0 lux=1 lucrum=1
+item divinerpg:edenAxe 0 lux=12 lucrum=3
+item divinerpg:edenBlade 0 lux=9 lucrum=2
+item divinerpg:edenBlitz 0 lux=10 lucrum=2 telum=4
+item divinerpg:edenBlock 0 aer=3 lucrum=1
+item divinerpg:edenBoots 0 lux=18 lucrum=4 tutamen=2
+item divinerpg:edenBow 0 lux=12 lucrum=3
+item divinerpg:edenBrush 0 herba=1 lux=1
+item divinerpg:edenChest 0 vacuos=2 lucrum=1 aer=1
+item divinerpg:edenChestplate 0 lux=36 lucrum=8 tutamen=5
+item divinerpg:edenChunk 0 lux=19 lucrum=4
+item divinerpg:edenDirt 0 terra=1 aer=1
+item divinerpg:edenDust 0 lux=2 lucrum=1
+item divinerpg:edenFragments 0 lux=5 lucrum=1
+item divinerpg:edenGem 0 lux=10 lucrum=2
+item divinerpg:edenGrass 0 herba=1 aer=1
+item divinerpg:edenHelmet 0 lux=24 lucrum=5 tutamen=3
+item divinerpg:edenLeaves 0 herba=1
+item divinerpg:edenLeggings 0 lux=30 lucrum=7 tutamen=4
+item divinerpg:edenLog 0 arbor=2 aer=2
+item divinerpg:edenOre 0 aer=2 lucrum=1 terra=1
+item divinerpg:edenPhaser 0 lux=10 lucrum=2 telum=4
+item divinerpg:edenPickaxe 0 lux=12 lucrum=3
+item divinerpg:edenPlanks 0 arbor=1
+item divinerpg:edenSapling 0 herba=1 arbor=1 lux=1
+item divinerpg:edenShovel 0 lux=12 lucrum=3
+item divinerpg:edenSlab 0 arbor=1
+item divinerpg:edenSlicer 0 lux=1 lucrum=1 telum=1
+item divinerpg:edenSoul 0 spiritus=5 lux=3
+item divinerpg:edenSparkles 0 lux=2 lucrum=1
+item divinerpg:edenStairs 0 arbor=1
+item divinerpg:edenTorch 0 aer=2
+item divinerpg:eggNog 0 messis=5 gelum=3
+item divinerpg:elevantium 0 motus=2 aer=1 praecantatio=1
+item divinerpg:eliteRealmiteBoots 0 metallum=9 ordo=6 tutamen=1
+item divinerpg:eliteRealmiteChestplate 0 metallum=18 ordo=12 tutamen=3
+item divinerpg:eliteRealmiteHelmet 0 metallum=12 ordo=8 tutamen=2
+item divinerpg:eliteRealmiteLeggings 0 metallum=15 ordo=10 tutamen=2
+item divinerpg:empoweredMeat 0 corpus=6 potentia=4
+item divinerpg:enderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:enderBow 0 alienis=10 iter=6
+item divinerpg:enderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:enderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:enderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:enderPumpkin 0 messis=1 alienis=1
+item divinerpg:enderScepter 0 alienis=6 iter=4 praecantatio=2
+item divinerpg:enderShards 0 alienis=5 iter=3
+item divinerpg:enderStone 0 alienis=10 iter=6
+item divinerpg:enderSword 0 alienis=7 iter=5
+item divinerpg:enderWatcherPumpkin 0 messis=1 alienis=1
+item divinerpg:enderice 0 gelum=5 alienis=4
+item divinerpg:enrichedMagicMeat 0 corpus=7 praecantatio=5
+item divinerpg:eternalArcherCrystal 0 praecantatio=14 spiritus=8 mortuus=5
+item divinerpg:eternalArcherStatue 0 terra=9 telum=6 praecantatio=5 mortuus=4
+item divinerpg:eucalyptus 0 arbor=2 praecantatio=2
+item divinerpg:eucalyptusPlanks 0 arbor=1
+item divinerpg:eucalyptusPlant 0 arbor=1 praecantatio=1
+item divinerpg:eucalyptusRootSeeds 0 herba=1 praecantatio=1
+item divinerpg:everArrow 0 sensus=1 telum=3
+item divinerpg:everbright 0 lux=23 sensus=4
+item divinerpg:everfright 0 tenebrae=31 sensus=5
+item divinerpg:everlight 0 lux=23 sensus=4
+item divinerpg:evernight 0 tenebrae=31 sensus=5
+item divinerpg:eversight 0 sensus=8 lux=21
+item divinerpg:eyePlant 0 herba=1 mortuus=1
+item divinerpg:fancyWool 0 pannus=1 sensus=1
+item divinerpg:fernite 0 herba=1 sensus=1
+item divinerpg:finishedBoots 0 sensus=7 desidia=18 tutamen=3
+item divinerpg:finishedChestplate 0 sensus=14 desidia=36 tutamen=6
+item divinerpg:finishedHelmet 0 sensus=9 desidia=24 tutamen=4
+item divinerpg:finishedHood 0 sensus=9 desidia=24 tutamen=4
+item divinerpg:finishedLeggings 0 sensus=11 desidia=30 tutamen=5
+item divinerpg:finishedMask 0 sensus=9 desidia=24 tutamen=4
+item divinerpg:finishedTemplate 0 fabrico=9 sensus=2
+item divinerpg:fireCrystal 0 lux=2 ignis=1 sensus=1
+item divinerpg:firefly 0 lux=9 bestia=6 telum=5 praecantatio=4
+item divinerpg:firelight 0 lux=2 ignis=1 sensus=1
+item divinerpg:firestock 0 herba=4 praecantatio=2
+item divinerpg:firestockPlant 0 herba=1 praecantatio=1
+item divinerpg:firestockSeeds 0 herba=1 praecantatio=1
+item divinerpg:firewoodLeaves 0 herba=1
+item divinerpg:firewoodLog 0 arbor=2 sensus=1
+item divinerpg:flamingFury 0 ignis=9 ira=6
+item divinerpg:fractiteCannon 0 gelum=7 vitreus=5
+item divinerpg:frossivence 0 gelum=5 sano=4
+item divinerpg:frostCannon 0 gelum=5 aqua=3 telum=2
+item divinerpg:frostPumpkin 0 messis=1 gelum=1
+item divinerpg:frostSword 0 gelum=5 aqua=3
+item divinerpg:frostclawCannon 0 gelum=7 bestia=5
+item divinerpg:frostedChest 0 vacuos=2 gelum=2
+item divinerpg:frostedGlass 0 vitreus=1 gelum=1
+item divinerpg:frostkingSword 0 gelum=7 ordo=5
+item divinerpg:frozenBoots 0 gelum=9 aqua=6 tutamen=1
+item divinerpg:frozenCharge 0 gelum=7 potentia=5
+item divinerpg:frozenChestplate 0 gelum=18 aqua=12 tutamen=3
+item divinerpg:frozenDirt 0 terra=1 gelum=1
+item divinerpg:frozenGrass 0 herba=1 gelum=1
+item divinerpg:frozenHelmet 0 gelum=12 aqua=8 tutamen=2
+item divinerpg:frozenLeggings 0 gelum=15 aqua=10 tutamen=2
+item divinerpg:frozenLog 0 arbor=2 gelum=2
+item divinerpg:frozenMaul 0 gelum=5 aqua=3
+item divinerpg:frozenPlanks 0 arbor=1
+item divinerpg:frozenSlab 0 arbor=1
+item divinerpg:frozenStairs 0 arbor=1
+item divinerpg:frozenStone 0 terra=1 gelum=1
+item divinerpg:fruitCake 0 messis=5 gelum=3
+item divinerpg:furyArrow 0 ignis=1 telum=1
+item divinerpg:furyFire 0 ignis=10 ira=6
+item divinerpg:furyMaul 0 ignis=7 ira=5
+item divinerpg:fyracryxEgg 0 bestia=5 ignis=3 praecantatio=2
+item divinerpg:general'sStaff 0 ordo=15 praecantatio=9 telum=6
+item divinerpg:ghastCannon 0 spiritus=8 ignis=5 telum=3
+item divinerpg:ghastPumpkin 0 messis=1 ignis=1
+item divinerpg:ghostbane 0 spiritus=15 praecantatio=9 telum=6
+item divinerpg:glacierSword 0 gelum=5 terra=4
+item divinerpg:glaconPumpkin 0 messis=1 gelum=1
+item divinerpg:glisteningBoots 0 sensus=7 desidia=16 lux=11 tutamen=3
+item divinerpg:glisteningChestplate 0 sensus=14 desidia=32 lux=22 tutamen=7
+item divinerpg:glisteningHelmet 0 sensus=9 desidia=22 lux=14 tutamen=4
+item divinerpg:glisteningHood 0 sensus=9 desidia=22 lux=14 tutamen=4
+item divinerpg:glisteningLeggings 0 sensus=11 desidia=27 lux=18 tutamen=6
+item divinerpg:glisteningMask 0 sensus=9 desidia=22 lux=14 tutamen=4
+item divinerpg:glisteningTemplate 0 fabrico=9 sensus=1 lux=4
+item divinerpg:goldenFury 0 lucrum=8 ignis=5 telum=3
+item divinerpg:golemEgg 0 metallum=5 sano=3 praecantatio=2
+item divinerpg:grayDiamondChunk 0 vitreus=2 lucrum=1
+item divinerpg:grayDivineSword 0 lux=7 praecantatio=5
+item divinerpg:grayEnderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:grayEnderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:grayEnderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:grayEnderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:grayRupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:grayRupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:grayRupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:grayRupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:greenChristmasLights 0 lux=2 sensus=1 gelum=1
+item divinerpg:greenDiamondChunk 0 vitreus=2 lucrum=1
+item divinerpg:greenDivineSword 0 lux=7 praecantatio=5
+item divinerpg:greenDulah 0 herba=1 sensus=1
+item divinerpg:greenEnderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:greenEnderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:greenEnderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:greenEnderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:greenEnderSword 0 alienis=7 iter=5
+item divinerpg:greenFence 0 machina=1 sensus=1
+item divinerpg:greenGemTop 0 vitreus=1 sensus=1
+item divinerpg:greenRupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:greenRupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:greenRupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:greenRupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:greenlightFurnace 0 ignis=1 fabrico=1 herba=1 praecantatio=1
+item divinerpg:greenlightFurnaceOn 0 ignis=1 fabrico=1 herba=1 praecantatio=1
+item divinerpg:grenade 0 ignis=1 praecantatio=1
+item divinerpg:grizzleEgg 0 bestia=2 victus=2
+item divinerpg:grizzleEgg 1 bestia=2 victus=2
+item divinerpg:haliteBlade 0 vitreus=19 mortuus=12 potentia=8
+item divinerpg:haliteBlitz 0 vitreus=26 mortuus=16 telum=10
+item divinerpg:haliteBoots 0 vitreus=39 mortuus=23 potentia=16 tutamen=4
+item divinerpg:haliteBow 0 vitreus=26 mortuus=16 potentia=10
+item divinerpg:haliteChestplate 0 vitreus=64 mortuus=47 potentia=31 tutamen=8
+item divinerpg:haliteHelmet 0 vitreus=52 mortuus=31 potentia=21 tutamen=5
+item divinerpg:haliteLeggings 0 vitreus=64 mortuus=39 potentia=26 tutamen=7
+item divinerpg:halitePhaser 0 vitreus=26 mortuus=16 telum=10
+item divinerpg:haliteSlicer 0 vitreus=4 mortuus=2 telum=1
+item divinerpg:hammerTemplate 0 fabrico=7 sensus=1
+item divinerpg:healingStone 0 sano=7 victus=5
+item divinerpg:heatTrap 0 ignis=2 telum=1 praecantatio=1
+item divinerpg:heatTrapOn 0 ignis=2 telum=1 praecantatio=1
+item divinerpg:heliosisLump 0 sensus=3 desidia=7 lux=4
+item divinerpg:heliosisWrathbow 0 sensus=6 desidia=13 lux=9
+item divinerpg:heliosisWrathcannon 0 sensus=6 desidia=13 telum=9
+item divinerpg:heliosisWrathclaw 0 sensus=4 desidia=10 lux=7
+item divinerpg:heliosisWrathdisk 0 sensus=6 desidia=13 telum=9
+item divinerpg:heliosisWrathhammer 0 sensus=4 desidia=10 lux=7
+item divinerpg:heliosisWrathstaff 0 sensus=6 desidia=13 telum=9
+item divinerpg:heliosisWrathsword 0 sensus=4 desidia=10 lux=7
+item divinerpg:hellspiderPumpkin 0 messis=1 ignis=1
+item divinerpg:hellstoneIngot 0 ignis=3 metallum=2 infernus=1
+item divinerpg:hitchak 0 messis=7 praecantatio=5
+item divinerpg:hitchakPlant 0 herba=1 praecantatio=1
+item divinerpg:hitchakSeeds 0 herba=1 praecantatio=1
+item divinerpg:hiveWalls 0 terra=1 sensus=1
+item divinerpg:honeychunk 0 messis=14 sensus=3
+item divinerpg:honeysuckle 0 messis=14 sensus=3
+item divinerpg:hordeHorn 0 alienis=9 sensus=1 aer=4
+item divinerpg:hotPumpkinPie 0 messis=4 fabrico=2
+item divinerpg:hotSpikeBlock 0 telum=6 ignis=4
+item divinerpg:hunterBow 0 bestia=6 arbor=4
+item divinerpg:hyreWoodVine 0 herba=1
+item divinerpg:hyrewoodLeaves 0 herba=1
+item divinerpg:hyrewoodLog 0 arbor=2 sensus=1
+item divinerpg:iceShards 0 gelum=2 vitreus=2
+item divinerpg:iceStone 0 gelum=5 vitreus=3
+item divinerpg:icicleBane 0 gelum=5 aer=3
+item divinerpg:icicleBow 0 gelum=6 aer=4
+item divinerpg:icineSword 0 gelum=5 vitreus=4
+item divinerpg:infernalFlame 0 ignis=6 infernus=4 praecantatio=2
+item divinerpg:infernoBoots 0 ignis=11 infernus=7 tutamen=2
+item divinerpg:infernoBow 0 ignis=7 infernus=5
+item divinerpg:infernoChestplate 0 ignis=22 infernus=14 tutamen=3
+item divinerpg:infernoHelmet 0 ignis=14 infernus=10 tutamen=2
+item divinerpg:infernoLeggings 0 ignis=18 infernus=12 tutamen=3
+item divinerpg:infernoSword 0 ignis=5 infernus=4
+item divinerpg:jackOManBoots 0 messis=11 tenebrae=7 tutamen=2
+item divinerpg:jackOManChestplate 0 messis=22 tenebrae=14 tutamen=3
+item divinerpg:jackOManHelmet 0 messis=14 tenebrae=10 tutamen=2
+item divinerpg:jackOManLeggings 0 messis=18 tenebrae=12 tutamen=3
+item divinerpg:jungleBoots 0 herba=9 venenum=6 tutamen=1
+item divinerpg:jungleChestplate 0 herba=18 venenum=12 tutamen=3
+item divinerpg:jungleHelmet 0 herba=12 venenum=8 tutamen=2
+item divinerpg:jungleKnife 0 herba=5 venenum=3
+item divinerpg:jungleLeggings 0 herba=15 venenum=10 tutamen=2
+item divinerpg:jungleRapier 0 herba=5 venenum=3
+item divinerpg:jungleShards 0 herba=3 venenum=2
+item divinerpg:jungleSpiderPumpkin 0 messis=1 venenum=1
+item divinerpg:jungleStone 0 herba=6 venenum=4
+item divinerpg:karosArrow 0 sensus=1 desidia=2 telum=1
+item divinerpg:karosLump 0 sensus=3 desidia=7 praecantatio=4
+item divinerpg:karosRockmaul 0 terra=16 sensus=3 praecantatio=7
+item divinerpg:karosWarbow 0 sensus=6 desidia=13 praecantatio=9
+item divinerpg:karosWarcannon 0 sensus=6 desidia=13 telum=9
+item divinerpg:karosWarclaw 0 sensus=4 desidia=10 praecantatio=7
+item divinerpg:karosWardisk 0 sensus=6 desidia=13 telum=9
+item divinerpg:karosWarhammer 0 sensus=4 desidia=10 praecantatio=7
+item divinerpg:karosWarstaff 0 sensus=6 desidia=13 telum=9
+item divinerpg:karosWarsword 0 sensus=4 desidia=10 praecantatio=7
+item divinerpg:karotCrystal 0 praecantatio=16 spiritus=10 tenebrae=7
+item divinerpg:karotStatue 0 terra=15 praecantatio=9 mortuus=6
+item divinerpg:kingOfScorchersStatue 0 terra=6 ignis=4 praecantatio=2
+item divinerpg:kormaBoots 0 praecantatio=22 auram=14 tutamen=3
+item divinerpg:kormaChestplate 0 praecantatio=43 auram=29 tutamen=5
+item divinerpg:kormaHelmet 0 praecantatio=29 auram=19 tutamen=3
+item divinerpg:kormaLeggings 0 praecantatio=36 auram=24 tutamen=5
+item divinerpg:krakenBoots 0 aqua=11 bestia=7 tutamen=2
+item divinerpg:krakenChestplate 0 aqua=22 bestia=14 tutamen=3
+item divinerpg:krakenHelmet 0 aqua=14 bestia=10 tutamen=2
+item divinerpg:krakenLeggings 0 aqua=18 bestia=12 tutamen=3
+item divinerpg:krakenScale 0 aqua=4 tutamen=2
+item divinerpg:krakenSkin 0 aqua=4 pannus=2
+item divinerpg:laVekor 0 potentia=15 praecantatio=9 telum=6
+item divinerpg:lamona 0 herba=1 praecantatio=1
+item divinerpg:lamonaPlant 0 herba=1 praecantatio=1
+item divinerpg:lamonaSeeds 0 herba=1 praecantatio=1
+item divinerpg:lamp1 0 lux=6 aqua=4 potentia=2
+item divinerpg:lamp1 1 lux=5 metallum=3 potentia=2
+item divinerpg:lamp1 2 lux=2 ignis=1 terra=1
+item divinerpg:lamp1 3 lux=2 ignis=1 praecantatio=1
+item divinerpg:lamp1 4 lux=8 vitreus=5 lucrum=3
+item divinerpg:lamp1 5 lux=10 praecantatio=6
+item divinerpg:lamp1 6 lux=2 ignis=1 terra=1
+item divinerpg:lamp1 7 aer=3 lucrum=1
+item divinerpg:lamp1 8 lux=2 alienis=1 iter=1
+item divinerpg:lamp1 9 lux=2 alienis=1 iter=1
+item divinerpg:lamp1 10 lux=5 metallum=3 lucrum=2
+item divinerpg:lamp2 0 lux=2 gelum=1 vitreus=1
+item divinerpg:lamp2 1 lux=5 herba=3 venenum=2
+item divinerpg:lamp2 2 lux=6 aqua=4 bestia=2
+item divinerpg:lamp2 3 lux=8 vitreus=5 lucrum=3
+item divinerpg:lamp2 4 lux=2 ignis=1 terra=1
+item divinerpg:lamp2 5 lux=10 praecantatio=6
+item divinerpg:lamp2 6 lux=2 ignis=1 terra=1
+item divinerpg:lamp2 7 lux=2 metallum=1 infernus=1
+item divinerpg:lamp2 8 lux=4 metallum=2 ordo=2
+item divinerpg:lamp2 9 lux=5 metallum=3
+item divinerpg:lamp2 10 lux=6 lucrum=4 vitreus=2
+item divinerpg:lamp2 11 lux=5 terra=3 victus=2
+item divinerpg:legendaryEnderEye 0 alienis=7 sensus=1 praecantatio=3
+item divinerpg:lightDegradedBrick 0 lux=1 praecantatio=1
+item divinerpg:lightDreamBricks 0 terra=1 sensus=1
+item divinerpg:liopleurodonAnchor 0 aqua=8 bestia=5 telum=3
+item divinerpg:liopleurodonSkull 0 aqua=8 mortuus=5 bestia=3
+item divinerpg:liopleurodonTeeth 0 aqua=4 telum=2 bestia=2
+item divinerpg:liviciaSword 0 praecantatio=14 victus=9
+item divinerpg:livingStatueSpawner 0 terra=2 machina=1 praecantatio=1
+item divinerpg:lunaBrick 0 terra=1 sensus=1
+item divinerpg:lunaStone 0 terra=1 sensus=1
+item divinerpg:lunicAcid 0 venenum=1 sensus=1
+item divinerpg:maelstrom 0 aqua=8 tempestas=5 telum=3
+item divinerpg:magicMeat 0 corpus=7 praecantatio=5
+item divinerpg:marsine 0 herba=4 praecantatio=2
+item divinerpg:marsinePlant 0 herba=1 praecantatio=1
+item divinerpg:marsineSeeds 0 herba=1 praecantatio=1
+item divinerpg:massivence 0 sano=9 metallum=6
+item divinerpg:meriksMissile 0 ignis=15 potentia=9 praecantatio=6
+item divinerpg:meteorMash 0 terra=11 ignis=8 potentia=6 praecantatio=5
+item divinerpg:milkStone 0 terra=1 ordo=1
+item divinerpg:miner'sAmulet 0 perfodio=6 metallum=4
+item divinerpg:mintwoodLeaves 0 herba=1
+item divinerpg:mintwoodLog 0 arbor=2 sensus=1
+item divinerpg:moltenFurnace 0 ignis=1 fabrico=1 terra=1 praecantatio=1
+item divinerpg:moltenFurnaceOn 0 ignis=1 fabrico=1 terra=1 praecantatio=1
+item divinerpg:moltenShards 0 ignis=4 terra=2
+item divinerpg:moltenStone 0 ignis=7 terra=5
+item divinerpg:moltenSword 0 ignis=5 terra=4
+item divinerpg:moonBud 0 herba=1 aqua=1
+item divinerpg:moonClock 0 machina=13 tenebrae=8 praecantatio=7 sensus=1
+item divinerpg:moonbulb 0 messis=8 lux=5 herba=3
+item divinerpg:moonbulbSeeds 0 herba=1 aqua=1
+item divinerpg:moonlightFern 0 herba=1 aqua=1
+item divinerpg:moonlightFurnace 0 ignis=1 fabrico=1 tenebrae=1 praecantatio=1
+item divinerpg:moonlightFurnaceOn 0 ignis=1 fabrico=1 tenebrae=1 praecantatio=1
+item divinerpg:mortumAxe 0 mortuus=26 tenebrae=18
+item divinerpg:mortumBlade 0 mortuus=20 tenebrae=13
+item divinerpg:mortumBlitz 0 mortuus=22 tenebrae=13 telum=9
+item divinerpg:mortumBlock 0 mortuus=2 tenebrae=2
+item divinerpg:mortumBoots 0 mortuus=40 tenebrae=26 tutamen=4
+item divinerpg:mortumBow 0 mortuus=26 tenebrae=18
+item divinerpg:mortumBrush 0 herba=1 mortuus=1
+item divinerpg:mortumChestplate 0 mortuus=64 tenebrae=53 tutamen=7
+item divinerpg:mortumChunk 0 mortuus=43 tenebrae=29
+item divinerpg:mortumDirt 0 terra=1 mortuus=1
+item divinerpg:mortumDust 0 mortuus=4 tenebrae=3
+item divinerpg:mortumFragments 0 mortuus=11 tenebrae=7
+item divinerpg:mortumGem 0 mortuus=22 tenebrae=14
+item divinerpg:mortumGrass 0 herba=1 mortuus=1
+item divinerpg:mortumHelmet 0 mortuus=53 tenebrae=35 tutamen=5
+item divinerpg:mortumLeaves 0 herba=1
+item divinerpg:mortumLeggings 0 mortuus=64 tenebrae=44 tutamen=6
+item divinerpg:mortumLog 0 arbor=2 mortuus=2
+item divinerpg:mortumOre 0 mortuus=2 tenebrae=1 terra=1
+item divinerpg:mortumPhaser 0 mortuus=22 tenebrae=13 telum=9
+item divinerpg:mortumPickaxe 0 mortuus=26 tenebrae=18
+item divinerpg:mortumPlanks 0 arbor=1
+item divinerpg:mortumSapling 0 herba=1 arbor=1 mortuus=1
+item divinerpg:mortumShovel 0 mortuus=26 tenebrae=18
+item divinerpg:mortumSlab 0 arbor=1
+item divinerpg:mortumSlicer 0 mortuus=3 tenebrae=2 telum=1
+item divinerpg:mortumSoul 0 spiritus=11 mortuus=7
+item divinerpg:mortumStairs 0 arbor=1
+item divinerpg:mysteriousClock 0 machina=4 tenebrae=3 praecantatio=2
+item divinerpg:netheriteBlock 0 metallum=2 infernus=2
+item divinerpg:netheriteBoots 0 metallum=9 infernus=6 tutamen=1
+item divinerpg:netheriteChestplate 0 metallum=18 infernus=12 tutamen=3
+item divinerpg:netheriteChunk 0 metallum=3 infernus=2
+item divinerpg:netheriteHelmet 0 metallum=12 infernus=8 tutamen=2
+item divinerpg:netheriteIngot 0 metallum=3 infernus=2
+item divinerpg:netheriteLeggings 0 metallum=15 infernus=10 tutamen=2
+item divinerpg:netheriteOre 0 metallum=2 infernus=1 terra=1
+item divinerpg:nightmareBed 0 sensus=2 tenebrae=5 pannus=3
+item divinerpg:oceanKnife 0 aqua=5 metallum=3
+item divinerpg:oceanfireFurnace 0 ignis=1 fabrico=1 aqua=1 praecantatio=1
+item divinerpg:oceanfireFurnaceOn 0 ignis=1 fabrico=1 aqua=1 praecantatio=1
+item divinerpg:orbOfLight 0 lux=7 praecantatio=5
+item divinerpg:overworldPetSpawner 0 bestia=2 victus=2
+item divinerpg:overworldPetSpawner 1 bestia=2 victus=2
+item divinerpg:overworldPetSpawner 2 bestia=2 victus=2
+item divinerpg:overworldPetSpawner 3 bestia=2 victus=2
+item divinerpg:overworldPetSpawner 4 bestia=2 victus=2
+item divinerpg:palavence 0 sano=7 metallum=5
+item divinerpg:parasectaAltar 0 praecantatio=2 bestia=1 ordo=1
+item divinerpg:paratikuEgg 0 bestia=6 praecantatio=4
+item divinerpg:pardimalArrow 0 sensus=1 desidia=2 telum=1
+item divinerpg:pardimalBacksword 0 sensus=4 desidia=11
+item divinerpg:pardimalBow 0 sensus=6 desidia=14
+item divinerpg:pardimalCannon 0 sensus=5 desidia=11 telum=7
+item divinerpg:pardimalClaw 0 sensus=4 desidia=11
+item divinerpg:pardimalDisk 0 sensus=5 desidia=11 telum=7
+item divinerpg:pardimalHammer 0 sensus=4 desidia=11
+item divinerpg:pardimalLump 0 sensus=3 desidia=7
+item divinerpg:pardimalStaff 0 sensus=5 desidia=11 telum=7
+item divinerpg:peppermints 0 messis=5 gelum=3
+item divinerpg:pinfly 0 messis=7 praecantatio=5
+item divinerpg:pinflyPlant 0 herba=1 praecantatio=1
+item divinerpg:pinflySeeds 0 herba=1 praecantatio=1
+item divinerpg:pinkGlowbone 0 messis=10 lux=6 terra=4
+item divinerpg:pinkGlowboneSeeds 0 herba=1 terra=1
+item divinerpg:plankDesign 0 arbor=2
+item divinerpg:poisonSaber 0 venenum=5 metallum=4
+item divinerpg:polishedPearls 0 lucrum=9 sensus=2
+item divinerpg:presentBox 0 vacuos=2 lucrum=1 gelum=1
+item divinerpg:pureAquaticPellets 0 aqua=4 ordo=2
+item divinerpg:purpleBlaze 0 ignis=4 praecantatio=2
+item divinerpg:purpleChristmasLights 0 lux=2 sensus=1 gelum=1
+item divinerpg:purpleDulah 0 herba=1 sensus=1
+item divinerpg:purpleGemTop 0 vitreus=1 sensus=1
+item divinerpg:purpleGlowbone 0 messis=10 lux=6 terra=4
+item divinerpg:purpleGlowboneSeeds 0 herba=1 terra=1
+item divinerpg:purpleVane 0 pannus=1 sensus=1
+item divinerpg:quadroticLump 0 sensus=2 desidia=5 praecantatio=4
+item divinerpg:quadroticWarbow 0 sensus=5 desidia=11 praecantatio=7
+item divinerpg:quadroticWarcannon 0 sensus=5 desidia=11 telum=7
+item divinerpg:quadroticWarclaw 0 sensus=4 desidia=8 praecantatio=5
+item divinerpg:quadroticWardisk 0 sensus=5 desidia=11 telum=7
+item divinerpg:quadroticWarhammer 0 sensus=4 desidia=8 praecantatio=5
+item divinerpg:quadroticWarstaff 0 sensus=5 desidia=11 telum=7
+item divinerpg:quadroticWarsword 0 sensus=4 desidia=8 praecantatio=5
+item divinerpg:rainbowWool 0 pannus=1 sensus=1
+item divinerpg:rawEmpoweredMeat 0 corpus=6 potentia=4
+item divinerpg:razorbackSpawner 0 bestia=2 machina=1 praecantatio=1
+item divinerpg:realmiteAxe 0 metallum=5 ordo=3
+item divinerpg:realmiteBlock 0 metallum=14 ordo=10
+item divinerpg:realmiteBoots 0 metallum=7 ordo=5 tutamen=1
+item divinerpg:realmiteChestplate 0 metallum=14 ordo=10 tutamen=2
+item divinerpg:realmiteHelmet 0 metallum=10 ordo=6 tutamen=1
+item divinerpg:realmiteHoe 0 metallum=5 ordo=3
+item divinerpg:realmiteIngot 0 metallum=2 ordo=2
+item divinerpg:realmiteLeggings 0 metallum=12 ordo=8 tutamen=2
+item divinerpg:realmiteOre 0 metallum=1 ordo=1 terra=1
+item divinerpg:realmitePickaxe 0 metallum=5 ordo=3
+item divinerpg:realmiteShovel 0 metallum=5 ordo=3
+item divinerpg:realmiteSword 0 metallum=4 ordo=2
+item divinerpg:redChristmasLights 0 lux=2 sensus=1 gelum=1
+item divinerpg:redDiamondChunk 0 vitreus=2 lucrum=1
+item divinerpg:redDivineSword 0 lux=7 praecantatio=5
+item divinerpg:redDreamBricks 0 terra=1 sensus=1
+item divinerpg:redEnderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:redEnderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:redEnderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:redEnderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:redEnderSword 0 alienis=7 iter=5
+item divinerpg:redFence 0 machina=1 sensus=1
+item divinerpg:redRupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:redRupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:redRupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:redRupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:redVane 0 pannus=1 sensus=1
+item divinerpg:reyvorCrystal 0 praecantatio=14 spiritus=8 mortuus=5
+item divinerpg:reyvorStatue 0 terra=12 mortuus=7 praecantatio=5
+item divinerpg:roamerSpawner 0 bestia=2 machina=1 praecantatio=1
+item divinerpg:rockChunks 0 terra=7 sensus=1
+item divinerpg:rupeeAxe 0 lucrum=7 vitreus=5
+item divinerpg:rupeeBlock 0 lucrum=22 vitreus=14
+item divinerpg:rupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:rupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:rupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:rupeeHoe 0 lucrum=7 vitreus=5
+item divinerpg:rupeeIngot 0 lucrum=4 vitreus=2
+item divinerpg:rupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:rupeeOre 0 lucrum=2 vitreus=2 terra=1
+item divinerpg:rupeePickaxe 0 lucrum=7 vitreus=5
+item divinerpg:rupeeRapier 0 lucrum=5 vitreus=4
+item divinerpg:rupeeShickaxe 0 lucrum=7 vitreus=5
+item divinerpg:rupeeShovel 0 lucrum=7 vitreus=5
+item divinerpg:sandslash 0 terra=5 perditio=3
+item divinerpg:santaBoots 0 gelum=7 lucrum=5 pannus=3 tutamen=1
+item divinerpg:santaCap 0 gelum=10 lucrum=6 pannus=4 tutamen=2
+item divinerpg:santaPants 0 gelum=12 lucrum=8 pannus=5 tutamen=2
+item divinerpg:santaTunic 0 gelum=15 lucrum=9 pannus=6 tutamen=3
+item divinerpg:scorchingSword 0 ignis=5 infernus=4
+item divinerpg:scythe 0 mortuus=8 messis=5 telum=3
+item divinerpg:seimerEgg 0 bestia=6 praecantatio=4
+item divinerpg:serenadeOfDeath 0 mortuus=12 sensus=2
+item divinerpg:serenadeOfHealth 0 sano=10 sensus=2
+item divinerpg:serenadeOfIce 0 gelum=10 sensus=2
+item divinerpg:serenadeOfInfusion 0 praecantatio=12 sensus=2
+item divinerpg:serenadeStriker 0 sensus=2 potentia=5 telum=3
+item divinerpg:shadowBar 0 tenebrae=5 metallum=3
+item divinerpg:shadowBoots 0 tenebrae=14 metallum=10 tutamen=2
+item divinerpg:shadowBow 0 tenebrae=10 metallum=6
+item divinerpg:shadowChestplate 0 tenebrae=29 metallum=19 tutamen=4
+item divinerpg:shadowCoins 0 tenebrae=4 lucrum=2
+item divinerpg:shadowHelmet 0 tenebrae=19 metallum=13 tutamen=3
+item divinerpg:shadowLeggings 0 tenebrae=24 metallum=16 tutamen=4
+item divinerpg:shadowSaber 0 tenebrae=9 metallum=5 praecantatio=4
+item divinerpg:shadowStone 0 tenebrae=10 metallum=6
+item divinerpg:sharkAnchor 0 aqua=5 bestia=3 telum=2
+item divinerpg:sharkFin 0 aqua=2 bestia=2 motus=1
+item divinerpg:sharkSword 0 aqua=5 bestia=3
+item divinerpg:shimmer 0 herba=1 sensus=1
+item divinerpg:shineGrass 0 herba=1 sensus=1
+item divinerpg:shinyPearls 0 lucrum=11 sensus=2
+item divinerpg:shuriken 0 metallum=1
+item divinerpg:skelemanBoots 0 mortuus=9 exanimis=6 tutamen=1
+item divinerpg:skelemanChestplate 0 mortuus=18 exanimis=12 tutamen=3
+item divinerpg:skelemanHelmet 0 mortuus=12 exanimis=8 tutamen=2
+item divinerpg:skelemanLeggings 0 mortuus=15 exanimis=10 tutamen=2
+item divinerpg:skeletonPumpkin 0 messis=1 mortuus=1
+item divinerpg:skeletonTorch 0 lux=1 mortuus=1
+item divinerpg:skyFlower 0 herba=14 aer=10
+item divinerpg:skyPlantSeeds 0 herba=1 aer=1
+item divinerpg:skythernAxe 0 aer=22 volatus=14
+item divinerpg:skythernBlade 0 aer=16 volatus=11
+item divinerpg:skythernBlitz 0 aer=18 volatus=11 telum=7
+item divinerpg:skythernBlock 0 aer=2 tempestas=2
+item divinerpg:skythernBoots 0 aer=32 volatus=22 tutamen=3
+item divinerpg:skythernBow 0 aer=22 volatus=14
+item divinerpg:skythernBrush 0 herba=1 aer=1
+item divinerpg:skythernChestplate 0 aer=64 volatus=43 tutamen=7
+item divinerpg:skythernChunk 0 aer=36 volatus=24
+item divinerpg:skythernDirt 0 terra=1 aer=1
+item divinerpg:skythernDust 0 aer=4 volatus=2
+item divinerpg:skythernFragments 0 aer=9 volatus=6
+item divinerpg:skythernGem 0 aer=18 volatus=12
+item divinerpg:skythernGrass 0 herba=1 aer=1
+item divinerpg:skythernHelmet 0 aer=43 volatus=29 tutamen=4
+item divinerpg:skythernLeaves 0 herba=1
+item divinerpg:skythernLeggings 0 aer=54 volatus=36 tutamen=6
+item divinerpg:skythernLog 0 arbor=2 aer=2
+item divinerpg:skythernOre 0 aer=2 tempestas=1 terra=1
+item divinerpg:skythernPhaser 0 aer=18 volatus=11 telum=7
+item divinerpg:skythernPickaxe 0 aer=22 volatus=14
+item divinerpg:skythernPlanks 0 arbor=1
+item divinerpg:skythernSapling 0 herba=1 arbor=1 aer=1
+item divinerpg:skythernShovel 0 aer=22 volatus=14
+item divinerpg:skythernSlab 0 arbor=1
+item divinerpg:skythernSlicer 0 aer=2 volatus=2 telum=1
+item divinerpg:skythernSoul 0 spiritus=9 aer=6
+item divinerpg:skythernStairs 0 arbor=1
+item divinerpg:slimeLight 0 lux=5 limus=3
+item divinerpg:slimeSword 0 limus=4 aqua=2
+item divinerpg:sludgeKey 0 instrumentum=5 limus=3 praecantatio=2
+item divinerpg:smoothGlass 0 vitreus=1 sensus=1
+item divinerpg:snowBricks 0 gelum=1 terra=1
+item divinerpg:snowCones 0 messis=5 gelum=3
+item divinerpg:snowGlobe 0 gelum=2 iter=2
+item divinerpg:snowflake 0 gelum=3 aer=2
+item divinerpg:snowflakeShuriken 0 gelum=1
+item divinerpg:snowslash 0 gelum=5 aer=3
+item divinerpg:snowstormBow 0 gelum=6 aer=4
+item divinerpg:soulFiendCrystal 0 praecantatio=14 spiritus=8 mortuus=5
+item divinerpg:soulFiendStatue 0 terra=9 spiritus=6 praecantatio=5 mortuus=4
+item divinerpg:soulKey 0 instrumentum=5 spiritus=3 praecantatio=2
+item divinerpg:soulSludge 0 spiritus=1 limus=1 praecantatio=1
+item divinerpg:soulSludgeDoor 0 spiritus=1 limus=1 motus=1 praecantatio=1
+item divinerpg:soulStone 0 spiritus=1 praecantatio=1
+item divinerpg:soulStoneDoor 0 spiritus=1 motus=1 praecantatio=1
+item divinerpg:soundOfCarols 0 sensus=2 gelum=5
+item divinerpg:soundOfMusic 0 sensus=2 gelum=5
+item divinerpg:spiderPumpkin 0 messis=1 bestia=1
+item divinerpg:spikeBlock 0 telum=6 metallum=4
+item divinerpg:staffOfEnrichment 0 praecantatio=7 victus=5
+item divinerpg:staffOfStarlight 0 lux=12 praecantatio=7 telum=5
+item divinerpg:staffTemplate 0 fabrico=7 sensus=1
+item divinerpg:stainedGlass 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass2 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass3 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass4 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass5 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass6 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass7 0 vitreus=1 praecantatio=1
+item divinerpg:stainedGlass8 0 vitreus=1 praecantatio=1
+item divinerpg:starBridge 0 iter=2 lux=1 praecantatio=1
+item divinerpg:starBridgeOn 0 iter=2 lux=1 praecantatio=1
+item divinerpg:starlight 0 lux=15 praecantatio=9 telum=6
+item divinerpg:steel 0 metallum=2 sensus=1
+item divinerpg:steel 1 metallum=2 sensus=1
+item divinerpg:steel 2 metallum=2 sensus=1
+item divinerpg:steel 3 metallum=2 sensus=1
+item divinerpg:steel 4 metallum=2 sensus=1
+item divinerpg:steel 5 metallum=2 sensus=1
+item divinerpg:steel 6 metallum=2 sensus=1
+item divinerpg:steel 7 metallum=2 sensus=1
+item divinerpg:steel 8 metallum=2 sensus=1
+item divinerpg:steel 9 metallum=2 sensus=1
+item divinerpg:stormSword 0 tempestas=9 aer=5 praecantatio=4
+item divinerpg:strongArcanaPotion 0 praecantatio=6 potentia=4
+item divinerpg:sunBlossom 0 herba=1 lux=1
+item divinerpg:sunbloom 0 herba=1 lux=1
+item divinerpg:teakerArrow 0 sensus=1 desidia=1 telum=1
+item divinerpg:teakerBacksword 0 sensus=3 desidia=7
+item divinerpg:teakerBow 0 sensus=4 desidia=10
+item divinerpg:teakerCannon 0 sensus=3 desidia=7 telum=5
+item divinerpg:teakerClaw 0 sensus=3 desidia=7
+item divinerpg:teakerDisk 0 sensus=3 desidia=7 telum=5
+item divinerpg:teakerHammer 0 sensus=3 desidia=7
+item divinerpg:teakerLump 0 sensus=2 desidia=5
+item divinerpg:teakerStaff 0 sensus=3 desidia=7 telum=5
+item divinerpg:teleportationCrystal 0 iter=4 alienis=2 vitreus=2
+item divinerpg:terranBoots 0 terra=9 victus=6 tutamen=1
+item divinerpg:terranChestplate 0 terra=18 victus=12 tutamen=3
+item divinerpg:terranDagger 0 terra=5 victus=3
+item divinerpg:terranHelmet 0 terra=12 victus=8 tutamen=2
+item divinerpg:terranKnife 0 terra=5 victus=3
+item divinerpg:terranLeggings 0 terra=15 victus=10 tutamen=2
+item divinerpg:terranMaul 0 terra=5 victus=3
+item divinerpg:terranShards 0 terra=3 victus=2
+item divinerpg:terranStone 0 terra=6 victus=4
+item divinerpg:tomato 0 messis=4 herba=2
+item divinerpg:tomatoSeeds 0 herba=1 messis=1
+item divinerpg:tormentedBoots 0 sensus=10 desidia=23 tenebrae=16 tutamen=4
+item divinerpg:tormentedChestplate 0 sensus=16 desidia=47 tenebrae=31 tutamen=8
+item divinerpg:tormentedHelmet 0 sensus=13 desidia=31 tenebrae=21 tutamen=5
+item divinerpg:tormentedHood 0 sensus=13 desidia=31 tenebrae=21 tutamen=5
+item divinerpg:tormentedLeggings 0 sensus=16 desidia=39 tenebrae=26 tutamen=7
+item divinerpg:tormentedMask 0 sensus=13 desidia=31 tenebrae=21 tutamen=5
+item divinerpg:tormentedTemplate 0 fabrico=13 sensus=2 tenebrae=5
+item divinerpg:twilightBow 0 mortuus=26 tenebrae=16 praecantatio=10
+item divinerpg:twilightClock 0 machina=9 tenebrae=6
+item divinerpg:twilightDemonCrystal 0 praecantatio=16 spiritus=10 tenebrae=7
+item divinerpg:twilightDemonStatue 0 terra=15 tenebrae=9 praecantatio=6
+item divinerpg:twilightStone 0 terra=1 ordo=1
+item divinerpg:vamacheronCrystal 0 praecantatio=14 spiritus=8 mortuus=5
+item divinerpg:vamacheronStatue 0 terra=12 mortuus=7 praecantatio=5
+item divinerpg:veilo 0 herba=4 praecantatio=2
+item divinerpg:veiloPlant 0 herba=1 praecantatio=1
+item divinerpg:veiloSeeds 0 herba=1 praecantatio=1
+item divinerpg:vemosBoots 0 praecantatio=22 sano=14 tutamen=3
+item divinerpg:vemosChestplate 0 praecantatio=43 sano=29 tutamen=5
+item divinerpg:vemosHelmet 0 praecantatio=29 sano=19 tutamen=3
+item divinerpg:vemosLeggings 0 praecantatio=36 sano=24 tutamen=5
+item divinerpg:vileStorm 0 venenum=6 aer=4 telum=2
+item divinerpg:watcherStatue 0 terra=5 sensus=1 praecantatio=2 ignis=2
+item divinerpg:watchingEye 0 sensus=1 alienis=2 ignis=2
+item divinerpg:weakArcanaPotion 0 praecantatio=4 potentia=2
+item divinerpg:weedWoodVine 0 herba=1
+item divinerpg:whaleFin 0 aqua=2 bestia=2 motus=1
+item divinerpg:whiteMushroom 0 messis=4 herba=2
+item divinerpg:whiteMushroomSeeds 0 herba=1 messis=1
+item divinerpg:whitefireFurnace 0 ignis=1 fabrico=1 lux=1 praecantatio=1
+item divinerpg:whitefireFurnaceOn 0 ignis=1 fabrico=1 lux=1 praecantatio=1
+item divinerpg:wildwoodArrow 0 herba=1 aqua=1 telum=1
+item divinerpg:wildwoodAxe 0 herba=14 aqua=10
+item divinerpg:wildwoodBlade 0 herba=11 aqua=7
+item divinerpg:wildwoodBlitz 0 herba=12 aqua=7 telum=5
+item divinerpg:wildwoodBlock 0 herba=2 aqua=2
+item divinerpg:wildwoodBoots 0 herba=22 aqua=14 tutamen=3
+item divinerpg:wildwoodBow 0 herba=14 aqua=10
+item divinerpg:wildwoodChestplate 0 herba=43 aqua=29 tutamen=5
+item divinerpg:wildwoodChunk 0 herba=24 aqua=16
+item divinerpg:wildwoodDirt 0 terra=1 herba=1
+item divinerpg:wildwoodDust 0 herba=2 aqua=2
+item divinerpg:wildwoodFragments 0 herba=6 aqua=4
+item divinerpg:wildwoodGem 0 herba=12 aqua=8
+item divinerpg:wildwoodGrass 0 herba=1 terra=1
+item divinerpg:wildwoodHelmet 0 herba=29 aqua=19 tutamen=3
+item divinerpg:wildwoodLeaves 0 herba=1
+item divinerpg:wildwoodLeggings 0 herba=36 aqua=24 tutamen=5
+item divinerpg:wildwoodLog 0 arbor=2 herba=2
+item divinerpg:wildwoodOre 0 herba=2 aqua=1 terra=1
+item divinerpg:wildwoodPhaser 0 herba=12 aqua=7 telum=5
+item divinerpg:wildwoodPickaxe 0 herba=14 aqua=10
+item divinerpg:wildwoodPlanks 0 arbor=1
+item divinerpg:wildwoodSapling 0 herba=2 arbor=1
+item divinerpg:wildwoodShovel 0 herba=14 aqua=10
+item divinerpg:wildwoodSlab 0 arbor=1
+item divinerpg:wildwoodSlicer 0 herba=1 aqua=1 telum=1
+item divinerpg:wildwoodSoul 0 spiritus=6 herba=4
+item divinerpg:wildwoodStairs 0 arbor=1
+item divinerpg:wildwoodTallgrass 0 herba=1 aqua=1
+item divinerpg:wildwoodVine 0 herba=1
+item divinerpg:winterberry 0 messis=5 gelum=3
+item divinerpg:witherReaperBoots 0 mortuus=12 perditio=7 infernus=5 tutamen=2
+item divinerpg:witherReaperChestplate 0 mortuus=24 perditio=14 infernus=10 tutamen=4
+item divinerpg:witherReaperHelmet 0 mortuus=16 perditio=10 infernus=6 tutamen=3
+item divinerpg:witherReaperLeggings 0 mortuus=20 perditio=12 infernus=8 tutamen=4
+item divinerpg:wizardsBook 0 cognitio=12 praecantatio=7 telum=5
+item divinerpg:workshopBookcase 0 cognitio=2 arbor=1 gelum=1
+item divinerpg:workshopCarpet 0 pannus=1 gelum=1
+item divinerpg:workshopLamp 0 lux=3 gelum=1
+item divinerpg:yellowChristmasLights 0 lux=2 sensus=1 gelum=1
+item divinerpg:yellowDiamondChunk 0 vitreus=2 lucrum=1
+item divinerpg:yellowDivineSword 0 lux=7 praecantatio=5
+item divinerpg:yellowDulah 0 herba=1 sensus=1
+item divinerpg:yellowEnderBoots 0 alienis=14 iter=10 tutamen=2
+item divinerpg:yellowEnderChestplate 0 alienis=29 iter=19 tutamen=4
+item divinerpg:yellowEnderHelmet 0 alienis=19 iter=13 tutamen=3
+item divinerpg:yellowEnderLeggings 0 alienis=24 iter=16 tutamen=4
+item divinerpg:yellowEnderSword 0 alienis=7 iter=5
+item divinerpg:yellowRupeeBoots 0 lucrum=11 vitreus=7 tutamen=2
+item divinerpg:yellowRupeeChestplate 0 lucrum=22 vitreus=14 tutamen=3
+item divinerpg:yellowRupeeHelmet 0 lucrum=14 vitreus=10 tutamen=2
+item divinerpg:yellowRupeeLeggings 0 lucrum=18 vitreus=12 tutamen=3
+item divinerpg:yellowVane 0 pannus=1 sensus=1
+item divinerpg:zombiePumpkin 0 messis=1 corpus=1
+item divinerpgextended:anglerHat 0 aqua=12 pannus=8 tutamen=2
+item divinerpgextended:anglerPants 0 aqua=15 pannus=10 tutamen=2
+item divinerpgextended:anglerVest 0 aqua=18 pannus=12 tutamen=3
+item divinerpgextended:apalachiaRail 0 iter=4 machina=2 terra=2
+item divinerpgextended:apalachiaRails 0 iter=4 machina=2 terra=2
+item divinerpgextended:arcanaRails 0 iter=3 machina=2 motus=2 praecantatio=1
+item divinerpgextended:arcaneBrewer 0 praecantatio=2 aqua=1 fabrico=1
+item divinerpgextended:arcanePick 0 praecantatio=14 metallum=10
+item divinerpgextended:arcanePickCharged 0 praecantatio=15 metallum=9 potentia=6
+item divinerpgextended:arcanePotion 0 praecantatio=6 cognitio=4
+item divinerpgextended:arcanePotion 1 praecantatio=6 potentia=4
+item divinerpgextended:arcanePotion 2 praecantatio=6 ordo=4
+item divinerpgextended:arcanePotion 3 praecantatio=6 tutamen=4
+item divinerpgextended:arcanePotion 4 praecantatio=5 tutamen=3 terra=2
+item divinerpgextended:arcanePotion 5 praecantatio=5 tutamen=3 motus=2
+item divinerpgextended:arcanePotion 6 praecantatio=5 victus=3 tutamen=2
+item divinerpgextended:arcanePotion 7 praecantatio=5 herba=3 telum=2
+item divinerpgextended:arcanePotion 8 praecantatio=5 ignis=3 victus=2
+item divinerpgextended:arcanePotion 9 praecantatio=5 telum=3 potentia=2
+item divinerpgextended:arcanePotion 10 praecantatio=5 ordo=3 telum=2
+item divinerpgextended:arcanePotion 11 praecantatio=6 fames=4
+item divinerpgextended:arcanePotion 12 praecantatio=5 iter=3 alienis=2
+item divinerpgextended:arcanePotion 13 praecantatio=5 telum=3 humanus=2
+item divinerpgextended:arcanePotion 14 praecantatio=5 vinculum=3 ordo=2
+item divinerpgextended:arcanePotion 15 praecantatio=5 aqua=3 lucrum=2
+item divinerpgextended:ayeracoPrism 0 alienis=12 vitreus=7 lux=5
+item divinerpgextended:ayeracoScale 0 alienis=14 tutamen=10
+item divinerpgextended:baitBag 0 vacuos=4 bestia=2
+item divinerpgextended:bestiary 0 cognitio=3 bestia=2
+item divinerpgextended:bloodBait 0 victus=2 bestia=2
+item divinerpgextended:burrow 0 terra=1 aqua=1
+item divinerpgextended:cadillionCall 0 praecantatio=7 bestia=5 lux=3
+item divinerpgextended:cadillionCall 1 praecantatio=9 bestia=5 herba=4
+item divinerpgextended:cadillionCall 2 praecantatio=11 bestia=7 terra=5
+item divinerpgextended:cadillionCall 3 praecantatio=14 bestia=8 aer=5
+item divinerpgextended:cloud 0 aer=1 tempestas=1
+item divinerpgextended:cloudStaff 0 aer=15 tempestas=9 telum=6
+item divinerpgextended:crate 0 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 1 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 2 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 3 vacuos=1 aqua=1 gelum=1
+item divinerpgextended:crate 4 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 5 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 6 vacuos=1 aqua=1 lucrum=1
+item divinerpgextended:crate 7 vacuos=1 aqua=1 ignis=1
+item divinerpgextended:crate 8 vacuos=3 aqua=2 praecantatio=1
+item divinerpgextended:crate 9 vacuos=2 aqua=2 lux=1
+item divinerpgextended:crate 10 vacuos=3 aqua=2 herba=1
+item divinerpgextended:crate 11 vacuos=4 aqua=2 terra=2
+item divinerpgextended:crate 12 vacuos=5 aqua=3 aer=2
+item divinerpgextended:crate 13 vacuos=6 aqua=4 mortuus=2
+item divinerpgextended:crate 14 vacuos=6 aqua=4 sensus=1
+item divinerpgextended:crate 15 vacuos=5 aqua=3 aer=2
+item divinerpgextended:crate 32 vacuos=2 aqua=1 lucrum=1
+item divinerpgextended:crate 33 vacuos=2 aqua=2 lucrum=1
+item divinerpgextended:crate 34 vacuos=3 aqua=2 lucrum=1
+item divinerpgextended:cyclopsBait 0 sensus=1 bestia=2
+item divinerpgextended:deepShell 0 aqua=10 tutamen=6
+item divinerpgextended:dreamItem 0 volatus=9 sensus=2
+item divinerpgextended:dreamItem 1 volatus=11 tenebrae=7 sensus=1
+item divinerpgextended:dreamItem 2 lux=26 tenebrae=16 sensus=3
+item divinerpgextended:dreamItem 3 sensus=1 perditio=3
+item divinerpgextended:dreamMelon 0 messis=1 sensus=1
+item divinerpgextended:dreamMelonSeeds 0 herba=1 sensus=1
+item divinerpgextended:dreamWaterBucket 0 metallum=6 aqua=4 sensus=1
+item divinerpgextended:fish 0 aqua=3 corpus=2
+item divinerpgextended:fish 1 aqua=3 corpus=2
+item divinerpgextended:fish 2 aqua=3 corpus=2
+item divinerpgextended:fish 3 aqua=3 corpus=2
+item divinerpgextended:fish 4 aqua=4 corpus=2 lucrum=2
+item divinerpgextended:fish 5 aqua=2 corpus=2 gelum=1
+item divinerpgextended:fish 6 aqua=2 corpus=2 gelum=1
+item divinerpgextended:fish 7 aqua=2 corpus=2 vitreus=1
+item divinerpgextended:fish 8 aqua=3 corpus=2
+item divinerpgextended:fish 9 aqua=2 corpus=2 lucrum=1
+item divinerpgextended:fish 10 aqua=3 corpus=2
+item divinerpgextended:fish 11 aqua=2 corpus=2 mortuus=1
+item divinerpgextended:fish 12 aqua=2 corpus=2 tenebrae=1
+item divinerpgextended:fish 13 aqua=2 corpus=2 ignis=1
+item divinerpgextended:fish 14 aqua=2 corpus=2 ignis=1
+item divinerpgextended:fish 15 aqua=2 corpus=2 ignis=1
+item divinerpgextended:fish 16 aqua=4 corpus=2 praecantatio=2
+item divinerpgextended:fish 17 aqua=3 corpus=2 lux=2 praecantatio=1
+item divinerpgextended:fish 18 aqua=3 corpus=2 lux=1
+item divinerpgextended:fish 19 aqua=4 corpus=2 herba=2
+item divinerpgextended:fish 20 aqua=5 corpus=3 terra=2
+item divinerpgextended:fish 21 aqua=6 corpus=4 aer=3
+item divinerpgextended:fish 22 aqua=8 corpus=5 mortuus=3
+item divinerpgextended:fish 23 aqua=8 corpus=5 sensus=1
+item divinerpgextended:fish 24 aqua=3 corpus=2 lux=1
+item divinerpgextended:fish 25 aqua=4 corpus=2 tempestas=2
+item divinerpgextended:fish 26 aqua=3 corpus=3 vitreus=2 terra=2
+item divinerpgextended:fish 27 aqua=6 corpus=4 aer=3
+item divinerpgextended:fish 28 aqua=5 corpus=3 limus=3 aer=2
+item divinerpgextended:fish 29 aqua=8 corpus=5 mortuus=3
+item divinerpgextended:fish 30 aqua=4 corpus=2 lucrum=2
+item divinerpgextended:fish 31 aqua=2 corpus=2 tenebrae=1
+item divinerpgextended:fishGuide 0 cognitio=2 aqua=2
+item divinerpgextended:frostIce 0 gelum=1 praecantatio=1
+item divinerpgextended:frozenHeart 0 gelum=10 victus=6
+item divinerpgextended:furnaceModule 0 machina=5 ignis=3 praecantatio=2
+item divinerpgextended:furnaceModule 1 machina=5 motus=3 praecantatio=2
+item divinerpgextended:gateStone_apalachia 0 iter=7 terra=5
+item divinerpgextended:gateStone_eden 0 iter=4 lux=2 terra=2
+item divinerpgextended:gateStone_skythern 0 iter=7 aer=5 terra=3
+item divinerpgextended:gateStone_wildwood 0 iter=5 herba=3 terra=2
+item divinerpgextended:gondola 0 iter=7 aqua=5 mortuus=3
+item divinerpgextended:guardianHeart 0 victus=10 lux=6 praecantatio=4
+item divinerpgextended:guardianHeart 1 victus=12 herba=7 praecantatio=5
+item divinerpgextended:guardianHeart 2 victus=15 terra=9 praecantatio=6
+item divinerpgextended:guardianHeart 3 victus=18 aer=11 praecantatio=7
+item divinerpgextended:haliteAxe 0 vitreus=22 mortuus=13 potentia=9
+item divinerpgextended:haliteMaterial 0 vitreus=11 mortuus=7 potentia=4
+item divinerpgextended:haliteMaterial 1 vitreus=22 mortuus=13 potentia=9
+item divinerpgextended:haliteMaterial 2 vitreus=11 instrumentum=7 mortuus=4
+item divinerpgextended:haliteMultitool 0 vitreus=22 mortuus=13 potentia=9
+item divinerpgextended:halitePickaxe 0 vitreus=22 mortuus=13 potentia=9
+item divinerpgextended:haliteShovel 0 vitreus=22 mortuus=13 potentia=9
+item divinerpgextended:hearth 0 ignis=2 terra=1 gelum=1
+item divinerpgextended:icePick 0 gelum=6 metallum=4
+item divinerpgextended:jungleGem 0 herba=7 vitreus=5 lucrum=3
+item divinerpgextended:jungleOre 0 herba=6 vitreus=4 terra=2
+item divinerpgextended:jungleTotem 0 herba=11 bestia=7 praecantatio=5
+item divinerpgextended:lairMap 0 cognitio=2 iter=2
+item divinerpgextended:lairMap 1 cognitio=2 iter=2
+item divinerpgextended:lairMap 2 cognitio=2 iter=2
+item divinerpgextended:lairMap 3 cognitio=2 iter=2
+item divinerpgextended:lairMap 4 cognitio=2 iter=2
+item divinerpgextended:lairMap 5 cognitio=2 iter=2
+item divinerpgextended:lairMap 6 cognitio=2 iter=2
+item divinerpgextended:lairMap 7 cognitio=2 iter=2
+item divinerpgextended:lairMap 8 cognitio=2 iter=2
+item divinerpgextended:lairMap 9 cognitio=2 iter=2
+item divinerpgextended:lairMap 10 cognitio=2 iter=2
+item divinerpgextended:lairMap 11 cognitio=2 iter=2
+item divinerpgextended:lairMap 12 cognitio=2 iter=2
+item divinerpgextended:lairMap 13 cognitio=2 iter=2
+item divinerpgextended:lairMap 14 cognitio=2 iter=2
+item divinerpgextended:letheBucket 0 metallum=6 aqua=4 perditio=3 mortuus=2
+item divinerpgextended:lureTorch 0 lux=1 aqua=1
+item divinerpgextended:mageStaff 0 praecantatio=10 herba=6 telum=4
+item divinerpgextended:mageStaff 1 praecantatio=12 terra=7 telum=5
+item divinerpgextended:mageStaff 2 praecantatio=15 aer=9 telum=6
+item divinerpgextended:mageStaff 3 praecantatio=18 mortuus=11 telum=7
+item divinerpgextended:memoryCrystal 0 cognitio=5 vitreus=3 praecantatio=2
+item divinerpgextended:mortumTrophy 0 victus=22 tenebrae=13 praecantatio=9
+item divinerpgextended:mortumTrophy 1 sensus=6 telum=13 mortuus=9
+item divinerpgextended:mortumTrophy 2 tenebrae=26 lux=18
+item divinerpgextended:mortumTrophy 3 spiritus=22 vinculum=13 mortuus=9
+item divinerpgextended:mortumTrophy 4 bestia=26 mortuus=18
+item divinerpgextended:mortumTrophy 5 vitreus=22 sensus=3 mortuus=9
+item divinerpgextended:nightmareDrill 0 machina=22 sensus=3 perfodio=9
+item divinerpgextended:petCarrier 0 bestia=3 vacuos=2
+item divinerpgextended:petWhistle 0 bestia=2 sensus=1
+item divinerpgextended:rimeIngot 0 gelum=5 metallum=3
+item divinerpgextended:rimeOre 0 gelum=2 metallum=1 terra=1
+item divinerpgextended:rimePick 0 gelum=8 metallum=5 ordo=3
+item divinerpgextended:rod_apalachia 0 aqua=9 instrumentum=5 terra=4
+item divinerpgextended:rod_arcana 0 aqua=7 instrumentum=5 praecantatio=3
+item divinerpgextended:rod_arlemite 0 aqua=4 instrumentum=2 metallum=2
+item divinerpgextended:rod_eden 0 aqua=6 instrumentum=4 lux=2
+item divinerpgextended:rod_golden 0 aqua=6 instrumentum=4 lucrum=2
+item divinerpgextended:rod_hunger 0 aqua=13 instrumentum=8 fames=7 sensus=1
+item divinerpgextended:rod_jack 0 aqua=4 instrumentum=3 messis=2
+item divinerpgextended:rod_mortum 0 aqua=14 instrumentum=8 mortuus=5
+item divinerpgextended:rod_realmite 0 aqua=3 instrumentum=2 metallum=1
+item divinerpgextended:rod_rupee 0 aqua=4 instrumentum=3 lucrum=2
+item divinerpgextended:rod_skythern 0 aqua=11 instrumentum=7 aer=5
+item divinerpgextended:rod_wildwood 0 aqua=7 instrumentum=5 herba=3
+item divinerpgextended:sanctumSeal 0 ordo=5 praecantatio=3 lux=2
+item divinerpgextended:sanctumSeal 1 ordo=6 praecantatio=4 herba=2
+item divinerpgextended:sanctumSeal 2 ordo=7 praecantatio=5 terra=3
+item divinerpgextended:sanctumSeal 3 ordo=9 praecantatio=5 aer=4
+item divinerpgextended:scorcherBrand 0 ignis=8 infernus=5 ira=3
+item divinerpgextended:sharkNest 0 bestia=1 terra=1
+item divinerpgextended:skyBoostRail 0 iter=3 machina=2 motus=2 praecantatio=1
+item divinerpgextended:skyCart 0 machina=4 iter=2 terra=2
+item divinerpgextended:skyRail 0 iter=4 machina=2 terra=2
+item divinerpgextended:sofa 0 pannus=6 arbor=4
+item divinerpgextended:soulHarvest 0 spiritus=18 mortuus=11 messis=7
+item divinerpgextended:spiritSpark 0 spiritus=26 mortuus=16 praecantatio=10
+item divinerpgextended:spiritSpark 1 spiritus=22 mortuus=13 praecantatio=9
+item divinerpgextended:spiritSpark 2 spiritus=22 mortuus=13 praecantatio=9
+item divinerpgextended:spiritSpark 3 spiritus=22 mortuus=13 praecantatio=9
+item divinerpgextended:spiritSpark 4 spiritus=22 mortuus=13 praecantatio=9
+item divinerpgextended:spiritSpark 5 spiritus=26 mortuus=16 praecantatio=10
+item divinerpgextended:spiritSpark 6 spiritus=18 praecantatio=12
+item divinerpgextended:spiritSpark 7 spiritus=18 praecantatio=12
+item divinerpgextended:spiritSpark 8 spiritus=8 terra=5 praecantatio=3
+item divinerpgextended:spiritSpark 9 spiritus=15 terra=9 praecantatio=6
+item divinerpgextended:spiritSpark 10 spiritus=8 ignis=5 praecantatio=3
+item divinerpgextended:spiritSpark 11 spiritus=12 alienis=7 praecantatio=5
+item divinerpgextended:stormBow 0 tempestas=18 aer=12
+item divinerpgextended:sunLure 0 lux=5 aqua=3
+item divinerpgextended:throneShard 0 gelum=8 ordo=5 vitreus=3
+item divinerpgextended:timeGear 0 machina=5 lux=3
+item divinerpgextended:timeGear 1 machina=6 herba=4
+item divinerpgextended:timeGear 2 machina=7 terra=5
+item divinerpgextended:timeGear 3 machina=9 aer=6
+item divinerpgextended:tomahawk 0 telum=10 arbor=6 herba=4
+item divinerpgextended:trainingDummy 0 humanus=2 arbor=2 pannus=1
+item divinerpgextended:trinket 0 mortuus=6 telum=4
+item divinerpgextended:trinket 1 mortuus=6 corpus=4
+item divinerpgextended:trinket 2 perditio=6 tutamen=4
+item divinerpgextended:trinket 3 mortuus=15 perditio=9 infernus=6
+item divinerpgextended:trinket 4 messis=7 tenebrae=5
+item divinerpgextended:trinket 5 aqua=6 tutamen=4
+item divinerpgextended:trinket 6 gelum=6 tutamen=4
+item divinerpgextended:trinket 7 gelum=8 tutamen=5 terra=3
+item divinerpgextended:trinket 8 gelum=8 mortuus=5 praecantatio=3
+item divinerpgextended:trinket 9 terra=10 praecantatio=6
+item divinerpgextended:trinket 10 sensus=3 alienis=6 ignis=4
+item divinerpgextended:trinket 11 ignis=10 praecantatio=6
+item divinerpgextended:trinket 12 praecantatio=18 potentia=12
+item divinerpgextended:trinket 13 venenum=15 telum=9 praecantatio=6
+item divinerpgextended:trinket 14 aqua=6 instrumentum=4
+item divinerpgextended:trinket 15 telum=10 ordo=6
+item divinerpgextended:trinket 16 ordo=12 lucrum=7 praecantatio=5
+item divinerpgextended:trinket 17 metallum=6 motus=4
+item divinerpgextended:trinket 18 pannus=4 ignis=2 gelum=2
+item divinerpgextended:trinket 19 aqua=10 tutamen=6
+item divinerpgextended:trinket 20 victus=10 sano=6
+item divinerpgextended:trinket 21 gelum=10 ordo=6
+item divinerpgextended:trinket 22 lux=12 praecantatio=8
+item divinerpgextended:trinket 23 tutamen=7 terra=5
+item divinerpgextended:trinket 24 gelum=12 victus=8
+item divinerpgextended:trinket 25 aqua=10 tutamen=6
+item divinerpgextended:trinket 26 volatus=14 alienis=10
+item divinerpgextended:trinket 27 volatus=10 pannus=6 praecantatio=4
+item divinerpgextended:trinket 28 volatus=18 sensus=3
+item divinerpgextended:trinket 29 volatus=22 tenebrae=13 sensus=2
+item divinerpgextended:trinket 30 volatus=21 tenebrae=13 alienis=10 sensus=2
+item divinerpgextended:trinket 31 telum=10 vacuos=6
+item divinerpgextended:trinket 32 vacuos=6 pannus=4
+item divinerpgextended:trinket 33 telum=7 motus=5
+item divinerpgextended:trinket 34 bestia=4 telum=2 terra=2
+item divinerpgextended:trinket 35 bestia=5 telum=3 ignis=2
+item divinerpgextended:trinket 36 bestia=8 telum=5 alienis=3
+item divinerpgextended:trinket 37 bestia=5 telum=3 gelum=2
+item divinerpgextended:trinket 38 bestia=8 telum=5 lux=3
+item divinerpgextended:trinket 39 bestia=10 telum=6 herba=4
+item divinerpgextended:trinket 40 bestia=12 telum=7 terra=5
+item divinerpgextended:trinket 41 bestia=15 telum=9 aer=6
+item divinerpgextended:trinket 42 bestia=18 telum=11 mortuus=7
+item divinerpgextended:trinket 43 bestia=10 telum=6 praecantatio=4
+item divinerpgextended:trinket 44 bestia=18 telum=11 sensus=2
+item divinerpgextended:trinket 45 praecantatio=14 tutamen=10
+item divinerpgextended:trinket 46 cognitio=12 vitreus=7 praecantatio=5
+item divinerpgextended:trinket 47 lux=12 auram=8
+item divinerpgextended:trinket 48 aqua=10 motus=6
+item divinerpgextended:tsunami 0 aqua=12 tempestas=8
+item divinerpgextended:twilightMaterial 0 lux=6 volatus=4
+item divinerpgextended:twilightMaterial 1 lux=6 bestia=4
+item divinerpgextended:twilightMaterial 2 herba=6 lux=4
+item divinerpgextended:twilightMaterial 3 herba=7 bestia=5
+item divinerpgextended:twilightMaterial 4 tenebrae=6 bestia=4 herba=2
+item divinerpgextended:twilightMaterial 5 herba=7 victus=5
+item divinerpgextended:twilightMaterial 6 vitreus=7 victus=5 terra=3
+item divinerpgextended:twilightMaterial 7 tenebrae=7 bestia=5 terra=3
+item divinerpgextended:twilightMaterial 8 ordo=9 praecantatio=6
+item divinerpgextended:twilightMaterial 9 aer=11 auram=7
+item divinerpgextended:twilightMaterial 10 aer=11 pannus=7
+item divinerpgextended:twilightMaterial 11 aer=11 tempestas=7
+item divinerpgextended:twilightMaterial 12 tenebrae=13 bestia=9
+item divinerpgextended:twilightMaterial 13 mortuus=11 victus=7 infernus=4
+item divinerpgextended:twilightMaterial 14 spiritus=11 pannus=7 mortuus=4
+item divinerpgextended:vetheaPlanks_dreamwood 0 arbor=1
+item divinerpgextended:vetheaPlanks_firewood 0 arbor=1
+item divinerpgextended:vetheaPlanks_hyrewood 0 arbor=1
+item divinerpgextended:vetheaPlanks_mintwood 0 arbor=1
+item divinerpgextended:wandererAnvil 0 fabrico=10 metallum=6 iter=4
+item divinerpgextended:wandererBoots 0 iter=18 praecantatio=11 tutamen=3
+item divinerpgextended:wandererChestplate 0 iter=36 praecantatio=22 tutamen=5
+item divinerpgextended:wandererClock 0 machina=5 iter=3
+item divinerpgextended:wandererHelmet 0 iter=24 praecantatio=14 tutamen=3
+item divinerpgextended:wandererLeggings 0 iter=30 praecantatio=18 tutamen=5
+item divinerpgextended:wanderingSoul 0 spiritus=7 iter=5 mortuus=3
+item divinerpgextended:watcherEye 0 sensus=3 alienis=6 ignis=4
+item divinerpgextended:worldKey 0 lucrum=1 lux=2 instrumentum=2
+item divinerpgextended:worldKey 1 lucrum=5 herba=3 instrumentum=2
+item divinerpgextended:worldKey 2 lucrum=6 terra=4 instrumentum=2
+item divinerpgextended:worldKey 3 lucrum=7 aer=5 instrumentum=3
+item divinerpgextended:worldKey 4 lucrum=9 mortuus=5 instrumentum=4
+item divinerpgextended:worldLamp_apalachia 0 lux=2 terra=2
+item divinerpgextended:worldLamp_mortum 0 lux=2 mortuus=2
+item divinerpgextended:worldLamp_skythern 0 lux=2 aer=2
+item divinerpgextended:worldLamp_wildwood 0 lux=2 herba=2
+item divinerpgextended:worldSpirit 0 spiritus=26 auram=16 mortuus=10
+item divinerpgextended:worldSpirit 1 spiritus=26 auram=16 praecantatio=10
+item divinerpgextended:worldSpirit 2 spiritus=26 auram=16 terra=10
+item divinerpgextended:worldSpirit 3 spiritus=26 auram=16 ignis=10
+item divinerpgextended:worldSpirit 4 spiritus=26 auram=16 alienis=10
+item divinerpgextended:worldSpirit 5 spiritus=21 auram=13 praecantatio=10 ordo=8
+item divinerpgextended:worldStick 0 arbor=1
+item divinerpgextended:worldStick 1 arbor=1
+item divinerpgextended:worldStick 2 arbor=1
+item divinerpgextended:worldStick 3 arbor=1
+item divinerpgextended:worldStick 4 arbor=1
+item divinerpgextended:worldStick 5 arbor=1
+item divinerpgextended:worldStick 6 arbor=1
+item divinerpgextended:worldStick 7 arbor=1
+item divinerpgextended:worldTorch_apalachia 0 lux=1 terra=1
+item divinerpgextended:worldTorch_eden 0 aer=2
+item divinerpgextended:worldTorch_iceika 0 lux=1 gelum=1
+item divinerpgextended:worldTorch_mortum 0 lux=1 mortuus=1
+item divinerpgextended:worldTorch_nether 0 lux=1 ignis=1
+item divinerpgextended:worldTorch_skythern 0 lux=1 aer=1
+item divinerpgextended:worldTorch_vethea 0 lux=1 sensus=1
+item divinerpgextended:worldTorch_wildwood 0 lux=1 herba=1
+item divinerpgextended:worm 0 bestia=2 terra=1
+item divinerpgextended:wormShovel 0 terra=5 bestia=3
+mob DRPGAcidHag sensus=11 humanus=7 venenum=5
+mob DRPGAlicanto gelum=3 volatus=2 aqua=1
+mob DRPGAncientEntity arbor=14 terra=8 praecantatio=6
+mob DRPGAngryBunny lux=4 bestia=3 lucrum=2
+mob DRPGApalachiaCadillion terra=7 bestia=5 lux=3
+mob DRPGApalachiaGolem terra=12 motus=8 ordo=5
+mob DRPGApalachiaTomo terra=7 bestia=5 ordo=3
+mob DRPGAridWarrior humanus=3 telum=2
+mob DRPGAyeracoBlue alienis=21 volatus=13 tenebrae=8
+mob DRPGAyeracoGreen alienis=21 volatus=13 tenebrae=8
+mob DRPGAyeracoPurple alienis=21 volatus=13 tenebrae=8
+mob DRPGAyeracoRed alienis=21 volatus=13 tenebrae=8
+mob DRPGAyeracoYellow alienis=21 volatus=13 tenebrae=8
+mob DRPGBaslisk mortuus=19 bestia=11 tenebrae=8
+mob DRPGBehemoth herba=10 bestia=6 aqua=4
+mob DRPGBiphron sensus=11 volatus=7 bestia=5
+mob DRPGBohemite sensus=11 bestia=7 terra=5
+mob DRPGBunny lux=4 bestia=3 lucrum=2
+mob DRPGCaptainMerik humanus=3 praecantatio=2 bestia=1
+mob DRPGCaveCrawler bestia=5
+mob DRPGCaveclops humanus=3 sensus=2
+mob DRPGCrab aqua=3 bestia=2
+mob DRPGCryptKeeper sensus=19 exanimis=11 humanus=8
+mob DRPGCyclops humanus=3 sensus=2
+mob DRPGCymesoid sensus=11 volatus=7 aqua=5
+mob DRPGDatticon humanus=3 praecantatio=2 bestia=1
+mob DRPGDeathHound praecantatio=6 mortuus=4 bestia=2
+mob DRPGDeathcryx praecantatio=10 mortuus=6 bestia=4
+mob DRPGDemonOfDarkness mortuus=19 tenebrae=11 ira=8
+mob DRPGDensos mortuus=39 bestia=23 tenebrae=15
+mob DRPGDesertCrawler bestia=5
+mob DRPGDissiment sensus=11 spiritus=7 perditio=5
+mob DRPGDramix praecantatio=26 ira=16 auram=11
+mob DRPGDreamwrecker sensus=11 tenebrae=7 perditio=5
+mob DRPGDungeonConstructor praecantatio=6 machina=4 motus=2
+mob DRPGDungeonDemon praecantatio=6 tenebrae=4 ira=2
+mob DRPGDungeonPrisoner praecantatio=6 humanus=4 vinculum=2
+mob DRPGDuo sensus=11 bestia=7 telum=5
+mob DRPGEdenCadillion lux=4 bestia=3 lucrum=2
+mob DRPGEdenTomo lux=4 bestia=3 lucrum=2
+mob DRPGEhu bestia=5
+mob DRPGEnchantedArcher terra=7 humanus=5 telum=3
+mob DRPGEnchantedWarrior terra=7 humanus=5 telum=3
+mob DRPGEnderSpider alienis=4 bestia=3 venenum=2
+mob DRPGEnderTriplets alienis=4 bestia=3 tenebrae=2
+mob DRPGEnderWatcher alienis=4 sensus=3 tenebrae=2
+mob DRPGEnt sensus=11 herba=7 arbor=5
+mob DRPGEnthralledDramcryx herba=3 arbor=2
+mob DRPGEpiphite herba=6 bestia=4 aqua=2
+mob DRPGEternalArcher mortuus=39 humanus=23 telum=15
+mob DRPGFractite gelum=3 vitreus=2 aqua=1
+mob DRPGFrost gelum=3 humanus=2
+mob DRPGFrostArcher gelum=3 humanus=2 telum=1
+mob DRPGFrosty gelum=5 humanus=3 aqua=2
+mob DRPGFyracryx praecantatio=6 ignis=4 bestia=2
+mob DRPGGalroid sensus=11 terra=7 tutamen=5
+mob DRPGGlacide gelum=3 bestia=2 aqua=1
+mob DRPGGlacon gelum=3 motus=2
+mob DRPGGolemOfRejuv praecantatio=1 terra=1
+mob DRPGGorgosion sensus=11 bestia=7 ira=5
+mob DRPGGreenfeet lux=7 herba=5 bestia=3
+mob DRPGGrizzle bestia=5
+mob DRPGHastreus gelum=3 volatus=2 aqua=1
+mob DRPGHelio sensus=11 lux=7 bestia=5
+mob DRPGHellPig ignis=3 bestia=2 infernus=1
+mob DRPGHellSpider ignis=3 bestia=2 venenum=1
+mob DRPGHiveQueen sensus=39 bestia=23 venenum=15
+mob DRPGHiveSoldier sensus=11 bestia=7 venenum=5
+mob DRPGHoverstinger sensus=11 volatus=7 venenum=5
+mob DRPGHusk bestia=5
+mob DRPGJackOMan humanus=4 sensus=2
+mob DRPGJungleBat volatus=3 bestia=2
+mob DRPGJungleDramcryx bestia=3 herba=2
+mob DRPGJungleSpider bestia=3 venenum=2
+mob DRPGKaros sensus=46 potentia=27 perditio=18
+mob DRPGKarot mortuus=46 bestia=27 tenebrae=18
+mob DRPGKazrotic sensus=11 bestia=7 ira=5
+mob DRPGKingCrab aqua=3 bestia=2
+mob DRPGKingOfScorchers ignis=17 bestia=11 infernus=7
+mob DRPGKobblin humanus=3 terra=2
+mob DRPGLHeiva sensus=11 humanus=7 telum=5
+mob DRPGLadyLuna sensus=46 lux=27 tenebrae=18
+mob DRPGLeorna humanus=3 praecantatio=2 bestia=1
+mob DRPGLiopleurodon aqua=5 bestia=3
+mob DRPGLivestockMerchant humanus=4 lucrum=2
+mob DRPGLivingStatue praecantatio=6 terra=4 motus=2
+mob DRPGLordVatticus humanus=3 praecantatio=2 bestia=1
+mob DRPGLorga sensus=11 aqua=7 bestia=5
+mob DRPGLorgaFlight sensus=11 volatus=7 aqua=5
+mob DRPGMadivel lux=7 bestia=5 lucrum=3
+mob DRPGMage herba=6 humanus=4 praecantatio=2
+mob DRPGMandragora sensus=11 herba=7 venenum=5
+mob DRPGMegalith aer=15 terra=9 motus=6
+mob DRPGMoonWolf herba=10 bestia=6 aqua=4
+mob DRPGMortumCadillion mortuus=11 bestia=7 lux=5
+mob DRPGMysteriousMan1 humanus=4 sensus=2
+mob DRPGMysteriousMan2 humanus=4 sensus=2
+mob DRPGMysteriousMan3 humanus=4 sensus=2
+mob DRPGMystic aer=9 humanus=5 praecantatio=4
+mob DRPGParasecta praecantatio=26 bestia=16 venenum=11
+mob DRPGParatiku praecantatio=6 bestia=4 auram=2
+mob DRPGPumpkinSpider bestia=3 venenum=2
+mob DRPGQuadro sensus=46 ordo=27 telum=18
+mob DRPGRaglok sensus=46 tempestas=27 potentia=18
+mob DRPGRainbour bestia=5
+mob DRPGRazorback praecantatio=6 bestia=4 auram=2
+mob DRPGReyvor mortuus=39 bestia=23 tenebrae=15
+mob DRPGRoamer praecantatio=6 bestia=4 auram=2
+mob DRPGRollum gelum=5 terra=3 motus=2
+mob DRPGRotatick bestia=5
+mob DRPGSaguaroWorm herba=3 bestia=2
+mob DRPGSamek aer=15 bestia=9 volatus=6
+mob DRPGScorcher ignis=3 bestia=2 infernus=1
+mob DRPGSeimer praecantatio=10 bestia=6 auram=4
+mob DRPGShadahier sensus=11 tenebrae=7 bestia=5
+mob DRPGShark aqua=3 bestia=2
+mob DRPGSkythernArcher aer=9 humanus=5 telum=4
+mob DRPGSkythernCori aer=9 sensus=5 volatus=4
+mob DRPGSkythernFiend aer=9 spiritus=5 tenebrae=4
+mob DRPGSkythernGolem aer=15 terra=9 motus=6
+mob DRPGSmelter bestia=5
+mob DRPGSnapper aqua=5 bestia=3
+mob DRPGSorcerer mortuus=19 humanus=11 praecantatio=8
+mob DRPGSoulFiend mortuus=39 spiritus=23 exanimis=15
+mob DRPGSoulSpider mortuus=11 bestia=7 venenum=5
+mob DRPGSoulStealer mortuus=11 spiritus=7 exanimis=5
+mob DRPGSpellbinder terra=7 humanus=5 praecantatio=3
+mob DRPGStoneGolem terra=3 motus=2
+mob DRPGSunArcher lux=4 humanus=3 telum=2
+mob DRPGTempleGuardian humanus=3 sensus=2 bestia=1
+mob DRPGTheEye sensus=3 volatus=2
+mob DRPGTheGrue tenebrae=3 bestia=2
+mob DRPGTheHunger humanus=3 sensus=2 bestia=1
+mob DRPGTheWatcher ignis=17 sensus=11 alienis=7
+mob DRPGTocaxin sensus=11 perditio=7 bestia=5
+mob DRPGTwilightArcher mortuus=11 humanus=7 telum=5
+mob DRPGTwilightDemon mortuus=46 tenebrae=27 ira=18
+mob DRPGTwins sensus=11 bestia=7 cognitio=5
+mob DRPGUndeadMiner exanimis=3 perfodio=2
+mob DRPGVamacheron mortuus=39 bestia=23 tenebrae=15
+mob DRPGVerek herba=6 bestia=4 aqua=2
+mob DRPGVermenous sensus=11 bestia=7 perditio=5
+mob DRPGVhraak sensus=11 bestia=7 volatus=5
+mob DRPGWarGeneral humanus=3 praecantatio=2 telum=1
+mob DRPGWeakCori lux=4 sensus=3 volatus=2
+mob DRPGWhale aqua=3 bestia=2
+mob DRPGWildfire ignis=3 humanus=2 infernus=1
+mob DRPGWildwoodCadillion herba=6 bestia=4 lux=2
+mob DRPGWildwoodGolem herba=10 terra=6 motus=4
+mob DRPGWildwoodTomo herba=6 bestia=4 aqua=2
+mob DRPGWorkshopMerchant humanus=3 gelum=2 lucrum=1
+mob DRPGWorkshopTinkerer humanus=3 gelum=2 fabrico=1
+mob DRPGWraith praecantatio=6 spiritus=4 exanimis=2
+mob DRPGWreck sensus=46 perditio=27 cognitio=18
+mob DRPGZelus humanus=3 praecantatio=2 bestia=1
+mob DRPGZone sensus=11 vacuos=7 motus=5
+mob DRPGZoragon sensus=11 volatus=7 bestia=5
+mob divinerpgextended.AncientDramcryx bestia=32 herba=21
+mob divinerpgextended.AncientGolem herba=26 terra=16 motus=11
+mob divinerpgextended.ArcaneWraith praecantatio=6 spiritus=4 exanimis=2
+mob divinerpgextended.BlizzardSnowman gelum=3 motus=2 aqua=1
+mob divinerpgextended.BlizzardSpruce gelum=9 arbor=5 aqua=4
+mob divinerpgextended.Carcinus aqua=11 bestia=7
+mob divinerpgextended.Charon humanus=3 mortuus=2 iter=1
+mob divinerpgextended.FrostColossus gelum=14 humanus=8 aqua=6
+mob divinerpgextended.GreatCadillion lux=21 bestia=13 lucrum=8
+mob divinerpgextended.LairCrab aqua=3 bestia=2
+mob divinerpgextended.LairKingCrab aqua=3 bestia=2
+mob divinerpgextended.LichKing gelum=14 exanimis=8 praecantatio=6
+mob divinerpgextended.LioBoss aqua=17 bestia=11
+mob divinerpgextended.Mourner mortuus=33 bestia=20 tenebrae=13
+mob divinerpgextended.NoonCori lux=15 sensus=9 volatus=6
+mob divinerpgextended.OldVerek herba=18 bestia=11 aqua=7
+mob divinerpgextended.SkyGrabber aer=32 volatus=22
+mob divinerpgextended.Sleepwalker sensus=33 exanimis=20 tenebrae=13
+mob divinerpgextended.SnowGlacon gelum=13 motus=8
+mob divinerpgextended.Stonebreaker terra=22 bestia=14 ordo=9
+mob divinerpgextended.SummonAyeraco volatus=1 alienis=1
+mob divinerpgextended.SummonCrab aqua=1 bestia=1
+mob divinerpgextended.SummonEye sensus=1 volatus=1
+mob divinerpgextended.SummonFrost gelum=1 humanus=1
+mob divinerpgextended.SummonScorcher ignis=1 bestia=1
+mob divinerpgextended.SummonShark aqua=1 bestia=1
+mob divinerpgextended.SummonSlime bestia=2
+mob divinerpgextended.TrainingDummy humanus=2
+mob divinerpgextended.Wanderer humanus=4 iter=2
+mob divinerpgextended.WarriorKing terra=31 humanus=19 telum=13
+mob divinerpgextended.WatcherEye ignis=1 sensus=1
+mob divinerpgextended.WindLord aer=39 bestia=23 volatus=15
