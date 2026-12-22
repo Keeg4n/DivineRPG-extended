@@ -33,8 +33,10 @@ public class WeatherHud extends Gui {
         ScaledResolution res = event.resolution;
         int w = res.getScaledWidth(), h = res.getScaledHeight();
         GL11.glEnable(GL11.GL_BLEND);
+        GL11.glDepthMask(false); // see ColdHud: the HUD drawn later must stay visible
         if (heat > 25) haze(w, h, (heat - 25) / 75F);
         ColdHud.thermometer(mc, w, h, heat, 0xFF302010, 0xFF504030, HEAT_FILL, 2); // marks 50 and 75
+        GL11.glDepthMask(true);
         GL11.glColor4f(1, 1, 1, 1);
     }
 

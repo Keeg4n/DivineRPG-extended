@@ -53,9 +53,12 @@ public class ColdHud extends Gui {
         int w = res.getScaledWidth(), h = res.getScaledHeight();
 
         GL11.glEnable(GL11.GL_BLEND);
+        // without depth: the rest of the HUD (experience bar, arcana) is drawn deeper than these rectangles and would not pass the depth test
+        GL11.glDepthMask(false);
         if (storm(mc)) drawRect(0, 0, w, h, argb(0.28F, 0xF0F6FF)); // white blizzard veil
         if (cold > 15) frost(w, h, (cold - 15) / 85F);
         thermometer(mc, w, h, cold, ColdMessage.clientWarm > 0 ? 0xFFFF9020 : 0xFF202830, 0xFF3A4450, COLD_FILL, 1);
+        GL11.glDepthMask(true);
         GL11.glColor4f(1, 1, 1, 1);
     }
 
